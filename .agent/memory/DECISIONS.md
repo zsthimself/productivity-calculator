@@ -506,3 +506,13 @@
 - **决策内容**: 在 [HealthcareProductivitySeoContent.tsx](file:///d:/projects/sites/productivity-calculator/src/components/HealthcareProductivitySeoContent.tsx) 补充 `hospital productivity benchmarks`，在 [RestaurantProductivitySeoContent.tsx](file:///d:/projects/sites/productivity-calculator/src/components/RestaurantProductivitySeoContent.tsx) 补充 `restaurant staffing calculator` 引导。
 - **决策原因**: GSC 近 28 天新涌现上述两词，微创增补可承接精准长尾而不扰动既有 `97-98 A` 页面 Title 与核心密度。
 - **验证凭证**: `npm run build` 192 个静态页面编译通过（`1492.1ms`），TypeScript 0 错误。
+
+
+### DEC-039: 基于哥飞 SEO Agent 诊断实施全站锚文本规范化、首页防抢词收敛与 PT/Labor 词归一 (`TASK-070`, 2026-11-27)
+- **日期**: 2026-11-27
+- **决策内容**:
+  1. 将 [IndustryList.tsx](file:///d:/projects/sites/productivity-calculator/src/components/IndustryList.tsx) 与 [Footer.tsx](file:///d:/projects/sites/productivity-calculator/src/components/Footer.tsx) 中全站 42 页共享的裸行业名锚文本统一升级为带 `"Calculator"` 的搜索词短语（含 `Labor Productivity Calculator`、`Retail SPLH Calculator`、`Logistics UPH Calculator`、`PT Productivity Calculator` 等）；
+  2. 严守首页 [src/app/page.tsx](file:///d:/projects/sites/productivity-calculator/src/app/page.tsx) Title 与 H1 零改动（稳固 `productivity calculator` 5,400/月 `#9.4`），删除 `Single-Factor Labor vs. Multi-Factor` 整段改为 1 句导流、删掉 benchmark 表 `SPLH`/`UPH` 行、剔除 `labor productivity` meta keyword 并把 Popular 卡片扩为 16 卡（补入 `labor`/`employee`/`retail`/`logistics`）；
+  3. 对 `/calculator/labor` 剥离 `Revenue per Employee (FTE)` 干扰，在首段 100 词写入 `units per labor hour`、`output per hour` 与 `labor cost per unit`；
+  4. 对 `/calculator/physical-therapy`（狙击 `pt productivity calculator` 390/月 · KD `12.8`，前 8 席占 4 席 DR 0~4 新站）将 H1 升为 `Physical Therapy (PT) Productivity Calculator`，正文补全 `PT productivity calculator` 实体段并统一兄弟页回链锚文本（严守不碰冷却中的 `/calculator/8-minute-rule`）。
+- **验证凭证**: `tsc --noEmit` 0 错、`next build` 198/198 静态页 `1384.6ms` PASS、产物 HTML 核验 `H1` / `units per labor hour` / `PT productivity calculator` 全部生效；`growth_changelog` `#42–#46` 已建改前 14 天基线。

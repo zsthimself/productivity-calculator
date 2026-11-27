@@ -164,7 +164,7 @@ Team Composition: ${seniorWorkers} Senior ($${seniorRate}/h) + ${midWorkers} Mid
 Total Headcount: ${blendedResults.totalHeadcount} workers | Team Hours: ${blendedResults.totalTeamHours}h
 Blended Hourly Labor Cost: $${blendedResults.blendedHourlyRate}/hr
 Total Labor Cost: $${blendedResults.totalPayroll.toLocaleString()}
-Revenue per FTE: $${blendedResults.revenuePerWorker.toLocaleString()}
+Revenue per Worker: $${blendedResults.revenuePerWorker.toLocaleString()}
 Gross Labor Margin: ${blendedResults.laborMargin}%
 Generated via productivitycalculator.work`;
     } else {
@@ -279,7 +279,7 @@ Generated via productivitycalculator.work`;
               </CardTitle>
               <CardDescription className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1 font-body">
                 {activeTab === "output" && "Calculate physical units per man-hour, revenue-to-labor ratio, and unit cost."}
-                {activeTab === "blended" && "Model mixed senior/mid/junior teams, blended hourly payroll rates, and revenue per FTE."}
+                {activeTab === "blended" && "Model mixed senior/mid/junior crews, blended hourly payroll rates, and output per worker."}
                 {activeTab === "utilization" && "Measure direct billable hours vs overhead admin to optimize staffing capacity."}
               </CardDescription>
             </div>
@@ -544,13 +544,13 @@ Generated via productivitycalculator.work`;
               {/* Blended Results Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
                 <div className="p-4 rounded-xl bg-[var(--bg-elevated)]/60 border border-white/10">
-                  <span className="text-xs font-mono text-[var(--text-muted)] uppercase block">Blended Hourly Wage</span>
+                  <span className="text-xs font-mono text-[var(--text-muted)] uppercase block">Across {blendedResults.totalHeadcount} total crew members</span>
                   <div className="text-2xl font-mono font-bold text-white mt-1">
                     ${blendedResults.blendedHourlyRate}{" "}
                     <span className="text-xs font-normal text-[var(--text-secondary)]">/hr</span>
                   </div>
                   <span className="text-[11px] text-[var(--neon-cyan)] mt-1 block">
-                    Across {blendedResults.totalHeadcount} total team FTEs
+                    Blended Hourly Wage
                   </span>
                 </div>
 
@@ -565,12 +565,12 @@ Generated via productivitycalculator.work`;
                 </div>
 
                 <div className="p-4 rounded-xl bg-[var(--bg-elevated)]/60 border border-white/10">
-                  <span className="text-xs font-mono text-[var(--text-muted)] uppercase block">Revenue per Employee</span>
+                  <span className="text-xs font-mono text-[var(--text-muted)] uppercase block">Output per Worker</span>
                   <div className="text-2xl font-mono font-bold text-[var(--neon-cyan)] mt-1">
                     ${blendedResults.revenuePerWorker.toLocaleString()}
                   </div>
                   <span className="text-[11px] text-[var(--text-secondary)] mt-1 block">
-                    Economic output per FTE
+                    Average revenue per staff member
                   </span>
                 </div>
 

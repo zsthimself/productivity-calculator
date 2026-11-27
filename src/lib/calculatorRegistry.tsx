@@ -94,7 +94,7 @@ export interface IndustrySuiteDefinition {
 const REGISTRY: Record<string, IndustrySuiteDefinition> = {
     "physical-therapy": {
         badgeText: "Physical Therapy Clinical Suite",
-        titlePrefix: "Physical Therapy",
+        titlePrefix: "Physical Therapy (PT)",
         subtitle: "Calculate PT, OT & SLP billable utilization, plan shift clock-out targets, and apply the Medicare 8-minute rule.",
         metaTitle: "Physical Therapy Productivity Calculator | PT & OT",
         metaDescription: "Free physical therapy productivity calculator for PT, OT, and therapists. Calculate clinical productivity percentage, treatment minutes, lunch break, and target hours.",

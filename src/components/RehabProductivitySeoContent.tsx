@@ -141,7 +141,7 @@ export default function RehabProductivitySeoContent() {
                 <h3 className="text-lg font-bold text-white mb-3">Related Therapy &amp; Healthcare Calculators</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-sm not-prose">
                     <Link href="/calculator/physical-therapy" className="p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-400 text-slate-200 transition">
-                        Physical Therapy Calculator →
+                        PT Productivity Calculator →
                     </Link>
                     <Link href="/calculator/snf-productivity" className="p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-400 text-slate-200 transition">
                         SNF Productivity Calculator →

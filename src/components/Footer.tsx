@@ -48,8 +48,28 @@ export default function Footer({ locale = DEFAULT_LOCALE }: FooterProps) {
                   href={`${basePath}/calculator/physical-therapy`}
                   className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1"
                 >
-                  <span>Physical Therapy Suite</span>
+                  <span>PT Productivity Calculator</span>
                   <span className="text-[10px] text-[var(--neon-pink)] font-mono font-bold">HOT</span>
+                </Link>
+              </li>
+              <li>
+                <Link href={`${basePath}/calculator/labor`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
+                  <span>Labor Productivity Calculator</span>
+                </Link>
+              </li>
+              <li>
+                <Link href={`${basePath}/calculator/employee`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
+                  <span>Employee Productivity Calculator</span>
+                </Link>
+              </li>
+              <li>
+                <Link href={`${basePath}/calculator/retail`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
+                  <span>Retail SPLH Calculator</span>
+                </Link>
+              </li>
+              <li>
+                <Link href={`${basePath}/calculator/logistics`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
+                  <span>Logistics UPH Calculator</span>
                 </Link>
               </li>
               <li>
@@ -66,8 +86,8 @@ export default function Footer({ locale = DEFAULT_LOCALE }: FooterProps) {
               </li>
               <li>
                 <Link href={`${basePath}/calculator/total-factor-productivity`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
-                  <span>Total Factor Productivity (TFP)</span>
-                  <span className="text-[10px] text-purple-300 font-mono font-bold">NEW</span>
+                  <span>Total Factor Productivity Calculator</span>
+                  <span className="text-[10px] text-purple-300 font-mono font-bold">TFP</span>
                 </Link>
               </li>
               <li>
@@ -78,19 +98,19 @@ export default function Footer({ locale = DEFAULT_LOCALE }: FooterProps) {
               </li>
               <li>
                 <Link href={`${basePath}/calculator/productivity-percentage`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
-                  <span>Productivity Percentage</span>
+                  <span>Productivity Percentage Calculator</span>
                   <span className="text-[10px] text-amber-300 font-mono font-bold">NEW</span>
                 </Link>
               </li>
               <li>
                 <Link href={`${basePath}/calculator/productivity-with-lunch-break`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
-                  <span>Lunch Break Productivity</span>
+                  <span>Lunch Break Productivity Calculator</span>
                   <span className="text-[10px] text-cyan-300 font-mono font-bold">NEW</span>
                 </Link>
               </li>
               <li>
                 <Link href={`${basePath}/calculator/net-primary-productivity`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
-                  <span>Net Primary Productivity (NPP)</span>
+                  <span>Net Primary Productivity Calculator</span>
                   <span className="text-[10px] text-emerald-400 font-mono font-bold">NEW</span>
                 </Link>
               </li>
@@ -108,39 +128,39 @@ export default function Footer({ locale = DEFAULT_LOCALE }: FooterProps) {
               </li>
               <li>
                 <Link href={`${basePath}/calculator/productivity-index`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
-                  <span>Productivity Index</span>
+                  <span>Productivity Index Calculator</span>
                   <span className="text-[10px] text-emerald-300 font-mono font-bold">NEW</span>
                 </Link>
               </li>
               <li>
                 <Link href={`${basePath}/calculator/rehab-productivity`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
-                  <span>Rehab Productivity</span>
+                  <span>Rehab Productivity Calculator</span>
                   <span className="text-[10px] text-emerald-300 font-mono font-bold">NEW</span>
                 </Link>
               </li>
               <li>
                 <Link href={`${basePath}/calculator/agriculture`} className="hover:text-[var(--neon-cyan)] transition-colors">
-                  Agriculture Productivity
+                  Agriculture Productivity Calculator
                 </Link>
               </li>
               <li>
                 <Link href={`${basePath}/calculator/construction`} className="hover:text-[var(--neon-cyan)] transition-colors">
-                  Construction Calculator
+                  Construction Productivity Calculator
                 </Link>
               </li>
               <li>
                 <Link href={`${basePath}/calculator/sales`} className="hover:text-[var(--neon-cyan)] transition-colors">
-                  Sales Efficiency Tool
+                  Sales Productivity Calculator
                 </Link>
               </li>
               <li>
                 <Link href={`${basePath}/calculator/software-development`} className="hover:text-[var(--neon-cyan)] transition-colors">
-                  Software Engineering
+                  Developer Productivity Calculator
                 </Link>
               </li>
               <li>
                 <Link href={`${basePath}/calculator/customer-support`} className="hover:text-[var(--neon-cyan)] transition-colors">
-                  Customer Support Quota
+                  Customer Support Productivity Calculator
                 </Link>
               </li>
             </ul>

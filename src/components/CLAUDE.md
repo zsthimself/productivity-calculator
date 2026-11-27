@@ -4,11 +4,11 @@
 成员清单
 Calculator.tsx: 通用行业生产力计算器，支持动态输入与结果展示
 PhysicalTherapyCalculator.tsx: 物理治疗师专属三模式引擎，绩效比/下班倒推/8分钟换算，788行
-PhysicalTherapySeoContent.tsx: 物理治疗深度语义指南与图表，SVG架构图/Medicare对照表/FAQ，320行
+PhysicalTherapySeoContent.tsx: 物理治疗深度语义指南与图表，SVG架构图/PT实体首段/Medicare对照表/FAQ，348行
 ManufacturingCalculator.tsx: 制造业生产力计算器，产能估算/OEE分析/班次模拟，470行
 ManufacturingSeoContent.tsx: 制造业权威深度语义指南，SVG架构图/OEE公式/行业基准，330行
-LaborProductivityCalculator.tsx: 劳动力生产力计算器，产出工时比/人工成本收入比/负荷率，460行
-LaborProductivitySeoContent.tsx: 劳动力深度权威指南，SVG矢量图/宏观微观公式/PAA FAQ，310行
+LaborProductivityCalculator.tsx: 劳动力生产力计算器，产出工时比/人工成本收入比/负荷率（去FTE干扰），723行
+LaborProductivitySeoContent.tsx: 劳动力深度权威指南，SVG矢量图/units per labor hour/cost per unit/PAA FAQ，344行
 EmployeeProductivityCalculator.tsx: 员工人效计算器，人均营收/人均利润/薪酬ROI乘数，460行
 EmployeeSeoContent.tsx: 员工人效深度指南与标杆矩阵，SVG图表/财务公式/行业基准，310行
 VideoProductionCalculator.tsx: 影视制作周期与成本计算器，成片分钟成本/剪辑周期/拍摄比，460行
@@ -67,10 +67,10 @@ ProductivityPercentageCalculator.tsx: 生产力百分比三模式计算器，班
 ProductivityPercentageSeoContent.tsx: 生产力百分比深度语义指南，800x400公式SVG/午休扣减示例/6行业基准表/Excel公式与FAQ
 ProductivityLunchBreakCalculator.tsx: 含午休扣减生产力三模式计算器，打卡起止与30/45/60m午休扣减%/目标下班倒推/五日周汇总
 ProductivityLunchBreakSeoContent.tsx: 含午休扣减生产力深度语义指南，800x400公式SVG/午休矩阵表/DOL 29 CFR § 785.19参照与Excel公式
-Footer.tsx: 全局合规页脚，包含多语言切换与法律链接
+Footer.tsx: 全局合规页脚，包含描述性Popular Tools导流与法律链接
 Header.tsx: 顶部导航栏，品牌标识与快速跳转
 HistoryPanel.tsx: 本地存储计算历史记录浮窗
-IndustryList.tsx: 20+行业计算器内链矩阵网格
+IndustryList.tsx: 36行业计算器描述性搜索词锚文本内链矩阵网格
 LanguageSwitcher.tsx: 国际化语言切换器下拉框
 ui/: Radix UI 原生基础组件库 (button, card, input, label, toggle)
 

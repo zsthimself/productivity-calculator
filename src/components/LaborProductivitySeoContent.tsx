@@ -26,7 +26,7 @@ export default function LaborProductivitySeoContent() {
         <div className="my-6 flex justify-center">
           <Image
             src="/images/labor-productivity-formula.svg"
-            alt="Labor productivity calculator formula, revenue per employee, and workforce utilization diagram"
+            alt="Labor productivity calculator formula, units per labor hour, and labor cost per unit diagram"
             width={800}
             height={400}
             className="rounded-xl border border-white/10 w-full max-w-2xl h-auto shadow-2xl"
@@ -43,19 +43,19 @@ export default function LaborProductivitySeoContent() {
 
         <div className="space-y-4 text-[var(--text-secondary)] font-body text-sm md:text-base leading-relaxed">
           <p>
-            Labor productivity measures the economic or physical volume of goods and services produced per unit of human labor. According to the Bureau of Labor Statistics (BLS) and organizational economists, operations leaders evaluate labor productivity across three primary dimensions:
+            A dedicated <strong className="text-white">labor productivity calculator</strong> measures <strong className="text-white">units per labor hour</strong>, <strong className="text-white">output per hour</strong>, and <strong className="text-white">labor cost per unit</strong> produced for every hour of direct work. According to the Bureau of Labor Statistics (BLS) and organizational economists, operations leaders evaluate labor productivity across three primary hourly dimensions:
           </p>
 
           {/* Formula 1: Physical Labor Productivity */}
           <div className="neon-border rounded-xl p-6 text-center my-6 bg-[var(--bg-elevated)]/70">
             <div className="text-xs uppercase font-mono tracking-widest text-[var(--text-muted)] mb-2">
-              1. Physical Labor Productivity Formula (Output per Hour)
+              1. Physical Labor Productivity Formula (Units per Labor Hour)
             </div>
             <code className="font-display text-base md:text-xl text-[var(--neon-cyan)] block">
-              Physical Labor Productivity = Total Units Produced ÷ Total Direct Labor Hours Worked
+              Units per Labor Hour = Total Units Produced ÷ Total Direct Labor Hours Worked
             </code>
             <p className="text-xs text-[var(--text-secondary)] font-mono mt-2">
-              Primary operational benchmark in manufacturing plants, distribution warehouses, and assembly facilities.
+              Primary operational benchmark for output per hour in manufacturing plants, assembly lines, and field crews.
             </p>
           </div>
 
@@ -72,16 +72,16 @@ export default function LaborProductivitySeoContent() {
             </p>
           </div>
 
-          {/* Formula 3: Revenue per Employee */}
+          {/* Formula 3: Labor Cost Per Unit */}
           <div className="neon-border rounded-xl p-6 text-center my-6 bg-[var(--bg-elevated)]/70">
             <div className="text-xs uppercase font-mono tracking-widest text-[var(--text-muted)] mb-2">
-              3. Revenue per Employee (FTE) Formula
+              3. Labor Cost Per Unit Formula
             </div>
             <code className="font-display text-base md:text-xl text-[var(--neon-green)] block">
-              Revenue per Employee = Total Annual Revenue ÷ Full-Time Equivalent (FTE) Headcount
+              Labor Cost Per Unit ($) = Total Labor Payroll Cost ($) ÷ Total Output Units
             </code>
             <p className="text-xs text-[var(--text-secondary)] font-mono mt-2">
-              The universal executive metric used on Wall Street to benchmark operational leverage and corporate efficiency.
+              Equivalently, divide the blended hourly wage by units per labor hour to track direct unit margin.
             </p>
           </div>
         </div>
@@ -145,7 +145,7 @@ export default function LaborProductivitySeoContent() {
             <thead className="bg-white/5 font-mono text-white uppercase text-xs">
               <tr>
                 <th className="p-3.5 border-b border-white/10">Industry Sector</th>
-                <th className="p-3.5 border-b border-white/10">Revenue per Employee (FTE)</th>
+                <th className="p-3.5 border-b border-white/10">Output per Labor Hour</th>
                 <th className="p-3.5 border-b border-white/10">Revenue-to-Labor Ratio</th>
                 <th className="p-3.5 border-b border-white/10">Target Utilization Rate</th>
                 <th className="p-3.5 border-b border-white/10">Primary Productivity Driver</th>
@@ -153,36 +153,36 @@ export default function LaborProductivitySeoContent() {
             </thead>
             <tbody className="divide-y divide-white/5 font-mono text-[var(--text-secondary)]">
               <tr className="hover:bg-white/[0.02]">
-                <td className="p-3.5 font-bold text-[var(--neon-green)]">Software &amp; SaaS</td>
-                <td className="p-3.5 text-white">$220,000 – $400,000+</td>
+                <td className="p-3.5 font-bold text-[var(--neon-green)]">Software &amp; Digital Teams</td>
+                <td className="p-3.5 text-white">$120 – $220 / hr</td>
                 <td className="p-3.5 text-white">3.5x – 5.0x</td>
                 <td className="p-3.5 text-white">80% – 85%</td>
-                <td className="p-3.5 font-body">Digital distribution leverage and low marginal reproduction cost.</td>
+                <td className="p-3.5 font-body">Reusable automation pipelines and low rework overhead.</td>
               </tr>
               <tr className="hover:bg-white/[0.02]">
                 <td className="p-3.5 font-bold text-[var(--neon-cyan)]">Professional Services &amp; Consulting</td>
-                <td className="p-3.5 text-white">$150,000 – $250,000</td>
+                <td className="p-3.5 text-white">$85 – $150 / hr</td>
                 <td className="p-3.5 text-white">2.5x – 3.2x</td>
                 <td className="p-3.5 text-white">75% – 85%</td>
-                <td className="p-3.5 font-body">Billable hourly realization rates and multi-tier team leverage.</td>
+                <td className="p-3.5 font-body">Billable hourly realization rates and multi-tier crew mix.</td>
               </tr>
               <tr className="hover:bg-white/[0.02]">
                 <td className="p-3.5 font-bold text-white">Commercial Construction</td>
-                <td className="p-3.5 text-white">$180,000 – $320,000</td>
+                <td className="p-3.5 text-white">12 – 22 units / man-hr</td>
                 <td className="p-3.5 text-white">2.0x – 2.8x</td>
                 <td className="p-3.5 text-white">70% – 80%</td>
-                <td className="p-3.5 font-body">Crew site coordination, weather downtime management, and material staging.</td>
+                <td className="p-3.5 font-body">Crew site coordination, weather downtime management, and staging.</td>
               </tr>
               <tr className="hover:bg-white/[0.02]">
-                <td className="p-3.5 font-bold text-white">Warehousing &amp; Fulfillment</td>
-                <td className="p-3.5 text-white">$90,000 – $140,000</td>
+                <td className="p-3.5 font-bold text-white">Manufacturing &amp; Assembly</td>
+                <td className="p-3.5 text-white">18 – 35 units / labor hr</td>
                 <td className="p-3.5 text-white">1.8x – 2.4x</td>
                 <td className="p-3.5 text-white">85% – 90%</td>
-                <td className="p-3.5 font-body">Pick-and-pack units per hour, conveyor uptime, and barcode scan velocity.</td>
+                <td className="p-3.5 font-body">Units per labor hour, line balance, and low scrap rates.</td>
               </tr>
               <tr className="hover:bg-white/[0.02]">
                 <td className="p-3.5 font-bold text-amber-400">Healthcare Clinics &amp; Therapy</td>
-                <td className="p-3.5 text-white">$110,000 – $180,000</td>
+                <td className="p-3.5 text-white">$65 – $110 / hr</td>
                 <td className="p-3.5 text-white">2.2x – 3.0x</td>
                 <td className="p-3.5 text-white">80% – 88%</td>
                 <td className="p-3.5 font-body">Direct patient treatment minutes vs EHR documentation time.</td>
@@ -331,10 +331,10 @@ export default function LaborProductivitySeoContent() {
 
           <div className="space-y-2">
             <h3 className="font-display text-base md:text-lg font-bold text-[var(--neon-cyan)]">
-              How does employee utilization impact profitability?
+              How does workforce labor utilization impact profitability?
             </h3>
             <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
-              Higher utilization directly converts fixed payroll expenses into recognized revenue. For example, increasing a 10-person consultancy&apos;s billable utilization from 70% to 80% unlocks 40 additional billable hours per week—generating $300,000+ in pure gross margin annually without adding headcount.
+              Higher direct utilization directly converts fixed payroll expenses into recognized output per hour. For example, increasing a 10-person crew&apos;s billable utilization from 70% to 80% unlocks 40 additional direct labor hours per week—lowering labor cost per unit without adding headcount.
             </p>
           </div>
         </div>

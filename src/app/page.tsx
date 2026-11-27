@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     "efficiency calculator",
     "output input calculator",
     "work productivity",
-    "labor productivity",
+    "productivity formula",
   ],
   alternates: {
     canonical: BASE_URL,
@@ -136,7 +136,7 @@ export default function HomePage() {
                   <span className="text-xl">🩺</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
-                      Physical Therapy &amp; Rehab
+                      PT Productivity Calculator
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Billable utilization &amp; clock-out pacing
@@ -144,6 +144,78 @@ export default function HomePage() {
                   </div>
                 </div>
                 <span className="text-xs text-[var(--neon-cyan)] group-hover:translate-x-1 transition-transform">→</span>
+              </Link>
+
+              <Link
+                href="/calculator/labor"
+                className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-cyan)] bg-white/5 hover:bg-[var(--neon-cyan)]/10 transition-all flex items-center justify-between"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="text-xl">👷</span>
+                  <div>
+                    <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
+                      Labor Productivity Calculator
+                    </div>
+                    <div className="text-[11px] text-[var(--text-muted)]">
+                      Units per labor hour &amp; cost per unit
+                    </div>
+                  </div>
+                </div>
+                <span className="text-xs text-[var(--neon-cyan)] group-hover:translate-x-1 transition-transform">→</span>
+              </Link>
+
+              <Link
+                href="/calculator/employee"
+                className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-cyan)] bg-white/5 hover:bg-[var(--neon-cyan)]/10 transition-all flex items-center justify-between"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="text-xl">👔</span>
+                  <div>
+                    <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
+                      Employee Productivity Calculator
+                    </div>
+                    <div className="text-[11px] text-[var(--text-muted)]">
+                      Revenue per FTE &amp; compensation ROI
+                    </div>
+                  </div>
+                </div>
+                <span className="text-xs text-[var(--neon-cyan)] group-hover:translate-x-1 transition-transform">→</span>
+              </Link>
+
+              <Link
+                href="/calculator/retail"
+                className="group p-3.5 rounded-xl border border-white/10 hover:border-emerald-400 bg-white/5 hover:bg-emerald-500/10 transition-all flex items-center justify-between"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="text-xl">🛒</span>
+                  <div>
+                    <div className="text-xs font-bold text-white group-hover:text-emerald-400 transition-colors">
+                      Retail SPLH Calculator
+                    </div>
+                    <div className="text-[11px] text-[var(--text-muted)]">
+                      Sales per labor hour &amp; space density
+                    </div>
+                  </div>
+                </div>
+                <span className="text-xs text-emerald-400 group-hover:translate-x-1 transition-transform">→</span>
+              </Link>
+
+              <Link
+                href="/calculator/logistics"
+                className="group p-3.5 rounded-xl border border-white/10 hover:border-amber-400 bg-white/5 hover:bg-amber-500/10 transition-all flex items-center justify-between"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="text-xl">📦</span>
+                  <div>
+                    <div className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">
+                      Logistics UPH Calculator
+                    </div>
+                    <div className="text-[11px] text-[var(--text-muted)]">
+                      Warehouse units per hour &amp; dock pace
+                    </div>
+                  </div>
+                </div>
+                <span className="text-xs text-amber-300 group-hover:translate-x-1 transition-transform">→</span>
               </Link>
 
               <Link
@@ -190,7 +262,7 @@ export default function HomePage() {
                   <span className="text-xl">⚖️</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-purple-300 transition-colors">
-                      Total Factor Productivity (TFP)
+                      Total Factor Productivity Calculator
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Cobb-Douglas TFP &amp; KLEMS MFP index
@@ -226,7 +298,7 @@ export default function HomePage() {
                   <span className="text-xl">🎬</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-[var(--neon-pink)] transition-colors">
-                      Video Production &amp; Editing
+                      Video Production Calculator
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Editing hours vs delivered minutes
@@ -244,7 +316,7 @@ export default function HomePage() {
                   <span className="text-xl">💼</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-[var(--neon-purple)] transition-colors">
-                      Sales Teams &amp; Reps
+                      Sales Productivity Calculator
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Quota attainment &amp; revenue per hour
@@ -262,7 +334,7 @@ export default function HomePage() {
                   <span className="text-xl">📊</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors flex items-center gap-1.5">
-                      <span>Productivity Percentage</span>
+                      <span>Productivity Percentage Calculator</span>
                       <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-mono uppercase">NEW</span>
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
@@ -281,7 +353,7 @@ export default function HomePage() {
                   <span className="text-xl">🌾</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
-                      Agriculture Productivity
+                      Agriculture Productivity Calculator
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Crop yield per acre &amp; farm labor ROI
@@ -299,7 +371,7 @@ export default function HomePage() {
                   <span className="text-xl">⌨️</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
-                      Data Entry Productivity
+                      Data Entry Productivity Calculator
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Records/hr, KPH &amp; error accuracy
@@ -317,7 +389,7 @@ export default function HomePage() {
                   <span className="text-xl">💬</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-sky-300 transition-colors">
-                      Customer Support
+                      Customer Support Productivity Calculator
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Tickets/hr, AHT &amp; SLA attainment
@@ -335,7 +407,7 @@ export default function HomePage() {
                   <span className="text-xl">🎓</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-indigo-300 transition-colors">
-                      Education Productivity
+                      Education Productivity Calculator
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Instructional hours &amp; grading ratio
@@ -412,14 +484,16 @@ export default function HomePage() {
                   />
                 </div>
 
-                <h3 className="font-display text-xl font-semibold text-white mt-10 mb-4">
-                  Single-Factor Labor vs. Multi-Factor &amp; Total Factor Productivity (TFP)
-                </h3>
-                <p>
-                  Following U.S. Bureau of Labor Statistics (BLS) and OECD productivity accounting standards, no single ratio captures every operational trade-off. Single-factor labor productivity measures units produced, revenue, or patients treated per paid hour worked. It excels at daily shift scheduling and overtime audits, yet it misses capital equipment costs or outsourced software expenses.
-                </p>
-                <p>
-                  Multi-factor productivity (MFP) evaluates total economic output against combined labor, capital depreciation, energy, and material inputs. Meanwhile, the Solow Total Factor Productivity model isolates process efficiency and technical progress that cannot be explained purely by adding more staff or longer machine hours. Comparing both lenses prevents a common management trap: boosting output per employee simply by purchasing expensive automation that destroys net return on capital.
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+                  Labor productivity = output per worked hour — use our dedicated{" "}
+                  <Link href="/calculator/labor" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                    Labor Productivity Calculator
+                  </Link>{" "}
+                  for shift hourly output, or our{" "}
+                  <Link href="/calculator/total-factor-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                    Total Factor Productivity (TFP) Calculator
+                  </Link>{" "}
+                  for combined labor and capital efficiency.
                 </p>
 
                 <h3 className="font-display text-xl font-semibold text-white mt-10 mb-4">
@@ -466,18 +540,6 @@ export default function HomePage() {
                         <td className="p-3">Edited Words / Hour</td>
                         <td className="p-3 font-mono text-[var(--neon-cyan)]">600 – 1,000 WPH</td>
                         <td className="p-3">Research scope creep &amp; revisions</td>
-                      </tr>
-                      <tr>
-                        <td className="p-3 font-semibold text-white">Retail Store Operations</td>
-                        <td className="p-3">Sales Per Labor Hour (SPLH)</td>
-                        <td className="p-3 font-mono text-[var(--neon-cyan)]">$180 – $300 / hr</td>
-                        <td className="p-3">Off-peak overstaffing &amp; stockouts</td>
-                      </tr>
-                      <tr>
-                        <td className="p-3 font-semibold text-white">Logistics &amp; Fulfillment</td>
-                        <td className="p-3">Units Picked / Paid Hour</td>
-                        <td className="p-3 font-mono text-[var(--neon-cyan)]">120 – 180 UPH</td>
-                        <td className="p-3">Aisle travel congestion &amp; mispicks</td>
                       </tr>
                     </tbody>
                   </table>

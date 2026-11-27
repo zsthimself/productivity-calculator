@@ -635,3 +635,11 @@
   1. 依据哥飞 SEO Agent 第二轮 5 词实测（`how to calculate productivity` 720/mo · KD 22.2，`productivity formula` 720/mo · CPC $43.58），新建 `src/app/guides/how-to-calculate-productivity/page.tsx` 与 `public/images/how-to-calculate-productivity-formula.svg`，通过 Article + FAQPage Schema 与首屏跳转条将信息流量漏斗导入核心计算器。
   2. 将 0 搜量词 `physical therapy productivity standards` 收敛为 `PhysicalTherapySeoContent.tsx` 底部 H2；更新 `Header.tsx`、`Footer.tsx`、`sitemap.xml` 与 `llms.txt`。
 - **验证凭证**: `next build` 198/198 静态页编译 0 错误通过（`1375.8ms`）。
+
+
+### 2026-11-27: 吸收哥飞 SEO Agent 诊断落地「1 模板 + 3 页面」优化手术 (`TASK-070` / `DEC-039`)
+- **执行动作**:
+  1. 改前通过 `matrix-analytics` `growth_log_change` 登记 `#42–#46` 基线（`/`、`labor`、`physical-therapy`、`rehab-productivity`、`snf-productivity`，避开冷却中的 `8-minute-rule`）；
+  2. 升级 `IndustryList.tsx`、`Footer.tsx` 与 `src/app/page.tsx` Popular 16 卡锚文本为完整搜索词短语，并收敛首页防抢词正文与表格；
+  3. 归一 `LaborProductivitySeoContent.tsx` / `LaborProductivityCalculator.tsx`（去 `FTE`/`Employee`、补 `units per labor hour`），升级 `calculatorRegistry.tsx` PT H1 与 `PhysicalTherapySeoContent.tsx` 首段及兄弟页回链锚文本。
+- **验证凭证**: `npx tsc --noEmit` 0 错、`npm run build` 198/198 页 `1384.6ms` PASS；产物 HTML 实查 `H1: Physical Therapy (PT) Productivity Calculator`、`units per labor hour` 出现 16 次、首页 `Single-Factor Labor` 为 0。

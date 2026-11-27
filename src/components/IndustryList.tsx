@@ -15,6 +15,16 @@ interface IndustryListProps {
     locale?: Locale;
 }
 
+const EN_ANCHOR_OVERRIDES: Record<string, string> = {
+    "physical-therapy": "PT Productivity Calculator",
+    retail: "Retail SPLH Calculator",
+    logistics: "Logistics UPH Calculator",
+    agriculture: "Agriculture Productivity Calculator",
+    education: "Education Productivity Calculator",
+    "graphic-design": "Graphic Design Productivity Calculator",
+    "software-development": "Developer Productivity Calculator",
+};
+
 export default function IndustryList({ locale = DEFAULT_LOCALE }: IndustryListProps) {
     const industryData = industries as IndustryData[];
     const t = getTranslations(locale);
@@ -48,6 +58,10 @@ export default function IndustryList({ locale = DEFAULT_LOCALE }: IndustryListPr
                     .filter((ind) => ind.slug !== "general" && ind.slug !== "therapy")
                     .map((industry, index) => {
                         const industryT = getIndustryTranslation(locale, industry.slug);
+                        const anchorText =
+                            locale === "en"
+                                ? EN_ANCHOR_OVERRIDES[industry.slug] || industryT?.title || industry.title
+                                : industryT?.name || industry.name;
                         return (
                             <Link
                                 key={industry.slug}
@@ -60,8 +74,8 @@ export default function IndustryList({ locale = DEFAULT_LOCALE }: IndustryListPr
                                         <span className="text-3xl md:text-4xl block mb-2 group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">
                                             {industry.icon}
                                         </span>
-                                        <span className="text-sm text-muted-foreground group-hover:text-primary transition-colors">
-                                            {industryT?.name || industry.name}
+                                        <span className="text-xs sm:text-sm leading-snug block font-medium text-muted-foreground group-hover:text-primary transition-colors">
+                                            {anchorText}
                                         </span>
                                     </CardContent>
                                 </Card>
