@@ -20,9 +20,9 @@ const generalIndustry = industryData.find((i) => i.slug === "general")!;
 const BASE_URL = "https://productivitycalculator.work";
 
 export const metadata: Metadata = {
-  title: "Productivity Calculator 2026: Free Tool for 20+ Industries",
+  title: "Productivity Calculator (2026): Formula & 26+ Free Tools",
   description:
-    "Calculate your productivity instantly with our free online calculator. Measure output vs input efficiency for construction, sales, writing, and 20+ industries.",
+    "Learn how to calculate productivity (Output ÷ Input) in seconds. Free online productivity calculator with formula, examples, and 26+ industry tools.",
   keywords: [
     "productivity calculator",
     "efficiency calculator",
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     canonical: BASE_URL,
   },
   openGraph: {
-    title: "Productivity Calculator 2026: Free Tool for 20+ Industries",
+    title: "Productivity Calculator (2026): Formula & 26+ Free Tools",
     description:
-      "Calculate your productivity instantly. Measure output vs input efficiency for construction, sales, writing, and 20+ industries.",
+      "Learn how to calculate productivity (Output ÷ Input) in seconds. Free online productivity calculator with formula, examples, and 26+ industry tools.",
     url: BASE_URL,
     type: "website",
   },

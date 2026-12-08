@@ -362,9 +362,9 @@ const REGISTRY: Record<string, IndustrySuiteDefinition> = {
     sales: {
         badgeText: "Revenue Operations & B2B Sales Suite",
         titlePrefix: "Sales Pipeline & Quota",
-        subtitle: "Track revenue per sales rep, pipeline deal velocity, and quota attainment against direct selling hours.",
-        metaTitle: "Sales Productivity Calculator | Velocity & Quota Rate",
-        metaDescription: "Free sales productivity calculator to measure pipeline velocity, quota attainment percentage, sales per hour, revenue per rep, and sales team labor efficiency.",
+        subtitle: "Free sales productivity calculator for sales teams—track revenue per rep, pipeline velocity, and quota attainment against direct selling hours.",
+        metaTitle: "Sales Productivity Calculator (2026): Free Sales Team Tool",
+        metaDescription: "Free sales productivity calculator for sales teams. Measure quota attainment, pipeline velocity, sales per hour, and revenue per rep instantly—no signup.",
         keywords: [
             "sales productivity calculator",
             "sales per hour calculator",

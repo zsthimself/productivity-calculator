@@ -98,7 +98,7 @@ export function getIndustryMeta(
             return {
                 name: "Sales Productivity Calculator",
                 description:
-                    "Free sales productivity calculator to measure pipeline velocity, quota attainment percentage, sales per hour, revenue per rep, and sales team labor efficiency.",
+                    "Free sales productivity calculator for sales teams. Measure quota attainment, pipeline velocity, sales per hour, and revenue per rep instantly—no signup.",
             };
         case "data-entry":
             return {

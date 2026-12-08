@@ -262,18 +262,18 @@ export default function SalesProductivitySeoContent() {
         <div className="space-y-3">
           <details className="group rounded-xl border border-border/60 bg-card/30 p-4 transition-all [&_summary::-webkit-details-marker]:hidden">
             <summary className="flex cursor-pointer items-center justify-between font-medium text-foreground text-sm">
-              <span>What is the best sales productivity calculator for enterprise B2B sales teams?</span>
+              <span>What is the best productivity calculator for sales teams?</span>
               <span className="transition group-open:rotate-180">▾</span>
             </summary>
             <p className="mt-3 text-xs text-muted-foreground leading-normal">
-              The best sales productivity calculator evaluates both static capacity (Revenue per Rep and Quota Attainment) and dynamic pipeline motion (Sales Pipeline Velocity and Sales Per Hour). Rather than merely measuring backward-looking closed revenue, our specialized calculator reveals how changes in average contract value, sales cycle duration, and qualified win rates alter daily pipeline throughput.
+              <strong>The best productivity calculator for sales teams measures three things at once: Quota Attainment, Pipeline Velocity, and Sales Per Hour.</strong> Rather than merely measuring backward-looking closed revenue, our specialized calculator reveals how changes in average contract value, sales cycle duration, and qualified win rates alter daily pipeline throughput.
             </p>
           </details>
 
           <details className="group rounded-xl border border-border/60 bg-card/30 p-4 transition-all [&_summary::-webkit-details-marker]:hidden">
             <summary className="flex cursor-pointer items-center justify-between font-medium text-foreground text-sm">
               <span>How do you calculate sales per hour and sales labor efficiency?</span>
-              <summary className="transition group-open:rotate-180">▾</summary>
+              <span className="transition group-open:rotate-180">▾</span>
             </summary>
             <p className="mt-3 text-xs text-muted-foreground leading-normal">
               Sales Per Hour is determined by dividing total closed revenue generated during a given period by the total active selling hours worked: SPH = Total Closed Revenue ($) ÷ Total Active Selling Hours. Because typical B2B account executives spend only 33% to 36% of their week on live selling activities, measuring sales per hour reveals whether administrative tooling and automated workflows can yield immediate revenue leverage.
