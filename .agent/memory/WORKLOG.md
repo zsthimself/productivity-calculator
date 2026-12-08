@@ -643,3 +643,12 @@
   2. 升级 `IndustryList.tsx`、`Footer.tsx` 与 `src/app/page.tsx` Popular 16 卡锚文本为完整搜索词短语，并收敛首页防抢词正文与表格；
   3. 归一 `LaborProductivitySeoContent.tsx` / `LaborProductivityCalculator.tsx`（去 `FTE`/`Employee`、补 `units per labor hour`），升级 `calculatorRegistry.tsx` PT H1 与 `PhysicalTherapySeoContent.tsx` 首段及兄弟页回链锚文本。
 - **验证凭证**: `npx tsc --noEmit` 0 错、`npm run build` 198/198 页 `1384.6ms` PASS；产物 HTML 实查 `H1: Physical Therapy (PT) Productivity Calculator`、`units per labor hour` 出现 16 次、首页 `Single-Factor Labor` 为 0。
+
+
+## 2026-12-09: Wave 3 CTR 收割 — `/calculator/sales` (#2.1 零点击) 与 `/` TDK 精修及 `<summary>` 修复 (`TASK-071` / `DEC-040`, Commit `9684af4`)
+- **执行概要**: 针对全矩阵 L0 数据审计定位的高 ROI 零点击页面 `/calculator/sales`（`what is the best productivity calculator for sales teams?` 排位 `#2.1`、56 曝光 0 点击）与首页 `/`（`how to calculate productivity` 排位 `#19.2`），实施精准 4 文件 `+11/-11` TDK 与 FAQ 对齐改造（严禁触碰 `/calculator/labor`）。
+- **实施细节**:
+  1. [src/lib/calculatorRegistry.tsx](file:///d:/projects/sites/productivity-calculator/src/lib/calculatorRegistry.tsx) & [src/lib/schemas/meta.ts](file:///d:/projects/sites/productivity-calculator/src/lib/schemas/meta.ts)：升级 `sales` `metaTitle`（58 字符）、`metaDescription`（153 字符）与 `subtitle`，总行数维持 804 不变。
+  2. [src/components/SalesProductivitySeoContent.tsx](file:///d:/projects/sites/productivity-calculator/src/components/SalesProductivitySeoContent.tsx)：对齐 FAQ #1 问句至 `"What is the best productivity calculator for sales teams?"`（与 `faqs/sales.ts` 一致）并加粗三指标答案首句；修复第 276 行非法嵌套 `<summary>` 为 `<span>`。
+  3. [src/app/page.tsx](file:///d:/projects/sites/productivity-calculator/src/app/page.tsx)：仅精修 `metadata` 与 `openGraph` Title（56 字符）/ Description（148 字符）。
+- **验证结果**: `npx tsc --noEmit` 0 错误；`npm run build` 198/198 静态页 `1446.7ms` 编译通过；快进合入 `master`（`9684af4`）并推送 `origin/master` 触发 Cloudflare Pages 自动部署。

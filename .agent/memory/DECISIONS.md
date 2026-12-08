@@ -516,3 +516,12 @@
   3. 对 `/calculator/labor` 剥离 `Revenue per Employee (FTE)` 干扰，在首段 100 词写入 `units per labor hour`、`output per hour` 与 `labor cost per unit`；
   4. 对 `/calculator/physical-therapy`（狙击 `pt productivity calculator` 390/月 · KD `12.8`，前 8 席占 4 席 DR 0~4 新站）将 H1 升为 `Physical Therapy (PT) Productivity Calculator`，正文补全 `PT productivity calculator` 实体段并统一兄弟页回链锚文本（严守不碰冷却中的 `/calculator/8-minute-rule`）。
 - **验证凭证**: `tsc --noEmit` 0 错、`next build` 198/198 静态页 `1384.6ms` PASS、产物 HTML 核验 `H1` / `units per labor hour` / `PT productivity calculator` 全部生效；`growth_changelog` `#42–#46` 已建改前 14 天基线。
+
+
+### DEC-040: `/calculator/sales` (#2.1 零点击) 与首页 `/` CTR TDK 精修及非法嵌套 `<summary>` 修复 (`TASK-071`, 2026-12-09)
+- **日期**: 2026-12-09
+- **决策内容**:
+  1. 针对 `/calculator/sales` 在 `what is the best productivity calculator for sales teams?` 排位 `#2.1`（56 曝光 0 点击，0 冷却锁），在 [calculatorRegistry.tsx](file:///d:/projects/sites/productivity-calculator/src/lib/calculatorRegistry.tsx)（保持总行数 804 不变）与 [meta.ts](file:///d:/projects/sites/productivity-calculator/src/lib/schemas/meta.ts) 将 `metaTitle` 升级为 `"Sales Productivity Calculator (2026): Free Sales Team Tool"`（58 字符）、`metaDescription` 升级为答案前置 4 指标+零注册钩子（153 字符），`subtitle` 自然带出 `for sales teams`。
+  2. 在 [SalesProductivitySeoContent.tsx](file:///d:/projects/sites/productivity-calculator/src/components/SalesProductivitySeoContent.tsx) 将可见 FAQ #1 问句精准对齐为 `"What is the best productivity calculator for sales teams?"`（与 `faqs/sales.ts` JSON-LD 100% 一致）并在首句以 `<strong>` 给出三指标判定标准，同时修复第 276 行 `<summary>` 嵌套 `<summary>` 非法 HTML 标签（改为 `<span>`）。
+  3. 对已出冷却窗（上次改版 `2026-11-27`）的首页 [src/app/page.tsx](file:///d:/projects/sites/productivity-calculator/src/app/page.tsx) 仅精修 `metadata`/`openGraph` Title（56 字符）与 Description（148 字符）承接 `how to calculate productivity`（#19.2），严禁触碰 `/calculator/labor`（REGRESSION）或修改任何 URL/正文结构。
+- **验证凭证**: `npx tsc --noEmit` 0 错；`npm run build`（Turbopack）**198/198 静态页 `1446.7ms` PASS**；Commit `9684af4` 已快进合并 `master` 并推送 `origin/master` 触发 Cloudflare Pages 上线。
