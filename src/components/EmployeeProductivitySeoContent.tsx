@@ -5,6 +5,7 @@
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import Image from "next/image";
+import Link from "next/link";
 
 export default function EmployeeProductivitySeoContent() {
   return (
@@ -336,6 +337,19 @@ export default function EmployeeProductivitySeoContent() {
             </p>
           </div>
         </div>
+      </div>
+
+      {/* Related Reading */}
+      <div className="card-neon rounded-2xl p-8 md:p-12 space-y-4">
+        <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+          Related Reading &amp; Formula References
+        </h2>
+        <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
+          Revenue per employee is one branch of a single universal equation. For the complete output ÷ input framework, cross-industry formula reference table, and the most common measurement mistakes, read the{" "}
+          <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            Complete Productivity Formula Guide
+          </Link>.
+        </p>
       </div>
     </section>
   );

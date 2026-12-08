@@ -5,6 +5,7 @@
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import Image from "next/image";
+import Link from "next/link";
 
 export default function LaborProductivitySeoContent() {
   return (
@@ -69,6 +70,9 @@ export default function LaborProductivitySeoContent() {
             </code>
             <p className="text-xs text-[var(--text-secondary)] font-mono mt-2">
               Measures dollars generated for every dollar spent on workforce wages, benefits, and payroll taxes.
+            </p>
+            <p className="text-xs text-[var(--text-secondary)] font-mono mt-2">
+              Every labor ratio on this page is the same underlying productivity rate = output ÷ input per period, so shift, weekly, and monthly comparisons stay consistent only when the period boundary is identical. Always state whether the period is a single shift, a calendar week, or a full month before comparing two crews.
             </p>
           </div>
 
@@ -329,7 +333,7 @@ export default function LaborProductivitySeoContent() {
             </p>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-2 border-b border-white/10 pb-5">
             <h3 className="font-display text-base md:text-lg font-bold text-[var(--neon-cyan)]">
               How does workforce labor utilization impact profitability?
             </h3>
@@ -337,7 +341,39 @@ export default function LaborProductivitySeoContent() {
               Higher direct utilization directly converts fixed payroll expenses into recognized output per hour. For example, increasing a 10-person crew&apos;s billable utilization from 70% to 80% unlocks 40 additional direct labor hours per week—lowering labor cost per unit without adding headcount.
             </p>
           </div>
+
+          <div className="space-y-2 border-b border-white/10 pb-5">
+            <h3 className="font-display text-base md:text-lg font-bold text-[var(--neon-cyan)]">
+              How do you calculate labor utilization?
+            </h3>
+            <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
+              Labor utilization is calculated as <code>Labor Utilization (%) = (Direct Productive Labor Hours ÷ Total Paid Available Hours) × 100</code>. Direct productive hours are the hours spent on billable client work, fabrication, or value-adding tasks; total paid available hours are the scheduled paid hours before any non-productive deductions. Most professional services and manufacturing organizations benchmark a healthy utilization rate between 75% and 85%. The remaining 15% to 25% absorbs non-productive losses such as internal meetings, administrative compliance, paid breaks, travel, tool calibration, training, and equipment downtime.
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="font-display text-base md:text-lg font-bold text-[var(--neon-cyan)]">
+              How do you find average labor productivity?
+            </h3>
+            <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
+              Average labor productivity is found by dividing total output by the total labor input used across the whole period: <code>Average Labor Productivity = Total Output Produced ÷ Total Labor Hours (or Total Workers)</code>. For example, if a plant produces 9,600 units in a month using 800 total labor hours, average labor productivity is 9,600 ÷ 800 = 12.0 units per labor hour. Average labor productivity is a period-wide ratio for the entire workforce, whereas marginal labor productivity measures only the additional output created by adding one more labor hour or one more worker—marginal figures are usually lower because of diminishing returns and fixed capital constraints.
+            </p>
+          </div>
         </div>
+      </div>
+
+      {/* Related Reading */}
+      <div className="card-neon rounded-2xl p-8 md:p-12 space-y-4">
+        <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+          Related Reading &amp; Formula References
+        </h2>
+        <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
+          Need the underlying economics behind units per labor hour, revenue-to-labor ratios, and multifactor productivity? Read the{" "}
+          <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            Complete Productivity Formula Guide
+          </Link>{" "}
+          for the universal output ÷ input equation, worked cross-industry examples, Excel templates, and the five measurement mistakes that distort labor reporting.
+        </p>
       </div>
     </section>
   );

@@ -13,7 +13,7 @@ import Footer from "@/components/Footer";
 const CANONICAL_URL = "https://productivitycalculator.work/guides/how-to-calculate-productivity";
 
 export const metadata: Metadata = {
-  title: "How to Calculate Productivity & Formula Guide (2026)",
+  title: "How to Calculate Productivity: Formula & Examples (2026)",
   description:
     "Learn how to calculate productivity with the universal productivity formula, worked labor and multifactor TFP examples, Excel equations, and free calculators.",
   keywords: [
@@ -48,6 +48,16 @@ const GUIDE_FAQS = [
     question: "How do you calculate productivity in Excel?",
     answer:
       "Place total output in cell A2 and total input hours or cost in cell B2, then enter =A2/B2 for unit productivity or =(A2/B2)*100 for percentage efficiency. Use =IF(B2>0, A2/B2, 0) to prevent divide-by-zero errors.",
+  },
+  {
+    question: "How do you measure productivity for knowledge workers?",
+    answer:
+      "Knowledge work has no physical units, so measure delivered outcomes against effective hours: count completed work items (shipped features, resolved tickets, published articles, closed deals) and divide by net focused hours after subtracting meetings, context switching, and administrative overhead. Pair the quantity ratio with a quality guardrail such as rework rate, defect escape rate, or client satisfaction so that speed is never rewarded at the expense of correctness. Most teams review a rolling four-week average rather than a single day or sprint.",
+  },
+  {
+    question: "What is the difference between productivity and efficiency?",
+    answer:
+      "Productivity compares output against the resources consumed (output ÷ input), while efficiency compares actual performance against a defined standard (standard time ÷ actual time, or actual output ÷ target output). A team can be highly efficient at a low-value task and still show poor productivity once the output is weighed against total paid hours and cost. Productivity answers 'how much value did we create per hour or dollar', whereas efficiency answers 'how close are we to the best possible way of doing this task'.",
   },
 ];
 
@@ -195,7 +205,7 @@ export default function HowToCalculateProductivityGuide() {
         {/* Section 2: Worked Examples */}
         <section className="card-neon rounded-2xl p-8 md:p-10 space-y-5">
           <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-            3 Worked Examples: Labor, Shift Percentage, and Multifactor Productivity
+            4 Worked Examples: Labor, Shift Percentage, Multifactor, and Team Output
           </h2>
           <div className="space-y-4 text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
             <div className="p-5 rounded-xl bg-slate-950/70 border border-white/10 space-y-2">
@@ -222,7 +232,112 @@ export default function HowToCalculateProductivityGuide() {
                 <Link href="/calculator/total-factor-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">Total Factor Productivity Calculator</Link>.
               </p>
             </div>
+
+            <div className="p-5 rounded-xl bg-slate-950/70 border border-white/10 space-y-2">
+              <h3 className="font-display text-lg font-bold text-white">Example 4: B2B Team &amp; Knowledge Output per FTE</h3>
+              <p>
+                A B2B customer success team of <strong>6.5 FTE</strong> (five full-time specialists plus three half-time contractors) works a 40-hour week. After subtracting meetings, internal administration, and training, each FTE averages <strong>26 effective delivery hours</strong> per week, so the team delivers <code className="text-white font-mono">6.5 × 26 = 169 effective hours</code>. If the team closes <strong>338 client requests</strong> in the month, output per effective hour is <code className="text-white font-mono">338 ÷ 169 = 2.0 completed requests per effective hour</code>. Converting to a per-person view, revenue of <strong>$78,000</strong> against 6.5 FTE equals <code className="text-white font-mono">$12,000 per FTE per month</code>. Model both ratios in the{" "}
+                <Link href="/calculator/employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">Employee Productivity Calculator</Link>{" "}
+                and benchmark quota-driven revenue teams in the{" "}
+                <Link href="/calculator/sales" className="text-[var(--neon-cyan)] hover:underline font-semibold">Sales Productivity Calculator</Link>. The lesson is that FTE alone is a weak denominator: always restate the ratio on effective hours before concluding that a team is underperforming.
+              </p>
+            </div>
           </div>
+        </section>
+
+        {/* Section 2B: Cross-Industry Formula Reference */}
+        <section className="card-neon rounded-2xl p-8 md:p-10 space-y-5">
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+            Cross-Industry Productivity Formula Reference Table
+          </h2>
+          <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
+            Every industry below still runs on output ÷ input, but the numerator and denominator change to match what creates value in that sector. Use this reference table to pick the right definition before you benchmark against peers or set a target.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-sm border border-white/10 rounded-xl overflow-hidden">
+              <thead className="bg-slate-900/90 text-slate-200 uppercase text-xs font-mono">
+                <tr>
+                  <th className="p-3.5 border-b border-white/10">Industry</th>
+                  <th className="p-3.5 border-b border-white/10">Core Formula</th>
+                  <th className="p-3.5 border-b border-white/10">Typical Unit</th>
+                  <th className="p-3.5 border-b border-white/10">Calculator</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10 text-slate-300 text-xs">
+                <tr>
+                  <td className="p-3.5 text-white font-semibold">Manufacturing</td>
+                  <td className="p-3.5 font-mono text-[var(--neon-cyan)]">Good Units ÷ Total Direct Labor Hours</td>
+                  <td className="p-3.5 text-slate-400">Units per labor hour, plus OEE and scrap-adjusted yield</td>
+                  <td className="p-3.5"><Link href="/calculator/manufacturing" className="text-[var(--neon-cyan)] hover:underline font-semibold">Manufacturing Calculator</Link></td>
+                </tr>
+                <tr>
+                  <td className="p-3.5 text-white font-semibold">Retail (SPLH)</td>
+                  <td className="p-3.5 font-mono text-[var(--neon-cyan)]">Net Sales ($) ÷ Total Labor Hours</td>
+                  <td className="p-3.5 text-slate-400">Sales per labor hour (SPLH), tracked by store and shift</td>
+                  <td className="p-3.5"><Link href="/calculator/retail" className="text-[var(--neon-cyan)] hover:underline font-semibold">Retail Calculator</Link></td>
+                </tr>
+                <tr>
+                  <td className="p-3.5 text-white font-semibold">Logistics (UPH)</td>
+                  <td className="p-3.5 font-mono text-[var(--neon-cyan)]">Units Handled ÷ Total Warehouse Labor Hours</td>
+                  <td className="p-3.5 text-slate-400">Units per hour (UPH) for picks, packs, and pallet moves</td>
+                  <td className="p-3.5"><Link href="/calculator/logistics" className="text-[var(--neon-cyan)] hover:underline font-semibold">Logistics Calculator</Link></td>
+                </tr>
+                <tr>
+                  <td className="p-3.5 text-white font-semibold">Software Development</td>
+                  <td className="p-3.5 font-mono text-[var(--neon-cyan)]">Delivered Work Items ÷ Effective Engineering Hours</td>
+                  <td className="p-3.5 text-slate-400">Story points or shipped increments per effective hour</td>
+                  <td className="p-3.5"><Link href="/calculator/software-development" className="text-[var(--neon-cyan)] hover:underline font-semibold">Software Development Calculator</Link></td>
+                </tr>
+                <tr>
+                  <td className="p-3.5 text-white font-semibold">Call Center</td>
+                  <td className="p-3.5 font-mono text-[var(--neon-cyan)]">Resolved Contacts ÷ Total Agent Handle Hours</td>
+                  <td className="p-3.5 text-slate-400">Contacts per agent hour, paired with first-contact resolution</td>
+                  <td className="p-3.5"><Link href="/calculator/call-center" className="text-[var(--neon-cyan)] hover:underline font-semibold">Call Center Calculator</Link></td>
+                </tr>
+                <tr>
+                  <td className="p-3.5 text-white font-semibold">Healthcare (wRVU / HPPD)</td>
+                  <td className="p-3.5 font-mono text-[var(--neon-cyan)]">wRVU ÷ Provider FTE, or Patient Days ÷ Nursing Hours</td>
+                  <td className="p-3.5 text-slate-400">Work RVU per FTE and hours per patient day (HPPD)</td>
+                  <td className="p-3.5"><Link href="/calculator/healthcare" className="text-[var(--neon-cyan)] hover:underline font-semibold">Healthcare Calculator</Link></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
+            Two sectors can show identical headline ratios while hiding very different economics. A retail store at $180 SPLH and a clinic at $180 of billed revenue per labor hour are not comparable because the clinic carries far higher equipment and compliance cost. Always state whether a ratio is single-factor or multifactor before publishing it.
+          </p>
+        </section>
+
+        {/* Section 2C: Common Mistakes */}
+        <section className="card-neon rounded-2xl p-8 md:p-10 space-y-5">
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+            5 Common Productivity Calculation Mistakes to Avoid
+          </h2>
+          <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
+            Most productivity reports that trigger bad decisions fail on the denominator, not the numerator. Audit your measurement process against these five recurring errors before trusting a trend line.
+          </p>
+          <ul className="space-y-4 text-sm md:text-base text-[var(--text-secondary)] font-body">
+            <li>
+              <strong className="text-white block">1. Mixing gross hours with net hours</strong>
+              A shift of 8.5 hours with a 30-minute unpaid lunch yields 480 net paid minutes, not 510. Dividing billable minutes by gross scheduled minutes silently inflates every utilization percentage by roughly 6%. Pick one convention, document it, and apply it to every period in the comparison.
+            </li>
+            <li>
+              <strong className="text-white block">2. Counting output volume while ignoring rework quality</strong>
+              If 12% of finished units are reworked or refunded, raw throughput overstates real productivity. Use good units produced, first-pass yield, or net accepted deliverables as the numerator so that speed never masks defects.
+            </li>
+            <li>
+              <strong className="text-white block">3. Ignoring equipment and capital inputs</strong>
+              Single-factor labor ratios can improve simply because a new machine, forklift, or software license was purchased. When automation is involved, add a multifactor productivity check that divides output value by combined labor, capital, and material cost.
+            </li>
+            <li>
+              <strong className="text-white block">4. Failing to discount the new-hire ramp period</strong>
+              A trainee in their first four weeks produces far less than a tenured operator. Including ramp hours in a team ratio makes an otherwise healthy crew look unproductive; either exclude onboarding hours or report tenure cohorts separately.
+            </li>
+            <li>
+              <strong className="text-white block">5. Reacting to single-day outliers instead of a moving average</strong>
+              One weather-disrupted shift, system outage, or holiday week can swing a daily ratio by 30% or more. Report a rolling weekly or monthly moving average, and annotate known disruptions so leaders do not chase noise.
+            </li>
+          </ul>
         </section>
 
         {/* Section 3: Excel Formulas */}

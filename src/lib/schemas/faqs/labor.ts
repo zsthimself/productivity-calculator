@@ -29,7 +29,15 @@ export const laborFaqs: FAQItem[] = [
         answer: "The primary causes of low labor productivity include excessive administrative meetings, inadequate tooling or legacy software, poor onboarding processes, unaddressed process bottlenecks, lack of standardized work procedures, and employee burnout or misalignment with organizational goals.",
     },
     {
-        question: "How does employee utilization impact profitability?",
-        answer: "Higher utilization directly converts fixed payroll expenses into recognized revenue. For example, increasing a 10-person consultancy's billable utilization from 70% to 80% unlocks 40 additional billable hours per week—generating $300,000+ in pure gross margin annually without adding headcount.",
+        question: "How does workforce labor utilization impact profitability?",
+        answer: "Higher direct utilization directly converts fixed payroll expenses into recognized output per hour. For example, increasing a 10-person crew's billable utilization from 70% to 80% unlocks 40 additional direct labor hours per week—lowering labor cost per unit without adding headcount.",
+    },
+    {
+        question: "How do you calculate labor utilization?",
+        answer: "Labor utilization is calculated as Labor Utilization (%) = (Direct Productive Labor Hours ÷ Total Paid Available Hours) × 100. Direct productive hours are the hours spent on billable client work, fabrication, or value-adding tasks; total paid available hours are the scheduled paid hours before any non-productive deductions. Most professional services and manufacturing organizations benchmark a healthy utilization rate between 75% and 85%. The remaining 15% to 25% absorbs non-productive losses such as internal meetings, administrative compliance, paid breaks, travel, tool calibration, training, and equipment downtime.",
+    },
+    {
+        question: "How do you find average labor productivity?",
+        answer: "Average labor productivity is found by dividing total output by the total labor input used across the whole period: Average Labor Productivity = Total Output Produced ÷ Total Labor Hours (or Total Workers). For example, if a plant produces 9,600 units in a month using 800 total labor hours, average labor productivity is 9,600 ÷ 800 = 12.0 units per labor hour. Average labor productivity is a period-wide ratio for the entire workforce, whereas marginal labor productivity measures only the additional output created by adding one more labor hour or one more worker—marginal figures are usually lower because of diminishing returns and fixed capital constraints.",
     },
 ];
