@@ -652,3 +652,11 @@
   2. [src/components/SalesProductivitySeoContent.tsx](file:///d:/projects/sites/productivity-calculator/src/components/SalesProductivitySeoContent.tsx)：对齐 FAQ #1 问句至 `"What is the best productivity calculator for sales teams?"`（与 `faqs/sales.ts` 一致）并加粗三指标答案首句；修复第 276 行非法嵌套 `<summary>` 为 `<span>`。
   3. [src/app/page.tsx](file:///d:/projects/sites/productivity-calculator/src/app/page.tsx)：仅精修 `metadata` 与 `openGraph` Title（56 字符）/ Description（148 字符）。
 - **验证结果**: `npx tsc --noEmit` 0 错误；`npm run build` 198/198 静态页 `1446.7ms` 编译通过；快进合入 `master`（`9684af4`）并推送 `origin/master` 触发 Cloudflare Pages 自动部署。
+
+
+## 2026-12-09: Wave 4 `B1+B2+B3` — `/calculator/labor` 长尾 FAQ 微补与支柱指南页扩容至 1,595 词 (`TASK-072` / `DEC-041`, Commit `8257211`)
+- **执行概要**: 基于 L0 诊断（`research/autopilot/2026-12-09-regression-diagnosis.md`）确认 `TASK-070` 使全站净增、严禁回滚，实施 4 文件 `+178/-5` 精准 L1 微补（严守不动冷却中的 `/` 与 `/calculator/sales`）。
+- **实施细节**:
+  1. [src/lib/schemas/faqs/labor.ts](file:///d:/projects/sites/productivity-calculator/src/lib/schemas/faqs/labor.ts) & [src/components/LaborProductivitySeoContent.tsx](file:///d:/projects/sites/productivity-calculator/src/components/LaborProductivitySeoContent.tsx)：追加 Q7/Q8 回收 2 条真损失长尾并统一 8 问 Schema 与可见 DOM；Formula 2 补 `productivity rate = output ÷ input per period`；追加指向 `/guides/how-to-calculate-productivity` 的内链。
+  2. [src/app/guides/how-to-calculate-productivity/page.tsx](file:///d:/projects/sites/productivity-calculator/src/app/guides/how-to-calculate-productivity/page.tsx) & [src/components/EmployeeProductivitySeoContent.tsx](file:///d:/projects/sites/productivity-calculator/src/components/EmployeeProductivitySeoContent.tsx)：正文由 846 词扩至 1,595 词（4 案例 + 6 行业表 + 5 误区 + 6 FAQ + 56 字符 Title）并打通兄弟页内链。
+- **验证结果**: `npx tsc --noEmit` 0 错、`npm run build` 198/198 静态页 PASS；合入 `master`（`8257211`）并推送 `origin/master` 触发 Cloudflare Pages 上线。

@@ -525,3 +525,12 @@
   2. 在 [SalesProductivitySeoContent.tsx](file:///d:/projects/sites/productivity-calculator/src/components/SalesProductivitySeoContent.tsx) 将可见 FAQ #1 问句精准对齐为 `"What is the best productivity calculator for sales teams?"`（与 `faqs/sales.ts` JSON-LD 100% 一致）并在首句以 `<strong>` 给出三指标判定标准，同时修复第 276 行 `<summary>` 嵌套 `<summary>` 非法 HTML 标签（改为 `<span>`）。
   3. 对已出冷却窗（上次改版 `2026-11-27`）的首页 [src/app/page.tsx](file:///d:/projects/sites/productivity-calculator/src/app/page.tsx) 仅精修 `metadata`/`openGraph` Title（56 字符）与 Description（148 字符）承接 `how to calculate productivity`（#19.2），严禁触碰 `/calculator/labor`（REGRESSION）或修改任何 URL/正文结构。
 - **验证凭证**: `npx tsc --noEmit` 0 错；`npm run build`（Turbopack）**198/198 静态页 `1446.7ms` PASS**；Commit `9684af4` 已快进合并 `master` 并推送 `origin/master` 触发 Cloudflare Pages 上线。
+
+
+### DEC-041: 保留 `TASK-070` 成果，落地 `/calculator/labor` 长尾 FAQ 微补与支柱页 `/guides/how-to-calculate-productivity` 扩容至 1,595 词 (`TASK-072`, 2026-12-09)
+- **日期**: 2026-12-09
+- **决策内容**:
+  1. **不回滚 `TASK-070`**：L0 诊断证实 `/calculator/labor` 均排 -17.5 中 85% 是有意去蚕食导致的度量假象（全站曝光 `5,089→5,172`、点击 `19→20`、核心 `labor productivity formula` 位置反升）。
+  2. **B1+B2 精准微补**：不动 Title/H1/首段，在 [src/lib/schemas/faqs/labor.ts](file:///d:/projects/sites/productivity-calculator/src/lib/schemas/faqs/labor.ts) 与 [src/components/LaborProductivitySeoContent.tsx](file:///d:/projects/sites/productivity-calculator/src/components/LaborProductivitySeoContent.tsx) 同步追加 `How do you calculate labor utilization?` 与 `How do you find average labor productivity?`（同时对齐原 Q6 文案使 8 问 100% 一致），并在 Formula 2 补入 `productivity rate = output ÷ input per period` 短语。
+  3. **B3 支柱页盘活**：将 28 天 0 曝光的 [src/app/guides/how-to-calculate-productivity/page.tsx](file:///d:/projects/sites/productivity-calculator/src/app/guides/how-to-calculate-productivity/page.tsx) 由 846 词扩容至 **1,595 词**（增补 Example 4 B2B FTE 案例、6 行业公式内链表、5 大计算误区、6 条 FAQ 与 56 字符 Title），并在 `LaborProductivitySeoContent.tsx` 与 `EmployeeProductivitySeoContent.tsx` 补描述性内链；严守不碰冷却中的 `/` 与 `/calculator/sales`。
+- **验证凭证**: `npx tsc --noEmit` 0 错、`npm run build` **198/198 静态页 PASS**；Commit `8257211` 已合入 `master` 并推送 `origin/master`。
