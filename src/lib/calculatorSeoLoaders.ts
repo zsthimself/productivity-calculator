@@ -47,6 +47,9 @@ const SEO_LOADERS: Record<string, SeoLoader> = {
     "rehab-productivity": async () => (await import("@/components/RehabProductivitySeoContent")).default,
     "net-primary-productivity": async () => (await import("@/components/NetPrimaryProductivitySeoContent")).default,
     "8-minute-rule": async () => (await import("@/components/EightMinuteRuleSeoContent")).default,
+    "time-card-with-lunch": async () => (await import("@/components/TimeCardWithLunchSeoContent")).default,
+    "overtime-pay": async () => (await import("@/components/OvertimePaySeoContent")).default,
+    "pto-accrual": async () => (await import("@/components/PtoAccrualSeoContent")).default,
 };
 
 export async function loadIndustrySuiteSeoContent(slug: string): Promise<React.ComponentType | null> {

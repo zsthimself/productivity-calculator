@@ -969,5 +969,89 @@
       "good": 3,
       "excellent": 4
     }
+  },
+  {
+    "slug": "time-card-with-lunch",
+    "name": "Time Card With Lunch",
+    "title": "Time Card Calculator With Lunch Break",
+    "description": "Free time card calculator with lunch break deduction. Enter daily clock-in, clock-out, and meal minutes to total regular hours, overtime, and weekly pay.",
+    "inputs": [
+      {
+        "label": "Net Worked Hours",
+        "unit": "hrs",
+        "key": "output",
+        "placeholder": "e.g., 42.5"
+      },
+      {
+        "label": "Gross Clocked Hours",
+        "unit": "hrs",
+        "key": "input",
+        "placeholder": "e.g., 45"
+      }
+    ],
+    "resultLabel": "Paid Hours Ratio",
+    "resultUnit": "ratio",
+    "icon": "🕒",
+    "benchmark": {
+      "average": 0.85,
+      "good": 0.92,
+      "excellent": 0.97
+    }
+  },
+  {
+    "slug": "overtime-pay",
+    "name": "Overtime Pay",
+    "title": "Overtime Pay & Time and a Half Calculator",
+    "description": "Calculate overtime pay and time and a half (1.5x) rates instantly. Enter hourly wage, regular hours, and overtime or double-time hours for gross paycheck.",
+    "inputs": [
+      {
+        "label": "Overtime Hours",
+        "unit": "hrs",
+        "key": "output",
+        "placeholder": "e.g., 8"
+      },
+      {
+        "label": "Regular Hours",
+        "unit": "hrs",
+        "key": "input",
+        "placeholder": "e.g., 40"
+      }
+    ],
+    "resultLabel": "Overtime Share",
+    "resultUnit": "ratio",
+    "icon": "💵",
+    "benchmark": {
+      "average": 0.05,
+      "good": 0.1,
+      "excellent": 0.2
+    }
+  },
+  {
+    "slug": "pto-accrual",
+    "name": "PTO Accrual",
+    "title": "PTO Accrual Calculator",
+    "description": "Free PTO accrual calculator for HR and employees. Compute paid time off earned per pay period or hour worked, current balance, and unused PTO cash-out.",
+    "inputs": [
+      {
+        "label": "PTO Hours Earned",
+        "unit": "hrs",
+        "key": "output",
+        "placeholder": "e.g., 46.15"
+      },
+      {
+        "label": "Annual PTO Hours",
+        "unit": "hrs",
+        "key": "input",
+        "placeholder": "e.g., 120"
+      }
+    ],
+    "resultLabel": "Accrual Progress",
+    "resultUnit": "ratio",
+    "icon": "🏖️",
+    "benchmark": {
+      "average": 0.25,
+      "good": 0.5,
+      "excellent": 0.75
+    }
   }
 ]

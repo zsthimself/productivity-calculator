@@ -232,6 +232,24 @@ export function getIndustryMeta(
                 description:
                     "Free 8 minute rule calculator for physical therapy, OT, and speech billing. Convert treatment minutes into Medicare CPT units with 8, 15, and 23-min tables.",
             };
+        case "time-card-with-lunch":
+            return {
+                name: "Time Card Calculator with Lunch Break",
+                description:
+                    "Free time card calculator with lunch break deduction. Enter daily clock-in, clock-out, and meal minutes to total regular hours, overtime, and weekly pay.",
+            };
+        case "overtime-pay":
+            return {
+                name: "Overtime Pay and Time and a Half Calculator",
+                description:
+                    "Free overtime pay calculator and time and a half calculator. Compute 1.5x overtime rates, 2.0x double time, salaried non-exempt overtime, and blended hourly pay.",
+            };
+        case "pto-accrual":
+            return {
+                name: "PTO Accrual Calculator",
+                description:
+                    "Free PTO accrual calculator for HR and employees. Compute paid time off earned per pay period or hour worked, current balance, and unused PTO cash-out.",
+            };
         default:
             return {
                 name: fallbackTitle,

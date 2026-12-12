@@ -63,6 +63,9 @@ const CALCULATORS: Record<string, Calc> = {
     "rehab-productivity": dynamic(() => import("@/components/RehabProductivityCalculator")),
     "net-primary-productivity": dynamic(() => import("@/components/NetPrimaryProductivityCalculator")),
     "8-minute-rule": dynamic(() => import("@/components/EightMinuteRuleCalculator")),
+    "time-card-with-lunch": dynamic(() => import("@/components/TimeCardWithLunchCalculator")),
+    "overtime-pay": dynamic(() => import("@/components/OvertimePayCalculator")),
+    "pto-accrual": dynamic(() => import("@/components/PtoAccrualCalculator")),
 };
 
 export default function IndustrySuiteCalculatorClient({ slug }: { slug: string }) {

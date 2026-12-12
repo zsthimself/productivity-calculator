@@ -6,4 +6,4 @@
 
 | 文件/目录 | 地位/作用 |
 |-----------|----------|
-| `industries.json` | pSEO 核心数据源，包含 20 个行业的定制化标签和单位 |
+| `industries.json` | pSEO 核心数据源，包含 36 个行业/工具的定制化标签和单位（含 BL-044 Wave 1 的 time-card-with-lunch、overtime-pay、pto-accrual） |
