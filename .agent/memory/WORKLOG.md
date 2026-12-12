@@ -660,3 +660,12 @@
   1. [src/lib/schemas/faqs/labor.ts](file:///d:/projects/sites/productivity-calculator/src/lib/schemas/faqs/labor.ts) & [src/components/LaborProductivitySeoContent.tsx](file:///d:/projects/sites/productivity-calculator/src/components/LaborProductivitySeoContent.tsx)：追加 Q7/Q8 回收 2 条真损失长尾并统一 8 问 Schema 与可见 DOM；Formula 2 补 `productivity rate = output ÷ input per period`；追加指向 `/guides/how-to-calculate-productivity` 的内链。
   2. [src/app/guides/how-to-calculate-productivity/page.tsx](file:///d:/projects/sites/productivity-calculator/src/app/guides/how-to-calculate-productivity/page.tsx) & [src/components/EmployeeProductivitySeoContent.tsx](file:///d:/projects/sites/productivity-calculator/src/components/EmployeeProductivitySeoContent.tsx)：正文由 846 词扩至 1,595 词（4 案例 + 6 行业表 + 5 误区 + 6 FAQ + 56 字符 Title）并打通兄弟页内链。
 - **验证结果**: `npx tsc --noEmit` 0 错、`npm run build` 198/198 静态页 PASS；合入 `master`（`8257211`）并推送 `origin/master` 触发 Cloudflare Pages 上线。
+
+
+
+## 2026-12-12: `D1` 三联包上线 — `BL-037` CWV 拆包 + `BL-036` 5 页 CTR + `BL-044` Wave 1 三大 B2B 薪酬套件 (`TASK-073` / `DEC-042`, Commit `3a919dc`)
+- **执行概要**: 经双 0 积分 `dsh (wb-proxy/minimax-m4)` 隔离 Worktree 并发交付（`5c96b65` + `0d2549c`）→ 总管独立盲审（回退临时 `next.config.ts` symlink 守卫、清除未用 `calculatorLoaders.ts` 死代码、将 3 个新套件无缝并入 `next/dynamic` 懒加载架构）→ 全量静态编译与产物核验后合入 `master`（`3a919dc`）并推送生产。
+- **关键量化实证**:
+  - **JS 体积瘦身（`BL-037`）**：`out/_next/static/chunks/` 最大 JS chunk 由 **`835.0 KB` 降至 `219.3 KB`**（React 运行时），总 JS chunk 由 17 拆为 56 个，单个计算器 chunk 仅 `33.8–45.0 KB`；消除 Hero `opacity: 0` 延迟动画与全屏 `scan-line` 重绘层，收紧首屏间距。
+  - **5 页曝光手术（`BL-036`）**：`writing`/`data-entry`/`graphic-design`/`time-efficiency`/`productivity-percentage` 全按哥飞 `page_coach` 处方升级，13 个核心产物 HTML 核验 `H1=1`、`inputs` 完整、`FAQ=true`、`/` 原 Title 未动、`/es.html` `noindex=true` 未动。
+  - **3 枚新套件（`BL-044` Wave 1）**：`/calculator/time-card-with-lunch`（30 inputs）、`/calculator/overtime-pay`（4 inputs）、`/calculator/pto-accrual`（6 inputs）全量生成，静态页 **`198 → 213`**（`npx tsc --noEmit` 0 错、`next build` `2.4s` PASS）。
