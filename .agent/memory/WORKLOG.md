@@ -669,3 +669,12 @@
   - **JS 体积瘦身（`BL-037`）**：`out/_next/static/chunks/` 最大 JS chunk 由 **`835.0 KB` 降至 `219.3 KB`**（React 运行时），总 JS chunk 由 17 拆为 56 个，单个计算器 chunk 仅 `33.8–45.0 KB`；消除 Hero `opacity: 0` 延迟动画与全屏 `scan-line` 重绘层，收紧首屏间距。
   - **5 页曝光手术（`BL-036`）**：`writing`/`data-entry`/`graphic-design`/`time-efficiency`/`productivity-percentage` 全按哥飞 `page_coach` 处方升级，13 个核心产物 HTML 核验 `H1=1`、`inputs` 完整、`FAQ=true`、`/` 原 Title 未动、`/es.html` `noindex=true` 未动。
   - **3 枚新套件（`BL-044` Wave 1）**：`/calculator/time-card-with-lunch`（30 inputs）、`/calculator/overtime-pay`（4 inputs）、`/calculator/pto-accrual`（6 inputs）全量生成，静态页 **`198 → 213`**（`npx tsc --noEmit` 0 错、`next build` `2.4s` PASS）。
+
+
+
+## 2026-12-12: `BL-047` Wave 2 上线 — 三大高 CPC B2B 薪酬/HR 套件与 FLSA 防叠算盲审修补 (`TASK-074` / `DEC-043`, Commit `d920573` + `cbab881`)
+- **执行概要**: 派发 0 积分 `dsh (wb-proxy/minimax-m4)` 在隔离工作树 `.wt-site04-bl047-w2` 交付 `9815789`（24 文件，0 禁区触碰）→ 总管合入 `master`（`d920573`）→ 独立盲审捕出 `HolidayPayCalculator.tsx` Mode 3 需补 `FLSA 29 U.S.C. § 207(e)(6) & (h)(2)` `>=1.5x` 防叠算抵扣与 `>=1` 夹紧并完成修补提交（`cbab881`）→ 全量静态编译与产物核验后清理工作树与临时分支，推送 `origin/master` 触发 Cloudflare Pages 上线。
+- **关键量化实证**:
+  - **动态拆包无退化**：`out/_next/static/chunks/` 总 chunk `56 → 59`，最大单 JS chunk 保持 **`219.3 KB`**（`<= 230 KB` 基线）。
+  - **三枚新套件上线（第 40–42 套件，零假联盟链接）**：`/calculator/cost-of-an-employee`（9 inputs，1602 词）、`/calculator/shift-differential`（4 inputs，1549 词）、`/calculator/holiday-pay`（4 inputs，1594 词）全部生成完整 HTML（`H1=1` / `-formula.svg` / `FAQPage` JSON-LD / `scan=false`），抽检 `/calculator/technician.html` 与 `/es.html`（`noindex=true`）零回归。
+  - **构建与门禁**：`npx tsc --noEmit` 0 错、`npx eslint`（15 文件）`0 errors`（6 既有警告）、`npm run build` **228/228 静态页 `3.0s` PASS**。

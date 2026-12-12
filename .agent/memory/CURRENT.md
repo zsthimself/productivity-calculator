@@ -1,9 +1,9 @@
 # CURRENT.md - Site 04 Local Status & Active Loops
 
 ## 当前状态
-- **站点版本**: v1.44.0 (完成 `TASK-073 / DEC-042` Commit `3a919dc`：`BL-037` 拆碎 835 KB 单体 JS 为 39 套件按 slug 懒加载 + 消除 Hero LCP 延迟动画/全屏重绘/冗余字重、`BL-036` 5 英文曝光页 CTR/首屏直答/内链手术、`BL-044` Wave 1 新增 3 个 B2B 薪酬/工时计算器套件，213 静态页全绿编译并推送上线)
+- **站点版本**: v1.45.0 (完成 `TASK-074 / DEC-043` `BL-047` Wave 2 Commit `cbab881`/`d920573`：新增 `/calculator/cost-of-an-employee`、`/calculator/shift-differential`、`/calculator/holiday-pay` 三大高 CPC B2B 薪酬/HR 计算器套件并无缝接入 `next/dynamic` 按 slug 拆包，总计 42 套件 / **228** 静态页，最大 JS chunk 保持 **`219.3 KB`**)
 - **部署环境**: Cloudflare Pages (`productivitycalculator.work`, Git 自动部署)
-- **最近提交**: `3a919dc` (`TASK-073` / `DEC-042`)
+- **最近提交**: `cbab881` (`TASK-074` / `DEC-043`)
 - **核心架构升级**:
   - **2026-11-15 新增第 31 套件 `/calculator/productivity-percentage` 与首页权重聚焦**：依据哥飞 `/ideas/` + `/kd/` 实测锁定 `productivity percentage calculator` (50/mo, **KD 0/100 极易**) 与 `productivity calculator with lunch break` (90/mo ↑ +40%, **KD 16.8/100 极易**)，交付三模式交互引擎 (`ProductivityPercentageCalculator.tsx`：班次午休扣减 %、目标下班倒推、实际产出与定额占比)、`800x400` 公式 SVG、6 行业内链基准表与 6 组 FAQ；并在首页网格与 `Footer.tsx` 增配 `productivity-percentage`、`agriculture` (#8)、`data-entry` (#3)、`customer-support` (#2)、`education` (#3) 权重直链，`sitemap.xml` 扩至 36 条英文规范 URL，`172/172` 静态页面编译 0 错误。
   - **2026-11-13 (第二批) 新增第 29 & 第 30 套件**：`/calculator/total-factor-productivity`（TFP KD 15.3 极易、04 号站首页已占第 5 席 + MFP KD 28.6）与 `/calculator/snf-productivity`（`snf productivity calculator` 70/mo ↑ +35%、KD 21.7 容易），分别交付三模式交互引擎、`*-formula.svg`、`schemas/faqs/*`、双向内链与 35 URL `sitemap.xml`，Next.js `167/167` 静态页面编译 0 错误。
@@ -23,6 +23,7 @@
     8. `/calculator/general`: 1,550 词，On-Page SEO **100 A 级满分大满贯**（BLS/OECD 单要素工时产出、柯布道格拉斯 TFP 创新指数、复合要素边际回报模型）
 
 ## 活跃任务
+- [x] **TASK-074**: 完成母舰 `BL-047` Wave 2 三枚高 CPC B2B 薪酬/HR 套件上线（`d920573` + 盲审 FLSA 防叠算修补 `cbab881` / `DEC-043`）：新增第 40–42 套件 `/calculator/cost-of-an-employee`（雇主全成本负担 / W-2 vs 1099 对比）、`/calculator/shift-differential`（百分比 / 固定金额 / 混合班次 FLSA 加权加班）、`/calculator/holiday-pay`（假日工作 / 带薪假日价值 / FLSA `§207(e)(6)` 防叠算周薪），配齐 3 SVG + 3 FAQPage Schema + `calculatorMeta.ts` / `calculatorSeoLoaders.ts` / `IndustrySuiteCalculatorClient.tsx` + `Footer.tsx` + `sitemap.xml` + `llms.txt`；严守禁动 `next.config.ts` / `/` / `sales` / `labor` / `guides/*` / `es`；`tsc` 0 错、`eslint` 0 error、`next build` **228/228 静态页 `3.0s` PASS**、最大 JS chunk 保持 **`219.3 KB`**（59 chunks）
 - [x] **TASK-073**: 落地母舰 `D1` 三联包（`BL-037` CWV 拆包瘦身 + `BL-036` 5 英文曝光页手术 + `BL-044` Wave 1 三大 B2B 薪酬/工时套件，Commit `3a919dc` / `DEC-042`）：① 拆碎 `calculatorRegistry.tsx` 为 `calculatorMeta.ts` + `calculatorSeoLoaders.ts` + `IndustrySuiteCalculatorClient.tsx`（`next/dynamic` 39 套件按 slug 懒加载），最大 JS chunk 由 **`835 KB` 降至 `219.3 KB`**（单套件 `33.8–45.0 KB`、chunk `17→56`），消除 Hero `animate-fade-in`/`scan-line` 重绘并收窄 `Orbitron`/`Barlow` 字重；② 精修 `writing`/`data-entry`/`graphic-design`/`time-efficiency`/`productivity-percentage` 5 页 TDK+首屏直答+内链（严守不动 `/` TDK、`/es` `noindex` 及 12-14 冷却页）；③ 新增第 37–39 套件 `/calculator/time-card-with-lunch`、`/calculator/overtime-pay`（含 `time and a half` Mode 2）、`/calculator/pto-accrual`（含 3 SVG + 3 FAQ Schema + `sitemap.xml`/`llms.txt`）；`tsc` 0 错、`next build` **213/213 静态页 `2.4s` PASS**
 - [x] **TASK-001** ~ **TASK-038**: 历史完成的前 18 个行业计算器套件升级与体检卓越验证（详见历史 WORKLOG）
 - [x] **TASK-039**: `/calculator/restaurant` 餐饮门店工效全案升级（RevPASH、翻台率、食材损耗模型，commit `89e7957`）

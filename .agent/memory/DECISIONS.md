@@ -544,3 +544,13 @@
   2. **BL-036 五页零锁英文曝光页处方**：更新 `/calculator/writing`（正文 `2,018→1,761` 词）、`/calculator/data-entry`、`/calculator/graphic-design`（`1,966→1,719` 词）、`/calculator/time-efficiency`（首页正文与 `productivity-percentage` 各补 1 条上下文内链）与 `/calculator/productivity-percentage`（严禁含 `employee`）的 Title/Meta/Quick Answer；严格遵守冷却红线，**零改动 `/` metadata、`/es` (`noindex`)、`/calculator/sales`、`/calculator/labor` 与 `/guides/*`**。
   3. **BL-044 Wave 1 三大高 CPC B2B 薪酬/工时套件（第 37–39 套件，零假联盟链接）**：上线 `/calculator/time-card-with-lunch`（`8.1K` KD `5.6`）、`/calculator/overtime-pay`（整合 `time and a half` Mode 2，合计 `20.2K` KD `8.9`/`31.7`）、`/calculator/pto-accrual`（`4.4K` KD `25.3`），配齐 3 张 `800×400` SVG、3 份 `FAQPage` Schema、`industries.json`、`Footer.tsx`、`sitemap.xml` 与 `llms.txt`。
 - **验证凭证**: `npx tsc --noEmit` 0 错、`npm run build` **213/213 静态页 `2.4s` PASS**；最大 JS chunk 由 **`835.0 KB` 降至 `219.3 KB`**（56 个拆分 chunk，单套件 `33.8–45.0 KB`）；13 个核心产物 HTML 实测 `H1=1`、真实 `<input>`、JSON-LD `FAQPage`、`scan=false` 与 `/es.html` `noindex=true` 全过；Commit `3a919dc` 已合入 `master` 并推送 `origin/master`。
+
+
+
+### DEC-043: `BL-047` Wave 2 三大高 CPC B2B 薪酬/HR 计算器上线与 FLSA `§207(e)(6)` 防叠算盲审加固 (`TASK-074`, 2026-12-12)
+- **日期**: 2026-12-12
+- **决策内容**:
+  1. **Wave 2 三大新套件（第 40–42 套件，零假联盟链接）**：上线 `/calculator/cost-of-an-employee`（`$27.77` CPC / KD `14.3`，雇主全成本负担与 W-2 vs 1099 对比）、`/calculator/shift-differential`（`+108%` / KD `21.2`，百分比/固定金额/混合班次 FLSA 加权加班）、`/calculator/holiday-pay`（`1.6K/月` KD `4.4`，假日工作/带薪假日价值/含假日工时 FLSA 周薪），无缝接入 `calculatorMeta.ts`、`calculatorSeoLoaders.ts` 与 `IndustrySuiteCalculatorClient.tsx`（`next/dynamic` 按 slug 拆包），同步更新 `industries.json`、`schemas/meta.ts`、`faqs/index.ts`、`Footer.tsx`、`sitemap.xml` 与 `llms.txt`。
+  2. **独立盲审 FLSA 合规修补**：在 [HolidayPayCalculator.tsx](file:///d:/projects/sites/productivity-calculator/src/components/HolidayPayCalculator.tsx) Mode 3 补齐 `weekMultiplier >= 1` 夹紧与 `FLSA 29 U.S.C. § 207(e)(6) & (h)(2)` 防叠算守卫（`>= 1.5x` 假日溢价不计入 Regular Rate 且可抵扣周加班溢价，避免 1.5x 假日工时二次计提加班）。
+  3. **零越界与零退化护栏**：严守禁动 `next.config.ts`、`/`、`sales`、`labor`、`guides/*`、`/es` 及 Wave 1 页面。
+- **验证凭证**: `npx tsc --noEmit` 0 错、`npx eslint`（15 个新增/改动 ts/tsx）`0 errors`（仅 6 个既有 `<img>` / `Footer` unused import warning）、`npm run build` **228/228 静态页 `3.0s` PASS**；`out/_next/static/chunks/` 最大单 chunk 仍保持 **`219.3 KB`**（59 chunks），3 新页面与 `/calculator/technician.html` 实测 `H1=1` / `<input>` / SVG / `FAQPage` / `scan=false` 全过，`/es.html` `noindex=true` 完好；Commit `d920573` + `cbab881` 已合并主干并推送 `origin/master`。
