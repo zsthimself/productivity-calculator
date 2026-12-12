@@ -23,6 +23,18 @@ import {
 export default function WritingProductivitySeoContent() {
   return (
     <article className="w-full max-w-4xl mx-auto my-12 space-y-12 text-foreground/90 leading-relaxed font-body">
+      {/* 0. Quick Answer Callout */}
+      <section className="rounded-xl border border-sky-500/30 bg-sky-500/5 p-5">
+        <h2 className="text-sm font-bold tracking-tight text-sky-300 font-display uppercase mb-2">
+          Quick Answer
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          A writer&apos;s productivity is words per hour times billable hours. This calculator turns your typing and
+          drafting speed into an effective hourly rate, so you can see whether slow days cost more in lost output than
+          a lower rate would.
+        </p>
+      </section>
+
       {/* 1. Visual Architecture Diagram & Core Definitions */}
       <section className="space-y-4">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
@@ -30,7 +42,7 @@ export default function WritingProductivitySeoContent() {
           <span>Writing Productivity Calculator Architecture &amp; Editorial Delivery Metrics</span>
         </h2>
         <p className="text-sm text-muted-foreground">
-          Using this comprehensive <strong>writing productivity calculator</strong>, freelance writers, enterprise copywriters, content marketing strategists, technical authors, and ghostwriters can scientifically calculate drafting speed in words per hour (WPH), analyze non-drafting overhead drag, convert per-word rates into true effective hourly earnings, and model sustainable weekly manuscript output. Formulated in strict accordance with the Editorial Freelancers Association (EFA) and American Society of Journalists and Authors (ASJA) professional rate baselines, this operational engine equips creators to eradicate unbilled scope creep and protect sustainable creative compensation.
+          Using this <strong>writing productivity calculator</strong>, freelance writers, copywriters, content strategists and ghostwriters can calculate drafting speed in words per hour (WPH), analyze non-drafting overhead drag, and convert per-word rates into true effective hourly earnings against EFA and ASJA rate baselines.
         </p>
 
         <div className="rounded-xl overflow-hidden border border-border/60 bg-card/40 p-2 my-6 shadow-lg">
@@ -53,7 +65,7 @@ export default function WritingProductivitySeoContent() {
           <span>The Editorial Mathematics: 3 Foundational Formulas in Writing Productivity</span>
         </h2>
         <p className="text-sm text-muted-foreground">
-          Evaluating professional writing capacity goes far beyond typing speed. True authorial productivity balances draft generation velocity against background research, structural line-editing, and client revision iterations. By entering word counts, project hours, and contract compensation into our <strong>writing productivity calculator</strong>, creators can evaluate the three foundational mathematical pillars of professional writing:
+          Professional writing capacity is more than typing speed. Enter word counts, project hours and contract pay into our <strong>writing productivity calculator</strong> to evaluate three foundational pillars:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -68,7 +80,7 @@ export default function WritingProductivitySeoContent() {
               WPH = Finished Draft Words ÷ Pure Drafting Hours
             </div>
             <p className="text-xs text-muted-foreground">
-              Measures the pure creative flow rate at the keyboard, isolating keyboard drafting from research and editing. Tracking WPH across article categories pinpoints where outlining bottlenecks slow conceptual momentum.
+              The pure flow rate at the keyboard, isolated from research and editing. Tracking WPH by article type pinpoints outlining bottlenecks.
             </p>
           </div>
 
@@ -83,7 +95,7 @@ export default function WritingProductivitySeoContent() {
               Drag % = (Research + Editing + Revisions) ÷ Total Hours × 100
             </div>
             <p className="text-xs text-muted-foreground">
-              Reveals the percentage of project duration consumed by secondary tasks like SME interviews, fact-checking, proofing, and client feedback. Professional projects standardly sit between 45% and 55% overhead.
+              The share of project time consumed by interviews, fact-checking, proofing and client feedback. Professional projects typically sit between 45% and 55% overhead.
             </p>
           </div>
 
@@ -98,7 +110,7 @@ export default function WritingProductivitySeoContent() {
               EHR = Agreed Project Fee ($) ÷ All-In Project Hours
             </div>
             <p className="text-xs text-muted-foreground">
-              Converts fixed-price milestones and per-word freelance rates into actual realized hourly pay. When endless unbilled client revision rounds drag a 10-hour piece to 22 hours, realized hourly income collapses by more than half.
+              Converts fixed-price and per-word rates into actual realized hourly pay. When unbilled revisions drag a 10-hour piece to 22 hours, realized income collapses by more than half.
             </p>
           </div>
         </div>
@@ -180,24 +192,24 @@ export default function WritingProductivitySeoContent() {
         </h2>
         <div className="rounded-xl border border-border/70 bg-card/60 p-6 space-y-4 text-xs leading-relaxed text-muted-foreground">
           <p>
-            <strong className="text-foreground">The Operational Crisis:</strong> Elena Torres, an experienced freelance writer in Austin, Texas specializing in cloud infrastructure and cybersecurity content, was billing $800 per 2,000-word deep-dive article ($0.40/word). While on paper her nominal earnings seemed robust, she was working 55-hour weeks and suffering from creative exhaustion. An audit revealed that for every 2,000-word piece, she spent 3.5 hours drafting, 5.5 hours conducting ad-hoc research, 3.0 hours editing sentence flow mid-draft, and an unmanaged 3.5 hours responding to piecemeal client revisions. Total project time averaged 15.5 hours, compressing her realized Effective Hourly Rate (EHR) down to just $51.60/hour.
+            <strong className="text-foreground">The Operational Crisis:</strong> Elena Torres, an Austin freelance writer covering cloud infrastructure and cybersecurity, billed $800 per 2,000-word article ($0.40/word). On paper the rate looked healthy, yet she worked 55-hour weeks. An audit showed 3.5 hours drafting, 5.5 hours ad-hoc research, 3.0 hours mid-draft editing and 3.5 hours of piecemeal revisions — 15.5 hours per piece, compressing her realized effective hourly rate to $51.60/hour.
           </p>
           <p>
             <strong className="text-foreground">The Productivity Intervention:</strong> Utilizing our <strong>writing productivity calculator</strong> to systematically diagnose her overhead drag, Elena implemented three operational changes:
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-foreground/90 font-sans">
             <li>
-              <strong>The Fast-Draft Protocol:</strong> Strict physical separation of drafting and editing. Elena drafted full 2,000-word manuscripts in dedicated 2.5-hour blocks without pausing to look up citations or edit wording, instantly raising her pure drafting speed from 570 WPH to 800 WPH.
+              <strong>The Fast-Draft Protocol:</strong> Strict separation of drafting and editing. Elena drafted full 2,000-word manuscripts in 2.5-hour blocks without pausing for citations, lifting drafting speed from 570 to 800 WPH.
             </li>
             <li>
-              <strong>Structured Outlining Sign-off:</strong> Mandated a 1-page bulleted structural outline signed off by client marketing managers prior to writing the first word, preventing downstream structural rewrites.
+              <strong>Structured Outlining Sign-off:</strong> A 1-page bulleted outline signed off by the client before the first word, preventing downstream structural rewrites.
             </li>
             <li>
-              <strong>Contractual Revision Limits:</strong> Updated client agreements to include exactly two consolidated rounds of feedback delivered within 10 business days, with additional rounds billed at $125/hour.
+              <strong>Contractual Revision Limits:</strong> Two consolidated feedback rounds within 10 business days, with extra rounds billed at $125/hour.
             </li>
           </ul>
           <p>
-            <strong className="text-foreground">Measurable Financial Outcomes:</strong> Project duration per 2,000-word assignment dropped from 15.5 hours to 7.0 hours (a 55% reduction in total project latency). Elena subsequently increased her base project fee to $950 ($0.475/word). Her realized Effective Hourly Rate surged by 163% from $51.60/hour to $135.70/hour. By saving 17 hours per week, she reduced her workweek to 35 hours while increasing her monthly net income by $3,200.
+            <strong className="text-foreground">Measurable Financial Outcomes:</strong> Project duration per 2,000-word assignment fell from 15.5 to 7.0 hours. Elena raised her fee to $950 ($0.475/word) and her realized effective hourly rate surged 163% to $135.70/hour, cutting her week to 35 hours while adding $3,200 in monthly net income.
           </p>
         </div>
       </section>
@@ -215,7 +227,7 @@ export default function WritingProductivitySeoContent() {
               <span>1. Separate Drafting from Editing</span>
             </div>
             <p className="text-xs text-muted-foreground">
-              Editing while typing is the single largest killer of drafting velocity. Adopt the &quot;TK&quot; placeholder method—when missing a statistic, name, or link, simply type &quot;TK&quot; and keep drafting. Complete the entire draft before conducting research verification passes.
+              Editing while typing is the largest killer of drafting velocity. Use the &quot;TK&quot; placeholder method — type &quot;TK&quot; for a missing statistic or link and keep drafting, then verify after the draft is complete.
             </p>
           </div>
 
@@ -225,7 +237,7 @@ export default function WritingProductivitySeoContent() {
               <span>2. Build Comprehensive Modular Outlines</span>
             </div>
             <p className="text-xs text-muted-foreground">
-              A comprehensive outline that includes section headings, bulleted core arguments, and relevant research citations eliminates mid-article writer&apos;s block. Once the outline is complete, drafting becomes rapid sentence construction rather than structural invention.
+              An outline with section headings, core arguments and citations eliminates mid-article writer&apos;s block. Drafting then becomes sentence construction rather than structural invention.
             </p>
           </div>
 
@@ -235,7 +247,7 @@ export default function WritingProductivitySeoContent() {
               <span>3. Timeblock 90-Minute Focus Sprints</span>
             </div>
             <p className="text-xs text-muted-foreground">
-              Human cognitive focus peaks in 90-minute ultradian cycles. Schedule one or two daily deep-work sprints with notifications silenced, browsers blocked, and email closed. Two focused 90-minute blocks typically generate more clean prose than 8 distracted hours.
+              Focus peaks in 90-minute ultradian cycles. Schedule one or two daily deep-work sprints with notifications silenced. Two focused blocks beat eight distracted hours.
             </p>
           </div>
 
@@ -245,7 +257,7 @@ export default function WritingProductivitySeoContent() {
               <span>4. Centralize Research Repositories</span>
             </div>
             <p className="text-xs text-muted-foreground">
-              Prevent tab clutter and duplicate searches by logging all quotes, interview transcripts, and data studies into Notion, Obsidian, or Google Docs before writing. Having source URLs pre-organized cuts research latency by over 40%.
+              Log quotes, transcripts and data studies into Notion, Obsidian or Google Docs before writing. Pre-organized source URLs cut research latency by over 40%.
             </p>
           </div>
 
@@ -255,7 +267,7 @@ export default function WritingProductivitySeoContent() {
               <span>5. Enforce 2-Round Contractual Revision Caps</span>
             </div>
             <p className="text-xs text-muted-foreground">
-              Scope creep frequently devours freelance profitability. Include clear contractual language specifying that project fees include two consolidated rounds of revisions addressing original project objectives. State clearly that requests for alternate angles or new topics require new estimates.
+              Scope creep devours freelance profitability. State that project fees include two consolidated revision rounds on the original objectives, and that alternate angles require new estimates.
             </p>
           </div>
         </div>
@@ -324,7 +336,7 @@ export default function WritingProductivitySeoContent() {
               <span className="text-muted-foreground group-open:rotate-180 transition-transform">▼</span>
             </summary>
             <p className="text-xs text-muted-foreground mt-3 pt-3 border-t border-border/40 leading-relaxed">
-              Professional authors and copywriters boost productivity through five disciplined operational techniques: 1) Strict separation of drafting and editing phases (the &apos;Fast Draft&apos; rule, never fixing prose during the first pass); 2) Building modular, detailed bulleted outlines before writing to eliminate writer&apos;s block; 3) Establishing dedicated, uninterrupted 90-minute deep work timeblocks free from email or social media; 4) Creating centralized research files and interview quote repositories; and 5) Contracting a strict two-round revision cap in client statements of work (SOW) to prevent scope creep.
+              Professional authors boost output through five disciplines: 1) separating drafting from editing; 2) building detailed outlines first; 3) protected 90-minute deep-work blocks; 4) centralized research files; and 5) a two-round revision cap in every statement of work.
             </p>
           </details>
         </div>

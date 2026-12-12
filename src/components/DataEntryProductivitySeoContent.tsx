@@ -23,6 +23,17 @@ import {
 export default function DataEntryProductivitySeoContent() {
   return (
     <article className="w-full max-w-4xl mx-auto my-12 space-y-12 text-foreground/90 leading-relaxed font-body">
+      {/* 0. Quick Answer Callout */}
+      <section className="rounded-xl border border-cyan-500/30 bg-cyan-500/5 p-5">
+        <h2 className="text-sm font-bold tracking-tight text-cyan-300 font-display uppercase mb-2">
+          Quick Answer
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Data entry productivity is keystrokes per hour adjusted for errors. Use this calculator to convert your batch
+          time into KPH and WPM, then see how much accuracy problems cost you per shift.
+        </p>
+      </section>
+
       {/* 1. Visual Architecture Diagram & Core Definitions */}
       <section className="space-y-4">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">

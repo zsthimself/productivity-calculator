@@ -32,6 +32,8 @@ export default function ProductivityPercentageSeoContent() {
                         width={800}
                         height={400}
                         className="w-full h-auto block"
+                        loading="lazy"
+                        decoding="async"
                     />
                 </div>
 
@@ -84,6 +86,14 @@ export default function ProductivityPercentageSeoContent() {
                     <code className="text-[var(--neon-cyan)]">60m</code> lunch button. The calculator automatically
                     subtracts your unpaid meal break before computing your true productivity percentage and remaining
                     non-billable documentation buffer.
+                </p>
+                <p>
+                    If your shift score is dragged down by tasks that simply take longer than the standard allows,
+                    pair this page with our{" "}
+                    <Link href="/calculator/time-efficiency" className="text-[var(--neon-cyan)] hover:underline">
+                        time efficiency calculator
+                    </Link>{" "}
+                    to separate slow-cycle losses from unpaid-break accounting.
                 </p>
             </div>
 

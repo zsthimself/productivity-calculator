@@ -5,13 +5,15 @@ import "./globals.css";
 const orbitron = Orbitron({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["600", "700"],
+  display: "swap",
 });
 
 const barlow = Barlow({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 const BASE_URL = "https://productivitycalculator.work";

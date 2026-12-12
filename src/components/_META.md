@@ -14,5 +14,6 @@
 | `Header.tsx` | 顶部导航栏，包含 Logo 与多语言切换器 |
 | `HistoryPanel.tsx` | 计算历史记录抽屉面板 |
 | `IndustryList.tsx` | 行业列表组件，使用 shadcn/ui Card |
+| `IndustrySuiteCalculatorClient.tsx` | 客户端懒加载边界：按 slug 用 next/dynamic 只加载本行业计算器 chunk（ssr 开启，SSR HTML 完整） |
 | `LanguageSwitcher.tsx` | 多语言切换下拉组件 |
 | `ui/` | shadcn/ui 基础组件库目录（Button, Card, Input, Label, Toggle 等） |

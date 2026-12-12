@@ -1,7 +1,7 @@
 /**
- * [INPUT]: industries.json (静态配置), URL slug 参数, getIndustrySuite (注册表路由), generateIndustrySchema
+ * [INPUT]: industries.json (静态配置), URL slug 参数, getIndustrySuiteMeta / loadIndustrySuiteComponents, generateIndustrySchema
  * [OUTPUT]: IndustryCalculatorPage - 动态生成行业专属页面，支持所有专业垂直套件
- * [POS]: pSEO 模板与垂直突围页 - 承接 slug 对应 26+ 行业页面，对高潜力词做专属架构承接
+ * [POS]: pSEO 模板与垂直突围页 - 承接 slug 对应 26+ 行业页面，按 slug 懒加载套件组件以拆分 JS chunk
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import { Metadata } from "next";
@@ -14,7 +14,9 @@ import Footer from "@/components/Footer";
 import industries from "@/data/industries.json";
 import { IndustryData } from "@/types/industry";
 import { generateIndustrySchema } from "@/lib/industrySchemas";
-import { getIndustrySuite } from "@/lib/calculatorRegistry";
+import { getIndustrySuiteMeta } from "@/lib/calculatorMeta";
+import { loadIndustrySuiteSeoContent } from "@/lib/calculatorSeoLoaders";
+import IndustrySuiteCalculatorClient from "@/components/IndustrySuiteCalculatorClient";
 
 const industryData = industries as IndustryData[];
 const BASE_URL = "https://productivitycalculator.work";
@@ -107,7 +109,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         };
     }
 
-    const suite = getIndustrySuite(slug);
+    const suite = getIndustrySuiteMeta(slug);
     if (suite) {
         return buildMeta(
             suite.metaTitle,
@@ -172,7 +174,8 @@ export default async function IndustryCalculatorPage({ params }: PageProps) {
         );
     }
 
-    const suite = getIndustrySuite(slug);
+    const suite = getIndustrySuiteMeta(slug);
+    const SuiteSeoContent = suite ? await loadIndustrySuiteSeoContent(slug) : null;
 
     return (
         <main className="min-h-screen bg-gradient-radial bg-grid relative overflow-hidden">
@@ -185,15 +188,10 @@ export default async function IndustryCalculatorPage({ params }: PageProps) {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(generateIndustrySchema(industry, BASE_URL)) }}
             />
 
-            {/* Scan line effect */}
-            <div className="pointer-events-none fixed inset-0 z-50 opacity-[0.02]">
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white to-transparent h-[200px] animate-[scan-line_8s_linear_infinite]"></div>
-            </div>
-
-            <div className="relative z-10 pt-20 pb-16 md:pt-28 md:pb-24 px-4">
+            <div className="relative z-10 pt-8 pb-12 md:pt-12 md:pb-20 px-4">
                 <div className="max-w-5xl mx-auto">
                     {/* Breadcrumb */}
-                    <nav className="mb-8 text-center animate-fade-in">
+                    <nav className="mb-4 text-center">
                         <Link
                             href="/"
                             className="text-[var(--text-muted)] hover:text-[var(--neon-cyan)] transition-colors font-body text-sm"
@@ -203,9 +201,9 @@ export default async function IndustryCalculatorPage({ params }: PageProps) {
                     </nav>
 
                     {/* Header */}
-                    <div className="text-center mb-10 md:mb-12">
+                    <div className="text-center mb-6 md:mb-8">
                         {/* Industry Badge */}
-                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full neon-border mb-6 animate-fade-in">
+                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full neon-border mb-3">
                             <span className="text-2xl">{industry.icon}</span>
                             <span className="font-display text-xs tracking-widest text-[var(--neon-cyan)] uppercase">
                                 {suite ? suite.badgeText : industry.name}
@@ -213,7 +211,7 @@ export default async function IndustryCalculatorPage({ params }: PageProps) {
                         </div>
 
                         {/* Main Title */}
-                        <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight animate-fade-in stagger-1">
+                        <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-3 tracking-tight">
                             <span className="text-gradient neon-text-subtle">
                                 {suite ? suite.titlePrefix : industry.name}
                             </span>{" "}
@@ -223,24 +221,24 @@ export default async function IndustryCalculatorPage({ params }: PageProps) {
                         </h1>
 
                         {/* Subtitle */}
-                        <p className="text-lg md:text-xl text-[var(--text-secondary)] max-w-2xl mx-auto font-body leading-relaxed animate-fade-in stagger-2">
+                        <p className="text-lg md:text-xl text-[var(--text-secondary)] max-w-2xl mx-auto font-body leading-relaxed">
                             {suite ? suite.subtitle : industry.description}
                         </p>
 
                         {/* Decorative line */}
-                        <div className="mt-10 mx-auto flex items-center justify-center gap-4">
+                        <div className="mt-4 mx-auto flex items-center justify-center gap-4">
                             <div className="w-16 h-px bg-gradient-to-r from-transparent to-[var(--neon-pink)]"></div>
-                            <div className="w-2 h-2 rounded-full bg-[var(--neon-pink)] animate-pulse"></div>
+                            <div className="w-2 h-2 rounded-full bg-[var(--neon-pink)]"></div>
                             <div className="w-16 h-px bg-gradient-to-l from-transparent to-[var(--neon-pink)]"></div>
                         </div>
                     </div>
 
                     {/* Calculator Component */}
-                    {suite ? <suite.Calculator /> : <Calculator industry={industry} />}
+                    {suite ? <IndustrySuiteCalculatorClient slug={slug} /> : <Calculator industry={industry} />}
 
                     {/* SEO Content Section */}
-                    {suite ? (
-                        <suite.SeoContent />
+                    {SuiteSeoContent ? (
+                        <SuiteSeoContent />
                     ) : (
                         <section className="mt-24 max-w-3xl mx-auto">
                             <div className="card-neon rounded-2xl p-8 md:p-12">

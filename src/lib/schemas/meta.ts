@@ -104,7 +104,7 @@ export function getIndustryMeta(
             return {
                 name: "Data Entry Productivity Calculator",
                 description:
-                    "Free data entry productivity calculator to calculate keystrokes per hour (KPH), Net KPH accuracy, records per hour, batch velocity, and unit cost per 1,000 records.",
+                    "Measure data entry speed in keystrokes and words per hour. Enter your totals and error count to see throughput, accuracy and the cost of every mistake.",
             };
         case "marketing":
             return {
@@ -158,13 +158,13 @@ export function getIndustryMeta(
             return {
                 name: "Graphic Design Productivity Calculator",
                 description:
-                    "Free graphic design productivity calculator. Measure design turnaround time, revision loss ratio, effective hourly rate, and agency utilization with AIGA data.",
+                    "See what your design hours actually earn. Enter billable hours, project fees and revision time to get your effective hourly rate and revision cost.",
             };
         case "writing":
             return {
                 name: "Writing Productivity Calculator",
                 description:
-                    "Free writing productivity calculator. Measure words per hour (WPH), effective freelance hourly rate, editing loss, and project ROI with editorial benchmarks.",
+                    "Turn your writing speed into real money. Enter words per hour and hours worked to get your effective hourly rate, daily output and where you lose time.",
             };
         case "general":
             return {
@@ -182,7 +182,7 @@ export function getIndustryMeta(
             return {
                 name: "Time Efficiency Calculator",
                 description:
-                    "Free time efficiency calculator and work efficiency calculator. Compare standard vs. actual task time, shift utilization percentage, and annual hours saved.",
+                    "Calculate work and time efficiency in seconds. Compare standard vs actual task duration, shift utilization percentage, and weekly hours saved—free tool.",
             };
         case "total-factor-productivity":
             return {
@@ -200,7 +200,7 @@ export function getIndustryMeta(
             return {
                 name: "Productivity Percentage Calculator",
                 description:
-                    "Free productivity percentage calculator with lunch break deduction, target clock-out time solver, and quota attainment benchmarking.",
+                    "Calculate your exact productivity percentage with unpaid lunch break deduction. Enter billable minutes and shift hours to see your real shift score.",
             };
         case "productivity-with-lunch-break":
             return {

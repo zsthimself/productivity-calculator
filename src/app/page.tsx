@@ -77,34 +77,31 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }}
       />
 
-      {/* Scan line effect */}
-      <div className="pointer-events-none fixed inset-0 z-50 opacity-[0.02]">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white to-transparent h-[200px] animate-[scan-line_8s_linear_infinite]"></div>
-      </div>
+      {/* Scan line effect removed for CWV: continuous full-screen repaint delayed LCP paint */}
 
-      <div className="relative z-10 pt-20 pb-16 md:pt-28 md:pb-24 px-4">
+      <div className="relative z-10 pt-8 pb-12 md:pt-12 md:pb-20 px-4">
         <div className="max-w-5xl mx-auto">
           {/* Hero Header */}
-          <div className="text-center mb-10 md:mb-12">
+          <div className="text-center mb-6 md:mb-8">
             {/* Tagline */}
-            <p className="font-display text-xs md:text-sm tracking-[0.3em] text-[var(--neon-cyan)] uppercase mb-6 animate-fade-in">
+            <p className="font-display text-xs md:text-sm tracking-[0.3em] text-[var(--neon-cyan)] uppercase mb-3">
               Measure • Optimize • Excel
             </p>
 
             {/* Main Title */}
-            <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight animate-fade-in stagger-1">
+            <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-3 tracking-tight">
               <span className="text-gradient neon-text-subtle">Productivity</span>{" "}
               <span className="text-white">Calculator</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="text-lg md:text-xl text-[var(--text-secondary)] max-w-2xl mx-auto font-body leading-relaxed animate-fade-in stagger-2">
+            <p className="text-lg md:text-xl text-[var(--text-secondary)] max-w-2xl mx-auto font-body leading-relaxed">
               Measure your efficiency by comparing output to input.
               <span className="text-[var(--neon-pink)]"> Works for any industry, any role.</span>
             </p>
 
             {/* Decorative line */}
-            <div className="mt-10 mx-auto flex items-center justify-center gap-4">
+            <div className="mt-4 mx-auto flex items-center justify-center gap-4">
               <div className="w-16 h-px bg-gradient-to-r from-transparent to-[var(--neon-cyan)]"></div>
               <div className="w-2 h-2 rounded-full bg-[var(--neon-cyan)] animate-pulse"></div>
               <div className="w-16 h-px bg-gradient-to-l from-transparent to-[var(--neon-cyan)]"></div>
@@ -493,7 +490,12 @@ export default function HomePage() {
                   <Link href="/calculator/total-factor-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                     Total Factor Productivity (TFP) Calculator
                   </Link>{" "}
-                  for combined labor and capital efficiency.
+                  for combined labor and capital efficiency. When the input you care about is shift clock time rather
+                  than units, our{" "}
+                  <Link href="/calculator/time-efficiency" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                    time efficiency calculator
+                  </Link>{" "}
+                  turns standard versus actual task duration into a utilization percentage.
                 </p>
 
                 <h3 className="font-display text-xl font-semibold text-white mt-10 mb-4">
