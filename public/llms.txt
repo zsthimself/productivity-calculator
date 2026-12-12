@@ -15,6 +15,9 @@
 - [Time Card Calculator with Lunch](https://productivitycalculator.work/calculator/time-card-with-lunch): Weekly punch-in/punch-out time card with unpaid lunch deduction, regular vs. overtime hours, and gross pay.
 - [Overtime Pay & Time and a Half Calculator](https://productivitycalculator.work/calculator/overtime-pay): 1.5x time and a half, 2.0x double time, salaried non-exempt overtime, and blended hourly rate.
 - [PTO Accrual Calculator](https://productivitycalculator.work/calculator/pto-accrual): Paid time off earned per pay period or hour worked, current balance, rollover caps, and unused PTO cash-out.
+- [Cost of an Employee Calculator](https://productivitycalculator.work/calculator/cost-of-an-employee): Employer burdened cost with FICA, FUTA and SUTA, workers comp, health insurance, 401(k) match, overhead, and W-2 vs 1099 comparison.
+- [Shift Differential Calculator](https://productivitycalculator.work/calculator/shift-differential): Percentage and flat dollar shift differentials, effective shift rates, weekly bonus pay, and FLSA weighted regular rate overtime.
+- [Holiday Pay Calculator](https://productivitycalculator.work/calculator/holiday-pay): Worked holiday pay at 1.5x or 2.0x, paid holiday day value, and FLSA weekly paychecks with holiday hours.
 - [Rehab Productivity Calculator](https://productivitycalculator.work/calculator/rehab-productivity): PT/OT/SLP rehabilitation therapy productivity and RUG/PDPM tracking.
 - [SNF Productivity Calculator](https://productivitycalculator.work/calculator/snf-productivity): Skilled Nursing Facility therapy productivity and concurrent treatment calculator.
 - [Total Factor Productivity Calculator](https://productivitycalculator.work/calculator/total-factor-productivity): Cobb-Douglas TFP, multifactor productivity (MFP), and residual growth.

@@ -1053,5 +1053,89 @@
       "good": 0.5,
       "excellent": 0.75
     }
+  },
+  {
+    "slug": "cost-of-an-employee",
+    "name": "Cost of an Employee",
+    "title": "Cost of an Employee Calculator",
+    "description": "Free cost of an employee calculator. Compute the true cost of employee burden including FICA, FUTA, SUTA, workers comp, health insurance, 401(k) match, and overhead.",
+    "inputs": [
+      {
+        "label": "Total Annual Employee Cost",
+        "unit": "USD",
+        "key": "output",
+        "placeholder": "e.g., 84802.50"
+      },
+      {
+        "label": "Annual Base Pay",
+        "unit": "USD",
+        "key": "input",
+        "placeholder": "e.g., 65000"
+      }
+    ],
+    "resultLabel": "Employer Burden Multiplier",
+    "resultUnit": "ratio",
+    "icon": "💼",
+    "benchmark": {
+      "average": 1.25,
+      "good": 1.3,
+      "excellent": 1.4
+    }
+  },
+  {
+    "slug": "shift-differential",
+    "name": "Shift Differential",
+    "title": "Shift Differential Calculator",
+    "description": "Free shift differential calculator for percentage and flat dollar premiums. Compute effective shift rates, weekly differential bonus, and FLSA weighted overtime.",
+    "inputs": [
+      {
+        "label": "Differential Bonus Pay",
+        "unit": "USD",
+        "key": "output",
+        "placeholder": "e.g., 86.40"
+      },
+      {
+        "label": "Differential Hours",
+        "unit": "hrs",
+        "key": "input",
+        "placeholder": "e.g., 24"
+      }
+    ],
+    "resultLabel": "Differential Bonus",
+    "resultUnit": "USD",
+    "icon": "🌙",
+    "benchmark": {
+      "average": 2,
+      "good": 3.5,
+      "excellent": 5
+    }
+  },
+  {
+    "slug": "holiday-pay",
+    "name": "Holiday Pay",
+    "title": "Holiday Pay Calculator",
+    "description": "Free holiday pay calculator. Compute worked holiday pay at 1.5x or 2.0x, the value of a paid holiday day off, and FLSA weekly paychecks with holiday hours.",
+    "inputs": [
+      {
+        "label": "Holiday Earnings",
+        "unit": "USD",
+        "key": "output",
+        "placeholder": "e.g., 288.00"
+      },
+      {
+        "label": "Worked Holiday Hours",
+        "unit": "hrs",
+        "key": "input",
+        "placeholder": "e.g., 8"
+      }
+    ],
+    "resultLabel": "Holiday Pay",
+    "resultUnit": "USD",
+    "icon": "🎉",
+    "benchmark": {
+      "average": 1.5,
+      "good": 2,
+      "excellent": 2.5
+    }
   }
 ]

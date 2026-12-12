@@ -16,6 +16,12 @@
 | `OvertimePaySeoContent.tsx` | 加班费与 time and a half 深度指南，时薪对照表、FLSA 与加州日加班对照与 FAQ |
 | `PtoAccrualCalculator.tsx` | PTO 三模式计算器：按薪资周期累积与余额 / 按工时累积 / 未休假折现（BL-044 Wave 1） |
 | `PtoAccrualSeoContent.tsx` | PTO 累积深度指南，累积速率对照表、BLS 任期基准、Excel 公式与 FAQ |
+| `CostOfAnEmployeeCalculator.tsx` | 员工全成本双模式计算器：雇主负担成本拆解 / W-2 与 1099 对比（BL-047 Wave 2） |
+| `CostOfAnEmployeeSeoContent.tsx` | 员工全成本深度指南，800x400 公式 SVG、成本科目拆解表、行业负担倍数基准、Excel 公式与 FAQ |
+| `ShiftDifferentialCalculator.tsx` | 班次津贴三模式计算器：百分比津贴 / 固定金额津贴 / 混合班次与 FLSA 加权加班（BL-047 Wave 2） |
+| `ShiftDifferentialSeoContent.tsx` | 班次津贴深度指南，800x400 公式 SVG、百分比与固定金额对比、FLSA 加权常规费率与 FAQ |
+| `HolidayPayCalculator.tsx` | 假日薪酬三模式计算器：假日工作薪酬 / 带薪假日价值 / 含假日工时的 FLSA 周薪（BL-047 Wave 2） |
+| `HolidayPaySeoContent.tsx` | 假日薪酬深度指南，800x400 公式 SVG、假日与加班区分、11 个联邦假日表、Excel 公式与 FAQ |
 | `Footer.tsx` | 全局页脚组件，满足 AdSense 审核合规链接、隐私声明与热门行业计算器导流 |
 | `Header.tsx` | 顶部导航栏，包含 Logo 与多语言切换器 |
 | `HistoryPanel.tsx` | 计算历史记录抽屉面板 |

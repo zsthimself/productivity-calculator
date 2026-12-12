@@ -66,6 +66,9 @@ const CALCULATORS: Record<string, Calc> = {
     "time-card-with-lunch": dynamic(() => import("@/components/TimeCardWithLunchCalculator")),
     "overtime-pay": dynamic(() => import("@/components/OvertimePayCalculator")),
     "pto-accrual": dynamic(() => import("@/components/PtoAccrualCalculator")),
+    "cost-of-an-employee": dynamic(() => import("@/components/CostOfAnEmployeeCalculator")),
+    "shift-differential": dynamic(() => import("@/components/ShiftDifferentialCalculator")),
+    "holiday-pay": dynamic(() => import("@/components/HolidayPayCalculator")),
 };
 
 export default function IndustrySuiteCalculatorClient({ slug }: { slug: string }) {

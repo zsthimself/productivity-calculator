@@ -73,6 +73,12 @@ OvertimePayCalculator.tsx: 加班费三模式计算器，加班拆解/1.5x与2x�
 OvertimePaySeoContent.tsx: 加班费与time and a half深度语义指南，800x400公式SVG/时薪对照表/FLSA与加州日加班对照与FAQ
 PtoAccrualCalculator.tsx: PTO三模式计算器，按薪资周期累积与余额/按工时比率累积/未休假折现
 PtoAccrualSeoContent.tsx: PTO累积深度语义指南，800x400公式SVG/累积速率对照表/BLS任期基准/Excel公式与FAQ
+CostOfAnEmployeeCalculator.tsx: 员工全成本双模式计算器，雇主负担成本拆解/W-2与1099对比
+CostOfAnEmployeeSeoContent.tsx: 员工全成本深度语义指南，800x400公式SVG/成本科目拆解表/行业负担倍数基准/Excel公式与FAQ
+ShiftDifferentialCalculator.tsx: 班次津贴三模式计算器，百分比津贴/固定金额津贴/混合班次与FLSA加权加班
+ShiftDifferentialSeoContent.tsx: 班次津贴深度语义指南，800x400公式SVG/百分比与固定金额对比/FLSA加权常规费率与FAQ
+HolidayPayCalculator.tsx: 假日薪酬三模式计算器，假日工作薪酬/带薪假日价值/含假日工时的FLSA周薪
+HolidayPaySeoContent.tsx: 假日薪酬深度语义指南，800x400公式SVG/假日与加班区分/11个联邦假日表/Excel公式与FAQ
 Footer.tsx: 全局合规页脚，包含描述性Popular Tools导流与法律链接
 Header.tsx: 顶部导航栏，品牌标识与快速跳转
 HistoryPanel.tsx: 本地存储计算历史记录浮窗

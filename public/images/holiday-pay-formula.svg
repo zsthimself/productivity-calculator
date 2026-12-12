@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bgHP" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="hpGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="url(#bgHP)"/>
+  <text x="400" y="46" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="800">HOLIDAY PAY FORMULA</text>
+  <text x="400" y="72" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="13">Holiday Pay = Worked Hours x Rate x Multiplier + Unworked Hours x Rate</text>
+
+  <rect x="60" y="105" width="680" height="14" rx="7" fill="#1E293B"/>
+  <rect x="60" y="105" width="340" height="14" rx="7" fill="#06B6D4"/>
+  <rect x="400" y="105" width="340" height="14" rx="7" fill="url(#hpGrad)"/>
+  <text x="230" y="138" text-anchor="middle" fill="#06B6D4" font-family="monospace" font-size="13" font-weight="700">WORKED HOLIDAY 1.5x</text>
+  <text x="570" y="138" text-anchor="middle" fill="#F43F5E" font-family="monospace" font-size="13" font-weight="700">UNWORKED HOLIDAY 1.0x</text>
+
+  <rect x="60" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="80" y="195" fill="#06B6D4" font-family="monospace" font-size="13" font-weight="700">WORKED HOLIDAY</text>
+  <text x="80" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">Rate x Multiplier</text>
+  <text x="80" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">$24.00 x 1.5 = $36.00</text>
+  <text x="80" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">8 h worked = $288.00</text>
+  <text x="80" y="304" fill="#10B981" font-family="monospace" font-size="14" font-weight="700">counts toward 40 h</text>
+  <text x="80" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">policy or union rule</text>
+
+  <rect x="292" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="312" y="195" fill="#F43F5E" font-family="monospace" font-size="13" font-weight="700">UNWORKED HOLIDAY</text>
+  <text x="312" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">Hours x Base Rate</text>
+  <text x="312" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">8 h x $24.00 = $192.00</text>
+  <text x="312" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">paid at straight time</text>
+  <text x="312" y="304" fill="#F43F5E" font-family="monospace" font-size="14" font-weight="700">no OT trigger</text>
+  <text x="312" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">not hours worked</text>
+
+  <rect x="525" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="545" y="195" fill="#10B981" font-family="monospace" font-size="13" font-weight="700">WEEKLY CHECK</text>
+  <text x="545" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">40 worked hours</text>
+  <text x="545" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">$960.00 regular pay</text>
+  <text x="545" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">$96.00 holiday premium</text>
+  <text x="545" y="304" fill="#10B981" font-family="monospace" font-size="14" font-weight="700">= $1,248.00 gross</text>
+  <text x="545" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">$192.00 unworked pay</text>
+</svg>
