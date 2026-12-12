@@ -120,15 +120,19 @@ export default function HolidayPayCalculator() {
     const rWorked = Math.max(0, regularWorked || 0);
     const wkUnworked = Math.max(0, weekUnworked || 0);
     const hWorked = Math.max(0, weekHolidayWorked || 0);
-    const wMult = Math.max(0, weekMultiplier || 0);
+    const wMult = Math.max(1, weekMultiplier || 1);
     const workedTotal = rWorked + hWorked;
     const regularPay = workedTotal * wkRate;
     const holidayPremium = hWorked * wkRate * (wMult - 1);
     const unworkedHolidayPay = wkUnworked * wkRate;
     const holidayPayTotal = holidayPremium + unworkedHolidayPay;
-    const weightedRate = workedTotal > 0 ? (regularPay + holidayPremium) / workedTotal : 0;
     const otHours = Math.max(0, workedTotal - 40);
-    const otPay = 0.5 * weightedRate * otHours;
+    // FLSA 29 U.S.C. § 207(e)(6) & (h)(2): >=1.5x holiday premium is excluded from regular rate and creditable against weekly OT
+    const isFlSaCreditable = wMult >= 1.5;
+    const weightedRate = workedTotal > 0 ? (regularPay + holidayPremium) / workedTotal : 0;
+    const otPay = isFlSaCreditable
+        ? Math.max(0, 0.5 * wkRate * otHours - holidayPremium)
+        : 0.5 * weightedRate * otHours;
     const weekTotal = regularPay + holidayPayTotal + otPay;
 
     return (
@@ -280,7 +284,7 @@ export default function HolidayPayCalculator() {
                     <div className="result-glow rounded-xl border border-[var(--neon-cyan)]/35 bg-slate-950/85 p-5 grid grid-cols-2 lg:grid-cols-4 gap-4">
                         <Stat label="Regular Pay" value={money(regularPay)} note={`${round2(workedTotal)} hours actually worked`} />
                         <Stat label="Holiday Pay" value={money(holidayPayTotal)} note="premium + unworked 1.0x" tone="pink" />
-                        <Stat label="Weekly OT Pay" value={money(otPay)} note={`0.5 x ${money(weightedRate)} x ${round2(otHours)} h`} tone="cyan" />
+                        <Stat label="Weekly OT Pay" value={money(otPay)} note={isFlSaCreditable ? `FLSA §207(e)(6) credit (${round2(otHours)} h >40)` : `0.5 x ${money(weightedRate)} x ${round2(otHours)} h`} tone="cyan" />
                         <Stat label="Total Gross" value={money(weekTotal)} note="regular + holiday + OT" tone="green" />
                     </div>
 
