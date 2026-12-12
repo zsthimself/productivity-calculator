@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bgPTO" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="ptoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="url(#bgPTO)"/>
+  <text x="400" y="46" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="800">PTO ACCRUAL CALCULATOR FORMULA</text>
+  <text x="400" y="72" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="13">Per Pay Period = Annual PTO Hours / Pay Periods per Year</text>
+
+  <rect x="60" y="105" width="680" height="40" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="400" y="131" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="15" font-weight="700">120 Annual PTO Hours / 26 Biweekly Periods = 4.615 Hours per Paycheck</text>
+
+  <rect x="60" y="165" width="680" height="14" rx="7" fill="#1E293B"/>
+  <rect x="60" y="165" width="480" height="14" rx="7" fill="url(#ptoGrad)"/>
+  <text x="60" y="198" fill="#06B6D4" font-family="monospace" font-size="12">10 periods earned = 46.15 h</text>
+  <text x="740" y="198" text-anchor="end" fill="#F43F5E" font-family="monospace" font-size="12">16 h used</text>
+
+  <rect x="60" y="222" width="320" height="138" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="80" y="250" fill="#06B6D4" font-family="monospace" font-size="13" font-weight="700">BALANCE EQUATION</text>
+  <text x="80" y="278" fill="#E2E8F0" font-family="monospace" font-size="13">Balance = Earned YTD</text>
+  <text x="80" y="302" fill="#E2E8F0" font-family="monospace" font-size="13">  + Carryover - Used</text>
+  <text x="80" y="328" fill="#10B981" font-family="monospace" font-size="13" font-weight="700">46.15 + 0 - 16 = 30.15 h</text>
+
+  <rect x="420" y="222" width="320" height="138" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="440" y="250" fill="#10B981" font-family="monospace" font-size="13" font-weight="700">HOURS-WORKED ACCRUAL</text>
+  <text x="440" y="278" fill="#E2E8F0" font-family="monospace" font-size="13">1 h PTO per 30 h worked</text>
+  <text x="440" y="302" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">2,080 h / year = 69.33 h</text>
+  <text x="440" y="328" fill="#F43F5E" font-family="monospace" font-size="13" font-weight="700">= 8.67 PTO days / year</text>
+</svg>

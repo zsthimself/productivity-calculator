@@ -78,6 +78,12 @@ import RehabProductivityCalculator from "@/components/RehabProductivityCalculato
 import RehabProductivitySeoContent from "@/components/RehabProductivitySeoContent";
 import NetPrimaryProductivityCalculator from "@/components/NetPrimaryProductivityCalculator";
 import NetPrimaryProductivitySeoContent from "@/components/NetPrimaryProductivitySeoContent";
+import TimeCardWithLunchCalculator from "@/components/TimeCardWithLunchCalculator";
+import TimeCardWithLunchSeoContent from "@/components/TimeCardWithLunchSeoContent";
+import OvertimePayCalculator from "@/components/OvertimePayCalculator";
+import OvertimePaySeoContent from "@/components/OvertimePaySeoContent";
+import PtoAccrualCalculator from "@/components/PtoAccrualCalculator";
+import PtoAccrualSeoContent from "@/components/PtoAccrualSeoContent";
 
 export interface IndustrySuiteDefinition {
     badgeText: string;
@@ -796,6 +802,60 @@ const REGISTRY: Record<string, IndustrySuiteDefinition> = {
         ],
         Calculator: EightMinuteRuleCalculator,
         SeoContent: EightMinuteRuleSeoContent,
+    },
+    "time-card-with-lunch": {
+        badgeText: "Payroll & Timekeeping Suite",
+        titlePrefix: "Time Card",
+        titleSuffix: "Calculator with Lunch",
+        subtitle: "Free time card calculator with lunch break deduction. Punch in, punch out, subtract unpaid meal minutes, and total weekly regular hours, overtime, and gross pay.",
+        metaTitle: "Time Card Calculator with Lunch Break: Weekly Hours & Pay",
+        metaDescription: "Free time card calculator with lunch break deduction. Enter daily clock-in, clock-out, and meal minutes to total regular hours, overtime, and weekly pay.",
+        keywords: [
+            "time card calculator with lunch",
+            "weekly time card calculator with lunch break",
+            "hours worked calculator with lunch",
+            "timecard calculator",
+            "payroll hours calculator",
+        ],
+        Calculator: TimeCardWithLunchCalculator,
+        SeoContent: TimeCardWithLunchSeoContent,
+    },
+    "overtime-pay": {
+        badgeText: "Payroll & FLSA Wage Suite",
+        titlePrefix: "Overtime Pay & Time and a Half",
+        titleSuffix: "Calculator",
+        subtitle: "Calculate overtime pay and time and a half (1.5x) rates instantly. Enter hourly wage, regular hours, and overtime or double-time hours for gross paycheck.",
+        metaTitle: "Overtime Pay & Time and a Half Calculator (1.5x & 2x Rate)",
+        metaDescription: "Calculate overtime pay and time and a half (1.5x) rates instantly. Enter hourly wage, regular hours, and overtime or double-time hours for gross paycheck.",
+        keywords: [
+            "overtime pay calculator",
+            "time and a half calculator",
+            "overtime calculator",
+            "calculate time and a half",
+            "1.5x overtime rate",
+            "double time pay calculator",
+            "flsa overtime calculator",
+        ],
+        Calculator: OvertimePayCalculator,
+        SeoContent: OvertimePaySeoContent,
+    },
+    "pto-accrual": {
+        badgeText: "HR & Leave Management Suite",
+        titlePrefix: "PTO Accrual",
+        titleSuffix: "Calculator",
+        subtitle: "Free PTO accrual calculator for HR and employees. Compute paid time off earned per pay period or hour worked, current balance, and unused PTO cash-out.",
+        metaTitle: "PTO Accrual Calculator: Paid Time Off Per Pay Period & Hr",
+        metaDescription: "Free PTO accrual calculator for HR and employees. Compute paid time off earned per pay period or hour worked, current balance, and unused PTO cash-out.",
+        keywords: [
+            "pto accrual calculator",
+            "vacation accrual calculator",
+            "paid time off accrual calculator",
+            "pto balance calculator",
+            "pto payout calculator",
+            "pto earned per pay period",
+        ],
+        Calculator: PtoAccrualCalculator,
+        SeoContent: PtoAccrualSeoContent,
     },
 };
 

@@ -121,6 +121,24 @@ export default function Footer({ locale = DEFAULT_LOCALE }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href={`${basePath}/calculator/time-card-with-lunch`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
+                  <span>Time Card Calculator with Lunch</span>
+                  <span className="text-[10px] text-cyan-300 font-mono font-bold">NEW</span>
+                </Link>
+              </li>
+              <li>
+                <Link href={`${basePath}/calculator/overtime-pay`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
+                  <span>Overtime Pay &amp; Time and a Half Calculator</span>
+                  <span className="text-[10px] text-[var(--neon-pink)] font-mono font-bold">NEW</span>
+                </Link>
+              </li>
+              <li>
+                <Link href={`${basePath}/calculator/pto-accrual`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
+                  <span>PTO Accrual Calculator</span>
+                  <span className="text-[10px] text-emerald-400 font-mono font-bold">NEW</span>
+                </Link>
+              </li>
+              <li>
                 <Link href="/guides/how-to-calculate-productivity" className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
                   <span>Productivity Formula Guide</span>
                   <span className="text-[10px] text-emerald-300 font-mono font-bold">GUIDE</span>

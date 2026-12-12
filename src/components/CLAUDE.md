@@ -67,6 +67,12 @@ ProductivityPercentageCalculator.tsx: 生产力百分比三模式计算器，班
 ProductivityPercentageSeoContent.tsx: 生产力百分比深度语义指南，800x400公式SVG/午休扣减示例/6行业基准表/Excel公式与FAQ
 ProductivityLunchBreakCalculator.tsx: 含午休扣减生产力三模式计算器，打卡起止与30/45/60m午休扣减%/目标下班倒推/五日周汇总
 ProductivityLunchBreakSeoContent.tsx: 含午休扣减生产力深度语义指南，800x400公式SVG/午休矩阵表/DOL 29 CFR § 785.19参照与Excel公式
+TimeCardWithLunchCalculator.tsx: 时间卡与午休扣减双模式计算器，7日打卡表/未付午休扣减/加班拆分/周薪与复制摘要
+TimeCardWithLunchSeoContent.tsx: 时间卡与午休扣减深度语义指南，800x400公式SVG/十进制小时表/各州用餐休息概览/Excel公式与FAQ
+OvertimePayCalculator.tsx: 加班费三模式计算器，加班拆解/1.5x与2x速查矩阵/固定薪资非豁免隐含时薪
+OvertimePaySeoContent.tsx: 加班费与time and a half深度语义指南，800x400公式SVG/时薪对照表/FLSA与加州日加班对照与FAQ
+PtoAccrualCalculator.tsx: PTO三模式计算器，按薪资周期累积与余额/按工时比率累积/未休假折现
+PtoAccrualSeoContent.tsx: PTO累积深度语义指南，800x400公式SVG/累积速率对照表/BLS任期基准/Excel公式与FAQ
 Footer.tsx: 全局合规页脚，包含描述性Popular Tools导流与法律链接
 Header.tsx: 顶部导航栏，品牌标识与快速跳转
 HistoryPanel.tsx: 本地存储计算历史记录浮窗

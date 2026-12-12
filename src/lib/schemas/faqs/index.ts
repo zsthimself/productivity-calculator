@@ -42,6 +42,9 @@ import { productivityIndexFaqs } from "./productivityIndex";
 import { rehabProductivityFaqs } from "./rehabProductivity";
 import { netPrimaryProductivityFaqs } from "./netPrimaryProductivity";
 import { eightMinuteRuleFaqs } from "./eightMinuteRule";
+import { timeCardWithLunchFaqs } from "./timeCardWithLunch";
+import { overtimePayFaqs } from "./overtimePay";
+import { ptoAccrualFaqs } from "./ptoAccrual";
 
 export function getIndustryFaqs(slug: string): FAQItem[] {
     switch (slug) {
@@ -117,6 +120,12 @@ export function getIndustryFaqs(slug: string): FAQItem[] {
             return netPrimaryProductivityFaqs;
         case "8-minute-rule":
             return eightMinuteRuleFaqs;
+        case "time-card-with-lunch":
+            return timeCardWithLunchFaqs;
+        case "overtime-pay":
+            return overtimePayFaqs;
+        case "pto-accrual":
+            return ptoAccrualFaqs;
         default:
             return [];
     }

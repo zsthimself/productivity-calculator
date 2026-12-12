@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bgOT" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="otGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="url(#bgOT)"/>
+  <text x="400" y="46" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="800">OVERTIME PAY &amp; TIME AND A HALF FORMULA</text>
+  <text x="400" y="72" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="13">Gross = Regular Hours x Rate + Overtime Hours x Rate x 1.5</text>
+
+  <rect x="60" y="105" width="680" height="14" rx="7" fill="#1E293B"/>
+  <rect x="60" y="105" width="440" height="14" rx="7" fill="#06B6D4"/>
+  <rect x="500" y="105" width="240" height="14" rx="7" fill="url(#otGrad)"/>
+  <text x="280" y="138" text-anchor="middle" fill="#06B6D4" font-family="monospace" font-size="13" font-weight="700">40 REGULAR HOURS</text>
+  <text x="620" y="138" text-anchor="middle" fill="#F43F5E" font-family="monospace" font-size="13" font-weight="700">OVERTIME 1.5x</text>
+
+  <rect x="60" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="80" y="195" fill="#06B6D4" font-family="monospace" font-size="13" font-weight="700">TIME AND A HALF</text>
+  <text x="80" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">Rate x 1.5</text>
+  <text x="80" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">$24.00 -&gt; $36.00 / hr</text>
+  <text x="80" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">8 h = $288.00</text>
+  <text x="80" y="304" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">FLSA: after 40 h</text>
+  <text x="80" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">per workweek</text>
+
+  <rect x="292" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="312" y="195" fill="#F43F5E" font-family="monospace" font-size="13" font-weight="700">DOUBLE TIME</text>
+  <text x="312" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">Rate x 2.0</text>
+  <text x="312" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">$24.00 -&gt; $48.00 / hr</text>
+  <text x="312" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">8 h = $384.00</text>
+  <text x="312" y="304" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">State law or</text>
+  <text x="312" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">union contract</text>
+
+  <rect x="525" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="545" y="195" fill="#10B981" font-family="monospace" font-size="13" font-weight="700">BLENDED RATE</text>
+  <text x="545" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">Gross / Hours</text>
+  <text x="545" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">48 h worked</text>
+  <text x="545" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">$1,248.00 gross</text>
+  <text x="545" y="304" fill="#10B981" font-family="monospace" font-size="14" font-weight="700">= $26.00 / hr</text>
+  <text x="545" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">effective rate</text>
+</svg>
