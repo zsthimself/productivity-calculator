@@ -50,6 +50,9 @@ const SEO_LOADERS: Record<string, SeoLoader> = {
     "time-card-with-lunch": async () => (await import("@/components/TimeCardWithLunchSeoContent")).default,
     "overtime-pay": async () => (await import("@/components/OvertimePaySeoContent")).default,
     "pto-accrual": async () => (await import("@/components/PtoAccrualSeoContent")).default,
+    "cost-of-an-employee": async () => (await import("@/components/CostOfAnEmployeeSeoContent")).default,
+    "shift-differential": async () => (await import("@/components/ShiftDifferentialSeoContent")).default,
+    "holiday-pay": async () => (await import("@/components/HolidayPaySeoContent")).default,
 };
 
 export async function loadIndustrySuiteSeoContent(slug: string): Promise<React.ComponentType | null> {

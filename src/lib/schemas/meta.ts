@@ -250,6 +250,24 @@ export function getIndustryMeta(
                 description:
                     "Free PTO accrual calculator for HR and employees. Compute paid time off earned per pay period or hour worked, current balance, and unused PTO cash-out.",
             };
+        case "cost-of-an-employee":
+            return {
+                name: "Cost of an Employee Calculator",
+                description:
+                    "Free cost of an employee calculator. Compute the true cost of employee burden including FICA, FUTA, SUTA, workers comp, health insurance, 401(k) match, and overhead.",
+            };
+        case "shift-differential":
+            return {
+                name: "Shift Differential Calculator",
+                description:
+                    "Free shift differential calculator for percentage and flat dollar premiums. Compute effective shift rates, weekly bonus pay, and FLSA weighted overtime.",
+            };
+        case "holiday-pay":
+            return {
+                name: "Holiday Pay Calculator",
+                description:
+                    "Free holiday pay calculator. Compute worked holiday pay at 1.5x or 2.0x, paid holiday day value, and FLSA weekly checks with holiday hours.",
+            };
         default:
             return {
                 name: fallbackTitle,

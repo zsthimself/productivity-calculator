@@ -45,6 +45,9 @@ import { eightMinuteRuleFaqs } from "./eightMinuteRule";
 import { timeCardWithLunchFaqs } from "./timeCardWithLunch";
 import { overtimePayFaqs } from "./overtimePay";
 import { ptoAccrualFaqs } from "./ptoAccrual";
+import { costOfAnEmployeeFaqs } from "./costOfAnEmployee";
+import { shiftDifferentialFaqs } from "./shiftDifferential";
+import { holidayPayFaqs } from "./holidayPay";
 
 export function getIndustryFaqs(slug: string): FAQItem[] {
     switch (slug) {
@@ -126,6 +129,12 @@ export function getIndustryFaqs(slug: string): FAQItem[] {
             return overtimePayFaqs;
         case "pto-accrual":
             return ptoAccrualFaqs;
+        case "cost-of-an-employee":
+            return costOfAnEmployeeFaqs;
+        case "shift-differential":
+            return shiftDifferentialFaqs;
+        case "holiday-pay":
+            return holidayPayFaqs;
         default:
             return [];
     }

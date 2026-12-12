@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bgSD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="sdGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="url(#bgSD)"/>
+  <text x="400" y="46" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="800">SHIFT DIFFERENTIAL FORMULA</text>
+  <text x="400" y="72" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="13">Effective Shift Rate = Base Rate + (Base Rate x Differential %) or Base Rate + Flat Premium</text>
+
+  <rect x="60" y="105" width="680" height="14" rx="7" fill="#1E293B"/>
+  <rect x="60" y="105" width="400" height="14" rx="7" fill="#06B6D4"/>
+  <rect x="460" y="105" width="280" height="14" rx="7" fill="url(#sdGrad)"/>
+  <text x="260" y="138" text-anchor="middle" fill="#06B6D4" font-family="monospace" font-size="13" font-weight="700">DAY HOURS @ BASE $24.00</text>
+  <text x="600" y="138" text-anchor="middle" fill="#F43F5E" font-family="monospace" font-size="13" font-weight="700">NIGHT @ $27.60</text>
+
+  <rect x="60" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="80" y="195" fill="#06B6D4" font-family="monospace" font-size="13" font-weight="700">PERCENTAGE</text>
+  <text x="80" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">Rate x (1 + Diff %)</text>
+  <text x="80" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">$24.00 + 15% = $27.60</text>
+  <text x="80" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Premium $3.60 / hr</text>
+  <text x="80" y="304" fill="#10B981" font-family="monospace" font-size="14" font-weight="700">24 h = $86.40 bonus</text>
+  <text x="80" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">scales with base rate</text>
+
+  <rect x="292" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="312" y="195" fill="#F43F5E" font-family="monospace" font-size="13" font-weight="700">FLAT DOLLAR</text>
+  <text x="312" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">Rate + Flat Premium</text>
+  <text x="312" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">$24.00 + $2.50 = $26.50</text>
+  <text x="312" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">40 h shift = $100.00</text>
+  <text x="312" y="304" fill="#10B981" font-family="monospace" font-size="14" font-weight="700">52 wks = $5,200.00</text>
+  <text x="312" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">simple to audit</text>
+
+  <rect x="525" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="545" y="195" fill="#10B981" font-family="monospace" font-size="13" font-weight="700">FLSA OVERTIME</text>
+  <text x="545" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">Straight-Time / Hours</text>
+  <text x="545" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">$1,128.00 / 44 h</text>
+  <text x="545" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">weighted rate $25.64</text>
+  <text x="545" y="304" fill="#10B981" font-family="monospace" font-size="14" font-weight="700">0.5 x rate x 4 h</text>
+  <text x="545" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">= $51.27 OT premium</text>
+</svg>

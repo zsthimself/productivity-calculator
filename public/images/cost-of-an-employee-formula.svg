@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bgCOE" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="coeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="url(#bgCOE)"/>
+  <text x="400" y="46" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="800">COST OF AN EMPLOYEE FORMULA</text>
+  <text x="400" y="72" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="13">Total = Base Pay x (1 + Payroll Tax % + Match %) + Health + Workers Comp + Overhead</text>
+
+  <rect x="60" y="105" width="680" height="14" rx="7" fill="#1E293B"/>
+  <rect x="60" y="105" width="520" height="14" rx="7" fill="#06B6D4"/>
+  <rect x="580" y="105" width="160" height="14" rx="7" fill="url(#coeGrad)"/>
+  <text x="320" y="138" text-anchor="middle" fill="#06B6D4" font-family="monospace" font-size="13" font-weight="700">BASE PAY $65,000</text>
+  <text x="660" y="138" text-anchor="middle" fill="#F43F5E" font-family="monospace" font-size="13" font-weight="700">BURDEN +30%</text>
+
+  <rect x="60" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="80" y="195" fill="#06B6D4" font-family="monospace" font-size="13" font-weight="700">PAYROLL TAXES</text>
+  <text x="80" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">FICA 7.65%</text>
+  <text x="80" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">FUTA + SUTA 1.2%</text>
+  <text x="80" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Workers comp 1.0%</text>
+  <text x="80" y="304" fill="#10B981" font-family="monospace" font-size="14" font-weight="700">= $6,402.50 / yr</text>
+  <text x="80" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">mandatory taxes</text>
+
+  <rect x="292" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="312" y="195" fill="#F43F5E" font-family="monospace" font-size="13" font-weight="700">BENEFITS</text>
+  <text x="312" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">Health $7,200</text>
+  <text x="312" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">401(k) match 4.0%</text>
+  <text x="312" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Overhead $3,600</text>
+  <text x="312" y="304" fill="#10B981" font-family="monospace" font-size="14" font-weight="700">= $13,400.00 / yr</text>
+  <text x="312" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">benefits + overhead</text>
+
+  <rect x="525" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="545" y="195" fill="#10B981" font-family="monospace" font-size="13" font-weight="700">LOADED COST</text>
+  <text x="545" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">$84,802.50 / yr</text>
+  <text x="545" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">$7,066.88 / month</text>
+  <text x="545" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">$40.77 burdened / hr</text>
+  <text x="545" y="304" fill="#10B981" font-family="monospace" font-size="14" font-weight="700">= 1.30x multiplier</text>
+  <text x="545" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">typical 1.25x to 1.40x</text>
+</svg>
