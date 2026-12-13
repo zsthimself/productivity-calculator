@@ -50,6 +50,8 @@ import { shiftDifferentialFaqs } from "./shiftDifferential";
 import { holidayPayFaqs } from "./holidayPay";
 import { noTaxOnOvertimeFaqs } from "./noTaxOnOvertime";
 import { noTaxOnTipsFaqs } from "./noTaxOnTips";
+import { commercialCleaningPricingFaqs } from "./commercialCleaningPricing";
+import { houseCleaningPriceFaqs } from "./houseCleaningPrice";
 
 export function getIndustryFaqs(slug: string): FAQItem[] {
     switch (slug) {
@@ -141,6 +143,10 @@ export function getIndustryFaqs(slug: string): FAQItem[] {
             return noTaxOnOvertimeFaqs;
         case "no-tax-on-tips":
             return noTaxOnTipsFaqs;
+        case "commercial-cleaning-pricing":
+            return commercialCleaningPricingFaqs;
+        case "house-cleaning-price":
+            return houseCleaningPriceFaqs;
         default:
             return [];
     }

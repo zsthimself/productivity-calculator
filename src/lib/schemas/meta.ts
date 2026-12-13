@@ -280,6 +280,18 @@ export function getIndustryMeta(
                 description:
                     "Free no tax on tips calculator for 2025-2028 IRS Schedule 1-A rules. Estimate the $25,000 qualified tips cap, the MAGI phaseout, and tipped minimum wage compliance.",
             };
+        case "commercial-cleaning-pricing":
+            return {
+                name: "Commercial Cleaning Pricing Calculator",
+                description:
+                    "Free commercial cleaning pricing calculator. Build per-square-foot janitorial bids, monthly contract value, burdened labor quotes, and ISSA 612 audits.",
+            };
+        case "house-cleaning-price":
+            return {
+                name: "House Cleaning Price Calculator",
+                description:
+                    "Free house cleaning price calculator for standard, deep, move-out, and Airbnb turnovers. Estimate crew hours, add-ons, quote ranges, and host net margin.",
+            };
         default:
             return {
                 name: fallbackTitle,

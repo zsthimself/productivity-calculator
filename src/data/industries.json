@@ -1193,5 +1193,61 @@
       "good": 0.22,
       "excellent": 0.32
     }
+  },
+  {
+    "slug": "commercial-cleaning-pricing",
+    "name": "Commercial Cleaning Pricing",
+    "title": "Commercial Cleaning Pricing Calculator",
+    "description": "Free commercial cleaning pricing calculator. Build per-square-foot janitorial bids, monthly contract value, burdened labor quotes, and ISSA 612 production audits.",
+    "inputs": [
+      {
+        "label": "Facility Area",
+        "unit": "sq ft",
+        "key": "output",
+        "placeholder": "e.g., 5000"
+      },
+      {
+        "label": "Base Rate per Visit",
+        "unit": "USD/sq ft",
+        "key": "input",
+        "placeholder": "e.g., 0.12"
+      }
+    ],
+    "resultLabel": "Monthly Contract Price",
+    "resultUnit": "USD",
+    "icon": "🧹",
+    "benchmark": {
+      "average": 0.08,
+      "good": 0.16,
+      "excellent": 0.3
+    }
+  },
+  {
+    "slug": "house-cleaning-price",
+    "name": "House Cleaning Price",
+    "title": "House Cleaning Price Calculator",
+    "description": "Free house cleaning price calculator for standard, deep, move-out, and Airbnb turnovers. Estimate crew hours, add-ons, quote ranges, and host net margin.",
+    "inputs": [
+      {
+        "label": "Home Area",
+        "unit": "sq ft",
+        "key": "output",
+        "placeholder": "e.g., 2000"
+      },
+      {
+        "label": "Hourly Rate per Cleaner",
+        "unit": "USD",
+        "key": "input",
+        "placeholder": "e.g., 45.00"
+      }
+    ],
+    "resultLabel": "Recommended Quote",
+    "resultUnit": "USD",
+    "icon": "🏠",
+    "benchmark": {
+      "average": 150,
+      "good": 220,
+      "excellent": 320
+    }
   }
 ]

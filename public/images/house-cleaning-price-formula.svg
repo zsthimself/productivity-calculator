@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bgHCP" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="hcpGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="url(#bgHCP)"/>
+  <text x="400" y="46" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="800">HOUSE CLEANING PRICE FORMULA</text>
+  <text x="400" y="72" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="13">Quote = Crew Hours x Hourly Rate x Tier x Region - Discount + Add-Ons</text>
+
+  <rect x="60" y="105" width="680" height="14" rx="7" fill="#1E293B"/>
+  <rect x="60" y="105" width="270" height="14" rx="7" fill="#06B6D4"/>
+  <rect x="330" y="105" width="200" height="14" rx="7" fill="url(#hcpGrad)"/>
+  <rect x="530" y="105" width="210" height="14" rx="7" fill="#334155"/>
+  <text x="195" y="138" text-anchor="middle" fill="#06B6D4" font-family="monospace" font-size="13" font-weight="700">LABOR HOURS</text>
+  <text x="430" y="138" text-anchor="middle" fill="#F43F5E" font-family="monospace" font-size="13" font-weight="700">TIER x REGION</text>
+  <text x="635" y="138" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="13" font-weight="700">ADD-ONS</text>
+
+  <rect x="60" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="80" y="195" fill="#06B6D4" font-family="monospace" font-size="13" font-weight="700">STEP 1 HOURS</text>
+  <text x="80" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">Sq Ft / 700 + Rooms</text>
+  <text x="80" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">2,000 sq ft = 2.86 h</text>
+  <text x="80" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">+ 0.30 per bedroom</text>
+  <text x="80" y="304" fill="#10B981" font-family="monospace" font-size="14" font-weight="700">+ 0.45 per bathroom</text>
+  <text x="80" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">3 bed / 2 bath = 4.66 h</text>
+
+  <rect x="292" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="312" y="195" fill="#F43F5E" font-family="monospace" font-size="13" font-weight="700">STEP 2 TIER</text>
+  <text x="312" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">Standard 1.00x</text>
+  <text x="312" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Deep Clean 1.45x</text>
+  <text x="312" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">First-Time Heavy 1.70x</text>
+  <text x="312" y="304" fill="#F43F5E" font-family="monospace" font-size="14" font-weight="700">- 5% / 10% / 15%</text>
+  <text x="312" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">monthly / biweekly / weekly</text>
+
+  <rect x="525" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="545" y="195" fill="#10B981" font-family="monospace" font-size="13" font-weight="700">STEP 3 QUOTE</text>
+  <text x="545" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">Mid, then -10% / +15%</text>
+  <text x="545" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">4.66 h x $40 = $186.40</text>
+  <text x="545" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">- 10% biweekly = $167.76</text>
+  <text x="545" y="304" fill="#10B981" font-family="monospace" font-size="14" font-weight="700">+ oven $35 = $202.76</text>
+  <text x="545" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">range $182.48 - $233.17</text>
+</svg>

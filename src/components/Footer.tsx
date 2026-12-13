@@ -169,6 +169,18 @@ export default function Footer({ locale = DEFAULT_LOCALE }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href={`${basePath}/calculator/commercial-cleaning-pricing`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
+                  <span>Commercial Cleaning Pricing Calculator</span>
+                  <span className="text-[10px] text-[var(--neon-cyan)] font-mono font-bold">NEW</span>
+                </Link>
+              </li>
+              <li>
+                <Link href={`${basePath}/calculator/house-cleaning-price`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
+                  <span>House Cleaning Price Calculator</span>
+                  <span className="text-[10px] text-[var(--neon-pink)] font-mono font-bold">NEW</span>
+                </Link>
+              </li>
+              <li>
                 <Link href="/guides/how-to-calculate-productivity" className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
                   <span>Productivity Formula Guide</span>
                   <span className="text-[10px] text-emerald-300 font-mono font-bold">GUIDE</span>

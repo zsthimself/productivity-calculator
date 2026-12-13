@@ -26,6 +26,10 @@
 | `NoTaxOnOvertimeSeoContent.tsx` | 加班税前扣除深度指南，800x400 公式 SVG、0.5x 合格溢价、申报身份上限表、两个实例与 FAQ（BL-058） |
 | `NoTaxOnTipsCalculator.tsx` | 小费税前扣除双标签计算器：小费扣除与工资单节税 / 小费最低工资与 tip credit 核验（BL-058） |
 | `NoTaxOnTipsSeoContent.tsx` | 小费税前扣除深度指南，800x400 公式 SVG、$25,000 上限与递减表、各州小费工资参照表与 FAQ（BL-058） |
+| `CommercialCleaningPricingCalculator.tsx` | 商业保洁报价三模式计算器：按平方英尺月合同报价 / 班组工时与负担人工投标 / ISSA 612 投标审计（BL-059 Batch 1） |
+| `CommercialCleaningPricingSeoContent.tsx` | 商业保洁报价深度指南，800x400 公式 SVG、各建筑类型每平方英尺基准表、Per-Sq-Ft 与工时定价选型、两个实例与 FAQ（BL-059 Batch 1） |
+| `HouseCleaningPriceCalculator.tsx` | 居家保洁报价三模式计算器：常规与深度保洁 / 搬家退租保洁 / Airbnb 短租翻台费（BL-059 Batch 1） |
+| `HouseCleaningPriceSeoContent.tsx` | 居家保洁报价深度指南，800x400 公式 SVG、面积与房型基准表、频率折扣与 Add-On 定价表、两个实例与 FAQ（BL-059 Batch 1） |
 | `Footer.tsx` | 全局页脚组件，满足 AdSense 审核合规链接、隐私声明与热门行业计算器导流 |
 | `Header.tsx` | 顶部导航栏，包含 Logo 与多语言切换器 |
 | `HistoryPanel.tsx` | 计算历史记录抽屉面板 |

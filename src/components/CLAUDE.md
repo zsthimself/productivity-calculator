@@ -83,6 +83,10 @@ NoTaxOnOvertimeCalculator.tsx: 加班税前扣除双标签计算器，工资单�
 NoTaxOnOvertimeSeoContent.tsx: 加班税前扣除深度语义指南，800x400公式SVG/0.5x合格溢价/申报身份上限表与FAQ
 NoTaxOnTipsCalculator.tsx: 小费税前扣除双标签计算器，小费扣除与工资单节税/小费最低工资与tip credit核验
 NoTaxOnTipsSeoContent.tsx: 小费税前扣除深度语义指南，800x400公式SVG/$25,000上限与递减表/各州小费工资参照与FAQ
+CommercialCleaningPricingCalculator.tsx: 商业保洁报价三模式计算器，按平方英尺月合同报价/班组工时与负担人工投标/ISSA 612投标审计
+CommercialCleaningPricingSeoContent.tsx: 商业保洁报价深度语义指南，800x400公式SVG/各建筑类型每平方英尺基准表/Per-Sq-Ft与工时选型/两个实例与FAQ
+HouseCleaningPriceCalculator.tsx: 居家保洁报价三模式计算器，常规与深度保洁/搬家退租保洁/Airbnb短租翻台费
+HouseCleaningPriceSeoContent.tsx: 居家保洁报价深度语义指南，800x400公式SVG/面积房型基准表/频率折扣与Add-On定价表/两个实例与FAQ
 Footer.tsx: 全局合规页脚，包含描述性Popular Tools导流与法律链接
 Header.tsx: 顶部导航栏，品牌标识与快速跳转
 HistoryPanel.tsx: 本地存储计算历史记录浮窗
