@@ -312,6 +312,28 @@ export default function OvertimePaySeoContent() {
                     <strong className="text-white">overtime pay calculator</strong> before you approve the schedule.
                 </p>
             </div>
+
+            <div className="card-neon rounded-2xl p-6 md:p-8 space-y-3">
+                <h2 className="font-display text-xl font-bold text-white">
+                    2025–2028 Overtime Tax Deduction Tools
+                </h2>
+                <p className="text-sm text-[var(--text-secondary)]">
+                    Overtime premium pay now carries a federal above-the-line deduction for tax years 2025–2028. Size it
+                    with the{" "}
+                    <Link href="/calculator/no-tax-on-overtime" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        No Tax on Overtime Calculator
+                    </Link>
+                    , check the parallel tipped-worker deduction in the{" "}
+                    <Link href="/calculator/no-tax-on-tips" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        No Tax on Tips Calculator
+                    </Link>
+                    , and read the{" "}
+                    <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        How to Calculate Productivity Guide
+                    </Link>{" "}
+                    for the output-per-hour side of the same paycheck.
+                </p>
+            </div>
         </section>
     );
 }

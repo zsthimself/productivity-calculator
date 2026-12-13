@@ -223,7 +223,7 @@ export default function PhysicalTherapySeoContent() {
 
         <div className="space-y-4 text-sm md:text-base font-body text-[var(--text-secondary)] leading-relaxed">
           <p>
-            Therapist burnout is frequently linked to unrealistic productivity quotas (e.g. 90%+ in nursing homes), which coerce clinicians into "clocking out" before completing EHR documentation. This illegal practice creates severe legal liability and personal exhaustion. Here are three clinical best practices to protect your license and balance:
+            Therapist burnout is frequently linked to unrealistic productivity quotas (e.g. 90%+ in nursing homes), which coerce clinicians into &quot;clocking out&quot; before completing EHR documentation. This illegal practice creates severe legal liability and personal exhaustion. Here are three clinical best practices to protect your license and balance:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
@@ -337,6 +337,28 @@ export default function PhysicalTherapySeoContent() {
         </h2>
         <p className="text-[var(--text-secondary)] font-body text-sm md:text-base leading-relaxed">
           Industry <strong>physical therapy productivity standards</strong> vary by care setting: acute hospital inpatient units typically expect <strong>70%–78%</strong> due to chart reviews and floor transitions, outpatient orthopedic clinics target <strong>80%–85%</strong>, and skilled nursing facilities (SNF) often set benchmarks between <strong>85%–90%</strong>. For general cross-industry equations, see our{" "}
+          <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            How to Calculate Productivity Guide
+          </Link>
+          .
+        </p>
+      </div>
+
+      {/* Rehab Suite Cross-Links */}
+      <div className="card-neon rounded-2xl p-8 md:p-10 space-y-3">
+        <h2 className="font-display text-xl font-bold text-white">
+          More Rehab Productivity Tools
+        </h2>
+        <p className="text-[var(--text-secondary)] font-body text-sm md:text-base leading-relaxed">
+          For therapy-specific shift math, use the{" "}
+          <Link href="/calculator/rehab-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            Rehab Productivity Calculator
+          </Link>{" "}
+          and the{" "}
+          <Link href="/calculator/snf-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            SNF Productivity Calculator
+          </Link>
+          . The underlying output-per-hour method is explained in{" "}
           <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             How to Calculate Productivity Guide
           </Link>

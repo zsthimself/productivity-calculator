@@ -22,6 +22,10 @@
 | `ShiftDifferentialSeoContent.tsx` | 班次津贴深度指南，800x400 公式 SVG、百分比与固定金额对比、FLSA 加权常规费率与 FAQ |
 | `HolidayPayCalculator.tsx` | 假日薪酬三模式计算器：假日工作薪酬 / 带薪假日价值 / 含假日工时的 FLSA 周薪（BL-047 Wave 2） |
 | `HolidayPaySeoContent.tsx` | 假日薪酬深度指南，800x400 公式 SVG、假日与加班区分、11 个联邦假日表、Excel 公式与 FAQ |
+| `NoTaxOnOvertimeCalculator.tsx` | 加班税前扣除双标签计算器：工资单与年度节税 / Schedule 1-A 上限与 MAGI 递减表（BL-058） |
+| `NoTaxOnOvertimeSeoContent.tsx` | 加班税前扣除深度指南，800x400 公式 SVG、0.5x 合格溢价、申报身份上限表、两个实例与 FAQ（BL-058） |
+| `NoTaxOnTipsCalculator.tsx` | 小费税前扣除双标签计算器：小费扣除与工资单节税 / 小费最低工资与 tip credit 核验（BL-058） |
+| `NoTaxOnTipsSeoContent.tsx` | 小费税前扣除深度指南，800x400 公式 SVG、$25,000 上限与递减表、各州小费工资参照表与 FAQ（BL-058） |
 | `Footer.tsx` | 全局页脚组件，满足 AdSense 审核合规链接、隐私声明与热门行业计算器导流 |
 | `Header.tsx` | 顶部导航栏，包含 Logo 与多语言切换器 |
 | `HistoryPanel.tsx` | 计算历史记录抽屉面板 |

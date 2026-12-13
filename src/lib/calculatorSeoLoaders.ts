@@ -53,6 +53,8 @@ const SEO_LOADERS: Record<string, SeoLoader> = {
     "cost-of-an-employee": async () => (await import("@/components/CostOfAnEmployeeSeoContent")).default,
     "shift-differential": async () => (await import("@/components/ShiftDifferentialSeoContent")).default,
     "holiday-pay": async () => (await import("@/components/HolidayPaySeoContent")).default,
+    "no-tax-on-overtime": async () => (await import("@/components/NoTaxOnOvertimeSeoContent")).default,
+    "no-tax-on-tips": async () => (await import("@/components/NoTaxOnTipsSeoContent")).default,
 };
 
 export async function loadIndustrySuiteSeoContent(slug: string): Promise<React.ComponentType | null> {

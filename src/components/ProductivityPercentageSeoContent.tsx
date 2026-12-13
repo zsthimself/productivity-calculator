@@ -224,6 +224,28 @@ export default function ProductivityPercentageSeoContent() {
                     ))}
                 </div>
             </div>
+
+            {/* Section 6: Related Efficiency Tools */}
+            <div className="glass-card rounded-2xl p-6 md:p-8 space-y-3">
+                <h2 className="font-display text-xl font-bold text-white">
+                    Related Efficiency Tools
+                </h2>
+                <p className="text-sm text-[var(--text-secondary)]">
+                    To track a shift percentage over time, use the{" "}
+                    <Link href="/calculator/productivity-index" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        Productivity Index Calculator
+                    </Link>
+                    . For raw output per worked hour across teams, use the{" "}
+                    <Link href="/calculator/general" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        General Productivity Calculator
+                    </Link>
+                    , and read the{" "}
+                    <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        How to Calculate Productivity Guide
+                    </Link>{" "}
+                    for the underlying formula.
+                </p>
+            </div>
         </section>
     );
 }

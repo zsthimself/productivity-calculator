@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 ./types 的 FAQItem
  * [OUTPUT]: 导出 generalFaqs
- * [POS]: src/lib/schemas/faqs/general.ts 全行业通用生产力基准、全要素生产率 TFP、多维投入产出基线模型 FAQPage 结构化问答
+ * [POS]: src/lib/schemas/faqs/general.ts 通用生产力（产出÷工时、班次效率、每工时营收）FAQPage 结构化问答
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -9,27 +9,27 @@ import { FAQItem } from "./types";
 
 export const generalFaqs: FAQItem[] = [
     {
-        question: "What is the universal formula for calculating business productivity?",
-        answer: "The universal baseline formula for productivity is: Productivity = Total Output ÷ Total Input. Output can be measured in physical units produced, customer deliverables completed, or dollar revenue generated ($). Input is commonly measured in labor hours worked, full-time equivalent (FTE) headcount, or monetary production expenses. Measuring output per unit of input provides a standardized benchmark to track operational efficiency gains across quarterly operating cycles.",
+        question: "What does a general productivity calculator measure?",
+        answer: "A general productivity calculator measures how much output a workplace produces for each unit of input. The baseline formula is Productivity = Total Output ÷ Total Input, where output is units, tasks, or revenue and input is usually worked hours. The result is an output-per-hour rate that can be compared across teams, shifts, and weeks without any industry-specific assumptions.",
     },
     {
-        question: "What is the difference between single-factor and total factor productivity (TFP)?",
-        answer: "Single-factor productivity isolates one specific operational resource—most commonly labor hours (Output ÷ Labor Hours) or machine runtime (Output ÷ Machine Hours). In contrast, Total Factor Productivity (TFP), often calculated via the Cobb-Douglas production function, measures output generated relative to the joint bundle of all physical inputs (Labor, Capital equipment, Software, and Materials). TFP represents the 'Solow residual'—capturing technological innovation, organizational design, and managerial efficiency.",
+        question: "What is the difference between output per hour and efficiency ratio?",
+        answer: "Output per hour is a volume measure: units produced divided by hours worked. An efficiency ratio is a comparison measure: actual output divided by a standard or target output for the same hours. A crew that produces 90 units in 8 hours has an output rate of 11.25 units per hour, and if the standard is 100 units for that shift, the efficiency ratio is 90%. Both numbers are useful because the rate shows capacity while the ratio shows performance against a plan.",
     },
     {
-        question: "How does the Bureau of Labor Statistics (BLS) measure labor productivity?",
-        answer: "The US Bureau of Labor Statistics (BLS) measures labor productivity by comparing real output (measured as inflation-adjusted value-added gross domestic product or business sector revenue) to the total sum of hours worked by all employed persons: Labor Productivity Index = Real Output Index ÷ Labor Hours Index. Across the US nonfarm business sector, labor productivity has historically grown at an annualized rate of 1.4% to 2.1% over multi-decade business cycles.",
+        question: "How do I calculate revenue per worked hour?",
+        answer: "Divide revenue attributed to the work by the total hours worked to produce it. A team that generates $6,000 of billable revenue across 52 total hours, including review calls and rework, earns $115.38 per worked hour rather than the $150 per hour that the billable scope alone suggests. Include every hour that the work consumed, not only the hours that were invoiced.",
     },
     {
-        question: "What is a healthy productivity growth rate for commercial enterprises?",
-        answer: "While macroeconomic GDP productivity growth averages 1.2% to 2.0% annually, high-performing commercial enterprises and growth-stage companies target 4.0% to 8.0% annual productivity gains. Modern software, automated logistics, and technology-enabled services often achieve 10% to 15%+ annual productivity gains through workflow automation, eliminating manual data entry, and improving organizational communication loops.",
+        question: "Should I use paid hours or productive hours as the input?",
+        answer: "Pick one definition and keep it consistent. Gross paid hours include paid breaks, training, and huddles, while net productive hours count only direct production time. Mixing the two across periods creates phantom efficiency spikes. For client-billing work, track unbillable documentation separately so capacity planning stays honest.",
     },
     {
-        question: "How do you calculate multifactor productivity (MFP) across labor and capital?",
-        answer: "Multifactor Productivity (MFP) is calculated by dividing total enterprise value-added output by the weighted combination of labor compensation and capital services costs: MFP = Net Value Added ($) ÷ ((Labor Share × Total Labor Cost) + (Capital Share × Capital Depreciation & Software Expenses)). An MFP ratio greater than 1.0 indicates that an enterprise generates more economic value than the combined cost of its workforce and physical asset base.",
+        question: "What is a good output per hour benchmark?",
+        answer: "There is no universal number because the unit of output changes by industry. Warehouse teams track units per hour, support teams track tickets per hour, and agencies track revenue per worked hour. The useful benchmark is your own trailing average for the same work type, then an improvement target such as 5% to 10% per quarter. Comparing against an unrelated industry average tells you nothing actionable.",
     },
     {
-        question: "What are the most effective strategies for improving enterprise productivity?",
-        answer: "Executive leadership optimizes cross-departmental productivity through five evidence-based managerial levers: 1) Deploying asynchronous documentation and knowledge repositories to eliminate low-value recurring status meetings; 2) Automating repetitive data transfers between CRM, ERP, and billing platforms; 3) Establishing transparent, measurable KPIs tied to customer value rather than vanity activity metrics; 4) Investing in employee upskilling and modern tooling; and 5) Conducting quarterly post-mortems to identify and dismantle organizational bureaucracy.",
+        question: "When should I switch to a multifactor or total factor model?",
+        answer: "Stay with output per worked hour while labor is the dominant input and the output unit is stable. Move to a multifactor or total factor model when capital, materials, or software costs change materially between periods, or when you need to separate efficiency gains from simply adding equipment. Our dedicated Total Factor Productivity Calculator covers Cobb-Douglas and index-based models for that case.",
     },
 ];

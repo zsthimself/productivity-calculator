@@ -1137,5 +1137,61 @@
       "good": 2,
       "excellent": 2.5
     }
+  },
+  {
+    "slug": "no-tax-on-overtime",
+    "name": "No Tax on Overtime",
+    "title": "No Tax on Overtime Calculator",
+    "description": "Free no tax on overtime calculator for 2025-2028 IRS Schedule 1-A rules. Estimate per-paycheck and annual tax savings, $12,500/$25,000 caps, and MAGI phaseout.",
+    "inputs": [
+      {
+        "label": "FLSA-Qualifying 0.5x Premium",
+        "unit": "USD",
+        "key": "output",
+        "placeholder": "e.g., 2912.00"
+      },
+      {
+        "label": "Annual Qualifying Overtime Premium",
+        "unit": "USD",
+        "key": "input",
+        "placeholder": "e.g., 12500"
+      }
+    ],
+    "resultLabel": "Allowable Overtime Deduction",
+    "resultUnit": "USD",
+    "icon": "🧾",
+    "benchmark": {
+      "average": 0.12,
+      "good": 0.22,
+      "excellent": 0.32
+    }
+  },
+  {
+    "slug": "no-tax-on-tips",
+    "name": "No Tax on Tips",
+    "title": "No Tax on Tips Calculator",
+    "description": "Free no tax on tips calculator for 2025-2028 IRS Schedule 1-A rules. Estimate annual and per-paycheck tip tax savings, the $25,000 cap, MAGI phaseout, and tipped wages.",
+    "inputs": [
+      {
+        "label": "Annual Voluntary Reported Tips",
+        "unit": "USD",
+        "key": "output",
+        "placeholder": "e.g., 11700.00"
+      },
+      {
+        "label": "Phased Schedule 1-A Cap",
+        "unit": "USD",
+        "key": "input",
+        "placeholder": "e.g., 25000"
+      }
+    ],
+    "resultLabel": "Allowable Tips Deduction",
+    "resultUnit": "USD",
+    "icon": "💵",
+    "benchmark": {
+      "average": 0.1,
+      "good": 0.22,
+      "excellent": 0.32
+    }
   }
 ]

@@ -48,6 +48,8 @@ import { ptoAccrualFaqs } from "./ptoAccrual";
 import { costOfAnEmployeeFaqs } from "./costOfAnEmployee";
 import { shiftDifferentialFaqs } from "./shiftDifferential";
 import { holidayPayFaqs } from "./holidayPay";
+import { noTaxOnOvertimeFaqs } from "./noTaxOnOvertime";
+import { noTaxOnTipsFaqs } from "./noTaxOnTips";
 
 export function getIndustryFaqs(slug: string): FAQItem[] {
     switch (slug) {
@@ -135,6 +137,10 @@ export function getIndustryFaqs(slug: string): FAQItem[] {
             return shiftDifferentialFaqs;
         case "holiday-pay":
             return holidayPayFaqs;
+        case "no-tax-on-overtime":
+            return noTaxOnOvertimeFaqs;
+        case "no-tax-on-tips":
+            return noTaxOnTipsFaqs;
         default:
             return [];
     }
