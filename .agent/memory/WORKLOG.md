@@ -678,3 +678,13 @@
   - **动态拆包无退化**：`out/_next/static/chunks/` 总 chunk `56 → 59`，最大单 JS chunk 保持 **`219.3 KB`**（`<= 230 KB` 基线）。
   - **三枚新套件上线（第 40–42 套件，零假联盟链接）**：`/calculator/cost-of-an-employee`（9 inputs，1602 词）、`/calculator/shift-differential`（4 inputs，1549 词）、`/calculator/holiday-pay`（4 inputs，1594 词）全部生成完整 HTML（`H1=1` / `-formula.svg` / `FAQPage` JSON-LD / `scan=false`），抽检 `/calculator/technician.html` 与 `/es.html`（`noindex=true`）零回归。
   - **构建与门禁**：`npx tsc --noEmit` 0 错、`npx eslint`（15 文件）`0 errors`（6 既有警告）、`npm run build` **228/228 静态页 `3.0s` PASS**。
+
+
+
+## 2026-12-13: `BL-058` 报税峰核弹双页 + `BL-051` `/calculator/general` 去蚕食与孤岛内链 + IndexNow 上线 (`TASK-075` / `DEC-044`, Commit `b7f8399`)
+- **执行概要**: 派发 0 积分 `dsh (wb-proxy/minimax-m4, ctx_7453930b0950)` 在隔离工作树 `.wt-site04-bl058-bl051` 交付 `ed1c1a4`（30 文件，0 禁区触碰）→ 总管逐行盲审捕出 5 项边界/UX 缺陷并提交修补 `04a52f9`（MFS/低 MAGI 表格公式显示守卫、Tips 自雇净收益条件显隐、Tab 2 `0` 工时防伪影与手动切 `custom`、暗色 `<option>` 可读性、FL 2026 `$11.98/$15.00` 费率对齐）→ 合入 `master`（`b7f8399`）、清理工作树与临时分支 → 主干全量复验通过后推送 `origin/master` 触发 Cloudflare Pages 上线。
+- **关键量化实证**:
+  - **动态拆包无退化**：`out/_next/static/chunks/` 总 chunk `59 → 61`，最大单 JS chunk 保持 **`219.3 KB`**。
+  - **两枚报税新套件（第 43–44 套件，零假联盟链接）**：`/calculator/no-tax-on-overtime`（3 inputs / 4 selects / `FAQPage` / SVG / `sponsored=false`）与 `/calculator/no-tax-on-tips`（3 inputs / 3 selects / `FAQPage` / SVG / `sponsored=false`）全量生成。
+  - **`BL-051` 修复与零越界**：`/calculator/general` Title 对齐 `General Productivity Calculator | Output, Hours & Efficiency`、H1=`General Productivity Calculator`（0 `Total Factor`）；`index.html` 原 Title/H1 零改动且 7 条新内链齐全；`/es.html` `noindex=true` 完好；`out/pcw2026indexnow9a7e4b31.txt` 校验通过。
+  - **构建与门禁**：`npx tsc --noEmit` 0 错、`npx eslint`（20 文件）`0 errors`、`npm run build` **238/238 静态页 `2.1s` PASS**。

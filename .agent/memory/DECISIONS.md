@@ -554,3 +554,13 @@
   2. **独立盲审 FLSA 合规修补**：在 [HolidayPayCalculator.tsx](file:///d:/projects/sites/productivity-calculator/src/components/HolidayPayCalculator.tsx) Mode 3 补齐 `weekMultiplier >= 1` 夹紧与 `FLSA 29 U.S.C. § 207(e)(6) & (h)(2)` 防叠算守卫（`>= 1.5x` 假日溢价不计入 Regular Rate 且可抵扣周加班溢价，避免 1.5x 假日工时二次计提加班）。
   3. **零越界与零退化护栏**：严守禁动 `next.config.ts`、`/`、`sales`、`labor`、`guides/*`、`/es` 及 Wave 1 页面。
 - **验证凭证**: `npx tsc --noEmit` 0 错、`npx eslint`（15 个新增/改动 ts/tsx）`0 errors`（仅 6 个既有 `<img>` / `Footer` unused import warning）、`npm run build` **228/228 静态页 `3.0s` PASS**；`out/_next/static/chunks/` 最大单 chunk 仍保持 **`219.3 KB`**（59 chunks），3 新页面与 `/calculator/technician.html` 实测 `H1=1` / `<input>` / SVG / `FAQPage` / `scan=false` 全过，`/es.html` `noindex=true` 完好；Commit `d920573` + `cbab881` 已合并主干并推送 `origin/master`。
+
+
+
+### DEC-044: `BL-058` 2027-01 报税峰核弹双页上线 + `BL-051` `/calculator/general` 去蚕食与 6 孤岛上下文内链 + IndexNow 基建 (`TASK-075`, 2026-12-13)
+- **日期**: 2026-12-13
+- **决策内容**:
+  1. **`BL-058` 报税季双页（第 43–44 套件，零假联盟链接，`new_page` 0 锁）**：上线 `/calculator/no-tax-on-overtime`（狙击 `no tax on overtime calculator` 14.8K/1月峰 74K KD 29.7 + `overtime tax deduction calculator` 1K/3.6K峰 KD 10.9；严格遵循 OBBBA IRC §225 Schedule 1-A 2025–2028 口径，仅 FLSA `0.5x` 半倍溢价合格、Single/HoH `$12,500`、MFJ `$25,000`、MFS `$0` 不符资格、MAGI 超 `$150K/$300K` 每满 `$1,000` 扣 `$100`、FICA `7.65%` 仍征、可分享链接）与 `/calculator/no-tax-on-tips`（狙击 `no tax on tips calculator` 1K/4.4K峰 KD 12.8 + `tipped minimum wage calculator` KD 19.3；IRC §224 `$25,000` 上限、自雇净收益上限开关、联邦与 7 州小费最低工资/Tip Credit 核验、可分享链接），接入 `next/dynamic` 按 slug 拆包、2 SVG、2 FAQPage、`Footer`、`sitemap.xml` 与 `llms.txt`。
+  2. **`BL-051` `/calculator/general` 65C 蚕食修复与孤岛内链（0 锁）**：将无量页 `/calculator/general` 的 Title/H1/Schema/正文全面收敛至 `General Productivity Calculator | Output, Hours & Efficiency`（1,417 词，去除 `Total Factor` 与重复 TFP 段落并仅保留一条语义链指向 `/calculator/total-factor-productivity`）；在严守不动首页 `metadata`/`<h1>`/Hero/既有正文与 6 枚 `97–99 A` 孤岛自身正文前提下，在首页及 6 兄弟页补齐指向 6 孤岛、`/guides/how-to-calculate-productivity` 与 2 报税新页的上下文锚文本内链；新增 `public/pcw2026indexnow9a7e4b31.txt` 补齐 04 站 IndexNow 基建。
+  3. **独立盲审加固（`04a52f9`）**：修正 `NoTaxOnOvertimeCalculator` Tab 2 在 `MAGI<=threshold` 与 MFS 下的公式文本显示、将 `NoTaxOnTipsCalculator` 自雇净收益输入改为勾选后条件展示并默认 `$25,000`、修复 Tab 2 `shiftHours=0` 除零伪影与手改工资切 `custom`、为全部 `<select><option>` 补暗色背景类防 Windows 白底白字、并更新佛州 2026-09-30 生效最低工资 `$11.98/$15.00`。
+- **验证凭证**: `npx tsc --noEmit` 0 错、`npx eslint`（20 改动文件）`0 errors`、`npm run build` **238/238 静态页 `2.1s` PASS**；`out/_next/static/chunks/` 61 chunks 最大单 chunk 保持 **`219.3 KB`**；产物 HTML 核验 `no-tax-on-overtime`/`no-tax-on-tips`/`general`/`technician`/`index`/`es` (`noindex=true`) 及 `pcw2026indexnow9a7e4b31.txt` 全过；Commit `b7f8399` 已合入 `master` 并推送 `origin/master`。
