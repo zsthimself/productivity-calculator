@@ -10,6 +10,7 @@ import React, { useEffect, useState } from "react";
 import { Calculator as CalcIcon, Link2, Check } from "lucide-react";
 
 type Mode = "sqft" | "labor" | "audit";
+type RateBasis = "monthly" | "visit";
 
 const WEEKS_PER_MONTH = 4.333;
 
@@ -18,17 +19,33 @@ interface BuildingPreset {
     label: string;
     low: number;
     high: number;
-    def: number;
+    defMonthly: number;
+    defVisit: number;
 }
 
 const BUILDINGS: BuildingPreset[] = [
-    { value: "office", label: "General Office", low: 0.08, high: 0.16, def: 0.12 },
-    { value: "medical", label: "Medical Clinic", low: 0.18, high: 0.35, def: 0.25 },
-    { value: "retail", label: "Retail Store", low: 0.1, high: 0.2, def: 0.14 },
-    { value: "school", label: "School / Daycare", low: 0.12, high: 0.22, def: 0.17 },
-    { value: "warehouse", label: "Warehouse / Industrial", low: 0.05, high: 0.1, def: 0.07 },
-    { value: "restaurant", label: "Restaurant / Kitchen", low: 0.22, high: 0.4, def: 0.3 },
+    { value: "office", label: "General Office", low: 0.1, high: 0.22, defMonthly: 0.18, defVisit: 0.12 },
+    { value: "medical", label: "Medical Clinic", low: 0.22, high: 0.4, defMonthly: 0.3, defVisit: 0.25 },
+    { value: "retail", label: "Retail Store", low: 0.12, high: 0.24, defMonthly: 0.18, defVisit: 0.14 },
+    { value: "school", label: "School / Daycare", low: 0.15, high: 0.28, defMonthly: 0.2, defVisit: 0.17 },
+    { value: "warehouse", label: "Warehouse / Industrial", low: 0.06, high: 0.12, defMonthly: 0.08, defVisit: 0.07 },
+    { value: "restaurant", label: "Restaurant / Kitchen", low: 0.25, high: 0.45, defMonthly: 0.35, defVisit: 0.3 },
 ];
+
+const RATE_BASES: { value: RateBasis; label: string }[] = [
+    { value: "monthly", label: "Monthly Contract Rate ($/sq ft/mo, 3x/wk base)" },
+    { value: "visit", label: "Per-Visit / One-Time Rate ($/sq ft/visit)" },
+];
+
+const FREQ_SCALE: Record<number, number> = {
+    1: 0.55,
+    2: 0.8,
+    3: 1.0,
+    4: 1.22,
+    5: 1.45,
+    6: 1.68,
+    7: 1.9,
+};
 
 const REGIONS = [
     { value: "low", label: "Low Cost Metro (0.90x)", mult: 0.9 },
@@ -40,7 +57,8 @@ const ISSA_LOW = 2500;
 const ISSA_HIGH = 4500;
 
 function money(n: number): string {
-    return `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const sign = n < 0 ? "-" : "";
+    return `${sign}$${Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 function rate4(n: number): string {
@@ -120,13 +138,14 @@ export default function CommercialCleaningPricingCalculator() {
 
     // Mode 1 — per square foot & monthly contract
     const [building, setBuilding] = useState<string>("office");
+    const [rateBasis, setRateBasis] = useState<RateBasis>("monthly");
     const [region, setRegion] = useState<string>("national");
     const [sqFt, setSqFt] = useState<number>(5000);
     const [visitsPerWeek, setVisitsPerWeek] = useState<number>(3);
     const [supplyPct, setSupplyPct] = useState<number>(6);
     const [marginPct, setMarginPct] = useState<number>(30);
     const [customRate, setCustomRate] = useState<boolean>(false);
-    const [rate, setRate] = useState<number>(0.12);
+    const [rate, setRate] = useState<number>(0.18);
 
     // Mode 2 — crew hours & burdened labor bid
     const [cleaners, setCleaners] = useState<number>(2);
@@ -158,11 +177,16 @@ export default function CommercialCleaningPricingCalculator() {
             };
             const m = p.get("mode");
             if (m === "sqft" || m === "labor" || m === "audit") setMode(m);
+            const rb = p.get("basis");
+            const validBasis: RateBasis = rb === "visit" ? "visit" : "monthly";
+            if (rb === "monthly" || rb === "visit") setRateBasis(rb);
             const b = p.get("btype");
-            if (b && BUILDINGS.some((x) => x.value === b)) {
-                setBuilding(b);
-                const preset = BUILDINGS.find((x) => x.value === b);
-                if (preset) setRate(preset.def);
+            const matchedBuilding = b ? BUILDINGS.find((x) => x.value === b) : undefined;
+            if (matchedBuilding) {
+                setBuilding(matchedBuilding.value);
+                setRate(validBasis === "visit" ? matchedBuilding.defVisit : matchedBuilding.defMonthly);
+            } else if (rb === "visit") {
+                setRate(BUILDINGS[0].defVisit);
             }
             const r = p.get("region");
             if (r && REGIONS.some((x) => x.value === r)) setRegion(r);
@@ -192,21 +216,32 @@ export default function CommercialCleaningPricingCalculator() {
     const regionMult = (REGIONS.find((r) => r.value === region) ?? REGIONS[1]).mult;
     const area = safe(sqFt);
     const visits = safe(visitsPerWeek);
-    const baseRate = clamp(customRate ? rate : preset.def, 0, 5);
+    const defaultRate = rateBasis === "visit" ? preset.defVisit : preset.defMonthly;
+    const baseRate = clamp(customRate ? rate : defaultRate, 0, 5);
     const effectiveRate = baseRate * regionMult;
     const supply = clamp(supplyPct, 0, 15);
     const margin = clamp(marginPct, 0, 80);
-    // Revenue divisor: supplies and margin are percentages of revenue, never of cost.
-    const revenueDivisor = Math.max(0.05, 1 - (supply + margin) / 100);
+    // Revenue share left for crew labor and overhead after supplies and target gross margin.
+    const laborOverheadShare = Math.max(0.05, 1 - (supply + margin) / 100);
     const monthlyVisits = visits * WEEKS_PER_MONTH;
+    const roundedVisits = visits > 0 ? Math.min(7, Math.max(1, Math.round(visits))) : 0;
+    const freqScale = roundedVisits > 0 ? (FREQ_SCALE[roundedVisits] ?? 1.0) : 0;
 
-    const directCostPerVisit = area > 0 && effectiveRate > 0 ? area * effectiveRate : 0;
-    const pricePerVisit = directCostPerVisit > 0 ? directCostPerVisit / revenueDivisor : 0;
-    const monthlyPrice = pricePerVisit * monthlyVisits;
+    let monthlyPrice = 0;
+    let pricePerVisit = 0;
+    if (area > 0 && visits > 0 && effectiveRate > 0) {
+        if (rateBasis === "monthly") {
+            monthlyPrice = area * effectiveRate * freqScale;
+            pricePerVisit = monthlyVisits > 0 ? monthlyPrice / monthlyVisits : 0;
+        } else {
+            pricePerVisit = area * effectiveRate;
+            monthlyPrice = pricePerVisit * monthlyVisits;
+        }
+    }
     const annualPrice = monthlyPrice * 12;
-    const supplyCostPerVisit = pricePerVisit * (supply / 100);
-    const supplyCostMonth = supplyCostPerVisit * monthlyVisits;
+    const supplyCostMonth = monthlyPrice * (supply / 100);
     const grossProfitMonth = monthlyPrice * (margin / 100);
+    const laborBudgetMonth = monthlyPrice * laborOverheadShare;
     const effPerSqFtVisit = area > 0 ? pricePerVisit / area : 0;
     const effPerSqFtMonth = area > 0 ? monthlyPrice / area : 0;
 
@@ -258,6 +293,7 @@ export default function CommercialCleaningPricingCalculator() {
         const p = new URLSearchParams({
             mode,
             btype: building,
+            basis: rateBasis,
             region,
             sqft: String(area),
             vpw: String(visits),
@@ -327,7 +363,7 @@ export default function CommercialCleaningPricingCalculator() {
 
             {mode === "sqft" && (
                 <div className="space-y-5">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <div>
                             <label htmlFor="ccpBuilding" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Building Type
@@ -339,13 +375,38 @@ export default function CommercialCleaningPricingCalculator() {
                                     const v = e.target.value;
                                     setBuilding(v);
                                     const next = BUILDINGS.find((b) => b.value === v);
-                                    if (next) setRate(next.def);
+                                    if (next && !customRate) {
+                                        setRate(rateBasis === "visit" ? next.defVisit : next.defMonthly);
+                                    }
                                 }}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                             >
                                 {BUILDINGS.map((b) => (
                                     <option key={b.value} value={b.value} className="bg-slate-900 text-slate-100">
-                                        {b.label} (${b.low.toFixed(2)}–${b.high.toFixed(2)})
+                                        {b.label} (${b.low.toFixed(2)}–${b.high.toFixed(2)}/sq ft/mo)
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                        <div>
+                            <label htmlFor="ccpBasis" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
+                                Rate Basis
+                            </label>
+                            <select
+                                id="ccpBasis"
+                                value={rateBasis}
+                                onChange={(e) => {
+                                    const v: RateBasis = e.target.value === "visit" ? "visit" : "monthly";
+                                    setRateBasis(v);
+                                    if (!customRate) {
+                                        setRate(v === "visit" ? preset.defVisit : preset.defMonthly);
+                                    }
+                                }}
+                                className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
+                            >
+                                {RATE_BASES.map((rb) => (
+                                    <option key={rb.value} value={rb.value} className="bg-slate-900 text-slate-100">
+                                        {rb.label}
                                     </option>
                                 ))}
                             </select>
@@ -369,7 +430,7 @@ export default function CommercialCleaningPricingCalculator() {
                         </div>
                         <div>
                             <label htmlFor="ccpRate" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
-                                Base Rate ($ / sq ft)
+                                {rateBasis === "monthly" ? "Base Rate ($ / sq ft / mo)" : "Base Rate ($ / sq ft / visit)"}
                             </label>
                             <input
                                 id="ccpRate"
@@ -391,7 +452,7 @@ export default function CommercialCleaningPricingCalculator() {
                                     onChange={(e) => setCustomRate(e.target.checked)}
                                     className="accent-[var(--neon-cyan)]"
                                 />
-                                Override preset rate (default ${preset.def.toFixed(2)})
+                                Override preset rate (default ${defaultRate.toFixed(2)})
                             </label>
                         </div>
                     </div>
@@ -407,13 +468,21 @@ export default function CommercialCleaningPricingCalculator() {
                         <Stat
                             label="Per-Visit Price"
                             value={money(pricePerVisit)}
-                            note={`${area.toLocaleString("en-US")} sq ft x ${rate4(effectiveRate)}`}
+                            note={
+                                rateBasis === "monthly"
+                                    ? `${money(monthlyPrice)} / ${num(monthlyVisits)} visits`
+                                    : `${area.toLocaleString("en-US")} sq ft x ${rate4(effectiveRate)}`
+                            }
                             tone="white"
                         />
                         <Stat
                             label="Monthly Contract Price"
                             value={money(monthlyPrice)}
-                            note={`${num(monthlyVisits)} visits / month`}
+                            note={
+                                rateBasis === "monthly"
+                                    ? `${area.toLocaleString("en-US")} sq ft x ${rate4(effectiveRate)} x ${freqScale}x`
+                                    : `${num(monthlyVisits)} visits / month`
+                            }
                             tone="cyan"
                         />
                         <Stat
@@ -444,22 +513,19 @@ export default function CommercialCleaningPricingCalculator() {
                             <div className="font-mono text-lg font-bold text-white">{money(supplyCostMonth)}</div>
                         </div>
                         <div className="rounded-xl border border-white/10 bg-slate-900/70 p-4 space-y-1">
-                            <div className="font-mono uppercase text-[var(--neon-pink)]">Direct Cost / Month</div>
-                            <div className="font-mono text-lg font-bold text-white">
-                                {money(directCostPerVisit * monthlyVisits)}
-                            </div>
+                            <div className="font-mono uppercase text-[var(--neon-pink)]">Labor &amp; Overhead Budget / Mo</div>
+                            <div className="font-mono text-lg font-bold text-white">{money(laborBudgetMonth)}</div>
                         </div>
                     </div>
 
                     <div className="rounded-xl border border-[var(--neon-pink)]/30 bg-slate-950/70 p-4 space-y-2 text-xs text-slate-300">
-                        <div className="font-mono uppercase tracking-wider text-[var(--neon-pink)]">Pricing Guard</div>
+                        <div className="font-mono uppercase tracking-wider text-[var(--neon-pink)]">Rate Basis &amp; Margin Guard</div>
                         <p>
-                            Supplies ({supply}%) and gross margin ({margin}%) are percentages of revenue, so the price is
-                            direct cost divided by{" "}
-                            <span className="font-mono text-white">1 - {(supply + margin) / 100}</span> ={" "}
-                            <span className="font-mono text-white">{num(revenueDivisor, 4)}</span>. Margin is clamped to
-                            0–80% and supplies to 0–15%, so the divisor can never reach zero and the quote can never turn
-                            negative. A zero area, zero visit count, or zero rate returns $0.00 instead of a broken number.
+                            Monthly contract presets follow US janitorial market billing ($/sq ft/month at a 3x/week
+                            baseline, scaled by {freqScale}x for {visits} visits/week); switch Rate Basis for one-time or
+                            per-visit contracts. Supplies ({supply}%) and target gross margin ({margin}%) are clamped to
+                            0–15% and 0–80%, leaving <span className="font-mono text-white">{num(laborOverheadShare * 100, 1)}%</span>{" "}
+                            of revenue for crew labor and overhead. A zero area, visit count, or rate returns $0.00.
                         </p>
                     </div>
                 </div>

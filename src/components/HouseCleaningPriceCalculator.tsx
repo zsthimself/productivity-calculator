@@ -59,7 +59,8 @@ const SQFT_PER_HOUR_STANDARD = 700;
 const SQFT_PER_HOUR_MOVEOUT = 350;
 
 function money(n: number): string {
-    return `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const sign = n < 0 ? "-" : "";
+    return `${sign}$${Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 function num(n: number, digits = 2): string {
@@ -259,7 +260,8 @@ export default function HouseCleaningPriceCalculator() {
     const disc = (FREQUENCIES.find((f) => f.value === frequency) ?? FREQUENCIES[0]).disc;
     const regionMult = (REGIONS.find((r) => r.value === region) ?? REGIONS[1]).mult;
 
-    const baseHours = Math.max(1, area / SQFT_PER_HOUR_STANDARD + beds * 0.3 + baths * 0.45);
+    const rawBase = area / SQFT_PER_HOUR_STANDARD + beds * 0.3 + baths * 0.45;
+    const baseHours = rawBase > 0 ? Math.max(1, rawBase) : 0;
     const crewHours = baseHours * tierMult;
     const basePrice = crewHours * BASE_HOURLY * regionMult;
     const recurringSavings = basePrice * disc;
@@ -275,7 +277,7 @@ export default function HouseCleaningPriceCalculator() {
     const stateMult = (PROPERTY_STATES.find((s) => s.value === propertyState) ?? PROPERTY_STATES[0]).mult;
     const cleaners = Math.max(1, safe(moCleaners));
     const hourly = safe(moHourly);
-    const moBaseHours = Math.max(2, moArea / SQFT_PER_HOUR_MOVEOUT) * stateMult;
+    const moBaseHours = moArea > 0 ? Math.max(2, moArea / SQFT_PER_HOUR_MOVEOUT) * stateMult : 0;
     const moAddonTotal = MOVEOUT_ADDONS.reduce((sum, a) => sum + (moAddons[a.key] ? a.price : 0), 0);
     const moAddonHours = MOVEOUT_ADDONS.filter((a) => moAddons[a.key]).length * 0.5;
     const moTotalHours = moBaseHours + moAddonHours;
@@ -284,7 +286,7 @@ export default function HouseCleaningPriceCalculator() {
     const moLow = moMid * 0.9;
     const moHigh = moMid * 1.15;
     const moWallClock = moTotalHours / cleaners;
-    const standardReference = Math.max(2, moArea / SQFT_PER_HOUR_STANDARD) * BASE_HOURLY;
+    const standardReference = moArea > 0 ? Math.max(2, moArea / SQFT_PER_HOUR_STANDARD) * BASE_HOURLY : 0;
     const moDelta = moMid - standardReference;
 
     // ---------- Mode 3 math ----------

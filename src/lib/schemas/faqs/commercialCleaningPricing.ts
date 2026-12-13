@@ -10,12 +10,12 @@ export const commercialCleaningPricingFaqs: FAQItem[] = [
     {
         question: "How much does commercial cleaning cost per square foot?",
         answer:
-            "Most US janitorial contracts land between $0.05 and $0.40 per square foot per visit, with the national office average near $0.12. Warehouses and open industrial floors price at the bottom of that range because a ride-on machine covers ground quickly, while medical clinics and restaurant kitchens price at the top because of disinfection protocols, grease, and fixture density. Multiply the per-visit rate by visits per week and 4.333 to convert it into a monthly contract figure.",
+            "Most ongoing US monthly janitorial contracts (3x/week baseline) price between $0.06 and $0.45 per square foot per month, with standard offices clustering around $0.10 to $0.22 per square foot per month (roughly $0.18 average). One-time or per-visit cleans typically run $0.07 to $0.30 per square foot per visit. Warehouses price at the bottom because ride-on machines cover ground rapidly, while medical clinics and restaurant kitchens sit at the top because of disinfection protocols and grease removal.",
     },
     {
         question: "How do I calculate a monthly janitorial contract price?",
         answer:
-            "Start with the direct cost per visit: square footage multiplied by your effective rate per square foot. Convert that cost to a price by dividing by one minus the supply percentage and the target gross margin, because supplies and margin are percentages of revenue rather than of cost. Then multiply the per-visit price by visits per week and by 4.333 weeks per month. A 5,000 square foot office cleaned three times a week at a $0.12 rate with 6% supplies and a 30% margin prices at about $12,187 per month, because 3 x 4.333 visits is roughly 13 full cleans a month. Many published per-square-foot figures are monthly rather than per visit, which is the biggest single source of confusion in janitorial bids.",
+            "Start with the market billing basis: in Monthly Contract mode, multiply square footage by the effective monthly rate per square foot (base rate times regional tier) and by the weekly frequency scale factor (0.55x at 1x/week, 1.00x at 3x/week, 1.45x at 5x/week). A 5,000 square foot office cleaned three times a week at $0.18 per square foot per month prices at $900.00 per month ($69.24 per visit across 13 visits and $10,800.00 per year). With 6% supplies ($54.00) and 30% gross margin ($270.00), $576.00 per month remains for crew labor and overhead — always verify that labor budget against Mode 2 crew hours.",
     },
     {
         question: "What is the ISSA 612 production rate and why does it matter for bids?",

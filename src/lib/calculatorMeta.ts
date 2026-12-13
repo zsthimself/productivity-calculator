@@ -784,7 +784,7 @@ export const INDUSTRY_SUITE_META: Record<string, IndustrySuiteMeta> = {
     "commercial-cleaning-pricing": {
         badgeText: "Janitorial Bidding & ISSA 612 Suite",
         titlePrefix: "Commercial Cleaning Pricing",
-        titleSuffix: "& Per Sq Ft Bid Calculator",
+        titleSuffix: "Calculator",
         subtitle: "Price janitorial contracts per square foot, rebuild the same bid from burdened crew hours, and audit production rates against ISSA 612.",
         metaTitle: "Commercial Cleaning Pricing Calculator | Per Sq Ft Bid",
         metaDescription: "Free commercial cleaning pricing calculator. Build per-square-foot janitorial bids, monthly contract value, burdened labor quotes, and ISSA 612 audits.",
@@ -801,7 +801,7 @@ export const INDUSTRY_SUITE_META: Record<string, IndustrySuiteMeta> = {
     "house-cleaning-price": {
         badgeText: "Residential, Move-Out & Short-Term Rental Suite",
         titlePrefix: "House Cleaning Price",
-        titleSuffix: "Calculator for Move-Out & Airbnb",
+        titleSuffix: "Calculator",
         subtitle: "Estimate standard, deep, and move-out residential cleans, then price an Airbnb turnover against the cleaning fee you charge guests.",
         metaTitle: "House Cleaning Price Calculator | Move-Out & Airbnb",
         metaDescription: "Free house cleaning price calculator for standard, deep, move-out, and Airbnb turnovers. Estimate crew hours, add-ons, quote ranges, and host net margin.",
