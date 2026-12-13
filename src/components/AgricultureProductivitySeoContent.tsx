@@ -6,6 +6,7 @@
  */
 
 import React from "react";
+import Link from "next/link";
 import {
   Tractor,
   Wheat,
@@ -319,6 +320,20 @@ export default function AgricultureProductivitySeoContent() {
             </a>
           </li>
         </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display">
+          Related Biomass Calculator
+        </h2>
+        <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
+          Field yield and biomass accumulation share the same output ÷ input framing. For the ecological version of
+          that equation, use the{" "}
+          <Link href="/calculator/net-primary-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            Net Primary Productivity Calculator
+          </Link>
+          .
+        </p>
       </section>
     </article>
   );

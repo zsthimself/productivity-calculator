@@ -419,6 +419,97 @@ export default function HomePage() {
           {/* Calculator */}
           <Calculator industry={generalIndustry} />
 
+          {/* Tax-Season, Analytical & Rehab Calculators */}
+          <div className="mt-10 mb-10 p-5 md:p-6 rounded-2xl neon-border bg-[var(--bg-card)]/80 backdrop-blur-md">
+            <div className="mb-4">
+              <h2 className="font-display text-sm md:text-base font-bold text-white tracking-wide">
+                Tax-Season, Analytical &amp; Rehab Calculators
+              </h2>
+              <p className="text-xs text-[var(--text-secondary)] font-body mt-0.5">
+                Federal deduction suites, indexed efficiency tracking, and clinical rehab workloads:
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <Link href="/calculator/no-tax-on-overtime" className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-cyan)] bg-white/5 hover:bg-[var(--neon-cyan)]/10 transition-all flex items-center justify-between">
+                <div>
+                  <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
+                    No Tax on Overtime Calculator
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)]">
+                    Schedule 1-A 0.5x premium &amp; caps
+                  </div>
+                </div>
+                <span className="text-xs text-[var(--neon-cyan)] group-hover:translate-x-1 transition-transform">→</span>
+              </Link>
+              <Link href="/calculator/no-tax-on-tips" className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-cyan)] bg-white/5 hover:bg-[var(--neon-cyan)]/10 transition-all flex items-center justify-between">
+                <div>
+                  <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
+                    No Tax on Tips Calculator
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)]">
+                    $25,000 tip cap &amp; tipped wages
+                  </div>
+                </div>
+                <span className="text-xs text-[var(--neon-cyan)] group-hover:translate-x-1 transition-transform">→</span>
+              </Link>
+              <Link href="/calculator/rehab-productivity" className="group p-3.5 rounded-xl border border-white/10 hover:border-emerald-400 bg-white/5 hover:bg-emerald-500/10 transition-all flex items-center justify-between">
+                <div>
+                  <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
+                    Rehab Productivity Calculator
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)]">
+                    PT / OT / SLP shift percentage
+                  </div>
+                </div>
+                <span className="text-xs text-emerald-400 group-hover:translate-x-1 transition-transform">→</span>
+              </Link>
+              <Link href="/calculator/productivity-index" className="group p-3.5 rounded-xl border border-white/10 hover:border-emerald-400 bg-white/5 hover:bg-emerald-500/10 transition-all flex items-center justify-between">
+                <div>
+                  <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
+                    Productivity Index Calculator
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)]">
+                    Base-100 period-over-period gains
+                  </div>
+                </div>
+                <span className="text-xs text-emerald-400 group-hover:translate-x-1 transition-transform">→</span>
+              </Link>
+              <Link href="/calculator/net-primary-productivity" className="group p-3.5 rounded-xl border border-white/10 hover:border-emerald-400 bg-white/5 hover:bg-emerald-500/10 transition-all flex items-center justify-between">
+                <div>
+                  <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
+                    Net Primary Productivity Calculator
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)]">
+                    NPP = GPP − R biomass solver
+                  </div>
+                </div>
+                <span className="text-xs text-emerald-400 group-hover:translate-x-1 transition-transform">→</span>
+              </Link>
+              <Link href="/calculator/general" className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-pink)] bg-white/5 hover:bg-[var(--neon-pink)]/10 transition-all flex items-center justify-between">
+                <div>
+                  <div className="text-xs font-bold text-white group-hover:text-[var(--neon-pink)] transition-colors">
+                    General Productivity Calculator
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)]">
+                    Output per hour &amp; shift efficiency
+                  </div>
+                </div>
+                <span className="text-xs text-[var(--neon-pink)] group-hover:translate-x-1 transition-transform">→</span>
+              </Link>
+              <Link href="/guides/how-to-calculate-productivity" className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-cyan)] bg-white/5 hover:bg-[var(--neon-cyan)]/10 transition-all flex items-center justify-between sm:col-span-2 lg:col-span-3">
+                <div>
+                  <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
+                    How to Calculate Productivity: Formula &amp; Examples Guide
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)]">
+                    Universal output ÷ input method with worked examples
+                  </div>
+                </div>
+                <span className="text-xs text-[var(--neon-cyan)] group-hover:translate-x-1 transition-transform">→</span>
+              </Link>
+            </div>
+          </div>
+
           {/* SEO Content */}
           <section className="mt-12 max-w-3xl mx-auto">
             <div className="card-neon rounded-2xl p-8 md:p-12 text-center">

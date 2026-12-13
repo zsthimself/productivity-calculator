@@ -69,6 +69,8 @@ const CALCULATORS: Record<string, Calc> = {
     "cost-of-an-employee": dynamic(() => import("@/components/CostOfAnEmployeeCalculator")),
     "shift-differential": dynamic(() => import("@/components/ShiftDifferentialCalculator")),
     "holiday-pay": dynamic(() => import("@/components/HolidayPayCalculator")),
+    "no-tax-on-overtime": dynamic(() => import("@/components/NoTaxOnOvertimeCalculator")),
+    "no-tax-on-tips": dynamic(() => import("@/components/NoTaxOnTipsCalculator")),
 };
 
 export default function IndustrySuiteCalculatorClient({ slug }: { slug: string }) {

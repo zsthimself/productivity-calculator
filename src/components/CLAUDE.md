@@ -79,6 +79,10 @@ ShiftDifferentialCalculator.tsx: 班次津贴三模式计算器，百分比津�
 ShiftDifferentialSeoContent.tsx: 班次津贴深度语义指南，800x400公式SVG/百分比与固定金额对比/FLSA加权常规费率与FAQ
 HolidayPayCalculator.tsx: 假日薪酬三模式计算器，假日工作薪酬/带薪假日价值/含假日工时的FLSA周薪
 HolidayPaySeoContent.tsx: 假日薪酬深度语义指南，800x400公式SVG/假日与加班区分/11个联邦假日表/Excel公式与FAQ
+NoTaxOnOvertimeCalculator.tsx: 加班税前扣除双标签计算器，工资单与年度节税/Schedule 1-A上限与MAGI递减表
+NoTaxOnOvertimeSeoContent.tsx: 加班税前扣除深度语义指南，800x400公式SVG/0.5x合格溢价/申报身份上限表与FAQ
+NoTaxOnTipsCalculator.tsx: 小费税前扣除双标签计算器，小费扣除与工资单节税/小费最低工资与tip credit核验
+NoTaxOnTipsSeoContent.tsx: 小费税前扣除深度语义指南，800x400公式SVG/$25,000上限与递减表/各州小费工资参照与FAQ
 Footer.tsx: 全局合规页脚，包含描述性Popular Tools导流与法律链接
 Header.tsx: 顶部导航栏，品牌标识与快速跳转
 HistoryPanel.tsx: 本地存储计算历史记录浮窗

@@ -168,9 +168,9 @@ export function getIndustryMeta(
             };
         case "general":
             return {
-                name: "Productivity Calculator",
+                name: "General Productivity Calculator",
                 description:
-                    "Free business productivity calculator. Measure Total Factor Productivity (TFP), labor efficiency ratios, capital return yields, and operational benchmarks.",
+                    "Free general productivity calculator to measure output per worked hour, task efficiency ratio, units per shift, and revenue per labor hour across teams and daily shifts.",
             };
         case "billing-units":
             return {
@@ -267,6 +267,18 @@ export function getIndustryMeta(
                 name: "Holiday Pay Calculator",
                 description:
                     "Free holiday pay calculator. Compute worked holiday pay at 1.5x or 2.0x, paid holiday day value, and FLSA weekly checks with holiday hours.",
+            };
+        case "no-tax-on-overtime":
+            return {
+                name: "No Tax on Overtime Calculator",
+                description:
+                    "Free no tax on overtime calculator for 2025-2028 IRS Schedule 1-A rules. Estimate the FLSA 0.5x half-time premium deduction, the $12,500 and $25,000 caps, and the MAGI phaseout.",
+            };
+        case "no-tax-on-tips":
+            return {
+                name: "No Tax on Tips Calculator",
+                description:
+                    "Free no tax on tips calculator for 2025-2028 IRS Schedule 1-A rules. Estimate the $25,000 qualified tips cap, the MAGI phaseout, and tipped minimum wage compliance.",
             };
         default:
             return {

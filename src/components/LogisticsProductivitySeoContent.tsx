@@ -6,6 +6,7 @@
  */
 
 import React from "react";
+import Link from "next/link";
 import {
   Truck,
   Package,
@@ -294,6 +295,19 @@ export default function LogisticsProductivitySeoContent() {
             </p>
           </div>
         </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display">
+          Productivity Formula Reference
+        </h2>
+        <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
+          Units per hour and cost per order are warehouse expressions of output ÷ input. Read{" "}
+          <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            How to Calculate Productivity: Formula &amp; Examples Guide
+          </Link>{" "}
+          for the general equation and worked examples.
+        </p>
       </section>
     </article>
   );
