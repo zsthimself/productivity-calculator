@@ -20,6 +20,8 @@
 - [Holiday Pay Calculator](https://productivitycalculator.work/calculator/holiday-pay): Worked holiday pay at 1.5x or 2.0x, paid holiday day value, and FLSA weekly paychecks with holiday hours.
 - [No Tax on Overtime Calculator](https://productivitycalculator.work/calculator/no-tax-on-overtime): 2025-2028 IRS Schedule 1-A overtime deduction, FLSA 0.5x half-time premium, $12,500/$25,000 caps, and MAGI phaseout.
 - [No Tax on Tips Calculator](https://productivitycalculator.work/calculator/no-tax-on-tips): 2025-2028 qualified tips deduction up to $25,000, MAGI phaseout, tipped minimum wage, and tip credit compliance.
+- [Commercial Cleaning Pricing Calculator](https://productivitycalculator.work/calculator/commercial-cleaning-pricing): Per-square-foot janitorial bids, monthly contract value, burdened crew labor quotes, and ISSA 612 production rate audits.
+- [House Cleaning Price Calculator](https://productivitycalculator.work/calculator/house-cleaning-price): Standard, deep, move-out, and Airbnb turnover pricing with crew hours, add-ons, quote ranges, and host net margin.
 - [Rehab Productivity Calculator](https://productivitycalculator.work/calculator/rehab-productivity): PT/OT/SLP rehabilitation therapy productivity and RUG/PDPM tracking.
 - [SNF Productivity Calculator](https://productivitycalculator.work/calculator/snf-productivity): Skilled Nursing Facility therapy productivity and concurrent treatment calculator.
 - [Total Factor Productivity Calculator](https://productivitycalculator.work/calculator/total-factor-productivity): Cobb-Douglas TFP, multifactor productivity (MFP), and residual growth.

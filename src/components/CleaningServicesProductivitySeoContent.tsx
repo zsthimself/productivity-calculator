@@ -333,6 +333,23 @@ export default function CleaningServicesProductivitySeoContent() {
           for the general equation and worked examples.
         </p>
       </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display">
+          Related Cleaning Pricing Calculators
+        </h2>
+        <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
+          Once the labor hours are known, turn them into a number the client will sign. Use the{" "}
+          <Link href="/calculator/commercial-cleaning-pricing" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            Commercial Cleaning Pricing &amp; Per Sq Ft Bid Calculator
+          </Link>{" "}
+          for office, clinic, and warehouse contracts, and the{" "}
+          <Link href="/calculator/house-cleaning-price" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            House Cleaning Price Calculator for Move-Out &amp; Airbnb
+          </Link>{" "}
+          for residential jobs and short-term rental turnovers.
+        </p>
+      </section>
     </article>
   );
 }

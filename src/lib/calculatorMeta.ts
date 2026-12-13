@@ -781,6 +781,40 @@ export const INDUSTRY_SUITE_META: Record<string, IndustrySuiteMeta> = {
             "schedule 1-a tips deduction",
         ],
     },
+    "commercial-cleaning-pricing": {
+        badgeText: "Janitorial Bidding & ISSA 612 Suite",
+        titlePrefix: "Commercial Cleaning Pricing",
+        titleSuffix: "Calculator",
+        subtitle: "Price janitorial contracts per square foot, rebuild the same bid from burdened crew hours, and audit production rates against ISSA 612.",
+        metaTitle: "Commercial Cleaning Pricing Calculator | Per Sq Ft Bid",
+        metaDescription: "Free commercial cleaning pricing calculator. Build per-square-foot janitorial bids, monthly contract value, burdened labor quotes, and ISSA 612 audits.",
+        keywords: [
+            "commercial cleaning pricing calculator",
+            "commercial cleaning cost per square foot",
+            "janitorial cost per square foot calculator",
+            "commercial cleaning bid calculator",
+            "janitorial pricing calculator",
+            "commercial cleaning estimate calculator",
+            "cleaning bid calculator",
+        ],
+    },
+    "house-cleaning-price": {
+        badgeText: "Residential, Move-Out & Short-Term Rental Suite",
+        titlePrefix: "House Cleaning Price",
+        titleSuffix: "Calculator",
+        subtitle: "Estimate standard, deep, and move-out residential cleans, then price an Airbnb turnover against the cleaning fee you charge guests.",
+        metaTitle: "House Cleaning Price Calculator | Move-Out & Airbnb",
+        metaDescription: "Free house cleaning price calculator for standard, deep, move-out, and Airbnb turnovers. Estimate crew hours, add-ons, quote ranges, and host net margin.",
+        keywords: [
+            "house cleaning price calculator",
+            "house cleaning estimate calculator",
+            "move out cleaning cost calculator",
+            "airbnb cleaning fee calculator",
+            "deep cleaning cost calculator",
+            "house cleaning cost per square foot",
+            "residential cleaning quote calculator",
+        ],
+    },
 };
 
 export function getIndustrySuiteMeta(slug: string): IndustrySuiteMeta | undefined {

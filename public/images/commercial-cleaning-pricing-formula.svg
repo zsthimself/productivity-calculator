@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bgCCP" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="ccpGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="url(#bgCCP)"/>
+  <text x="400" y="46" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="800">COMMERCIAL CLEANING BID FORMULA</text>
+  <text x="400" y="72" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="13">Monthly Contract = Sq Ft x Monthly Rate x Region x Frequency Scale</text>
+
+  <rect x="60" y="105" width="680" height="14" rx="7" fill="#1E293B"/>
+  <rect x="60" y="105" width="435" height="14" rx="7" fill="#06B6D4"/>
+  <rect x="495" y="105" width="41" height="14" rx="7" fill="url(#ccpGrad)"/>
+  <rect x="536" y="105" width="204" height="14" rx="7" fill="#10B981"/>
+  <text x="277" y="138" text-anchor="middle" fill="#06B6D4" font-family="monospace" font-size="13" font-weight="700">LABOR &amp; OVERHEAD 64%</text>
+  <text x="515" y="138" text-anchor="middle" fill="#F43F5E" font-family="monospace" font-size="12" font-weight="700">SUP 6%</text>
+  <text x="638" y="138" text-anchor="middle" fill="#10B981" font-family="monospace" font-size="13" font-weight="700">MARGIN 30%</text>
+
+  <rect x="60" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="80" y="195" fill="#06B6D4" font-family="monospace" font-size="13" font-weight="700">STEP 1 CONTRACT</text>
+  <text x="80" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">Sq Ft x Rate / mo</text>
+  <text x="80" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Office 3x/wk: $0.10-$0.22</text>
+  <text x="80" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Medical 3x/wk: $0.22-$0.40</text>
+  <text x="80" y="304" fill="#10B981" font-family="monospace" font-size="14" font-weight="700">5,000 x $0.18 = $900/mo</text>
+  <text x="80" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">$69.24 / visit (13 visits)</text>
+
+  <rect x="292" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="312" y="195" fill="#F43F5E" font-family="monospace" font-size="13" font-weight="700">STEP 2 SPLIT</text>
+  <text x="312" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">Budget = 1 - s - m</text>
+  <text x="312" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Supplies 6%: $54.00/mo</text>
+  <text x="312" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Gross Profit 30%: $270/mo</text>
+  <text x="312" y="304" fill="#F43F5E" font-family="monospace" font-size="14" font-weight="700">Labor+Ovh: $576/mo</text>
+  <text x="312" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">margin clamped &lt;= 80%</text>
+
+  <rect x="525" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="545" y="195" fill="#10B981" font-family="monospace" font-size="13" font-weight="700">STEP 3 AUDIT</text>
+  <text x="545" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">Sq Ft / Crew Hours</text>
+  <text x="545" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">$44.31/visit @ $24.40/hr</text>
+  <text x="545" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">= ~1.82 crew hrs / visit</text>
+  <text x="545" y="304" fill="#10B981" font-family="monospace" font-size="14" font-weight="700">~2,750 sq ft / hr</text>
+  <text x="545" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">ISSA 612: 2,500-4,500</text>
+</svg>
