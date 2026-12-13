@@ -39,7 +39,7 @@ const WAGE_PRESETS: WagePreset[] = [
     { key: "federal", label: "Federal FLSA: $2.13 cash / $7.25 min", cashWage: 2.13, stateMin: 7.25 },
     { key: "california", label: "California: $16.50 / $0 credit", cashWage: 16.5, stateMin: 16.5 },
     { key: "newyork", label: "New York: $10.00 / $15.00+", cashWage: 10.0, stateMin: 15.0 },
-    { key: "florida", label: "Florida: $10.98 / $14.00", cashWage: 10.98, stateMin: 14.0 },
+    { key: "florida", label: "Florida (2026): $11.98 / $15.00", cashWage: 11.98, stateMin: 15.0 },
     { key: "texas", label: "Texas: $2.13 / $7.25", cashWage: 2.13, stateMin: 7.25 },
     { key: "illinois", label: "Illinois: $9.00 / $15.00", cashWage: 9.0, stateMin: 15.0 },
     { key: "washington", label: "Washington: $16.66 / $0 credit", cashWage: 16.66, stateMin: 16.66 },
@@ -124,7 +124,7 @@ export default function NoTaxOnTipsCalculator() {
     const [magi, setMagi] = useState<number>(55000);
     const [bracket, setBracket] = useState<number>(12);
     const [selfEmployed, setSelfEmployed] = useState<boolean>(false);
-    const [netBizIncome, setNetBizIncome] = useState<number>(0);
+    const [netBizIncome, setNetBizIncome] = useState<number>(25000);
     const [copied, setCopied] = useState<boolean>(false);
 
     const [presetKey, setPresetKey] = useState<string>("federal");
@@ -172,16 +172,16 @@ export default function NoTaxOnTipsCalculator() {
     const perPaycheckSavings = annualSavings / periodsPerYear;
     const ineligible = status === "mfs";
 
-    const hours = Math.max(0.1, safe(shiftHours) || 0.1);
+    const hours = safe(shiftHours);
     const cash = safe(cashWage);
     const tips = safe(shiftTips);
     const minWage = safe(stateMin);
-    const totalComp = cash * hours + tips;
-    const effectiveHourly = totalComp / hours;
+    const totalComp = hours > 0 ? cash * hours + tips : 0;
+    const effectiveHourly = hours > 0 ? totalComp / hours : 0;
     const requiredComp = minWage * hours;
-    const makeUpPay = Math.max(0, requiredComp - totalComp);
+    const makeUpPay = hours > 0 ? Math.max(0, requiredComp - totalComp) : 0;
     const maxCreditPerHour = Math.max(0, minWage - cash);
-    const creditApplied = Math.min(maxCreditPerHour, tips / hours);
+    const creditApplied = hours > 0 ? Math.min(maxCreditPerHour, tips / hours) : 0;
     const compliant = makeUpPay <= 0;
 
     function applyPreset(key: string) {
@@ -243,7 +243,7 @@ export default function NoTaxOnTipsCalculator() {
 
             {tab === "deduction" && (
                 <div className="space-y-5">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <Field
                             id="nttTips"
                             label="Voluntary Reported Tips per Pay Period ($)"
@@ -252,13 +252,6 @@ export default function NoTaxOnTipsCalculator() {
                             step={10}
                         />
                         <Field id="nttMagi" label="Estimated Annual MAGI ($)" value={magi} onChange={setMagi} step={1000} />
-                        <Field
-                            id="nttNetBiz"
-                            label="Net Tipped Business Income ($)"
-                            value={netBizIncome}
-                            onChange={setNetBizIncome}
-                            step={500}
-                        />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -273,7 +266,7 @@ export default function NoTaxOnTipsCalculator() {
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                             >
                                 {FREQUENCIES.map((f) => (
-                                    <option key={f.value} value={f.value}>
+                                    <option key={f.value} value={f.value} className="bg-slate-950 text-white">
                                         {f.label}
                                     </option>
                                 ))}
@@ -290,7 +283,7 @@ export default function NoTaxOnTipsCalculator() {
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                             >
                                 {STATUSES.map((s) => (
-                                    <option key={s.value} value={s.value}>
+                                    <option key={s.value} value={s.value} className="bg-slate-950 text-white">
                                         {s.label}
                                     </option>
                                 ))}
@@ -307,7 +300,7 @@ export default function NoTaxOnTipsCalculator() {
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                             >
                                 {BRACKETS.map((b) => (
-                                    <option key={b} value={b}>
+                                    <option key={b} value={b} className="bg-slate-950 text-white">
                                         {b}%
                                     </option>
                                 ))}
@@ -315,16 +308,29 @@ export default function NoTaxOnTipsCalculator() {
                         </div>
                     </div>
 
-                    <label className="flex items-center gap-3 text-xs font-mono text-slate-300">
-                        <input
-                            id="nttSe"
-                            type="checkbox"
-                            checked={selfEmployed}
-                            onChange={(e) => setSelfEmployed(e.target.checked)}
-                            className="h-4 w-4 rounded border-white/20 bg-slate-900"
-                        />
-                        Self-employed: also cap the deduction at net income from the tipped trade
-                    </label>
+                    <div className="space-y-3">
+                        <label className="flex items-center gap-3 text-xs font-mono text-slate-300">
+                            <input
+                                id="nttSe"
+                                type="checkbox"
+                                checked={selfEmployed}
+                                onChange={(e) => setSelfEmployed(e.target.checked)}
+                                className="h-4 w-4 rounded border-white/20 bg-slate-900"
+                            />
+                            Self-employed: also cap the deduction at net income from the tipped trade
+                        </label>
+                        {selfEmployed && (
+                            <div className="max-w-sm">
+                                <Field
+                                    id="nttNetBiz"
+                                    label="Net Tipped Business Income ($)"
+                                    value={netBizIncome}
+                                    onChange={setNetBizIncome}
+                                    step={500}
+                                />
+                            </div>
+                        )}
+                    </div>
 
                     <div className="result-glow rounded-xl border border-[var(--neon-cyan)]/35 bg-slate-950/85 p-5 grid grid-cols-2 lg:grid-cols-4 gap-4">
                         <Stat label="Annual Reported Tips" value={money(annualTips)} note={`${periodsPerYear} pay periods`} tone="white" />
@@ -372,7 +378,7 @@ export default function NoTaxOnTipsCalculator() {
                             className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                         >
                             {WAGE_PRESETS.map((p) => (
-                                <option key={p.key} value={p.key}>
+                                <option key={p.key} value={p.key} className="bg-slate-950 text-white">
                                     {p.label}
                                 </option>
                             ))}
@@ -381,9 +387,27 @@ export default function NoTaxOnTipsCalculator() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <Field id="nttHours" label="Shift Hours Worked" value={shiftHours} onChange={setShiftHours} step={0.5} max={24} />
-                        <Field id="nttCash" label="Direct Cash Wage ($/hr)" value={cashWage} onChange={setCashWage} step={0.01} />
+                        <Field
+                            id="nttCash"
+                            label="Direct Cash Wage ($/hr)"
+                            value={cashWage}
+                            onChange={(v) => {
+                                setCashWage(v);
+                                setPresetKey("custom");
+                            }}
+                            step={0.01}
+                        />
                         <Field id="nttShiftTips" label="Reported Tips ($)" value={shiftTips} onChange={setShiftTips} step={5} />
-                        <Field id="nttStateMin" label="State Minimum Wage ($/hr)" value={stateMin} onChange={setStateMin} step={0.01} />
+                        <Field
+                            id="nttStateMin"
+                            label="State Minimum Wage ($/hr)"
+                            value={stateMin}
+                            onChange={(v) => {
+                                setStateMin(v);
+                                setPresetKey("custom");
+                            }}
+                            step={0.01}
+                        />
                     </div>
 
                     <div className="result-glow rounded-xl border border-[var(--neon-cyan)]/35 bg-slate-950/85 p-5 grid grid-cols-2 lg:grid-cols-4 gap-4">

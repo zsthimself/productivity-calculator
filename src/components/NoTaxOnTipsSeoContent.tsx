@@ -19,7 +19,7 @@ const WAGE_ROWS = [
     { state: "Federal FLSA floor", cash: "$2.13", min: "$7.25", note: "Tip credit up to $5.12/hr; employer owes make-up pay on short shifts." },
     { state: "California", cash: "$16.50", min: "$16.50", note: "No tip credit; the full state minimum is the cash wage." },
     { state: "New York", cash: "$10.00", min: "$15.00+", note: "Cash wage rises with the state minimum; rates vary by region and tip credit size." },
-    { state: "Florida", cash: "$10.98", min: "$14.00", note: "State minimum above the federal floor; credit is the gap." },
+    { state: "Florida (2026)", cash: "$11.98", min: "$15.00", note: "State minimum rose to $15.00 on Sept 30, 2026 ($3.02 max tip credit)." },
     { state: "Texas", cash: "$2.13", min: "$7.25", note: "Follows the federal floor and the federal tip credit." },
     { state: "Illinois", cash: "$9.00", min: "$15.00", note: "Tip credit capped at 60% of the state minimum wage." },
     { state: "Washington", cash: "$16.66", min: "$16.66", note: "No tip credit; tips are on top of the full state minimum." },

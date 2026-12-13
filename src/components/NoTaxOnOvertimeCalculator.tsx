@@ -234,7 +234,7 @@ export default function NoTaxOnOvertimeCalculator() {
                         className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                     >
                         {FREQUENCIES.map((f) => (
-                            <option key={f.value} value={f.value}>
+                            <option key={f.value} value={f.value} className="bg-slate-950 text-white">
                                 {f.label}
                             </option>
                         ))}
@@ -251,7 +251,7 @@ export default function NoTaxOnOvertimeCalculator() {
                         className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                     >
                         {MULTIPLIERS.map((m) => (
-                            <option key={m.value} value={m.value}>
+                            <option key={m.value} value={m.value} className="bg-slate-950 text-white">
                                 {m.label}
                             </option>
                         ))}
@@ -268,7 +268,7 @@ export default function NoTaxOnOvertimeCalculator() {
                         className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                     >
                         {STATUSES.map((s) => (
-                            <option key={s.value} value={s.value}>
+                            <option key={s.value} value={s.value} className="bg-slate-950 text-white">
                                 {s.label}
                             </option>
                         ))}
@@ -285,7 +285,7 @@ export default function NoTaxOnOvertimeCalculator() {
                         className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                     >
                         {BRACKETS.map((b) => (
-                            <option key={b} value={b}>
+                            <option key={b} value={b} className="bg-slate-950 text-white">
                                 {b}%
                             </option>
                         ))}
@@ -377,16 +377,24 @@ export default function NoTaxOnOvertimeCalculator() {
                                 <tr>
                                     <td className="px-4 py-3 text-white">MAGI threshold</td>
                                     <td className="px-4 py-3 font-mono text-slate-300">
-                                        {status === "mfj" ? "$300,000" : "$150,000"}
+                                        {ineligible ? "N/A (MFS ineligible)" : status === "mfj" ? "$300,000" : "$150,000"}
                                     </td>
-                                    <td className="px-4 py-3 font-mono text-white">{money(threshold)}</td>
+                                    <td className="px-4 py-3 font-mono text-white">
+                                        {ineligible ? "N/A" : money(threshold)}
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td className="px-4 py-3 text-white">Phaseout reduction</td>
                                     <td className="px-4 py-3 font-mono text-slate-300">
-                                        floor(({magiValue} - {threshold}) / 1000) x 100
+                                        {ineligible
+                                            ? "MFS ineligible ($0 cap)"
+                                            : magiValue > threshold
+                                              ? `floor((${magiValue.toLocaleString("en-US")} - ${threshold.toLocaleString("en-US")}) / 1,000) x $100`
+                                              : "MAGI <= threshold ($0 reduction)"}
                                     </td>
-                                    <td className="px-4 py-3 font-mono text-[var(--neon-pink)]">-{money(reduction)}</td>
+                                    <td className="px-4 py-3 font-mono text-[var(--neon-pink)]">
+                                        {ineligible ? "$0.00" : `-${money(reduction)}`}
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td className="px-4 py-3 text-white">Phased cap</td>

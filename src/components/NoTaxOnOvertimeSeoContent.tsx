@@ -9,9 +9,9 @@ import Link from "next/link";
 import { noTaxOnOvertimeFaqs } from "@/lib/schemas/faqs/noTaxOnOvertime";
 
 const CAP_ROWS = [
-    { status: "Single", cap: "$12,500", threshold: "$150,000", full: "No fixed end; cap reaches $0 after $125,000 of MAGI above threshold" },
-    { status: "Head of Household", cap: "$12,500", threshold: "$150,000", full: "Same as Single: $100 removed per full $1,000 over $150,000" },
-    { status: "Married Filing Jointly", cap: "$25,000", threshold: "$300,000", full: "Cap reaches $0 after $250,000 of MAGI above threshold" },
+    { status: "Single", cap: "$12,500", threshold: "$150,000", full: "$100 removed per full $1,000 over $150,000; full phaseout at $275,000 MAGI" },
+    { status: "Head of Household", cap: "$12,500", threshold: "$150,000", full: "Same as Single: $100 removed per full $1,000; full phaseout at $275,000 MAGI" },
+    { status: "Married Filing Jointly", cap: "$25,000", threshold: "$300,000", full: "$100 removed per full $1,000 over $300,000; full phaseout at $550,000 MAGI" },
     { status: "Married Filing Separately", cap: "$0", threshold: "Not applicable", full: "Ineligible under IRS Schedule 1-A — no deduction at any MAGI" },
 ];
 
