@@ -688,3 +688,13 @@
   - **两枚报税新套件（第 43–44 套件，零假联盟链接）**：`/calculator/no-tax-on-overtime`（3 inputs / 4 selects / `FAQPage` / SVG / `sponsored=false`）与 `/calculator/no-tax-on-tips`（3 inputs / 3 selects / `FAQPage` / SVG / `sponsored=false`）全量生成。
   - **`BL-051` 修复与零越界**：`/calculator/general` Title 对齐 `General Productivity Calculator | Output, Hours & Efficiency`、H1=`General Productivity Calculator`（0 `Total Factor`）；`index.html` 原 Title/H1 零改动且 7 条新内链齐全；`/es.html` `noindex=true` 完好；`out/pcw2026indexnow9a7e4b31.txt` 校验通过。
   - **构建与门禁**：`npx tsc --noEmit` 0 错、`npx eslint`（20 文件）`0 errors`、`npm run build` **238/238 静态页 `2.1s` PASS**。
+
+
+
+## 2026-12-13 (晚班): `BL-059` Batch 1 商业保洁与居家/退租/Airbnb 保洁报价双套件上线 (`TASK-076` / `DEC-045`, Commit `6025109`)
+- **执行概要**: 派发 0 积分 `dsh (wb-proxy/minimax-m4, ctx_c5b599e37f48)` 在隔离工作树 `.wt-site04-bl059-w1` 交付 `6b1c349`（21 文件，0 禁区触碰）→ 总管独立盲审捕出 4 项实质问题并提交修补 `b7a4737`（`CommercialCleaningPricingCalculator` Mode 1 月度合同 vs 单次访问双口径切换与真实市场数学对齐、双组件 `money()` 负号前置 `-$15.00`、`HouseCleaningPriceCalculator` Mode 1/2 零面积归零守卫、两页 H1 与正文关键词自然分布调优）→ 合入 `master`（`6025109`）、清理工作树与临时分支 → 主干全量复验通过后推送 `origin/master` 触发 Cloudflare Pages 上线。
+- **关键量化实证**:
+  - **动态拆包无退化**：`out/_next/static/chunks/` 总 chunk `61 → 63`，最大单 JS chunk 保持 **`219.3 KB`**（`30ea11065999f7ac.js`）。
+  - **两枚高佣保洁报价新套件（第 45–46 套件，零假联盟链接）**：`/calculator/commercial-cleaning-pricing`（`H1=1`, 6 inputs, 3 selects, `FAQPage`, SVG, `sponsored=false`, 渲染词数 3,344 / 主词 `0.96%`）与 `/calculator/house-cleaning-price`（`H1=1`, 8 inputs, 3 selects, `FAQPage`, SVG, `sponsored=false`, 渲染词数 3,257 / 主词 `0.86%`）全量生成。
+  - **零越界**：`/calculator/cleaning-services.html` 已包含双新页内链，`/es.html` `noindex=true` 完好，`/`、`sales`、`labor`、`guides/*` 与 `next.config.ts` 零改动。
+  - **构建与门禁**：`npx tsc --noEmit` 0 错、`npx eslint`（13 文件）`0 errors`、`npm run build` **248/248 静态页 `2.2s` PASS**。

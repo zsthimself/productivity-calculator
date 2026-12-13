@@ -564,3 +564,13 @@
   2. **`BL-051` `/calculator/general` 65C 蚕食修复与孤岛内链（0 锁）**：将无量页 `/calculator/general` 的 Title/H1/Schema/正文全面收敛至 `General Productivity Calculator | Output, Hours & Efficiency`（1,417 词，去除 `Total Factor` 与重复 TFP 段落并仅保留一条语义链指向 `/calculator/total-factor-productivity`）；在严守不动首页 `metadata`/`<h1>`/Hero/既有正文与 6 枚 `97–99 A` 孤岛自身正文前提下，在首页及 6 兄弟页补齐指向 6 孤岛、`/guides/how-to-calculate-productivity` 与 2 报税新页的上下文锚文本内链；新增 `public/pcw2026indexnow9a7e4b31.txt` 补齐 04 站 IndexNow 基建。
   3. **独立盲审加固（`04a52f9`）**：修正 `NoTaxOnOvertimeCalculator` Tab 2 在 `MAGI<=threshold` 与 MFS 下的公式文本显示、将 `NoTaxOnTipsCalculator` 自雇净收益输入改为勾选后条件展示并默认 `$25,000`、修复 Tab 2 `shiftHours=0` 除零伪影与手改工资切 `custom`、为全部 `<select><option>` 补暗色背景类防 Windows 白底白字、并更新佛州 2026-09-30 生效最低工资 `$11.98/$15.00`。
 - **验证凭证**: `npx tsc --noEmit` 0 错、`npx eslint`（20 改动文件）`0 errors`、`npm run build` **238/238 静态页 `2.1s` PASS**；`out/_next/static/chunks/` 61 chunks 最大单 chunk 保持 **`219.3 KB`**；产物 HTML 核验 `no-tax-on-overtime`/`no-tax-on-tips`/`general`/`technician`/`index`/`es` (`noindex=true`) 及 `pcw2026indexnow9a7e4b31.txt` 全过；Commit `b7f8399` 已合入 `master` 并推送 `origin/master`。
+
+
+
+### DEC-045: `BL-059` Batch 1 商业保洁与居家/退租/Airbnb 保洁报价双套件上线 (`TASK-076`, 2026-12-13)
+- **日期**: 2026-12-13
+- **决策内容**:
+  1. **第 45–46 套件（零假联盟链接，`new_page` 0 锁）**：上线 `/calculator/commercial-cleaning-pricing`（狙击 `commercial cleaning pricing calculator` KD `0` + `commercial cleaning cost per square foot` 320/月 KD `10.1` + `janitorial cost per square foot calculator` 50/月 KD `0`；涵盖按月合同与单次访问双口径报价、班组负荷人工投标与 ISSA 612 `2,500–4,500 sq ft/hr` 审计）与 `/calculator/house-cleaning-price`（狙击 `house cleaning price calculator` 1K/春峰 1.6K KD `4.5` + `house cleaning estimate calculator` KD `1.6` + `move out cleaning cost calculator` 390 KD `3.8` + `airbnb cleaning fee calculator` 320 `$7` KD `16.0`；涵盖常规/深清/重度周期折扣、退租墙钟工时与 Airbnb 翻台房东净差额），接入 `next/dynamic` 按 slug 拆包、2 SVG、2 FAQPage、`Footer`、`sitemap.xml` 与 `llms.txt`。
+  2. **独立盲审加固（`b7a4737`）**：纠正初稿 Mode 1 将 `$0.12/sq ft` 当单次直接成本再除以 `0.64` 乘 13 次导致月报价虚高 12 倍的口径错误，改为 US 市场月度合同（3x/周基准 + 频次系数 `0.55x–1.90x`）与单次访问双模式并同步更新案例/FAQ/SVG；修复双组件 `money()` 负号位置（`-$15.00`）；修复 `HouseCleaningPriceCalculator` Mode 1/2 零面积边界（全 0 输入归 `$0.00`）；对齐两页 H1 与标题后缀并优化关键词自然分布（0.86%–0.96% 渲染密度）。
+  3. **零越界与互链**：仅在 0 锁 `/calculator/cleaning-services` 底部追加 `Related Cleaning Pricing Calculators` 双链，严守零改动 `next.config.ts`、`/`、`sales`、`labor`、`guides/*` 与 `/es`（`noindex=true`）。
+- **验证凭证**: `npx tsc --noEmit` 0 错、`npx eslint`（13 改动文件）`0 errors`、`npm run build` **248/248 静态页 `2.2s` PASS**；`out/_next/static/chunks/` 63 chunks 最大单 chunk 保持 **`219.3 KB`**；产物 HTML 核验双新页 `H1=1` / `<input>` / `<select>` / `FAQPage` / SVG / `sponsored=false` 与 `/es.html` `noindex=true` 全过；Commit `6025109` 已合入 `master` 并推送 `origin/master`。
