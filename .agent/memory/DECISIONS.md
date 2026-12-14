@@ -598,3 +598,15 @@
   3. **异步 Clarity 与 `aff_click` 就绪（`AnalyticsBootstrap.tsx`）**：仅在非 `localhost` 环境下于 `load + requestIdleCallback(timeout: 3000)` 或首次用户交互（`pointerdown`/`keydown`/`scroll`）时异步注入 `https://www.clarity.ms/tag/zsuzhl5vjf`，避免拖垮首屏 LCP/CLS；同时挂载 `a[data-aff-partner]` 声明式点击代理监听承接未来 `BL-008` 真实联盟卡片，当前保持零假链接（`rel="sponsored"` 数量 = `0`）。
   4. **隐私合规与冷却锁红线**：更新 `src/app/privacy/page.tsx`（`Last Updated: December 14, 2026`）披露 PVUV 目标事件与 Microsoft Clarity 会话诊断及官方隐私政策链接；在 `src/app/contact/page.tsx` 表单与邮箱确认段加 `data-clarity-mask="true"`；零改动 `/`、`/guides/how-to-calculate-productivity`、`/es`（`noindex=true`）与 `next.config.ts`。
 - **验证凭证**: `npx tsc --noEmit` 0 错、`npx eslint`（8 改动/新增文件）`0 errors`、`npm run build` **248/248 静态页 PASS**；`out/_next/static/chunks/` 最大单 chunk 保持 **`219.3 KB`**（64 chunks）；产物核验 `zsuzhl5vjf` / `calc_complete` / `Microsoft Clarity` / `data-clarity-mask` / `es.html noindex` / `rel="sponsored" = 0` 全过；Commit `2df6fec`。
+
+
+
+### DEC-048: `BL-014 + BL-020 + BL-076` 五页纯增量直答卡、RevPASH 扩容与 IRS/DOL 一手外链上线 (`TASK-079`, 2026-12-14)
+- **日期**: 2026-12-14
+- **决策内容**:
+  1. **`/calculator/sales`（`BL-020` + 顺修 `BL-075` #2）**：修复 `SalesProductivityCalculator.tsx` `H1→H3` 跳级；新增纯服务端首屏直答卡 `SalesFormulaAnswerCard.tsx`；正文增量补充 `What Is the Best Productivity Calculator for Sales Teams?`（直击 GSC #1.9 零点击词）、`What to Measure`、`Common Mistakes`、3 条兄弟页内联锚文本与 5 条 FAQ（可见 11 = Schema 11）。
+  2. **`/calculator/restaurant`（`BL-020`）**：增量补充 `How to Calculate RevPASH`、`RevPASH vs. RevPAR` 对比表、`How Often Should You Track RevPASH` 与 4 条 RevPASH FAQ（可见 10 = Schema 10）。
+  3. **`/calculator/labor`（`BL-014`）**：新增首屏公式直答卡 `LaborFormulaAnswerCard.tsx` 与结果区下 4 条精简问答 `LaborQuickAnswers.tsx`，正文新增 `Labor Productivity Calculator by Industry` 基准表与 3 条内联锚文本，完整保留既有 8 条 FAQ 与 Schema。
+  4. **`/calculator/no-tax-on-overtime` & `/calculator/no-tax-on-tips`（`BL-076`）**：正文中段各新增 2 条 IRS/DOL 一手官方外链（`target="_blank" rel="noopener noreferrer"`），解决报税簇 0 外链短板。
+  5. **零越界**：严守零改动 5 页 URL / Title / Meta Description / H1，零触碰 `/`、`/guides/*`、`/es`，全站 `rel="sponsored"` = `0`。
+- **验证凭证**: `npx tsc --noEmit` 0 错、`npm run build` **248/248 静态页 PASS**、最大 JS chunk 保持 **`219.3 KB`**（64 chunks）；总管盲审修补直答卡 `above → below` 方位词（`299c29e`），`--no-ff` 合入 `master`（`399b1f5`）并推送 `origin/master`。

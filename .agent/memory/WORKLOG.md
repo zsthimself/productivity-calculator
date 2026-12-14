@@ -715,3 +715,11 @@
   - **动态拆包无退化**：`out/_next/static/chunks/` 64 chunks，最大单 JS chunk 保持 **`219.3 KB`**（`30ea11065999f7ac.js`）。
   - **零假链接与冷却隔离**：`out/` 全量扫描 `rel="sponsored"` 数量 = **`0`**；`out/index.html` Title/H1 零改动、`out/es.html` `noindex=true` 完好、`/guides/how-to-calculate-productivity` 零改动。
   - **产物与门禁**：`npx tsc --noEmit` `0` 错、`npx eslint`（8 改动/新增文件）`0 errors`、`npm run build` **248/248 静态页 `1.9s` PASS**；`zsuzhl5vjf`、`calc_complete`、`Microsoft Clarity`、`data-clarity-mask` 全部命中构建产物。
+
+
+
+## 2026-12-14 (晚班): `BL-014 + BL-020 + BL-076` 五页纯增量 SEO 升级上线 (`TASK-079` / `DEC-048`, Commit `399b1f5`)
+- **执行概要**: 派发 0 积分 `dsh (wb-proxy/minimax-m4, ctx_3f7b520a772c)` 在独立分支 `feat/bl014-bl020-bl076` 交付 `7c92178`（12 文件）→ 总管逐行盲审抓出并修补 `SalesFormulaAnswerCard`/`LaborFormulaAnswerCard` 两处 `above → below` 方位文案（`299c29e`）→ 主干复跑 `tsc` + `next build` 全绿后 `--no-ff` 合入 `master`（`399b1f5`）、删除临时分支并推送 `origin/master` 触发 Cloudflare Pages 自动上线。
+- **关键量化实证**:
+  - **5 页纯增量落地**：`sales`（修 `H1→H3` 跳级 + 首屏直答卡 + 3 H2 + 3 内链 + 5 FAQ）、`restaurant`（RevPASH 3 H2 + 4 FAQ）、`labor`（首屏直答卡 + 4 精简问答 + 行业基准 H2 + 3 内链，原 8 FAQ 完好）、`no-tax-on-overtime` & `no-tax-on-tips`（各补 2 条 IRS/DOL 正文中段官方外链）。
+  - **构建与门禁**：`npx tsc --noEmit` 0 错、`npm run build` **248/248 静态页 PASS**、最大 JS chunk 保持 **`219.3 KB`**（64 chunks）、`out/calculator/*.html` `rel="sponsored"` = **`0`**；5 页 URL/Title/Meta/H1 及 `/`/`/guides`/`/es` 零改动。
