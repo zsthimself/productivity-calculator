@@ -534,10 +534,10 @@ export function SalesProductivityCalculator() {
         <div className="lg:col-span-5 space-y-6">
           <div className="p-6 rounded-2xl bg-gradient-to-b from-white/[0.04] to-black/40 border border-[var(--card-border)] space-y-6">
             <div className="flex justify-between items-center">
-              <h3 className="font-display text-base font-bold text-white flex items-center gap-2">
+              <h2 className="font-display text-base font-bold text-white flex items-center gap-2">
                 <Gauge className="w-4 h-4 text-indigo-400" />
                 <span>Executive Metric Dashboard</span>
-              </h3>
+              </h2>
               <button
                 onClick={copyReport}
                 className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 text-[var(--text-secondary)] hover:text-white transition-all border border-white/10"

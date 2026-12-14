@@ -32,4 +32,20 @@ export const restaurantFaqs: FAQItem[] = [
         question: "How can restaurant operators increase kitchen ticket throughput and reduce food waste?",
         answer: "Operators optimize kitchen velocity and curb waste through five lean hospitality protocols: 1) Deploying kitchen display systems (KDS) with color-coded ticket firing timers to maintain cook times under 10 to 14 minutes; 2) Implementing prep batch sheets tied to POS historical sales forecasts; 3) Cross-training line cooks on sauté, grill, and expo stations to absorb peak ticket surges; 4) Auditing trim waste and plate scrapings weekly to keep food waste below 3% to 4% of food purchases; and 5) Standardizing portion scoops and digital scales across line stations.",
     },
+    {
+        question: "How do you calculate RevPASH step by step?",
+        answer: "Step 1: count available seats. Step 2: multiply seats by the operating hours of the service window to get available seat hours. Step 3: divide total food and beverage revenue for that window by available seat hours. A 60-seat room open 5 hours has 300 seat hours; $6,300 of revenue produces a RevPASH of $21.00.",
+    },
+    {
+        question: "What is the difference between RevPASH and RevPAR?",
+        answer: "RevPASH divides dining revenue by available seat hours and is used for restaurants and venues. RevPAR divides room revenue by available room nights and is used for hotels. A restaurant that wants a lodging-style occupancy view should track seat occupancy and average check separately, then recombine them into RevPASH.",
+    },
+    {
+        question: "How often should a restaurant track RevPASH?",
+        answer: "Track it by service window daily, by weekday weekly, and by season quarterly. Daily window-level numbers guide staffing and pacing, weekly same-weekday comparisons catch drift early, and quarterly trends set menu pricing and labor budgets. Re-measure for two to four weeks after any menu, turn-time, or reservation change.",
+    },
+    {
+        question: "How do you improve RevPASH without adding seats?",
+        answer: "Shorten table turn time, raise average check with high-margin add-ons, and extend revenue into slow windows with a bar menu or early-dining pricing. Cutting turn time from 84 to 68 minutes adds roughly half a turn per table on peak nights, which lifts RevPASH without a single additional seat.",
+    },
 ];

@@ -18,6 +18,9 @@ import { getIndustrySuiteMeta } from "@/lib/calculatorMeta";
 import { loadIndustrySuiteSeoContent } from "@/lib/calculatorSeoLoaders";
 import IndustrySuiteCalculatorClient from "@/components/IndustrySuiteCalculatorClient";
 import BillingUnitsAnswerCard from "@/components/BillingUnitsAnswerCard";
+import SalesFormulaAnswerCard from "@/components/SalesFormulaAnswerCard";
+import LaborFormulaAnswerCard from "@/components/LaborFormulaAnswerCard";
+import LaborQuickAnswers from "@/components/LaborQuickAnswers";
 
 const industryData = industries as IndustryData[];
 const BASE_URL = "https://productivitycalculator.work";
@@ -236,9 +239,14 @@ export default async function IndustryCalculatorPage({ params }: PageProps) {
 
                     {/* 首屏直答卡：仅 /calculator/billing-units，紧贴 H1 下方、计算器之前 */}
                     {slug === "billing-units" ? <BillingUnitsAnswerCard /> : null}
+                    {slug === "sales" ? <SalesFormulaAnswerCard /> : null}
+                    {slug === "labor" ? <LaborFormulaAnswerCard /> : null}
 
                     {/* Calculator Component */}
                     {suite ? <IndustrySuiteCalculatorClient slug={slug} /> : <Calculator industry={industry} />}
+
+                    {/* 计算器结果区下方精简问答摘要：仅 /calculator/labor */}
+                    {slug === "labor" ? <LaborQuickAnswers /> : null}
 
                     {/* SEO Content Section */}
                     {SuiteSeoContent ? (

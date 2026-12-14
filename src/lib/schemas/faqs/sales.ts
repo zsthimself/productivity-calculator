@@ -32,4 +32,24 @@ export const salesFaqs: FAQItem[] = [
         question: "How do top revenue operations teams increase sales productivity without burning out reps?",
         answer: "Top RevOps leaders boost sales productivity by: 1) Streamlining CRM administrative overhead through automated logging and AI meeting summaries to expand active selling time beyond 40%; 2) Implementing strict ICP qualification gates to avoid wasting time on low-probability deals; 3) Standardizing playbooks and collateral for mid-stage pipeline velocity; and 4) Aligning compensation accelerators with high-margin multi-year contracts.",
     },
+    {
+        question: "What inputs does a sales productivity calculator need?",
+        answer: "Six inputs cover almost every sales model: closed revenue for the period, the quota target, quota-carrying headcount, active selling hours, win rate, and average deal size with sales cycle length. Optional ramp discounts and fully loaded rep cost turn the raw ratio into a capacity and return-on-payroll decision.",
+    },
+    {
+        question: "How do you calculate revenue per sales rep?",
+        answer: "Revenue per rep = Total Closed Revenue ÷ Quota-Carrying Headcount. A team closing $6.4M with 8 AEs produces $800,000 per rep. Discount headcount for reps still in ramp so the ratio reflects true productive capacity rather than a hiring plan.",
+    },
+    {
+        question: "What is the difference between sales per hour and revenue per rep?",
+        answer: "Revenue per rep divides by people; sales per hour divides by active selling hours. The first answers a capacity question (how much revenue does one seat produce), the second answers a time-allocation question (how much revenue does one selling hour produce). Teams often improve the second without changing the first by removing CRM and meeting overhead.",
+    },
+    {
+        question: "How does ramp time change revenue per rep?",
+        answer: "A ramping rep contributes partial capacity. Applying a 0% / 25% / 50% / 75% monthly ramp curve to a new hire turns 4 nominal headcount into roughly 2.5 effective reps in the first quarter, which raises revenue per effective rep and prevents quota targets from being set against phantom capacity.",
+    },
+    {
+        question: "Which sales productivity metrics should a small team track first?",
+        answer: "Start with three: revenue per rep, sales per selling hour, and pipeline velocity. They are computable from a CRM export without a data team, and together they separate a capacity problem from a time-allocation problem or a pipeline-quality problem. Add quota attainment spread once the team exceeds about ten reps.",
+    },
 ];

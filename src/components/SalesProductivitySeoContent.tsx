@@ -6,6 +6,7 @@
  */
 
 import React from "react";
+import Link from "next/link";
 import {
   TrendingUp,
   Gauge,
@@ -253,6 +254,130 @@ export default function SalesProductivitySeoContent() {
         </div>
       </section>
 
+      {/* 5b. Best Sales Productivity Calculator — 高意图疑问词直答 */}
+      <section className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <Target className="w-5 h-5 text-indigo-400" />
+          <span>What Is the Best Productivity Calculator for Sales Teams?</span>
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          The best productivity calculator for sales teams measures revenue per rep, quota attainment, and pipeline
+          velocity in one place instead of reporting closed revenue after the quarter ends. A sales-specific calculator
+          should accept closed revenue, quota target, rep headcount, selling hours, win rate, average deal size, and sales
+          cycle length, then return the three numbers a revenue leader actually manages: attainment percentage, revenue
+          per rep, and sales per selling hour. Our tool adds ramp discounting so a team with three new hires is not judged
+          against full-capacity quota. Use it to size territories, set realistic quotas, and decide whether the next dollar
+          belongs in headcount, enablement, or pipeline quality. For floor-level benchmarks, pair it with the{" "}
+          <Link href="/calculator/restaurant" className="text-indigo-400 hover:underline font-semibold">
+            restaurant productivity calculator
+          </Link>{" "}
+          when you manage a hospitality sales floor, and with the{" "}
+          <Link href="/calculator/labor" className="text-indigo-400 hover:underline font-semibold">
+            labor productivity calculator
+          </Link>{" "}
+          when the question is output per paid hour rather than revenue per rep.
+        </p>
+
+        <div className="overflow-x-auto rounded-xl border border-border/60 bg-card/30">
+          <table className="w-full text-left text-xs md:text-sm">
+            <thead className="bg-muted/40 text-muted-foreground font-display uppercase tracking-wider text-[11px]">
+              <tr>
+                <th className="p-3">Input</th>
+                <th className="p-3">Formula</th>
+                <th className="p-3">Output</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border/40 font-mono">
+              <tr className="hover:bg-muted/20">
+                <td className="p-3 font-sans font-semibold text-foreground">Closed Revenue &amp; Quota</td>
+                <td className="p-3">(Actual ÷ Quota) × 100</td>
+                <td className="p-3 text-emerald-400">Quota attainment %</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-3 font-sans font-semibold text-foreground">Rep Headcount</td>
+                <td className="p-3">Closed Revenue ÷ Reps</td>
+                <td className="p-3 text-emerald-400">Revenue per rep</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-3 font-sans font-semibold text-foreground">Active Selling Hours</td>
+                <td className="p-3">Closed Revenue ÷ Selling Hours</td>
+                <td className="p-3 text-emerald-400">Sales per hour</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-3 font-sans font-semibold text-foreground">Opps, Win Rate, ACV, Cycle Days</td>
+                <td className="p-3">(Opps × Win % × ACV) ÷ Days</td>
+                <td className="p-3 text-emerald-400">Pipeline velocity $/day</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* 5c. What to Measure */}
+      <section className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <Users className="w-5 h-5 text-indigo-400" />
+          <span>What to Measure</span>
+        </h2>
+        <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
+          <li>
+            <strong className="text-foreground">Revenue per rep</strong> — closed revenue divided by quota-carrying
+            headcount, the cleanest capacity number for territory design.
+          </li>
+          <li>
+            <strong className="text-foreground">Sales per selling hour</strong> — revenue divided by active selling hours,
+            which exposes CRM and meeting drag that headcount averages hide.
+          </li>
+          <li>
+            <strong className="text-foreground">Quota attainment spread</strong> — the share of reps at or above 100%,
+            not the team average, because averages mask a long tail of underperforming territories.
+          </li>
+          <li>
+            <strong className="text-foreground">Pipeline velocity</strong> — daily revenue throughput, the leading
+            indicator that moves before quota attainment does.
+          </li>
+          <li>
+            <strong className="text-foreground">Fully loaded rep cost</strong> — OTE plus payroll taxes and benefits, so
+            revenue per rep can be read as return on payroll. When the question shifts from revenue to total employment
+            cost, the{" "}
+            <Link href="/calculator/employee" className="text-indigo-400 hover:underline font-semibold">
+              employee productivity calculator
+            </Link>{" "}
+            covers the cost side.
+          </li>
+        </ul>
+      </section>
+
+      {/* 5d. Common Mistakes */}
+      <section className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <Clock className="w-5 h-5 text-indigo-400" />
+          <span>Common Mistakes</span>
+        </h2>
+        <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
+          <li>
+            <strong className="text-foreground">Counting ramped and ramping reps the same.</strong> A rep in month two is
+            not a full unit of capacity; discount headcount by ramp stage before setting quota.
+          </li>
+          <li>
+            <strong className="text-foreground">Dividing by scheduled hours instead of selling hours.</strong> Scheduled
+            hours include admin time, so revenue per scheduled hour understates what automation could unlock.
+          </li>
+          <li>
+            <strong className="text-foreground">Comparing quarters with different period lengths.</strong> A 13-week
+            quarter against a 12-week quarter inflates revenue per rep by roughly 8%.
+          </li>
+          <li>
+            <strong className="text-foreground">Reading attainment without win rate.</strong> High attainment on a thin
+            pipeline usually means the quota was set too low, not that the team improved.
+          </li>
+          <li>
+            <strong className="text-foreground">Mixing gross and net revenue.</strong> Use one definition — closed-won
+            gross or net of discounts — across every rep and every period.
+          </li>
+        </ul>
+      </section>
+
       {/* 6. Authoritative FAQ Section */}
       <section className="space-y-4">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
@@ -317,6 +442,67 @@ export default function SalesProductivitySeoContent() {
             </summary>
             <p className="mt-3 text-xs text-muted-foreground leading-normal">
               Rather than demanding more outbound calls or longer working hours, elite sales managers expand productivity through leverage: removing administrative CRM burdens, providing standardized discovery battlecards, equipping reps with pre-approved contract templates, and instituting strict deal qualification gates so reps spend their high-energy hours closing high-probability opportunities.
+            </p>
+          </details>
+
+          <details className="group rounded-xl border border-border/60 bg-card/30 p-4 transition-all [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer items-center justify-between font-medium text-foreground text-sm">
+              <span>What inputs does a sales productivity calculator need?</span>
+              <span className="transition group-open:rotate-180">▾</span>
+            </summary>
+            <p className="mt-3 text-xs text-muted-foreground leading-normal">
+              Six inputs cover almost every sales model: closed revenue for the period, the quota target, quota-carrying
+              headcount, active selling hours, win rate, and average deal size with sales cycle length. Optional ramp
+              discounts and fully loaded rep cost turn the raw ratio into a capacity and return-on-payroll decision.
+            </p>
+          </details>
+
+          <details className="group rounded-xl border border-border/60 bg-card/30 p-4 transition-all [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer items-center justify-between font-medium text-foreground text-sm">
+              <span>How do you calculate revenue per sales rep?</span>
+              <span className="transition group-open:rotate-180">▾</span>
+            </summary>
+            <p className="mt-3 text-xs text-muted-foreground leading-normal">
+              Revenue per rep = Total Closed Revenue ÷ Quota-Carrying Headcount. A team closing $6.4M with 8 AEs produces
+              $800,000 per rep. Discount headcount for reps still in ramp so the ratio reflects true productive capacity
+              rather than a hiring plan.
+            </p>
+          </details>
+
+          <details className="group rounded-xl border border-border/60 bg-card/30 p-4 transition-all [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer items-center justify-between font-medium text-foreground text-sm">
+              <span>What is the difference between sales per hour and revenue per rep?</span>
+              <span className="transition group-open:rotate-180">▾</span>
+            </summary>
+            <p className="mt-3 text-xs text-muted-foreground leading-normal">
+              Revenue per rep divides by people; sales per hour divides by active selling hours. The first answers a
+              capacity question (how much revenue does one seat produce), the second answers a time-allocation question
+              (how much revenue does one selling hour produce). Teams often improve the second without changing the
+              first by removing CRM and meeting overhead.
+            </p>
+          </details>
+
+          <details className="group rounded-xl border border-border/60 bg-card/30 p-4 transition-all [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer items-center justify-between font-medium text-foreground text-sm">
+              <span>How does ramp time change revenue per rep?</span>
+              <span className="transition group-open:rotate-180">▾</span>
+            </summary>
+            <p className="mt-3 text-xs text-muted-foreground leading-normal">
+              A ramping rep contributes partial capacity. Applying a 0% / 25% / 50% / 75% monthly ramp curve to a new hire
+              turns 4 nominal headcount into roughly 2.5 effective reps in the first quarter, which raises revenue per
+              effective rep and prevents quota targets from being set against phantom capacity.
+            </p>
+          </details>
+
+          <details className="group rounded-xl border border-border/60 bg-card/30 p-4 transition-all [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer items-center justify-between font-medium text-foreground text-sm">
+              <span>Which sales productivity metrics should a small team track first?</span>
+              <span className="transition group-open:rotate-180">▾</span>
+            </summary>
+            <p className="mt-3 text-xs text-muted-foreground leading-normal">
+              Start with three: revenue per rep, sales per selling hour, and pipeline velocity. They are computable from a
+              CRM export without a data team, and together they separate a capacity problem from a time-allocation problem
+              or a pipeline-quality problem. Add quota attainment spread once the team exceeds about ten reps.
             </p>
           </details>
         </div>
