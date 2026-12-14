@@ -196,6 +196,76 @@ export default function LaborProductivitySeoContent() {
         </div>
       </div>
 
+      {/* Labor Productivity Calculator by Industry */}
+      <div className="card-neon rounded-2xl p-8 md:p-12 space-y-6">
+        <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+          Labor Productivity Calculator by Industry
+        </h2>
+        <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
+          The same formula — output ÷ labor hours — produces numbers that only make sense against the right industry
+          baseline. Manufacturing plants measure physical units per labor hour, retail and food service measure revenue
+          per labor hour, and construction or logistics crews measure installed or moved units per man-hour. Use the
+          calculator above with your own output unit, then compare against the sector ranges below before deciding
+          whether a crew is underperforming.
+        </p>
+
+        <div className="overflow-x-auto my-4">
+          <table className="w-full text-left font-body text-xs md:text-sm border border-white/10 rounded-xl overflow-hidden">
+            <thead className="bg-white/5 font-mono text-white uppercase text-xs">
+              <tr>
+                <th className="p-3.5 border-b border-white/10">Industry</th>
+                <th className="p-3.5 border-b border-white/10">Typical Output Unit</th>
+                <th className="p-3.5 border-b border-white/10">Healthy Range</th>
+                <th className="p-3.5 border-b border-white/10">What Usually Breaks It</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/5 font-mono text-[var(--text-secondary)]">
+              <tr className="hover:bg-white/[0.02]">
+                <td className="p-3.5 font-bold text-[var(--neon-green)]">Manufacturing</td>
+                <td className="p-3.5 text-white">Units per labor hour</td>
+                <td className="p-3.5 text-white">18 – 35 units/hr</td>
+                <td className="p-3.5 font-body">Line imbalance, changeover time, and scrap inflating hours without output.</td>
+              </tr>
+              <tr className="hover:bg-white/[0.02]">
+                <td className="p-3.5 font-bold text-[var(--neon-cyan)]">Retail</td>
+                <td className="p-3.5 text-white">Revenue per labor hour (SPLH)</td>
+                <td className="p-3.5 text-white">$160 – $340/hr</td>
+                <td className="p-3.5 font-body">Overstaffed off-peak shifts and floor coverage that ignores traffic curves.</td>
+              </tr>
+              <tr className="hover:bg-white/[0.02]">
+                <td className="p-3.5 font-bold text-amber-400">Food Service</td>
+                <td className="p-3.5 text-white">Revenue per labor hour</td>
+                <td className="p-3.5 text-white">$45 – $95/hr</td>
+                <td className="p-3.5 font-body">Prep hours booked against the wrong service window and idle pre-rush time.</td>
+              </tr>
+              <tr className="hover:bg-white/[0.02]">
+                <td className="p-3.5 font-bold text-white">Construction &amp; Logistics</td>
+                <td className="p-3.5 text-white">Installed or moved units per man-hour</td>
+                <td className="p-3.5 text-white">12 – 22 units/man-hr</td>
+                <td className="p-3.5 font-body">Weather downtime, staging delays, and travel counted as productive hours.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
+          When the output is revenue rather than units, the{" "}
+          <Link href="/calculator/sales" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            sales productivity calculator
+          </Link>{" "}
+          adds quota attainment and pipeline velocity on top of revenue per rep. When the question is the fully loaded
+          cost behind each hour, the{" "}
+          <Link href="/calculator/employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            employee productivity calculator
+          </Link>{" "}
+          covers salary, payroll taxes, and benefits, and for plant-level OEE and units per hour the{" "}
+          <Link href="/calculator/manufacturing" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            manufacturing productivity calculator
+          </Link>{" "}
+          is the closer fit.
+        </p>
+      </div>
+
       {/* Step-by-Step Worked Math Problems */}
       <div className="card-neon rounded-2xl p-8 md:p-12 space-y-6">
         <h2 className="font-display text-2xl md:text-3xl font-bold text-gradient">

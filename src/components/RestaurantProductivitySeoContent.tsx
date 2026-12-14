@@ -278,6 +278,105 @@ export default function RestaurantProductivitySeoContent() {
         </div>
       </section>
 
+      {/* 5b. How to Calculate RevPASH */}
+      <section className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <DollarSign className="w-5 h-5 text-orange-400" />
+          <span>How to Calculate RevPASH</span>
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          RevPASH measures how much revenue each seat earns for every hour it is available. The formula is{" "}
+          <strong className="text-foreground">
+            RevPASH = Total Revenue ÷ (Available Seats × Operating Hours)
+          </strong>
+          . Available seat hours are the denominator, so a half-empty dining room at 7:00 PM and a full one at 8:30 PM
+          produce very different numbers from the same daily sales total.
+        </p>
+        <div className="p-5 rounded-xl border border-border/60 bg-card/40 space-y-2 text-sm text-muted-foreground">
+          <p className="font-semibold text-foreground">Worked example: 60-seat neighborhood bistro</p>
+          <p>
+            A 60-seat bistro runs dinner service from 5:00 PM to 10:00 PM (5 operating hours), so available seat hours
+            are 60 × 5 = 300. Friday dinner brings in $6,300 of food and beverage revenue. RevPASH = $6,300 ÷ 300 ={" "}
+            <strong className="text-foreground">$21.00 per seat hour</strong>. If the same room closes two hours earlier
+            on a slow Tuesday with $2,700 of sales, available seat hours drop to 180 and RevPASH is $15.00 — the lower
+            number reflects the shorter window, not necessarily worse service.
+          </p>
+        </div>
+      </section>
+
+      {/* 5c. RevPASH vs. RevPAR */}
+      <section className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <BarChart3 className="w-5 h-5 text-orange-400" />
+          <span>RevPASH vs. RevPAR</span>
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Both metrics come from hotel revenue management, but they answer different questions. RevPASH is a seat-yield
+          metric for dining rooms; RevPAR is a room-yield metric for lodging inventory.
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-border/60 bg-card/30">
+          <table className="w-full text-left text-xs md:text-sm">
+            <thead className="bg-muted/50 text-foreground font-semibold border-b border-border/60">
+              <tr>
+                <th className="p-3">Dimension</th>
+                <th className="p-3">RevPASH</th>
+                <th className="p-3">RevPAR</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border/40">
+              <tr className="hover:bg-muted/20">
+                <td className="p-3 font-medium text-foreground">Definition</td>
+                <td className="p-3">Revenue per available seat hour</td>
+                <td className="p-3">Revenue per available room night</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-3 font-medium text-foreground">Core formula</td>
+                <td className="p-3 font-mono">Total Revenue ÷ (Seats × Hours)</td>
+                <td className="p-3 font-mono">Room Revenue ÷ Available Rooms</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-3 font-medium text-foreground">Best fit</td>
+                <td className="p-3">Restaurants, bars, cafés, event venues</td>
+                <td className="p-3">Hotels, resorts, extended-stay properties</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-3 font-medium text-foreground">Decision use</td>
+                <td className="p-3">Menu pricing, turn-time targets, seating policy, staffing by service window</td>
+                <td className="p-3">Room pricing, length-of-stay controls, channel mix</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* 5d. How Often Should You Track RevPASH */}
+      <section className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <Clock className="w-5 h-5 text-orange-400" />
+          <span>How Often Should You Track RevPASH</span>
+        </h2>
+        <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
+          <li>
+            <strong className="text-foreground">By service window (daily):</strong> compare lunch, happy hour, and dinner
+            separately. A blended daily number hides the fact that a strong dinner is subsidizing a dead lunch.
+          </li>
+          <li>
+            <strong className="text-foreground">By day of week (weekly):</strong> week-over-week comparison for the same
+            weekday is the fastest way to spot a staffing or menu problem before it compounds.
+          </li>
+          <li>
+            <strong className="text-foreground">By season (quarterly):</strong> set next season&apos;s labor schedule,
+            reservation pacing, and menu price targets from the trailing quarter rather than from last year&apos;s
+            averages.
+          </li>
+          <li>
+            <strong className="text-foreground">After any operational change:</strong> re-measure for two to four weeks
+            after a menu change, a turn-time policy, or a reservation policy so the effect is separated from weather and
+            holiday noise.
+          </li>
+        </ul>
+      </section>
+
       {/* 6. Authoritative FAQ Accordion */}
       <section className="space-y-4">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
@@ -342,6 +441,54 @@ export default function RestaurantProductivitySeoContent() {
             </summary>
             <p className="mt-3 text-xs text-muted-foreground leading-normal">
               Operators optimize kitchen velocity and curb waste through five lean hospitality protocols: 1) Deploying kitchen display systems (KDS) with color-coded ticket firing timers to maintain cook times under 10 to 14 minutes; 2) Implementing prep batch sheets tied to POS historical sales forecasts; 3) Cross-training line cooks on sauté, grill, and expo stations to absorb peak ticket surges; 4) Auditing trim waste and plate scrapings weekly to keep food waste below 3% to 4% of food purchases; and 5) Standardizing portion scoops and digital scales across line stations.
+            </p>
+          </details>
+
+          <details className="group rounded-xl border border-border/60 bg-card/30 p-4 transition-all [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer items-center justify-between font-medium text-foreground text-sm">
+              <span>How do you calculate RevPASH step by step?</span>
+              <span className="transition group-open:rotate-180">▾</span>
+            </summary>
+            <p className="mt-3 text-xs text-muted-foreground leading-normal">
+              Step 1: count available seats. Step 2: multiply seats by the operating hours of the service window to get
+              available seat hours. Step 3: divide total food and beverage revenue for that window by available seat
+              hours. A 60-seat room open 5 hours has 300 seat hours; $6,300 of revenue produces a RevPASH of $21.00.
+            </p>
+          </details>
+
+          <details className="group rounded-xl border border-border/60 bg-card/30 p-4 transition-all [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer items-center justify-between font-medium text-foreground text-sm">
+              <span>What is the difference between RevPASH and RevPAR?</span>
+              <span className="transition group-open:rotate-180">▾</span>
+            </summary>
+            <p className="mt-3 text-xs text-muted-foreground leading-normal">
+              RevPASH divides dining revenue by available seat hours and is used for restaurants and venues. RevPAR
+              divides room revenue by available room nights and is used for hotels. A restaurant that wants a lodging-style
+              occupancy view should track seat occupancy and average check separately, then recombine them into RevPASH.
+            </p>
+          </details>
+
+          <details className="group rounded-xl border border-border/60 bg-card/30 p-4 transition-all [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer items-center justify-between font-medium text-foreground text-sm">
+              <span>How often should a restaurant track RevPASH?</span>
+              <span className="transition group-open:rotate-180">▾</span>
+            </summary>
+            <p className="mt-3 text-xs text-muted-foreground leading-normal">
+              Track it by service window daily, by weekday weekly, and by season quarterly. Daily window-level numbers
+              guide staffing and pacing, weekly same-weekday comparisons catch drift early, and quarterly trends set menu
+              pricing and labor budgets. Re-measure for two to four weeks after any menu, turn-time, or reservation change.
+            </p>
+          </details>
+
+          <details className="group rounded-xl border border-border/60 bg-card/30 p-4 transition-all [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer items-center justify-between font-medium text-foreground text-sm">
+              <span>How do you improve RevPASH without adding seats?</span>
+              <span className="transition group-open:rotate-180">▾</span>
+            </summary>
+            <p className="mt-3 text-xs text-muted-foreground leading-normal">
+              Shorten table turn time, raise average check with high-margin add-ons, and extend revenue into slow windows
+              with a bar menu or early-dining pricing. Cutting turn time from 84 to 68 minutes adds roughly half a turn per
+              table on peak nights, which lifts RevPASH without a single additional seat.
             </p>
           </details>
         </div>

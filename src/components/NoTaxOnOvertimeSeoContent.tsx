@@ -95,6 +95,16 @@ export default function NoTaxOnOvertimeSeoContent() {
                     The same logic applies to annualized totals. A biweekly employee working 8 overtime hours per period
                     accumulates 26 x $112.00 = $2,912.00 of qualifying premium, against $8,736.00 of gross overtime. The
                     deduction is a slice of a slice, so it is worth sizing realistically before assuming a large refund.
+                    The half-time premium itself comes from the{" "}
+                    <a
+                        href="https://www.dol.gov/agencies/whd/overtime"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--neon-cyan)] hover:underline font-semibold"
+                    >
+                        U.S. Department of Labor FLSA Overtime Pay Rules
+                    </a>
+                    , which define the 1.5x overtime obligation that the deduction is measured against.
                 </p>
             </div>
 
@@ -134,7 +144,17 @@ export default function NoTaxOnOvertimeSeoContent() {
                     Married Filing Separately deserves an explicit warning. The deduction is simply not available on a
                     separate return, so the cap is $0 at every income level. If a household has the option to file jointly
                     and both spouses work overtime, the joint cap of $25,000 is usually the larger prize, but the joint
-                    MAGI threshold of $300,000 also applies, so the right answer depends on combined income.
+                    MAGI threshold of $300,000 also applies, so the right answer depends on combined income. Cap amounts,
+                    thresholds, and the Schedule 1-A mechanics should always be checked against the{" "}
+                    <a
+                        href="https://www.irs.gov/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--neon-cyan)] hover:underline font-semibold"
+                    >
+                        IRS One Big Beautiful Bill Act (OBBBA) Guidance
+                    </a>{" "}
+                    for the filing year in question.
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">

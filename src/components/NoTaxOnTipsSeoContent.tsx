@@ -95,7 +95,16 @@ export default function NoTaxOnTipsSeoContent() {
                     Reporting matters. Tips that are never reported to the employer do not appear on the W-2 and are not
                     part of the Schedule 1-A computation, so a{" "}
                     <strong className="text-white">no tax on tips calculator</strong> should always be fed with the
-                    reported figure, not with a guess at cash in the apron.
+                    reported figure, not with a guess at cash in the apron. The{" "}
+                    <a
+                        href="https://www.irs.gov/businesses/small-businesses-self-employed/tip-recordkeeping-and-reporting"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--neon-cyan)] hover:underline font-semibold"
+                    >
+                        IRS Tip Recordkeeping and Reporting
+                    </a>{" "}
+                    guidance covers what must be reported, who reports it, and which records support the deduction.
                 </p>
             </div>
 
@@ -175,7 +184,17 @@ export default function NoTaxOnTipsSeoContent() {
                 <p>
                     Rates change at the start of the year and can differ by city, so treat the table as a starting point
                     and confirm the current local rate. Tab two of the calculator accepts a custom cash wage and minimum
-                    so any jurisdiction can be modeled directly.
+                    so any jurisdiction can be modeled directly. The deduction caps and phaseout thresholds that sit
+                    alongside these wage floors should be checked against the{" "}
+                    <a
+                        href="https://www.irs.gov/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--neon-cyan)] hover:underline font-semibold"
+                    >
+                        IRS One Big Beautiful Bill Act (OBBBA) Guidance
+                    </a>{" "}
+                    for the filing year in question.
                 </p>
             </div>
 
