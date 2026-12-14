@@ -30,19 +30,41 @@ export default function CleaningServicesProductivitySeoContent() {
           <span>Commercial Cleaning Time Calculator Architecture &amp; ISSA 612 Formulas</span>
         </h2>
         <p className="text-sm text-muted-foreground">
-          Using this interactive <strong>commercial cleaning time calculator</strong>, facility directors, janitorial service contractors, and building operations managers can accurately forecast daily cleaning labor hours, measure crew production rates per square foot, and generate profitable commercial janitorial contract bids. In modern facilities management, cleaning productivity is governed by standardized time-and-motion studies published under the ISSA 612 Cleaning Times standard, balancing facility floor density, restroom fixture counts, and specialized surface care protocols.
+          This <strong>cleaning services productivity calculator</strong> turns facility square footage into defensible labor hours, crew production rates, and profitable janitorial bids. Facility directors, janitorial contractors, and building operations managers use a <strong>cleaning services productivity calculator</strong> to forecast daily cleaning labor hours and measure crew output per square foot before a contract is signed. In modern facilities management, cleaning productivity is governed by standardized time-and-motion studies published under the ISSA 612 Cleaning Times standard, balancing facility floor density, restroom fixture counts, and specialized surface care protocols.
         </p>
 
         <div className="rounded-xl overflow-hidden border border-border/60 bg-card/40 p-2 my-6 shadow-lg">
           <img
             src="/images/cleaning-productivity-formula.svg"
-            alt="Commercial cleaning time calculator formula, ISSA 612 production rate, crew square footage velocity, and janitorial contract bid pricing diagram"
+            alt="Cleaning services productivity calculator formula, ISSA 612 production rate, crew square footage velocity, and janitorial contract bid pricing diagram"
             width="800"
             height="400"
             className="w-full h-auto rounded-lg"
             loading="lazy"
           />
         </div>
+      </section>
+
+      {/* 1b. What Cleaning Services Productivity Means */}
+      <section className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <TrendingUp className="w-5 h-5 text-emerald-500" />
+          <span>What Cleaning Services Productivity Means</span>
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Cleaning services productivity is the amount of cleanable area a crew delivers per unit of paid labor time. It is expressed two ways, and a <strong>cleaning services productivity calculator</strong> converts between them instantly:
+        </p>
+        <ul className="space-y-2 text-sm text-muted-foreground list-disc pl-5">
+          <li>
+            <strong>Sq Ft per Hour</strong> = Cleanable Square Footage ÷ (Labor Hours × Cleaners). Higher is better; this is the velocity number ISSA 612 benchmarks publish.
+          </li>
+          <li>
+            <strong>Labor Hours per 1,000 Sq Ft</strong> = (Labor Hours × Cleaners) ÷ Cleanable Square Footage × 1,000. Lower is better; this is the staffing number most janitorial bids are built on.
+          </li>
+        </ul>
+        <p className="text-sm text-muted-foreground">
+          The two are reciprocals: a crew running 4,000 sq ft per hour needs 0.25 labor hours per 1,000 sq ft. Every rate in the ISSA 612 production table below is a Sq Ft per Hour baseline, so enter the matching facility category to convert it into labor hours per 1,000 sq ft and then into a monthly bid.
+        </p>
       </section>
 
       {/* 2. Mathematical Breakdown */}
@@ -194,7 +216,7 @@ export default function CleaningServicesProductivitySeoContent() {
             </div>
           </div>
           <p className="text-xs text-muted-foreground">
-            <strong>Key Takeaway:</strong> By applying the <strong>commercial cleaning time calculator</strong>, the contractor guarantees operational staffing of two 4-hour evening cleaners, securing healthy gross margins while fully satisfying building sanitation SLA requirements.
+            <strong>Key Takeaway:</strong> By applying the <strong>cleaning services productivity calculator</strong>, the contractor guarantees operational staffing of two 4-hour evening cleaners, securing healthy gross margins while fully satisfying building sanitation SLA requirements.
           </p>
         </div>
       </section>
@@ -326,7 +348,7 @@ export default function CleaningServicesProductivitySeoContent() {
           Productivity Formula Reference
         </h2>
         <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
-          Square feet per cleaner hour is one expression of the universal output ÷ input method. Read{" "}
+          Square feet per cleaner hour is one expression of the universal output ÷ input method, and this cleaning services productivity calculator reports it alongside labor hours per 1,000 sq ft. Read{" "}
           <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             How to Calculate Productivity: Formula &amp; Examples Guide
           </Link>{" "}

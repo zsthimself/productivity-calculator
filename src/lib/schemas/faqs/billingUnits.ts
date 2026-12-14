@@ -32,4 +32,20 @@ export const billingUnitsFaqs: FAQItem[] = [
         question: "Do untimed evaluation codes count toward timed billing units?",
         answer: "No. Untimed CPT codes such as PT evaluations (97161-97163), OT evaluations (97165-97167), and mechanical traction (97012) are always billed as 1 flat unit regardless of session length. Only timed direct one-on-one procedure codes count toward cumulative 8-minute rule minutes.",
     },
+    {
+        question: "How many units is 55 minutes for Medicare billing?",
+        answer: "4 units. For Medicare billing, 55 timed minutes fall inside the 53-67 minute bracket of the 8-Minute Rule, so the claim supports 4 billable units.",
+    },
+    {
+        question: "How many units is 23 minutes?",
+        answer: "2 units. 23 minutes is the first minute of the 23-37 minute bracket, so it unlocks the second billable unit.",
+    },
+    {
+        question: "How many units is 38 minutes?",
+        answer: "3 units. 38 minutes opens the 38-52 minute bracket, which allows 3 billable units.",
+    },
+    {
+        question: "What is the minimum time for 3 units?",
+        answer: "38 minutes. You need at least 38 timed minutes to bill 3 units; 37 minutes still bills only 2 units.",
+    },
 ];
