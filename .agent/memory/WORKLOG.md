@@ -706,3 +706,12 @@
 - **关键量化实证**:
   - **4 页精准落地**：`cleaning-services`（Title/H1/Meta 对齐 + 新 H2 + 保留 ISSA 612 表与 `BL-059a` 双链）、`billing-units`（纯服务端 `BillingUnitsAnswerCard.tsx` 首屏 55 分钟直答卡 + 13 行高亮换算表 + 4 条 FAQ 与 Schema）、`logistics`（切 `UPH Calculator` 消除与首页自相竞争）、`video-production`（Title/Meta 补全 `Video Production Cost Calculator`）。
   - **构建与门禁**：`npx tsc --noEmit` 0 错、`npm run build` **248/248 静态页 PASS**、最大 JS chunk 保持 **`219.3 KB`**（未破坏 `next/dynamic` 拆包）；`/`、`/guides/how-to-calculate-productivity`、`/calculator/manufacturing`、`/es` 零改动。
+
+
+
+## 2026-12-14 (Sprint Pack 2): `BL-052` PVUV 目标埋点 + `GFW-03` 异步 Clarity (`zsuzhl5vjf`) 与隐私合规上线 (`TASK-078` / `DEC-047`, Commit `2df6fec`)
+- **执行概要**: 新增 `src/lib/analytics.ts`、`src/components/AnalyticsBootstrap.tsx`、`src/components/CalculatorTelemetryBoundary.tsx`，接入 `IndustrySuiteCalculatorClient.tsx`、`Calculator.tsx` 与 `layout.tsx`，更新 `/privacy` Microsoft Clarity 披露与 `/contact` `data-clarity-mask="true"` 脱敏并同步 `_META.md`/`CLAUDE.md`，本地门禁与静态产物核验全绿后推送 `origin/master` 触发 Cloudflare Pages 上线。
+- **关键量化实证**:
+  - **动态拆包无退化**：`out/_next/static/chunks/` 64 chunks，最大单 JS chunk 保持 **`219.3 KB`**（`30ea11065999f7ac.js`）。
+  - **零假链接与冷却隔离**：`out/` 全量扫描 `rel="sponsored"` 数量 = **`0`**；`out/index.html` Title/H1 零改动、`out/es.html` `noindex=true` 完好、`/guides/how-to-calculate-productivity` 零改动。
+  - **产物与门禁**：`npx tsc --noEmit` `0` 错、`npx eslint`（8 改动/新增文件）`0 errors`、`npm run build` **248/248 静态页 `1.9s` PASS**；`zsuzhl5vjf`、`calc_complete`、`Microsoft Clarity`、`data-clarity-mask` 全部命中构建产物。

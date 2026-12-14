@@ -587,3 +587,14 @@
      - `/calculator/video-production`：Title 补全 `Video Production Cost Calculator: Budget & Crew Rates` 与 Meta Description 完整词组。
   3. **零越界**：严守零改动 `/`、`/guides/how-to-calculate-productivity`、`/calculator/manufacturing`、`/es` 与既有 URL，零假联盟链接。
 - **验证凭证**: `npx tsc --noEmit` 0 错、`npm run build` **248/248 静态页 PASS**、最大 JS chunk 保持 **`219.3 KB`**（懒加载拆包未破坏）；Commit `70e9ec0` 盲审合入 `master` 并推送 `origin/master`。
+
+
+
+### DEC-047: `BL-052` PVUV 目标埋点基建 + `GFW-03` Microsoft Clarity (`zsuzhl5vjf`) 异步接入与隐私披露 (`TASK-078`, 2026-12-14)
+- **日期**: 2026-12-14
+- **决策内容**:
+  1. **统一 PVUV 埋点层（`src/lib/analytics.ts`）**：封装 `trackPvuvEvent`、`trackToolUse`、`trackCalcComplete`、`trackAffClick`；兼容 `defer` 模式下 `st-analytics.win/f.js` 尚未就绪时的 `window.pvuv.q` 排队回放机制，严禁在事件参数中上传用户输入数值或 PII。
+  2. **零侵入全站套件覆盖（`CalculatorTelemetryBoundary.tsx` + `Calculator.tsx`）**：通过 `IndustrySuiteCalculatorClient.tsx` 外包 `CalculatorTelemetryBoundary` 统一捕获 46 套行业计算器首次交互 (`tool_use`) 与防抖/动作触发的有效计算结果 (`calc_complete`, 过滤 `NaN`/`Infinity` 并支持 `pagehide` flush)，无需改动 46 个子套件文件且保持按 slug 懒加载；通用 `Calculator.tsx` 同步补齐 `tool_use` 与 `calc_complete` 埋点。
+  3. **异步 Clarity 与 `aff_click` 就绪（`AnalyticsBootstrap.tsx`）**：仅在非 `localhost` 环境下于 `load + requestIdleCallback(timeout: 3000)` 或首次用户交互（`pointerdown`/`keydown`/`scroll`）时异步注入 `https://www.clarity.ms/tag/zsuzhl5vjf`，避免拖垮首屏 LCP/CLS；同时挂载 `a[data-aff-partner]` 声明式点击代理监听承接未来 `BL-008` 真实联盟卡片，当前保持零假链接（`rel="sponsored"` 数量 = `0`）。
+  4. **隐私合规与冷却锁红线**：更新 `src/app/privacy/page.tsx`（`Last Updated: December 14, 2026`）披露 PVUV 目标事件与 Microsoft Clarity 会话诊断及官方隐私政策链接；在 `src/app/contact/page.tsx` 表单与邮箱确认段加 `data-clarity-mask="true"`；零改动 `/`、`/guides/how-to-calculate-productivity`、`/es`（`noindex=true`）与 `next.config.ts`。
+- **验证凭证**: `npx tsc --noEmit` 0 错、`npx eslint`（8 改动/新增文件）`0 errors`、`npm run build` **248/248 静态页 PASS**；`out/_next/static/chunks/` 最大单 chunk 保持 **`219.3 KB`**（64 chunks）；产物核验 `zsuzhl5vjf` / `calc_complete` / `Microsoft Clarity` / `data-clarity-mask` / `es.html noindex` / `rel="sponsored" = 0` 全过；Commit `2df6fec`。
