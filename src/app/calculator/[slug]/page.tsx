@@ -17,6 +17,7 @@ import { generateIndustrySchema } from "@/lib/industrySchemas";
 import { getIndustrySuiteMeta } from "@/lib/calculatorMeta";
 import { loadIndustrySuiteSeoContent } from "@/lib/calculatorSeoLoaders";
 import IndustrySuiteCalculatorClient from "@/components/IndustrySuiteCalculatorClient";
+import BillingUnitsAnswerCard from "@/components/BillingUnitsAnswerCard";
 
 const industryData = industries as IndustryData[];
 const BASE_URL = "https://productivitycalculator.work";
@@ -232,6 +233,9 @@ export default async function IndustryCalculatorPage({ params }: PageProps) {
                             <div className="w-16 h-px bg-gradient-to-l from-transparent to-[var(--neon-pink)]"></div>
                         </div>
                     </div>
+
+                    {/* 首屏直答卡：仅 /calculator/billing-units，紧贴 H1 下方、计算器之前 */}
+                    {slug === "billing-units" ? <BillingUnitsAnswerCard /> : null}
 
                     {/* Calculator Component */}
                     {suite ? <IndustrySuiteCalculatorClient slug={slug} /> : <Calculator industry={industry} />}

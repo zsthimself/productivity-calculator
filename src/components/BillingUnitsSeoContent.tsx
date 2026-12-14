@@ -57,7 +57,7 @@ export default function BillingUnitsSeoContent() {
 
         <div className="space-y-4 text-[var(--text-secondary)] font-body text-sm md:text-base leading-relaxed">
           <p>
-            Whether you work in physical therapy (PT), occupational therapy (OT), speech-language pathology (SLP), behavioral health, or hospital revenue cycle management, accurately converting treatment time into claims starts with the Centers for Medicare &amp; Medicaid Services (CMS) 8-Minute Rule. Because Medicare pays timed procedure codes in 15-minute increments, our <strong className="text-white">billing units calculator</strong> applies the official substantial portion rule: any single unit requires at least 8 cumulative minutes of direct face-to-face clinical care.
+            Whether you work in physical therapy (PT), occupational therapy (OT), speech-language pathology (SLP), behavioral health, or hospital revenue cycle management, accurately converting treatment time into claims starts with the Centers for Medicare &amp; Medicaid Services (CMS) 8-Minute Rule. If you are asking <strong className="text-white">how many units is 55 minutes</strong>, the answer is 4 billing units, and our <strong className="text-white">billing units calculator</strong> applies the official substantial portion rule behind it: any single unit requires at least 8 cumulative minutes of direct face-to-face clinical care.
           </p>
 
           <div className="neon-border rounded-xl p-6 text-center my-6 bg-[var(--bg-elevated)]/70">
@@ -326,6 +326,42 @@ export default function BillingUnitsSeoContent() {
             </h3>
             <p className="text-[var(--text-secondary)] leading-relaxed">
               No. Untimed service-based codes—including PT evaluations (97161–97163), OT evaluations (97165–97167), attended hot/cold packs (97010), and unattended modalities—are always billed as a single unit per date of service regardless of duration and must be excluded from your timed-minute pool.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
+            <h3 className="font-bold text-white mb-2 text-base">
+              How many units is 55 minutes for Medicare billing?
+            </h3>
+            <p className="text-[var(--text-secondary)] leading-relaxed">
+              <strong>4 units.</strong> For Medicare billing, 55 timed minutes fall inside the 53–67 minute bracket, so the claim supports 4 billable units.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
+            <h3 className="font-bold text-white mb-2 text-base">
+              How many units is 23 minutes?
+            </h3>
+            <p className="text-[var(--text-secondary)] leading-relaxed">
+              <strong>2 units.</strong> 23 minutes is the first minute of the 23–37 minute bracket, so it unlocks the second unit.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
+            <h3 className="font-bold text-white mb-2 text-base">
+              How many units is 38 minutes?
+            </h3>
+            <p className="text-[var(--text-secondary)] leading-relaxed">
+              <strong>3 units.</strong> 38 minutes opens the 38–52 minute bracket, which allows 3 billable units.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
+            <h3 className="font-bold text-white mb-2 text-base">
+              What is the minimum time for 3 units?
+            </h3>
+            <p className="text-[var(--text-secondary)] leading-relaxed">
+              <strong>38 minutes.</strong> You need at least 38 timed minutes to bill 3 units; 37 minutes still bills only 2 units.
             </p>
           </div>
         </div>

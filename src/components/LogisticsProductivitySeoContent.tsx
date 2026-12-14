@@ -28,10 +28,10 @@ export default function LogisticsProductivitySeoContent() {
       <section className="space-y-4">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
           <Truck className="w-5 h-5 text-amber-500" />
-          <span>Logistics Productivity Calculator Architecture &amp; Warehouse Throughput Formulas</span>
+          <span>UPH Calculator Architecture &amp; Warehouse Throughput Formulas</span>
         </h2>
         <p className="text-sm text-muted-foreground">
-          Using this interactive <strong>logistics productivity calculator</strong>, supply chain leaders, warehouse operations directors, and 3PL facility managers can accurately quantify direct labor velocity, order fulfillment turnaround, and unit shipping economics. In high-velocity distribution centers, optimizing labor productivity requires balancing three core operational pillars: warehouse picking velocity measured in units per hour (UPH), dock-to-dispatch order cycle time (OCT), and total handling cost per parcel or freight drop.
+          Using this interactive <strong>UPH calculator</strong>, supply chain leaders, warehouse operations directors, and 3PL facility managers can accurately quantify direct labor velocity, order fulfillment turnaround, and unit shipping economics. In high-velocity distribution centers, optimizing labor productivity requires balancing three core operational pillars: warehouse picking velocity measured in units per hour (UPH), dock-to-dispatch order cycle time (OCT), and total handling cost per parcel or freight drop.
         </p>
 
         <div className="rounded-xl overflow-hidden border border-border/60 bg-card/40 p-2 my-6 shadow-lg">
@@ -165,7 +165,7 @@ export default function LogisticsProductivitySeoContent() {
             <span>Facility Profile: Midwestern Apparel &amp; Electronics Omnichannel DC</span>
           </div>
           <p className="text-muted-foreground">
-            A mid-sized 3PL fulfillment center handling 10,000 daily orders faced escalating overtime expenses and missed 4:00 PM carrier cutoffs. Prior to conducting a comprehensive labor audit with our <strong>logistics productivity calculator</strong>, the operational baseline was:
+            A mid-sized 3PL fulfillment center handling 10,000 daily orders faced escalating overtime expenses and missed 4:00 PM carrier cutoffs. Prior to conducting a comprehensive labor audit with our <strong>UPH calculator</strong>, the operational baseline was:
           </p>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-xs">
             <li className="p-2.5 rounded bg-muted/50 border border-border/40">
