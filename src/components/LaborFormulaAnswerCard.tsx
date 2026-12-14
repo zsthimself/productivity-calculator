@@ -24,7 +24,7 @@ export default function LaborFormulaAnswerCard() {
         . A crew of 6 working an 8-hour shift logs 48 labor hours; producing
         1,440 units that shift yields 30 units per labor hour. Swap units for
         revenue to get the revenue-to-labor ratio, or divide payroll by output
-        for labor cost per unit. Enter your output, hours, and payroll above to
+        for labor cost per unit. Enter your output, hours, and payroll below to
         benchmark one shift, one week, or one month against the same period
         boundary.
       </p>

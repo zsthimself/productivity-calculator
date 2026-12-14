@@ -24,7 +24,7 @@ export default function SalesFormulaAnswerCard() {
         (revenue per rep), or{" "}
         <strong className="text-white">Closed Revenue ÷ Selling Hours</strong>{" "}
         for revenue per selling hour. Enter quota, headcount, and selling hours
-        above to see attainment, revenue per rep, and pipeline velocity in one
+        below to see attainment, revenue per rep, and pipeline velocity in one
         pass. Use revenue per rep for capacity planning and sales per hour to
         expose CRM drag.
       </p>
