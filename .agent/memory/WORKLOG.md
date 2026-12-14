@@ -698,3 +698,11 @@
   - **两枚高佣保洁报价新套件（第 45–46 套件，零假联盟链接）**：`/calculator/commercial-cleaning-pricing`（`H1=1`, 6 inputs, 3 selects, `FAQPage`, SVG, `sponsored=false`, 渲染词数 3,344 / 主词 `0.96%`）与 `/calculator/house-cleaning-price`（`H1=1`, 8 inputs, 3 selects, `FAQPage`, SVG, `sponsored=false`, 渲染词数 3,257 / 主词 `0.86%`）全量生成。
   - **零越界**：`/calculator/cleaning-services.html` 已包含双新页内链，`/es.html` `noindex=true` 完好，`/`、`sales`、`labor`、`guides/*` 与 `next.config.ts` 零改动。
   - **构建与门禁**：`npx tsc --noEmit` 0 错、`npx eslint`（13 文件）`0 errors`、`npm run build` **248/248 静态页 `2.2s` PASS**。
+
+
+
+## 2026-12-14 (午班): `BL-073` 保洁人效词页对齐 + `BL-074` S3 曝光页直答卡与 Title 上线 (`TASK-077` / `DEC-046`, Commit `70e9ec0`)
+- **执行概要**: 派发 0 积分 `dsh (wb-proxy/minimax-m4, ctx_b2420a9fc020)` 在隔离工作树 `.worktrees/bl073-bl074` 交付 `70e9ec0`（7 文件，0 禁区触碰）→ 总管逐行盲审通过并 `--no-ff` 合入 `master`、清理工作树与临时分支 → 主干复跑 `tsc` + `next build` 全绿后推送 `origin/master` 触发 Cloudflare Pages 上线。
+- **关键量化实证**:
+  - **4 页精准落地**：`cleaning-services`（Title/H1/Meta 对齐 + 新 H2 + 保留 ISSA 612 表与 `BL-059a` 双链）、`billing-units`（纯服务端 `BillingUnitsAnswerCard.tsx` 首屏 55 分钟直答卡 + 13 行高亮换算表 + 4 条 FAQ 与 Schema）、`logistics`（切 `UPH Calculator` 消除与首页自相竞争）、`video-production`（Title/Meta 补全 `Video Production Cost Calculator`）。
+  - **构建与门禁**：`npx tsc --noEmit` 0 错、`npm run build` **248/248 静态页 PASS**、最大 JS chunk 保持 **`219.3 KB`**（未破坏 `next/dynamic` 拆包）；`/`、`/guides/how-to-calculate-productivity`、`/calculator/manufacturing`、`/es` 零改动。

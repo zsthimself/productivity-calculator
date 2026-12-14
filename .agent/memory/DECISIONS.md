@@ -574,3 +574,16 @@
   2. **独立盲审加固（`b7a4737`）**：纠正初稿 Mode 1 将 `$0.12/sq ft` 当单次直接成本再除以 `0.64` 乘 13 次导致月报价虚高 12 倍的口径错误，改为 US 市场月度合同（3x/周基准 + 频次系数 `0.55x–1.90x`）与单次访问双模式并同步更新案例/FAQ/SVG；修复双组件 `money()` 负号位置（`-$15.00`）；修复 `HouseCleaningPriceCalculator` Mode 1/2 零面积边界（全 0 输入归 `$0.00`）；对齐两页 H1 与标题后缀并优化关键词自然分布（0.86%–0.96% 渲染密度）。
   3. **零越界与互链**：仅在 0 锁 `/calculator/cleaning-services` 底部追加 `Related Cleaning Pricing Calculators` 双链，严守零改动 `next.config.ts`、`/`、`sales`、`labor`、`guides/*` 与 `/es`（`noindex=true`）。
 - **验证凭证**: `npx tsc --noEmit` 0 错、`npx eslint`（13 改动文件）`0 errors`、`npm run build` **248/248 静态页 `2.2s` PASS**；`out/_next/static/chunks/` 63 chunks 最大单 chunk 保持 **`219.3 KB`**；产物 HTML 核验双新页 `H1=1` / `<input>` / `<select>` / `FAQPage` / SVG / `sponsored=false` 与 `/es.html` `noindex=true` 全过；Commit `6025109` 已合入 `master` 并推送 `origin/master`。
+
+
+
+### DEC-046: `BL-073` `/calculator/cleaning-services` 词页不对应修复 + `BL-074` S3 曝光页直答卡与 Title 落地 (`TASK-077`, 2026-12-14)
+- **日期**: 2026-12-14
+- **决策内容**:
+  1. **`BL-073` `/calculator/cleaning-services`（65 C → 词页对齐）**：Title 改 `Cleaning Services Productivity Calculator: ISSA Rates & Sq Ft per Hour`、H1 对齐 `Cleaning Services Productivity Calculator`、Meta Description 含完整词组、开篇 100 词自然出现完整词组 2 次并新增 H2 `What Cleaning Services Productivity Means`（全页自然出现 7 次 / 1.31%），完整保留 ISSA 612 产率表与 `BL-059a` 商业/居家双链。
+  2. **`BL-074` S3 曝光页三连发（0 锁，严禁动 `/calculator/manufacturing`）**：
+     - `/calculator/billing-units`：Title 改 `How Many Units Is 55 Minutes? 8-Minute Rule Answer + Chart`、H1 改同一问句，新增纯服务端组件 `BillingUnitsAnswerCard.tsx` 紧贴 H1 下方直出「55 minutes = 4 billing units」直答与 13 行换算表（`data-highlight="55-minutes-4-units"` 高亮 55 分钟行），FAQ 补 4 条精确问答并同步 `FAQPage` Schema；
+     - `/calculator/logistics`：Title 改 `UPH Calculator – Units Per Hour (Warehouse & Pick Rate)`、H1 改 `UPH Calculator (Units Per Hour)`，Title/H1 清除 `logistics productivity calculator` 消除与首页自相竞争；
+     - `/calculator/video-production`：Title 补全 `Video Production Cost Calculator: Budget & Crew Rates` 与 Meta Description 完整词组。
+  3. **零越界**：严守零改动 `/`、`/guides/how-to-calculate-productivity`、`/calculator/manufacturing`、`/es` 与既有 URL，零假联盟链接。
+- **验证凭证**: `npx tsc --noEmit` 0 错、`npm run build` **248/248 静态页 PASS**、最大 JS chunk 保持 **`219.3 KB`**（懒加载拆包未破坏）；Commit `70e9ec0` 盲审合入 `master` 并推送 `origin/master`。
