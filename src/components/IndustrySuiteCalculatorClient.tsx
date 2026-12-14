@@ -11,6 +11,7 @@
 
 import React from "react";
 import dynamic from "next/dynamic";
+import CalculatorTelemetryBoundary from "@/components/CalculatorTelemetryBoundary";
 
 type Calc = React.ComponentType;
 
@@ -80,5 +81,9 @@ export default function IndustrySuiteCalculatorClient({ slug }: { slug: string }
     if (!Calculator) {
         return null;
     }
-    return <Calculator />;
+    return (
+        <CalculatorTelemetryBoundary slug={slug}>
+            <Calculator />
+        </CalculatorTelemetryBoundary>
+    );
 }

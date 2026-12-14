@@ -2,7 +2,9 @@
 > L2 | 父级: ../../CLAUDE.md
 
 成员清单
-Calculator.tsx: 通用行业生产力计算器，支持动态输入与结果展示
+AnalyticsBootstrap.tsx: 客户端空闲挂载器，异步加载 Microsoft Clarity (zsuzhl5vjf) 与 aff_click 代理监听
+Calculator.tsx: 通用行业生产力计算器，支持动态输入、结果展示与 BL-052 转化埋点
+CalculatorTelemetryBoundary.tsx: 46 个行业套件计算器的统一遥测包装边界 (tool_use / calc_complete)
 PhysicalTherapyCalculator.tsx: 物理治疗师专属三模式引擎，绩效比/下班倒推/8分钟换算，788行
 PhysicalTherapySeoContent.tsx: 物理治疗深度语义指南与图表，SVG架构图/PT实体首段/Medicare对照表/FAQ，348行
 ManufacturingCalculator.tsx: 制造业生产力计算器，产能估算/OEE分析/班次模拟，470行

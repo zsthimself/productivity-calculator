@@ -6,7 +6,9 @@
 
 | 文件/目录 | 地位/作用 |
 |-----------|----------|
-| `Calculator.tsx` | 核心计算器组件，使用 shadcn/ui Card/Button/Input/Label |
+| `AnalyticsBootstrap.tsx` | 客户端空闲挂载器：异步加载 Microsoft Clarity (`zsuzhl5vjf`) 与声明式 `aff_click` 代理监听 |
+| `Calculator.tsx` | 核心计算器组件，使用 shadcn/ui Card/Button/Input/Label（含 `tool_use`/`calc_complete` 埋点） |
+| `CalculatorTelemetryBoundary.tsx` | 行业套件计算器统一遥测包装边界，捕获 46 套计算器 `tool_use`/`calc_complete` |
 | `PhysicalTherapyCalculator.tsx` | 物理治疗师专用临床绩效与倒推打卡计算器（支持 85% 绩效达标、Clock-Out Planner 与 Medicare 8-Minute Rule） |
 | `BillingUnitsCalculator.tsx` | 医疗与物理治疗 8 分钟计费单元计算器（分钟转单元、多 CPT 余数分拆、单元转工时折算） |
 | `BillingUnitsSeoContent.tsx` | 8 分钟规则计费单元深度指南、CMS vs AMA 规则表、Excel 公式与 FAQ |
@@ -34,6 +36,6 @@
 | `Header.tsx` | 顶部导航栏，包含 Logo 与多语言切换器 |
 | `HistoryPanel.tsx` | 计算历史记录抽屉面板 |
 | `IndustryList.tsx` | 行业列表组件，使用 shadcn/ui Card |
-| `IndustrySuiteCalculatorClient.tsx` | 客户端懒加载边界：按 slug 用 next/dynamic 只加载本行业计算器 chunk（ssr 开启，SSR HTML 完整） |
+| `IndustrySuiteCalculatorClient.tsx` | 客户端懒加载边界：按 slug 用 next/dynamic 只加载本行业计算器 chunk 并挂载遥测包装 |
 | `LanguageSwitcher.tsx` | 多语言切换下拉组件 |
 | `ui/` | shadcn/ui 基础组件库目录（Button, Card, Input, Label, Toggle 等） |

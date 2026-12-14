@@ -12,7 +12,7 @@
  */
 "use client";
 
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { IndustryData, CalculationMode } from "@/types/industry";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,7 @@ import { useCalculationHistory } from "@/hooks/useCalculationHistory";
 import HistoryPanel from "@/components/HistoryPanel";
 import { Locale, DEFAULT_LOCALE } from "@/lib/i18n";
 import { getTranslations, getIndustryTranslation } from "@/lib/translations";
+import { trackCalcComplete, trackToolUse } from "@/lib/analytics";
 
 interface CalculatorProps {
     industry: IndustryData;
@@ -88,6 +89,18 @@ export default function Calculator({ industry, locale = DEFAULT_LOCALE }: Calcul
     const [result, setResult] = useState<number | null>(null);
     const [isCalculating, setIsCalculating] = useState(false);
 
+    // 埋点单次使用防抖
+    const hasTrackedUseRef = useRef(false);
+    useEffect(() => {
+        hasTrackedUseRef.current = false;
+    }, [industry.slug]);
+
+    const markToolUse = (field: string) => {
+        if (hasTrackedUseRef.current) return;
+        hasTrackedUseRef.current = true;
+        trackToolUse(industry.slug, { locale, source: "generic", field });
+    };
+
     // 历史记录
     const { addRecord, getIndustryHistory, clearHistory, setBenchmark, getBenchmark, getStats } = useCalculationHistory();
     const industryHistory = getIndustryHistory(industry.slug);
@@ -146,6 +159,13 @@ export default function Calculator({ industry, locale = DEFAULT_LOCALE }: Calcul
 
             // 保存到历史记录
             if (calculatedResult !== null) {
+                markToolUse("calculate");
+                trackCalcComplete(industry.slug, {
+                    locale,
+                    mode,
+                    trigger: "button",
+                });
+
                 const rate = parseFloat(hourlyRate) || undefined;
                 const earnings = rate && mode === "productivity" ? calculatedResult * rate : undefined;
                 const costPerUnit = rate && mode === "productivity" && calculatedResult > 0 ? rate / calculatedResult : undefined;
@@ -260,7 +280,11 @@ export default function Calculator({ industry, locale = DEFAULT_LOCALE }: Calcul
                         <ToggleGroup
                             type="single"
                             value={mode}
-                            onValueChange={(value) => value && setMode(value as CalculationMode)}
+                            onValueChange={(value) => {
+                                if (!value) return;
+                                markToolUse("mode");
+                                setMode(value as CalculationMode);
+                            }}
                             className="grid grid-cols-3 gap-2"
                         >
                             <ToggleGroupItem
@@ -304,7 +328,10 @@ export default function Calculator({ industry, locale = DEFAULT_LOCALE }: Calcul
                                 id="output"
                                 type="number"
                                 value={outputValue}
-                                onChange={(e) => setOutputValue(e.target.value)}
+                                onChange={(e) => {
+                                    markToolUse("output");
+                                    setOutputValue(e.target.value);
+                                }}
                                 placeholder={outputPlaceholder}
                                 className="h-12 text-lg bg-input/50"
                             />
@@ -324,7 +351,10 @@ export default function Calculator({ industry, locale = DEFAULT_LOCALE }: Calcul
                                 id="productivity-target"
                                 type="number"
                                 value={productivityValue}
-                                onChange={(e) => setProductivityValue(e.target.value)}
+                                onChange={(e) => {
+                                    markToolUse("productivity-target");
+                                    setProductivityValue(e.target.value);
+                                }}
                                 placeholder={`e.g., 50`}
                                 className="h-12 text-lg bg-input/50"
                             />
@@ -353,7 +383,10 @@ export default function Calculator({ industry, locale = DEFAULT_LOCALE }: Calcul
                                 id="input"
                                 type="number"
                                 value={inputValue}
-                                onChange={(e) => setInputValue(e.target.value)}
+                                onChange={(e) => {
+                                    markToolUse("input");
+                                    setInputValue(e.target.value);
+                                }}
                                 placeholder={inputPlaceholder}
                                 className="h-12 text-lg bg-input/50"
                             />
@@ -386,7 +419,10 @@ export default function Calculator({ industry, locale = DEFAULT_LOCALE }: Calcul
                                             id="break-time"
                                             type="number"
                                             value={breakTime}
-                                            onChange={(e) => setBreakTime(e.target.value)}
+                                            onChange={(e) => {
+                                                markToolUse("break-time");
+                                                setBreakTime(e.target.value);
+                                            }}
                                             placeholder="e.g., 30"
                                             className="h-10 text-sm bg-input/50 mt-2"
                                         />
@@ -405,7 +441,10 @@ export default function Calculator({ industry, locale = DEFAULT_LOCALE }: Calcul
                                                 id="hourly-rate"
                                                 type="number"
                                                 value={hourlyRate}
-                                                onChange={(e) => setHourlyRate(e.target.value)}
+                                                onChange={(e) => {
+                                                    markToolUse("hourly-rate");
+                                                    setHourlyRate(e.target.value);
+                                                }}
                                                 placeholder="e.g., 25"
                                                 className="h-10 text-sm bg-input/50 mt-2"
                                             />

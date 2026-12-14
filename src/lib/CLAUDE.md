@@ -2,6 +2,7 @@
 > L2 | 父级: ../CLAUDE.md
 
 成员清单
+analytics.ts: 转化可观测性统一埋点层，封装 PVUV 目标事件 (tool_use / calc_complete / aff_click) 与 Clarity 声明
 calculatorRegistry.tsx: 兼容出口层，重新导出 calculatorMeta 元数据与 calculatorSeoLoaders 服务端懒加载入口
 calculatorMeta.ts: 39 个垂直行业套件的纯元数据注册表（badge / H1 / meta / keywords），零 React 组件依赖
 calculatorSeoLoaders.ts: 服务端 SEO 内容按 slug 动态 import() 映射，输出 loadIndustrySuiteSeoContent(slug)，零客户端体积

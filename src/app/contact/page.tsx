@@ -111,7 +111,7 @@ export default function ContactPage() {
                   <h3 className="font-display text-2xl font-bold text-white">Message Received!</h3>
                   <p className="text-[var(--text-secondary)] font-body text-sm max-w-md mx-auto">
                     Thank you for reaching out. We have received your submission and will get back to your email (
-                    <span className="text-white font-mono">{formData.email}</span>) promptly.
+                    <span data-clarity-mask="true" className="text-white font-mono">{formData.email}</span>) promptly.
                   </p>
                   <Button
                     onClick={() => {
@@ -125,7 +125,7 @@ export default function ContactPage() {
                   </Button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} data-clarity-mask="true" className="space-y-6">
                   <div className="space-y-2">
                     <Label className="text-sm font-medium text-white">Your Name</Label>
                     <Input

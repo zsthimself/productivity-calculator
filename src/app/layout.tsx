@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Orbitron, Barlow } from "next/font/google";
+import AnalyticsBootstrap from "@/components/AnalyticsBootstrap";
 import "./globals.css";
 
 const orbitron = Orbitron({
@@ -122,6 +123,7 @@ export default function RootLayout({
       </head>
       <body className={`${orbitron.variable} ${barlow.variable} antialiased`}>
         {children}
+        <AnalyticsBootstrap />
       </body>
     </html>
   );

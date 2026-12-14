@@ -46,7 +46,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="text-sm font-mono text-[var(--text-muted)]">
-            Effective Date: January 1, 2026 | Last Updated: October 21, 2026
+            Effective Date: January 1, 2026 | Last Updated: December 14, 2026
           </p>
         </div>
 
@@ -126,8 +126,28 @@ export default function PrivacyPolicyPage() {
               We also use a lightweight first-party anonymous analytics service (<code className="text-[var(--neon-cyan)]">st-analytics.win</code>,
               setting anonymous session identifiers <code className="text-[var(--neon-cyan)]">_pv_id</code>,{" "}
               <code className="text-[var(--neon-cyan)]">_pv_sid</code>, and{" "}
-              <code className="text-[var(--neon-cyan)]">_pv_ft</code>) strictly to measure aggregate traffic quality and
-              page dwell time. No personally identifiable information (PII) or calculation inputs are collected.
+              <code className="text-[var(--neon-cyan)]">_pv_ft</code>) strictly to measure aggregate traffic quality,
+              page dwell time, and anonymous tool interaction events (<code className="text-[var(--neon-cyan)]">tool_use</code>,{" "}
+              <code className="text-[var(--neon-cyan)]">calc_complete</code>, and{" "}
+              <code className="text-[var(--neon-cyan)]">aff_click</code>) using tool identifiers only. No personally
+              identifiable information (PII) or numerical calculator inputs are collected.
+            </p>
+            <p>
+              We also partner with <strong>Microsoft Clarity</strong> to capture anonymized behavioral diagnostics
+              (including click heatmaps, scroll depth, and masked session replays) so we can identify layout issues
+              and improve calculator usability. Microsoft Clarity may set cookies or identifiers (such as{" "}
+              <code className="text-[var(--neon-cyan)]">_clck</code>) to distinguish anonymous sessions, masks sensitive
+              contact inputs, and never links numerical calculator entries to personal identities. For more details on
+              how Microsoft collects and processes this data, see the{" "}
+              <a
+                href="https://privacy.microsoft.com/privacystatement"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--neon-cyan)] underline"
+              >
+                Microsoft Privacy Statement
+              </a>
+              .
             </p>
           </section>
 
