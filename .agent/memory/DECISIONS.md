@@ -610,3 +610,17 @@
   4. **`/calculator/no-tax-on-overtime` & `/calculator/no-tax-on-tips`（`BL-076`）**：正文中段各新增 2 条 IRS/DOL 一手官方外链（`target="_blank" rel="noopener noreferrer"`），解决报税簇 0 外链短板。
   5. **零越界**：严守零改动 5 页 URL / Title / Meta Description / H1，零触碰 `/`、`/guides/*`、`/es`，全站 `rel="sponsored"` = `0`。
 - **验证凭证**: `npx tsc --noEmit` 0 错、`npm run build` **248/248 静态页 PASS**、最大 JS chunk 保持 **`219.3 KB`**（64 chunks）；总管盲审修补直答卡 `above → below` 方位词（`299c29e`），`--no-ff` 合入 `master`（`399b1f5`）并推送 `origin/master`。
+
+
+
+### DEC-049: `BL-092` Batch 1 双高意图新套件 + `BL-086`/`BL-094` Top-2 零锁精修上线 (`TASK-080`, 2026-12-15)
+- **日期**: 2026-12-15
+- **决策内容**:
+  1. **新增第 47–48 套件（`new_page` 0 天锁，`next/dynamic` 懒加载，零假联盟链接）**：
+     - `/calculator/pressure-washing-pricing`（`pressure washing pricing` 4,400/月 / 4–5 月峰 6,600 / KD 27.8）：4 类表面单价速查（Driveway/Concrete、Siding Soft Wash、Deck/Fence、Roof Soft Wash）+ 面积/污渍/楼层/地区/最低上门费/药剂与密封剂附加项/有效时薪 + 一键复制报价与分享链接 + SVG 图解 + 6 条 FAQ（可见 6 = Schema 6）；盲审补齐 `sqFt === 0` 归零守卫避免空面积返回最低上门费。
+     - `/calculator/paid-sick-leave`（`paid sick leave calculator` KD 6.2 极易，Title 严禁含 `pto` 防蚕食 `/calculator/pto-accrual`）：12 州法定累积规则 + 4 档雇主人数规模 + NYC/Seattle/SF/Chicago 地方条例 + CSV/PDF 导出 + 合规免责；盲审修正「年度剩余可用上限」`usageCap - usedSafe` 算法缺陷（防止 `used + usable > usageCap`），同步校对 CA/NY/NJ/WA/AZ/CT/MI 现行法定上限与等待期（含 NY 100+ 56h、AZ 15+ 40h / <15 24h、MI ESTA 1:30 72h/40h、WA 无年累积上限）及 SEO 表/FAQ/对比文案。
+  2. **`BL-086`/`BL-094` Top-2 零锁精修（跳过锁定至 12-19 的 `video-production`）**：
+     - `/calculator/productivity-with-lunch-break`：不动 URL/Title/H1，自然写入 `lunch break calculator` 4 次，增补 8h/10h/12h 班次对比 H2、3 条 FAQ（可见 8 = Schema 8）及 2 条兄弟页内链；
+     - `/calculator/physical-therapy`：Meta Description 167 → 145 字符（保留完整主词），修复 `PhysicalTherapySeoContent.tsx` 3 处 `H2→H4` 标题跳级（`skips=[]`）。
+  3. **零越界**：严守零改动 `/`、`/guides/*`、`/es`、`video-production`、`cleaning-services`、`billing-units`、`writing`/`data-entry`/`graphic-design`，全站 `rel="sponsored"` = `0`。
+- **验证凭证**: `npx tsc --noEmit` 0 错、`npx eslint`（15 改动/新增文件）`0 errors`、`npm run build` **258/258 静态页 PASS**、最大 JS chunk 保持 **`219.3 KB`**（66 chunks）；DSH 交付 `1b94ab0` + 总管盲审修补 `cde4967`，`--no-ff` 合入 `master`（`d3d87df`）并推送 `origin/master`。

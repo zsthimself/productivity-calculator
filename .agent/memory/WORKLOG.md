@@ -723,3 +723,12 @@
 - **关键量化实证**:
   - **5 页纯增量落地**：`sales`（修 `H1→H3` 跳级 + 首屏直答卡 + 3 H2 + 3 内链 + 5 FAQ）、`restaurant`（RevPASH 3 H2 + 4 FAQ）、`labor`（首屏直答卡 + 4 精简问答 + 行业基准 H2 + 3 内链，原 8 FAQ 完好）、`no-tax-on-overtime` & `no-tax-on-tips`（各补 2 条 IRS/DOL 正文中段官方外链）。
   - **构建与门禁**：`npx tsc --noEmit` 0 错、`npm run build` **248/248 静态页 PASS**、最大 JS chunk 保持 **`219.3 KB`**（64 chunks）、`out/calculator/*.html` `rel="sponsored"` = **`0`**；5 页 URL/Title/Meta/H1 及 `/`/`/guides`/`/es` 零改动。
+
+
+
+## 2026-12-15 (午班): `BL-092` Batch 1 双新套件 + `BL-086`/`BL-094` Top-2 零锁精修上线 (`TASK-080` / `DEC-049`, Commit `d3d87df`)
+- **执行概要**: 派发 0 积分 `dsh (wb-proxy/minimax-m4, ctx_dc3d836ea313)` 在隔离分支 `feat/bl092-bl086-site04` 交付 `1b94ab0`（22 文件，0 禁区触碰）→ 总管独立盲审捕出 5 项实质缺陷并提交修补 `cde4967`（① `PhysicalTherapySeoContent.tsx` 3 处 `H2→H4` 跳级改 `<h3>`；② `PressureWashingPricingCalculator.tsx` `sqFt === 0` 归零守卫；③ `PaidSickLeaveCalculator.tsx` `usageCap - usedSafe` 剩余年度可用上限算法修复；④ CA/NY/NJ/WA/AZ/CT/MI 法定上限/等待期与 4 档雇主规模同步校对并一致更新 SEO 表与 6 FAQ；⑤ 修正 `PaidSickLeaveSeoContent.tsx` 反向对比句）→ 复跑全量门禁全绿后 `--no-ff` 合入 `master`（`d3d87df`，回滚点 `2266a07`）、删除临时分支并推送 `origin/master` 触发 Cloudflare Pages 自动上线。
+- **关键量化实证**:
+  - **动态拆包无退化**：`out/_next/static/chunks/` 66 chunks，最大单 JS chunk 保持 **`219.3 KB`**（`30ea11065999f7ac.js`）。
+  - **4 目标页静态产物全过**：`pressure-washing-pricing`（`H1=1`, `skips=[]`, `FAQPage=True`, Title 53 / Desc 129）、`paid-sick-leave`（`H1=1`, `skips=[]`, `FAQPage=True`, Title 55 零含 `pto` / Desc 128）、`productivity-with-lunch-break`（`H1=1`, `skips=[]`, `lunch break calculator` 4 次, 可见 8 FAQ = Schema 8）、`physical-therapy`（`H1=1`, `skips=[]`, Desc 145 ≤ 155）。
+  - **构建与门禁**：`npx tsc --noEmit` 0 错、`npx eslint`（15 文件）`0 errors`、`npm run build` **258/258 静态页 `2.9s` PASS**、`out/` 257 HTML 扫描 `rel="sponsored"` = **`0`**；冷却锁定页与 `/es` 零改动。
