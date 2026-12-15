@@ -13,6 +13,8 @@ import { getTranslations, getIndustryTranslation } from "@/lib/translations";
 
 interface IndustryListProps {
     locale?: Locale;
+    /** 首页使用：锚文本改用短行业名，压降 "productivity calculator" 主词密度 */
+    compact?: boolean;
 }
 
 const EN_ANCHOR_OVERRIDES: Record<string, string> = {
@@ -25,7 +27,7 @@ const EN_ANCHOR_OVERRIDES: Record<string, string> = {
     "software-development": "Developer Productivity Calculator",
 };
 
-export default function IndustryList({ locale = DEFAULT_LOCALE }: IndustryListProps) {
+export default function IndustryList({ locale = DEFAULT_LOCALE, compact = false }: IndustryListProps) {
     const industryData = industries as IndustryData[];
     const t = getTranslations(locale);
     const langPath = getLocalePath(locale);
@@ -58,8 +60,9 @@ export default function IndustryList({ locale = DEFAULT_LOCALE }: IndustryListPr
                     .filter((ind) => ind.slug !== "general" && ind.slug !== "therapy")
                     .map((industry, index) => {
                         const industryT = getIndustryTranslation(locale, industry.slug);
-                        const anchorText =
-                            locale === "en"
+                        const anchorText = compact
+                            ? industry.name
+                            : locale === "en"
                                 ? EN_ANCHOR_OVERRIDES[industry.slug] || industryT?.title || industry.title
                                 : industryT?.name || industry.name;
                         return (

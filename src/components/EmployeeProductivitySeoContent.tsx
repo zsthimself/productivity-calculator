@@ -149,6 +149,34 @@ export default function EmployeeProductivitySeoContent() {
         </div>
       </div>
 
+      {/* Revenue per Employee (deep dive module) */}
+      <div className="card-neon rounded-2xl p-8 md:p-12 space-y-6">
+        <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+          Revenue per Employee
+        </h2>
+        <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
+          Formula: <code className="text-white font-mono">Revenue per Employee = Total Revenue ÷ Full-Time Equivalent Employees</code>. Always normalise part-time staff and contractors into FTEs first, otherwise a company that shifts work to 20-hour contractors looks artificially productive. Benchmarks depend on the business model: a SaaS business with zero marginal distribution cost typically lands between $250,000 and $1,000,000+ of revenue per FTE, a multi-location retail or e-commerce operation usually runs $180,000 to $340,000 per FTE, and a people-heavy professional services firm is healthy at $150,000 to $250,000 per FTE. Worked example: a services firm books $4,200,000 in annual revenue with 18 full-time staff and 4 half-time contractors (2.0 FTE), so total headcount is 20.0 FTE and revenue per employee is $4,200,000 ÷ 20.0 = $210,000 per FTE, squarely inside the services band. Track the ratio quarterly against payroll growth: revenue per FTE that falls while headcount rises is the earliest signal that hiring is outrunning demand. When the denominator is loaded payroll rather than headcount, the{" "}
+          <Link href="/calculator/cost-of-an-employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            fully loaded cost of an employee
+          </Link>{" "}
+          shows the true spend behind each FTE.
+        </p>
+      </div>
+
+      {/* Profit per Employee (deep dive module) */}
+      <div className="card-neon rounded-2xl p-8 md:p-12 space-y-6">
+        <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+          Profit per Employee
+        </h2>
+        <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
+          Formula: <code className="text-white font-mono">Profit per Employee = Net Profit ÷ Full-Time Equivalent Employees</code>. Net profit is revenue minus cost of goods sold, payroll, overhead, and taxes, so this ratio answers what each person actually contributes to the bottom line rather than to the top line. Worked example: the same 20.0-FTE services firm earns $420,000 in net profit, giving $420,000 ÷ 20.0 = $21,000 profit per employee, a 10% net margin on $210,000 revenue per FTE. Revenue per employee and profit per employee must always be read together, because a high top-line ratio can hide a low-margin operation: a logistics company at $320,000 revenue per FTE with thin 4% margins keeps only $12,800 per person, while a software firm at $260,000 revenue per FTE with 25% margins keeps $65,000. Use the shift-level{" "}
+          <Link href="/calculator/labor" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            labor productivity ratio
+          </Link>{" "}
+          to find where margin leaks inside a single department before restating the company-wide picture.
+        </p>
+      </div>
+
       {/* Department-Level Metrics */}
       <div className="card-neon rounded-2xl p-8 md:p-12 space-y-6">
         <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
