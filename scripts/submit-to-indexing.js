@@ -9,6 +9,7 @@
  *         npm run submit-urls:new     (只提交最近添加的行业页面)
  */
 
+/* eslint-disable @typescript-eslint/no-require-imports -- CommonJS Node 脚本，由 node 直接执行 */
 const { google } = require('googleapis');
 const fs = require('fs');
 const path = require('path');

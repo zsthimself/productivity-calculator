@@ -89,7 +89,8 @@ export const INDUSTRY_SUITE_META: Record<string, IndustrySuiteMeta> = {
     "video-production": {
         badgeText: "Broadcast & Studio Production Suite",
         titlePrefix: "Video Production",
-        subtitle: "Estimate delivered video minutes per editing hour, post-production turnaround, and shoot cost efficiency.",
+        titleSuffix: "Cost Calculator",
+        subtitle: "Use this video production cost calculator to estimate delivered video minutes per editing hour, post-production turnaround, and shoot cost efficiency.",
         metaTitle: "Video Production Cost Calculator: Budget & Crew Rates",
         metaDescription: "Free video production cost calculator to estimate budget per finished minute, crew day rates, shooting ratios, and post-production editing turnaround time.",
         keywords: [

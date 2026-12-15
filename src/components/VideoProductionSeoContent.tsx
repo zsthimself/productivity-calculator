@@ -28,7 +28,7 @@ export default function VideoProductionSeoContent() {
           <span>Video Production Calculator Architecture &amp; Workflow Formula</span>
         </h2>
         <p className="text-sm text-muted-foreground">
-          Video production productivity balances three interdependent levers: shooting ratios on set, post-production labor velocity, and cost per finished minute. The diagram below illustrates how pre-production planning, camera crew time, and editorial hours compound into project cost and client delivery turnaround.
+          This video production cost calculator balances three interdependent levers: shooting ratios on set, post-production labor velocity, and cost per finished minute. The diagram below illustrates how pre-production planning, camera crew time, and editorial hours compound into project cost and client delivery turnaround.
         </p>
 
         <div className="rounded-xl overflow-hidden border border-border/60 bg-card/40 p-2 my-6 shadow-lg">
@@ -174,7 +174,7 @@ export default function VideoProductionSeoContent() {
           <span>Real-World Case Study: Calculating a 3-Minute Corporate Brand Explainer</span>
         </h2>
         <p className="text-sm text-muted-foreground">
-          To illustrate how to use the video production calculator in an actual client pitch or internal budget audit, consider the following real-world scenario for a B2B SaaS company commissioning a 3-minute product launch overview:
+          To illustrate how to use the video production cost calculator in an actual client pitch or internal budget audit, consider the following real-world scenario for a B2B SaaS company commissioning a 3-minute product launch overview:
         </p>
 
         <div className="p-5 rounded-xl bg-card/60 border border-border/50 space-y-4 text-xs">

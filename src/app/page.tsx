@@ -11,6 +11,7 @@ import Calculator from "@/components/Calculator";
 import IndustryList from "@/components/IndustryList";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import HomeSeoContent from "@/components/HomeSeoContent";
 import industries from "@/data/industries.json";
 import { IndustryData } from "@/types/industry";
 
@@ -19,26 +20,43 @@ const generalIndustry = industryData.find((i) => i.slug === "general")!;
 
 const BASE_URL = "https://productivitycalculator.work";
 
+const HOME_TITLE = "Productivity Calculator: 48 Free Tools, No Signup";
+const HOME_DESCRIPTION =
+  "Pick a productivity calculator and get your number on one screen — work hours, output, cleaning rates, labor and billing units. 48 free tools, no signup.";
+
 export const metadata: Metadata = {
-  title: "Productivity Calculator (2026): Formula & 26+ Free Tools",
-  description:
-    "Learn how to calculate productivity (Output ÷ Input) in seconds. Free online productivity calculator with formula, examples, and 26+ industry tools.",
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
   keywords: [
     "productivity calculator",
     "efficiency calculator",
     "output input calculator",
     "work productivity",
-    "productivity formula",
+    "labor productivity",
   ],
   alternates: {
     canonical: BASE_URL,
   },
   openGraph: {
-    title: "Productivity Calculator (2026): Formula & 26+ Free Tools",
-    description:
-      "Learn how to calculate productivity (Output ÷ Input) in seconds. Free online productivity calculator with formula, examples, and 26+ industry tools.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     url: BASE_URL,
     type: "website",
+    siteName: "Productivity Calculator",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Productivity Calculator — 48 Free Online Tools",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: ["/og-image.png"],
   },
 };
 
@@ -55,7 +73,7 @@ const appSchema = {
     priceCurrency: "USD",
   },
   description:
-    "Free online productivity calculator for measuring output vs input efficiency across 20+ industries including construction, sales, writing, and more.",
+    "Free online productivity calculator for measuring output vs input efficiency across 48 industries including construction, sales, writing, and more.",
   featureList: [
     "Calculate productivity rate",
     "Calculate required output",
@@ -96,8 +114,12 @@ export default function HomePage() {
 
             {/* Subtitle */}
             <p className="text-lg md:text-xl text-[var(--text-secondary)] max-w-2xl mx-auto font-body leading-relaxed">
-              Measure your efficiency by comparing output to input.
-              <span className="text-[var(--neon-pink)]"> Works for any industry, any role.</span>
+              48 free calculators for work hours, output, cleaning rates, labor, and billing units.
+            </p>
+
+            {/* Direct answer paragraph (left-aligned, above the tool grid) */}
+            <p className="mt-6 text-left max-w-3xl mx-auto text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
+              A productivity calculator turns output into a number you can act on: divide output by input hours (or billable minutes by worked minutes) and you get productivity per hour, per employee or as a percentage. Pick a calculator below, enter your own figures, and read the result on the same screen.
             </p>
 
             {/* Decorative line */}
@@ -108,17 +130,17 @@ export default function HomePage() {
             </div>
           </div>
 
-                    {/* Trending High-Intent Vertical Suites (Cannibalization Relief) */}
+          {/* Trending High-Intent Vertical Suites (Cannibalization Relief) */}
           <div className="mb-10 p-5 md:p-6 rounded-2xl neon-border bg-[var(--bg-card)]/80 backdrop-blur-md">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
               <div className="flex items-center gap-3">
                 <span className="p-2.5 rounded-xl bg-[var(--neon-cyan)]/10 text-[var(--neon-cyan)] text-xl">⚡</span>
                 <div>
-                  <h3 className="font-display text-sm md:text-base font-bold text-white tracking-wide">
-                    Popular Industry Productivity Calculators
-                  </h3>
+                  <h2 className="font-display text-sm md:text-base font-bold text-white tracking-wide">
+                    Popular Industry Productivity Tools
+                  </h2>
                   <p className="text-xs text-[var(--text-secondary)] font-body mt-0.5">
-                    Focused formulas for daily clinical, production, and revenue workflows:
+                    Focused ratios for daily clinical, production, and revenue workflows:
                   </p>
                 </div>
               </div>
@@ -133,7 +155,7 @@ export default function HomePage() {
                   <span className="text-xl">🩺</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
-                      PT Productivity Calculator
+                      PT Billable Utilization
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Billable utilization &amp; clock-out pacing
@@ -151,7 +173,7 @@ export default function HomePage() {
                   <span className="text-xl">👷</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
-                      Labor Productivity Calculator
+                      Labor Units per Hour
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Units per labor hour &amp; cost per unit
@@ -169,7 +191,7 @@ export default function HomePage() {
                   <span className="text-xl">👔</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
-                      Employee Productivity Calculator
+                      Revenue per Employee
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Revenue per FTE &amp; compensation ROI
@@ -187,7 +209,7 @@ export default function HomePage() {
                   <span className="text-xl">🛒</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-emerald-400 transition-colors">
-                      Retail SPLH Calculator
+                      Retail SPLH
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Sales per labor hour &amp; space density
@@ -205,7 +227,7 @@ export default function HomePage() {
                   <span className="text-xl">📦</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">
-                      Logistics UPH Calculator
+                      Logistics UPH
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Warehouse units per hour &amp; dock pace
@@ -223,7 +245,7 @@ export default function HomePage() {
                   <span className="text-xl">🧾</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-emerald-400 transition-colors">
-                      Billing Units Calculator
+                      CMS 8-Minute Billing Units
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       CMS 8-min rule &amp; multi-CPT split
@@ -241,7 +263,7 @@ export default function HomePage() {
                   <span className="text-xl">⏱️</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
-                      Time Efficiency Calculator
+                      Time Efficiency %
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Standard vs. actual time &amp; utilization
@@ -259,7 +281,7 @@ export default function HomePage() {
                   <span className="text-xl">⚖️</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-purple-300 transition-colors">
-                      Total Factor Productivity Calculator
+                      Total Factor Productivity
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Cobb-Douglas TFP &amp; KLEMS MFP index
@@ -277,7 +299,7 @@ export default function HomePage() {
                   <span className="text-xl">🏥</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-teal-300 transition-colors">
-                      SNF Productivity Calculator
+                      SNF Rehab Productivity
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       SNF rehab % &amp; PDPM 25% cap
@@ -295,7 +317,7 @@ export default function HomePage() {
                   <span className="text-xl">🎬</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-[var(--neon-pink)] transition-colors">
-                      Video Production Calculator
+                      Video Production Cost
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Editing hours vs delivered minutes
@@ -313,7 +335,7 @@ export default function HomePage() {
                   <span className="text-xl">💼</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-[var(--neon-purple)] transition-colors">
-                      Sales Productivity Calculator
+                      Sales Quota Attainment
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Quota attainment &amp; revenue per hour
@@ -331,7 +353,7 @@ export default function HomePage() {
                   <span className="text-xl">📊</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors flex items-center gap-1.5">
-                      <span>Productivity Percentage Calculator</span>
+                      <span>Shift Productivity %</span>
                       <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-mono uppercase">NEW</span>
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
@@ -350,7 +372,7 @@ export default function HomePage() {
                   <span className="text-xl">🌾</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
-                      Agriculture Productivity Calculator
+                      Agriculture Yield
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Crop yield per acre &amp; farm labor ROI
@@ -368,7 +390,7 @@ export default function HomePage() {
                   <span className="text-xl">⌨️</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
-                      Data Entry Productivity Calculator
+                      Data Entry KPH
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Records/hr, KPH &amp; error accuracy
@@ -386,7 +408,7 @@ export default function HomePage() {
                   <span className="text-xl">💬</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-sky-300 transition-colors">
-                      Customer Support Productivity Calculator
+                      Support Tickets per Hour
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Tickets/hr, AHT &amp; SLA attainment
@@ -404,7 +426,7 @@ export default function HomePage() {
                   <span className="text-xl">🎓</span>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-indigo-300 transition-colors">
-                      Education Productivity Calculator
+                      Education Ratios
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       Instructional hours &amp; grading ratio
@@ -419,11 +441,21 @@ export default function HomePage() {
           {/* Calculator */}
           <Calculator industry={generalIndustry} />
 
+          {/* Guide pointer #1 (lightweight block below the calculator grid) */}
+          <div className="mt-6 text-left">
+            <Link
+              href="/guides/how-to-calculate-productivity"
+              className="inline-flex items-center gap-2 text-sm text-[var(--neon-cyan)] hover:underline font-semibold"
+            >
+              How to calculate productivity (formula + 3 worked examples) →
+            </Link>
+          </div>
+
           {/* Tax-Season, Analytical & Rehab Calculators */}
           <div className="mt-10 mb-10 p-5 md:p-6 rounded-2xl neon-border bg-[var(--bg-card)]/80 backdrop-blur-md">
             <div className="mb-4">
               <h2 className="font-display text-sm md:text-base font-bold text-white tracking-wide">
-                Tax-Season, Analytical &amp; Rehab Calculators
+                Tax-Season, Analytical &amp; Rehab Tools
               </h2>
               <p className="text-xs text-[var(--text-secondary)] font-body mt-0.5">
                 Federal deduction suites, indexed efficiency tracking, and clinical rehab workloads:
@@ -433,7 +465,7 @@ export default function HomePage() {
               <Link href="/calculator/no-tax-on-overtime" className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-cyan)] bg-white/5 hover:bg-[var(--neon-cyan)]/10 transition-all flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
-                    No Tax on Overtime Calculator
+                    No Tax on Overtime
                   </div>
                   <div className="text-[11px] text-[var(--text-muted)]">
                     Schedule 1-A 0.5x premium &amp; caps
@@ -444,7 +476,7 @@ export default function HomePage() {
               <Link href="/calculator/no-tax-on-tips" className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-cyan)] bg-white/5 hover:bg-[var(--neon-cyan)]/10 transition-all flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
-                    No Tax on Tips Calculator
+                    No Tax on Tips
                   </div>
                   <div className="text-[11px] text-[var(--text-muted)]">
                     $25,000 tip cap &amp; tipped wages
@@ -455,7 +487,7 @@ export default function HomePage() {
               <Link href="/calculator/rehab-productivity" className="group p-3.5 rounded-xl border border-white/10 hover:border-emerald-400 bg-white/5 hover:bg-emerald-500/10 transition-all flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
-                    Rehab Productivity Calculator
+                    Rehab Productivity
                   </div>
                   <div className="text-[11px] text-[var(--text-muted)]">
                     PT / OT / SLP shift percentage
@@ -466,7 +498,7 @@ export default function HomePage() {
               <Link href="/calculator/productivity-index" className="group p-3.5 rounded-xl border border-white/10 hover:border-emerald-400 bg-white/5 hover:bg-emerald-500/10 transition-all flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
-                    Productivity Index Calculator
+                    Productivity Index
                   </div>
                   <div className="text-[11px] text-[var(--text-muted)]">
                     Base-100 period-over-period gains
@@ -477,7 +509,7 @@ export default function HomePage() {
               <Link href="/calculator/net-primary-productivity" className="group p-3.5 rounded-xl border border-white/10 hover:border-emerald-400 bg-white/5 hover:bg-emerald-500/10 transition-all flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
-                    Net Primary Productivity Calculator
+                    Net Primary Productivity
                   </div>
                   <div className="text-[11px] text-[var(--text-muted)]">
                     NPP = GPP − R biomass solver
@@ -488,7 +520,7 @@ export default function HomePage() {
               <Link href="/calculator/general" className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-pink)] bg-white/5 hover:bg-[var(--neon-pink)]/10 transition-all flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-white group-hover:text-[var(--neon-pink)] transition-colors">
-                    General Productivity Calculator
+                    General Output ÷ Input
                   </div>
                   <div className="text-[11px] text-[var(--text-muted)]">
                     Output per hour &amp; shift efficiency
@@ -496,338 +528,17 @@ export default function HomePage() {
                 </div>
                 <span className="text-xs text-[var(--neon-pink)] group-hover:translate-x-1 transition-transform">→</span>
               </Link>
-              <Link href="/guides/how-to-calculate-productivity" className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-cyan)] bg-white/5 hover:bg-[var(--neon-cyan)]/10 transition-all flex items-center justify-between sm:col-span-2 lg:col-span-3">
-                <div>
-                  <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
-                    How to Calculate Productivity: Formula &amp; Examples Guide
-                  </div>
-                  <div className="text-[11px] text-[var(--text-muted)]">
-                    Universal output ÷ input method with worked examples
-                  </div>
-                </div>
-                <span className="text-xs text-[var(--neon-cyan)] group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
             </div>
           </div>
 
-          {/* SEO Content */}
-          <section className="mt-12 max-w-3xl mx-auto">
-            <div className="card-neon rounded-2xl p-8 md:p-12 text-center">
-              <h2 className="font-display text-2xl md:text-3xl font-bold text-gradient mb-8">
-                What is Productivity?
-              </h2>
-
-              <div className="space-y-6 text-[var(--text-secondary)] font-body leading-relaxed text-left mx-auto max-w-2xl">
-                <p>
-                  Productivity is the ratio of output to input. It measures how efficiently resources
-                  (time, labor, money) are converted into goods, services, or results.
-                </p>
-
-                <div className="neon-border rounded-xl p-6 text-center my-8">
-                  <code className="font-display text-xl md:text-2xl text-[var(--neon-cyan)]">
-                    Productivity = Total Output ÷ Total Input
-                  </code>
-                </div>
-
-                <h3 className="font-display text-xl font-semibold text-white mt-10 mb-4">
-                  How to Use This Calculator
-                </h3>
-                <ol className="list-decimal list-inside space-y-3 text-[var(--text-secondary)]">
-                  <li>Enter your <span className="text-[var(--neon-cyan)]">Total Output</span> (units produced, revenue earned, tasks completed)</li>
-                  <li>Enter your <span className="text-[var(--neon-pink)]">Total Input</span> (hours worked, people employed, resources used)</li>
-                  <li>Click <span className="font-display text-white">CALCULATE</span> to see your productivity rate</li>
-                </ol>
-
-                <h3 className="font-display text-xl font-semibold text-white mt-10 mb-4">
-                  Why Measure Productivity?
-                </h3>
-                <ul className="space-y-3">
-                  <li className="flex items-start gap-3">
-                    <span className="text-[var(--neon-cyan)]">→</span>
-                    <span><strong className="text-white">Identify bottlenecks early:</strong> Spot where non-billable administrative overhead, rework loops, or machine downtime silently erode total shift output.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[var(--neon-pink)]">→</span>
-                    <span><strong className="text-white">Set realistic staffing targets:</strong> Ground shift quotas and project timelines in historical empirical averages instead of guesswork.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[var(--neon-purple)]">→</span>
-                    <span><strong className="text-white">Compare teams fairly:</strong> Normalize raw output by actual worked hours so small crews and enterprise departments share one objective yardstick.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[var(--neon-blue)]">→</span>
-                    <span><strong className="text-white">Protect sustainable margins:</strong> Track whether revenue per labor hour grows faster than overtime, materials, and software costs.</span>
-                  </li>
-                </ul>
-
-                <div className="rounded-xl overflow-hidden border border-white/10 bg-black/30 p-3 my-8">
-                  <img
-                    src="/images/general-productivity-formula.svg"
-                    alt="Productivity formula comparison across single-factor labor output, Total Factor Productivity TFP, and multifactor efficiency"
-                    width={800}
-                    height={400}
-                    className="w-full h-auto rounded-lg"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-
-                <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-                  Labor productivity = output per worked hour — use our dedicated{" "}
-                  <Link href="/calculator/labor" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                    Labor Productivity Calculator
-                  </Link>{" "}
-                  for shift hourly output, or our{" "}
-                  <Link href="/calculator/total-factor-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                    Total Factor Productivity (TFP) Calculator
-                  </Link>{" "}
-                  for combined labor and capital efficiency. When the input you care about is shift clock time rather
-                  than units, our{" "}
-                  <Link href="/calculator/time-efficiency" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                    time efficiency calculator
-                  </Link>{" "}
-                  turns standard versus actual task duration into a utilization percentage.
-                </p>
-
-                <h3 className="font-display text-xl font-semibold text-white mt-10 mb-4">
-                  Input Scope Traps: Gross Paid Hours vs. Net Productive Time
-                </h3>
-                <p>
-                  Consistent input definitions matter more than spreadsheet complexity. When entering Total Input into this productivity calculator, decide upfront whether your denominator reflects gross scheduled payroll hours (including paid rest breaks, training, and team huddles) or net direct production hours. Mixing the two across quarters creates phantom efficiency spikes. For client-billing fields such as physical therapy, legal consulting, or field maintenance, always track unbillable documentation time separately from billable treatment or wrench time so capacity models remain honest.
-                </p>
-
-                <h3 className="font-display text-xl font-semibold text-white mt-10 mb-4">
-                  2026 Cross-Industry Productivity Benchmark Reference
-                </h3>
-                <div className="overflow-x-auto rounded-xl border border-white/10 bg-black/25">
-                  <table className="w-full text-xs sm:text-sm text-left border-collapse">
-                    <thead className="bg-white/5 text-white font-display uppercase tracking-wider text-[11px]">
-                      <tr>
-                        <th className="p-3 border-b border-white/10">Industry Sector</th>
-                        <th className="p-3 border-b border-white/10">Primary Metric</th>
-                        <th className="p-3 border-b border-white/10">Healthy Target Range</th>
-                        <th className="p-3 border-b border-white/10">Primary Drag Factor</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-white/10 text-[var(--text-secondary)]">
-                      <tr>
-                        <td className="p-3 font-semibold text-white">Physical Therapy &amp; Rehab</td>
-                        <td className="p-3">Billable Utilization %</td>
-                        <td className="p-3 font-mono text-[var(--neon-cyan)]">80% – 85%</td>
-                        <td className="p-3">Patient cancellations &amp; SOAP notes</td>
-                      </tr>
-                      <tr>
-                        <td className="p-3 font-semibold text-white">Manufacturing &amp; Assembly</td>
-                        <td className="p-3">Overall Equipment Effectiveness</td>
-                        <td className="p-3 font-mono text-[var(--neon-cyan)]">75% – 85% OEE</td>
-                        <td className="p-3">Unplanned changeovers &amp; scrap</td>
-                      </tr>
-                      <tr>
-                        <td className="p-3 font-semibold text-white">Customer Support Centers</td>
-                        <td className="p-3">Tickets Resolved / Hour</td>
-                        <td className="p-3 font-mono text-[var(--neon-cyan)]">8 – 14 TPH</td>
-                        <td className="p-3">Reopened escalations &amp; low FCR</td>
-                      </tr>
-                      <tr>
-                        <td className="p-3 font-semibold text-white">Commercial Copywriting</td>
-                        <td className="p-3">Edited Words / Hour</td>
-                        <td className="p-3 font-mono text-[var(--neon-cyan)]">600 – 1,000 WPH</td>
-                        <td className="p-3">Research scope creep &amp; revisions</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-
-                <h3 className="font-display text-xl font-semibold text-white mt-10 mb-4">
-                  Worked Calculation Examples
-                </h3>
-                <div className="space-y-4">
-                  <div className="rounded-xl border border-white/10 bg-white/5 p-5">
-                    <h4 className="font-display text-sm font-bold text-[var(--neon-cyan)] mb-2">
-                      Example 1: Small Operations Team Output &amp; Overtime Check
-                    </h4>
-                    <p className="text-xs sm:text-sm leading-relaxed">
-                      Suppose a 4-person fulfillment crew processes <strong>2,240 packaged orders</strong> during a 40-hour workweek (160 total paid hours). Dividing output by input yields <strong>14.0 orders per labor hour</strong>. If order volume rises to 2,800 packages the following week and the crew logs 20 overtime hours (180 total hours), output climbs 25% while hourly productivity increases to <strong>15.56 orders per hour (+11.1%)</strong>—confirming genuine process improvement rather than simple overtime padding.
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-white/10 bg-white/5 p-5">
-                    <h4 className="font-display text-sm font-bold text-[var(--neon-pink)] mb-2">
-                      Example 2: Service Agency Utilization &amp; Effective Hourly Yield
-                    </h4>
-                    <p className="text-xs sm:text-sm leading-relaxed">
-                      A design consultancy bills $6,000 for a web sprint requiring 40 direct production hours, 8 client review calls, and 4 hours of rework (52 total hours). Looking only at billable scope suggests $150/hour, whereas true total-input productivity is <strong>$115.38 per hour</strong> ($6,000 &divide; 52). Tracking total hours exposes the 23% margin drag from unbilled revision cycles.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-[var(--neon-cyan)]/25 bg-[var(--neon-cyan)]/5 p-5 mt-8 text-xs text-[var(--text-secondary)] leading-relaxed">
-                  <strong className="text-white">Editorial &amp; Privacy Standard:</strong> All mathematical formulas on ProductivityCalculator.work reference standard economic definitions published by the BLS and OECD. Calculations run 100% client-side inside your browser; shift inputs, payroll assumptions, and business figures are never uploaded to external servers. For deep single-sector benchmarks, explore our dedicated 26 industry calculators listed below.
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* FAQ Section */}
-          <section className="mt-12 max-w-3xl mx-auto">
-            <div className="card-neon rounded-2xl p-8 md:p-12">
-              <h2 className="font-display text-2xl md:text-3xl font-bold text-gradient mb-8 text-center">
-                Frequently Asked Questions
-              </h2>
-
-              <div className="space-y-4">
-                {/* FAQ 1 */}
-                <details className="group neon-border rounded-xl p-4 cursor-pointer">
-                  <summary className="font-display text-lg font-semibold text-white list-none flex justify-between items-center">
-                    What is the formula for calculating productivity?
-                    <span className="text-[var(--neon-cyan)] transition-transform group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-4 text-[var(--text-secondary)] font-body leading-relaxed">
-                    The basic productivity formula is <strong className="text-[var(--neon-cyan)]">Productivity = Total Output ÷ Total Input</strong>. 
-                    Output can be measured as units produced, revenue earned, tasks completed, or any other measurable result. 
-                    Input typically includes hours worked, number of employees, or resources invested.
-                  </p>
-                </details>
-
-                {/* FAQ 2 */}
-                <details className="group neon-border rounded-xl p-4 cursor-pointer">
-                  <summary className="font-display text-lg font-semibold text-white list-none flex justify-between items-center">
-                    How do I improve my productivity rate?
-                    <span className="text-[var(--neon-pink)] transition-transform group-open:rotate-45">+</span>
-                  </summary>
-                  <div className="mt-4 text-[var(--text-secondary)] font-body leading-relaxed">
-                    <p className="mb-3">To improve productivity:</p>
-                    <ol className="list-decimal list-inside space-y-2 ml-2">
-                      <li>Identify bottlenecks by measuring current performance</li>
-                      <li>Eliminate time-wasting activities</li>
-                      <li>Automate repetitive tasks</li>
-                      <li>Set clear goals and deadlines</li>
-                      <li>Take regular breaks to maintain focus</li>
-                      <li>Use tools like this calculator to track progress over time</li>
-                    </ol>
-                  </div>
-                </details>
-
-                {/* FAQ 3 */}
-                <details className="group neon-border rounded-xl p-4 cursor-pointer">
-                  <summary className="font-display text-lg font-semibold text-white list-none flex justify-between items-center">
-                    What is a good productivity rate?
-                    <span className="text-[var(--neon-purple)] transition-transform group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-4 text-[var(--text-secondary)] font-body leading-relaxed">
-                    A "good" productivity rate varies by industry. For example, in writing, 500-800 words per hour is average while 
-                    1200+ is excellent. In manufacturing, it depends on the product complexity. Use our industry-specific calculators 
-                    to compare your rate against benchmarks for your field.
-                  </p>
-                </details>
-
-                {/* FAQ 4 */}
-                <details className="group neon-border rounded-xl p-4 cursor-pointer">
-                  <summary className="font-display text-lg font-semibold text-white list-none flex justify-between items-center">
-                    Can I use this calculator for team productivity?
-                    <span className="text-[var(--neon-blue)] transition-transform group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-4 text-[var(--text-secondary)] font-body leading-relaxed">
-                    Yes! For team productivity, enter the total output of the team and the total input (such as combined hours worked 
-                    or number of team members). This gives you the average productivity per person or per hour, which is useful for 
-                    comparing team performance over time.
-                  </p>
-                </details>
-
-                {/* FAQ 5 */}
-                <details className="group neon-border rounded-xl p-4 cursor-pointer">
-                  <summary className="font-display text-lg font-semibold text-white list-none flex justify-between items-center">
-                    Is productivity the same as efficiency?
-                    <span className="text-[var(--neon-cyan)] transition-transform group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-4 text-[var(--text-secondary)] font-body leading-relaxed">
-                    While related, they are different. <strong className="text-white">Productivity</strong> measures the quantity of output 
-                    relative to input. <strong className="text-white">Efficiency</strong> measures how well resources are used to achieve 
-                    a goal, often considering quality and waste. High productivity with low efficiency means producing a lot but wasting resources.
-                  </p>
-                </details>
-
-                {/* FAQ 6 */}
-                <details className="group neon-border rounded-xl p-4 cursor-pointer">
-                  <summary className="font-display text-lg font-semibold text-white list-none flex justify-between items-center">
-                    How often should I measure productivity?
-                    <span className="text-[var(--neon-pink)] transition-transform group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-4 text-[var(--text-secondary)] font-body leading-relaxed">
-                    It depends on your goals. For personal productivity, weekly tracking helps identify patterns. For teams, monthly 
-                    reviews work well. For manufacturing or sales, daily or shift-based tracking may be necessary. The key is consistency—choose 
-                    a frequency you can maintain.
-                  </p>
-                </details>
-              </div>
-            </div>
-
-            {/* FAQ Schema */}
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify({
-                  "@context": "https://schema.org",
-                  "@type": "FAQPage",
-                  mainEntity: [
-                    {
-                      "@type": "Question",
-                      name: "What is the formula for calculating productivity?",
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: "The basic productivity formula is Productivity = Total Output ÷ Total Input. Output can be measured as units produced, revenue earned, tasks completed, or any other measurable result. Input typically includes hours worked, number of employees, or resources invested.",
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: "How do I improve my productivity rate?",
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: "To improve productivity: (1) Identify bottlenecks by measuring current performance, (2) Eliminate time-wasting activities, (3) Automate repetitive tasks, (4) Set clear goals and deadlines, (5) Take regular breaks to maintain focus, and (6) Use tools like this calculator to track progress over time.",
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: "What is a good productivity rate?",
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: "A good productivity rate varies by industry. For example, in writing, 500-800 words per hour is average while 1200+ is excellent. In manufacturing, it depends on the product complexity. Use industry-specific calculators to compare your rate against benchmarks.",
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: "Can I use this calculator for team productivity?",
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: "Yes! For team productivity, enter the total output of the team and the total input (such as combined hours worked or number of team members). This gives you the average productivity per person or per hour.",
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: "Is productivity the same as efficiency?",
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: "While related, they are different. Productivity measures the quantity of output relative to input. Efficiency measures how well resources are used to achieve a goal, often considering quality and waste.",
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: "How often should I measure productivity?",
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: "It depends on your goals. For personal productivity, weekly tracking helps identify patterns. For teams, monthly reviews work well. For manufacturing or sales, daily or shift-based tracking may be necessary.",
-                      },
-                    },
-                  ],
-                }),
-              }}
-            />
-          </section>
+          {/* Long-form SEO content + FAQ (extracted server component) */}
+          <HomeSeoContent />
 
           {/* Internal Links to Industry Calculators */}
-          <IndustryList />
+          <IndustryList compact />
 
           {/* Global Footer */}
-                    <Footer />
+          <Footer />
         </div>
       </div>
 

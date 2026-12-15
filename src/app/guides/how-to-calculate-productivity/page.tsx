@@ -12,10 +12,13 @@ import Footer from "@/components/Footer";
 
 const CANONICAL_URL = "https://productivitycalculator.work/guides/how-to-calculate-productivity";
 
+const GUIDE_TITLE = "How to Calculate Productivity: Formula & 3 Examples";
+const GUIDE_DESCRIPTION =
+  "How to calculate productivity step by step: the output ÷ input formula, labor and multifactor productivity, plus three worked examples with real numbers.";
+
 export const metadata: Metadata = {
-  title: "How to Calculate Productivity: Formula & Examples (2026)",
-  description:
-    "Learn how to calculate productivity with the universal productivity formula, worked labor and multifactor TFP examples, Excel equations, and free calculators.",
+  title: { absolute: GUIDE_TITLE },
+  description: GUIDE_DESCRIPTION,
   keywords: [
     "how to calculate productivity",
     "productivity formula",
@@ -25,6 +28,27 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: CANONICAL_URL,
+  },
+  openGraph: {
+    title: GUIDE_TITLE,
+    description: GUIDE_DESCRIPTION,
+    url: CANONICAL_URL,
+    type: "article",
+    siteName: "Productivity Calculator",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "How to Calculate Productivity Formula Guide",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: GUIDE_TITLE,
+    description: GUIDE_DESCRIPTION,
+    images: ["/og-image.png"],
   },
 };
 
@@ -120,40 +144,34 @@ export default function HowToCalculateProductivityGuide() {
             Formula &amp; Operations Guide
           </span>
           <h1 className="font-display text-3xl md:text-5xl font-bold text-white tracking-tight leading-tight">
-            How to Calculate Productivity: Complete <span className="text-gradient">Productivity Formula</span> Guide
+            How to Calculate Productivity
           </h1>
           <p className="text-base md:text-lg text-[var(--text-secondary)] font-body leading-relaxed">
-            Whether you manage a warehouse floor, a software team, or an outpatient clinic, knowing <strong>how to calculate productivity</strong> starts with one universal equation: dividing measurable output by the resources consumed to produce it. Below are the exact formulas, worked examples, Excel templates, and interactive calculators for every use case.
+            Whether you manage a warehouse floor, a software team, or an outpatient clinic, knowing <strong>how to calculate productivity</strong> starts with one universal equation: dividing measurable output by the resources consumed to produce it. Below are the exact formulas, worked examples, Excel templates, and the reasoning behind each denominator. Need a number right now? Run your own figures on the{" "}
+            <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+              main output ÷ input tool
+            </Link>.
           </p>
-
-          {/* Fast Calculator Jump Bar */}
-          <div className="flex flex-wrap gap-2 pt-2">
-            <Link
-              href="/"
-              className="px-4 py-2 rounded-lg bg-[var(--neon-cyan)] text-slate-950 font-mono text-xs font-bold hover:opacity-90 transition"
-            >
-              ⚡ Open Main Productivity Calculator
-            </Link>
-            <Link
-              href="/calculator/labor"
-              className="px-4 py-2 rounded-lg bg-white/5 border border-white/15 text-slate-200 font-mono text-xs font-semibold hover:border-[var(--neon-cyan)] transition"
-            >
-              Labor Calculator →
-            </Link>
-            <Link
-              href="/calculator/employee"
-              className="px-4 py-2 rounded-lg bg-white/5 border border-white/15 text-slate-200 font-mono text-xs font-semibold hover:border-[var(--neon-cyan)] transition"
-            >
-              Employee Calculator →
-            </Link>
-            <Link
-              href="/calculator/physical-therapy"
-              className="px-4 py-2 rounded-lg bg-white/5 border border-white/15 text-slate-200 font-mono text-xs font-semibold hover:border-[var(--neon-cyan)] transition"
-            >
-              Therapy Calculator →
-            </Link>
-          </div>
         </header>
+
+        {/* First-screen Quick Formula & Worked Example card */}
+        <section className="card-neon rounded-2xl p-6 md:p-8 space-y-4">
+          <h2 className="font-display text-xl md:text-2xl font-bold text-white">
+            Quick Formula &amp; Worked Example
+          </h2>
+          <div className="neon-border rounded-xl p-5 text-center bg-[var(--bg-elevated)]/70">
+            <code className="font-display text-lg md:text-2xl text-[var(--neon-cyan)] block">
+              Productivity = Total Output ÷ Total Input
+            </code>
+          </div>
+          <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
+            <strong className="text-white">Worked example:</strong> a packaging crew produces{" "}
+            <strong className="text-white">480 finished units</strong> across{" "}
+            <strong className="text-white">40 combined labor hours</strong>, so productivity is{" "}
+            <code className="text-white font-mono">480 ÷ 40 = 12.0 units per hour</code>. At a $24 hourly wage that is{" "}
+            <code className="text-white font-mono">$24 ÷ 12 = $2.00 of labor cost per unit</code>.
+          </p>
+        </section>
 
         {/* 0-CLS Visual Diagram */}
         <div className="card-neon rounded-2xl p-6 md:p-8">
@@ -403,6 +421,40 @@ export default function HowToCalculateProductivityGuide() {
               <div className="text-xs text-slate-400 mt-1">Medicare Part B timed CPT units and multi-code allocator.</div>
             </Link>
           </div>
+        </section>
+
+        {/* Section 4B: Therapists */}
+        <section className="card-neon rounded-2xl p-8 md:p-10 space-y-5">
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+            Productivity for Therapists (Billable Minutes ÷ Worked Minutes)
+          </h2>
+          <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
+            Clinical productivity is measured in minutes, not units. A therapist works an 8.5-hour shift with a 30-minute unpaid lunch, leaving <strong>480 net worked minutes</strong>. If 390 of those minutes are billable treatment time, productivity is <code className="text-white font-mono">390 ÷ 480 = 81.25%</code>, which is the range most outpatient clinics treat as a healthy target. The same 390 billable minutes convert into timed CPT units under the Medicare 8-minute rule: 8–22 minutes equal 1 unit, 23–37 minutes equal 2 units, and each additional 15 minutes add one more unit.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-4 rounded-xl bg-slate-950/70 border border-white/10 space-y-1.5">
+              <h3 className="font-display text-base font-bold text-white">Shift Percentage</h3>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                Divide billable treatment minutes by net worked minutes, then multiply by 100. Documentation, cancellations, and team huddles sit in the denominator, which is why an 85% target rarely leaves room for same-day reschedules.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-950/70 border border-white/10 space-y-1.5">
+              <h3 className="font-display text-base font-bold text-white">8-Minute Rule Units</h3>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                52 timed minutes in one session bill as 3 units (38–52 minute band). Splitting the same minutes across two CPT codes can change the unit count, so always total the timed minutes before allocating.
+              </p>
+            </div>
+          </div>
+          <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
+            Run a full shift through the{" "}
+            <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+              physical therapy productivity tool
+            </Link>{" "}
+            for the percentage, and convert timed minutes into billable units with the{" "}
+            <Link href="/calculator/billing-units" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+              CMS billing units tool
+            </Link>.
+          </p>
         </section>
 
         {/* Section 5: FAQs */}

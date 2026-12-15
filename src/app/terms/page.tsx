@@ -57,7 +57,7 @@ export default function TermsOfServicePage() {
               1. Acceptance of Terms
             </h2>
             <p>
-              By accessing and using <strong>Productivity Calculator</strong> (the "Service"), you accept and agree to be
+              By accessing and using <strong>Productivity Calculator</strong> (the &quot;Service&quot;), you accept and agree to be
               bound by the terms and provisions of this agreement. In addition, when using these particular services, you
               shall be subject to any posted guidelines or rules applicable to such services.
             </p>
@@ -79,7 +79,7 @@ export default function TermsOfServicePage() {
               <li>
                 <strong>No Clinical Advice:</strong> The Physical Therapy, Therapy, and Healthcare calculators do not
                 constitute official CMS billing certification or clinical audits. Always verify billing units with your
-                facility's compliance officer or billing specialist.
+                facility&apos;s compliance officer or billing specialist.
               </li>
               <li>
                 <strong>No Legal or Labor Advice:</strong> Time and labor calculations do not replace official FLSA payroll
@@ -111,7 +111,7 @@ export default function TermsOfServicePage() {
             <p>
               In no event shall Productivity Calculator or its creators be liable for any damages (including, without
               limitation, damages for loss of data or profit, employment disputes, or business interruption) arising out of
-              the use or inability to use the materials on Productivity Calculator's website, even if notified orally or in
+              the use or inability to use the materials on Productivity Calculator&apos;s website, even if notified orally or in
               writing of the possibility of such damage.
             </p>
           </section>
