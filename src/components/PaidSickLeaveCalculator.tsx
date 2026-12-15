@@ -18,7 +18,10 @@ interface StateRule {
     carryoverCap: number;
     waitingDays: number;
     minEmployees: number;
+    smallThreshold?: number;
     smallCap?: number;
+    largeThreshold?: number;
+    largeCap?: number;
     note: string;
 }
 
@@ -29,10 +32,10 @@ const STATES: StateRule[] = [
         hoursPerSickHour: 30,
         accrualCap: 80,
         usageCap: 40,
-        carryoverCap: 40,
-        waitingDays: 0,
+        carryoverCap: 80,
+        waitingDays: 90,
         minEmployees: 1,
-        note: "Healthy Workplaces Act: accrual from the first hour, no waiting period; larger balances are allowed with a higher accrual cap.",
+        note: "Healthy Workplaces Act (SB 616): accrues from day one at 1 hr per 30 hrs; 90-day usage waiting period, 40-hour (5-day) annual usage cap, and 80-hour (10-day) total accrual cap.",
     },
     {
         code: "NY",
@@ -43,7 +46,9 @@ const STATES: StateRule[] = [
         carryoverCap: 40,
         waitingDays: 0,
         minEmployees: 5,
-        note: "Employers with 100 or more employees cap accrual at 56 hours; 5 to 99 employees cap at 40 hours.",
+        largeThreshold: 100,
+        largeCap: 56,
+        note: "NY Paid Sick Leave: employers with 100+ employees provide up to 56 hours per year; employers with 5–99 employees (or <5 with >$1M net income) provide up to 40 hours with no waiting period.",
     },
     {
         code: "NJ",
@@ -52,21 +57,20 @@ const STATES: StateRule[] = [
         accrualCap: 40,
         usageCap: 40,
         carryoverCap: 40,
-        waitingDays: 0,
+        waitingDays: 120,
         minEmployees: 1,
-        note: "Earned sick leave applies to all employers; unused hours carry over up to 40 hours.",
+        note: "NJ Earned Sick Leave Law: applies to all employers regardless of size; up to 40 hours accrue and carry over per benefit year, with up to a 120-day new-hire waiting period.",
     },
     {
         code: "WA",
         name: "Washington",
         hoursPerSickHour: 40,
-        accrualCap: 40,
-        usageCap: 40,
+        accrualCap: 0,
+        usageCap: 0,
         carryoverCap: 40,
         waitingDays: 90,
         minEmployees: 1,
-        smallCap: 24,
-        note: "Employers with fewer than 10 employees may cap accrual at 24 hours per year.",
+        note: "WA Paid Sick Leave (RCW 49.46.210): 1 hr per 40 hrs worked with no statutory annual accrual or usage cap; employers must allow at least 40 hours of carryover and may set a 90-day waiting period.",
     },
     {
         code: "IL",
@@ -77,7 +81,7 @@ const STATES: StateRule[] = [
         carryoverCap: 40,
         waitingDays: 90,
         minEmployees: 1,
-        note: "Paid Leave for All Workers Act: 1 hour per 40 hours worked, 40-hour annual cap.",
+        note: "Illinois Paid Leave for All Workers Act: 1 hr per 40 hrs worked, 40-hour annual cap, and up to a 90-day new-hire waiting period (Chicago and Cook County maintain separate ordinances).",
     },
     {
         code: "MA",
@@ -87,8 +91,8 @@ const STATES: StateRule[] = [
         usageCap: 40,
         carryoverCap: 40,
         waitingDays: 90,
-        minEmployees: 1,
-        note: "Earned sick time applies to all employers; up to 40 hours accrue and carry over each year.",
+        minEmployees: 11,
+        note: "MA Earned Sick Time: paid for employers with 11+ employees (unpaid for <11); 1 hr per 30 hrs worked, 40-hour annual accrual/usage/carryover cap, and 90-day waiting period.",
     },
     {
         code: "CO",
@@ -99,7 +103,7 @@ const STATES: StateRule[] = [
         carryoverCap: 48,
         waitingDays: 0,
         minEmployees: 1,
-        note: "Healthy Families and Workplaces Act: 48 hours of accrued paid sick leave per year.",
+        note: "Colorado HFWA: all employers provide 1 hr per 30 hrs worked up to 48 hours per year with immediate eligibility to use accrued hours.",
     },
     {
         code: "OR",
@@ -109,59 +113,64 @@ const STATES: StateRule[] = [
         usageCap: 40,
         carryoverCap: 40,
         waitingDays: 90,
-        minEmployees: 1,
-        note: "Oregon Paid Leave Oregon sick time: 1 hour per 30 hours worked, 40-hour cap.",
+        minEmployees: 10,
+        note: "Oregon Sick Time: paid for employers with 10+ employees statewide (6+ in Portland; unpaid below threshold); 1 hr per 30 hrs worked, 40-hour annual cap, 90-day waiting period.",
     },
     {
         code: "AZ",
         name: "Arizona",
         hoursPerSickHour: 30,
-        accrualCap: 24,
-        usageCap: 24,
-        carryoverCap: 24,
+        accrualCap: 40,
+        usageCap: 40,
+        carryoverCap: 40,
         waitingDays: 90,
         minEmployees: 1,
-        note: "Earned paid sick time: up to 24 hours per year for all employers.",
+        smallThreshold: 15,
+        smallCap: 24,
+        note: "Arizona Fair Wages and Healthy Families Act: employers with 15+ employees provide up to 40 hours/year; employers with fewer than 15 employees cap at 24 hours/year; 90-day waiting period.",
     },
     {
         code: "MD",
         name: "Maryland",
         hoursPerSickHour: 30,
-        accrualCap: 64,
+        accrualCap: 40,
         usageCap: 64,
         carryoverCap: 40,
         waitingDays: 106,
         minEmployees: 15,
-        note: "Applies to employers with 15 or more employees; waiting period up to 106 days.",
+        note: "Maryland Healthy Working Families Act: paid for employers with 15+ employees (unpaid for <15); 40-hour annual accrual cap, 64-hour annual usage/bank cap, 40-hour carryover, 106-day waiting period.",
     },
     {
         code: "CT",
         name: "Connecticut",
-        hoursPerSickHour: 40,
+        hoursPerSickHour: 30,
         accrualCap: 40,
         usageCap: 40,
         carryoverCap: 40,
-        waitingDays: 0,
-        minEmployees: 50,
-        note: "Applies to employers with 50 or more employees; accrual begins from the first hour worked.",
+        waitingDays: 120,
+        minEmployees: 11,
+        note: "Connecticut Paid Sick Leave (2026 threshold: 11+ employees): 1 hr per 30 hrs worked, 40-hour annual accrual/usage/carryover cap, and 120-calendar-day waiting period.",
     },
     {
         code: "MI",
         name: "Michigan",
-        hoursPerSickHour: 35,
-        accrualCap: 40,
-        usageCap: 40,
-        carryoverCap: 40,
-        waitingDays: 90,
+        hoursPerSickHour: 30,
+        accrualCap: 72,
+        usageCap: 72,
+        carryoverCap: 72,
+        waitingDays: 120,
         minEmployees: 1,
-        note: "Paid Medical Leave Act: 1 hour per 35 hours worked, 40-hour annual cap.",
+        smallThreshold: 11,
+        smallCap: 40,
+        note: "Michigan Earned Sick Time Act (ESTA): 1 hr per 30 hrs worked; 72 hours/year for employers with 11+ employees and 40 hours/year for small businesses (10 or fewer); up to 120-day waiting period.",
     },
 ];
 
 const TIERS = [
-    { value: "small", label: "Small (1–9 employees)", headcount: 9 },
-    { value: "medium", label: "Medium (10–49 employees)", headcount: 49 },
-    { value: "large", label: "Large (50+ employees)", headcount: 250 },
+    { value: "small", label: "Small (1–10 employees)", headcount: 10 },
+    { value: "mid-small", label: "Growing (11–14 employees)", headcount: 14 },
+    { value: "medium", label: "Medium (15–99 employees)", headcount: 50 },
+    { value: "large", label: "Large (100+ employees)", headcount: 150 },
 ];
 
 const LOCAL_RULES = [
@@ -257,23 +266,40 @@ export default function PaidSickLeaveCalculator() {
     const divisor = isCustom ? clamp(customDivisor, 1, 200) : rule.hoursPerSickHour;
     const headcount = tierInfo.headcount;
     const covered = isCustom || headcount >= rule.minEmployees;
-    const accrualCap = isCustom
+    const resolveTierCap = (baseCap: number): number => {
+        if (isCustom) return clamp(customCap, 0, 400);
+        if (rule.largeCap !== undefined && rule.largeThreshold !== undefined && headcount >= rule.largeThreshold) {
+            return rule.largeCap;
+        }
+        if (rule.smallCap !== undefined && rule.smallThreshold !== undefined && headcount < rule.smallThreshold) {
+            return rule.smallCap;
+        }
+        return baseCap;
+    };
+    const accrualCap = resolveTierCap(rule.accrualCap);
+    const usageCap = resolveTierCap(rule.usageCap);
+    const carryoverCap = isCustom
         ? clamp(customCap, 0, 400)
-        : rule.smallCap !== undefined && headcount < 10
-          ? rule.smallCap
-          : rule.accrualCap;
-    const usageCap = isCustom ? clamp(customCap, 0, 400) : rule.usageCap;
-    const carryoverCap = isCustom ? clamp(customCap, 0, 400) : rule.carryoverCap;
+        : rule.code === "MD"
+          ? rule.carryoverCap
+          : resolveTierCap(rule.carryoverCap);
     const waitingDays = isCustom ? 0 : rule.waitingDays;
 
     const hoursWorked = clamp(safe(weeklyHours) * safe(weeks), 0, 5000);
     const rawAccrued = divisor > 0 ? hoursWorked / divisor : 0;
-    const accruedHours = frontload ? accrualCap : Math.min(rawAccrued, accrualCap);
-    const cappedByAnnual = !frontload && rawAccrued > accrualCap;
-    const carrySafe = clamp(carryover, 0, carryoverCap);
+    const accruedHours = frontload
+        ? accrualCap > 0
+            ? accrualCap
+            : rawAccrued
+        : accrualCap > 0
+          ? Math.min(rawAccrued, accrualCap)
+          : rawAccrued;
+    const cappedByAnnual = !frontload && accrualCap > 0 && rawAccrued > accrualCap;
+    const carrySafe = carryoverCap > 0 ? clamp(carryover, 0, carryoverCap) : safe(carryover);
     const usedSafe = clamp(usedHours, 0, 1000);
     const available = Math.max(0, accruedHours + carrySafe - usedSafe);
-    const usableThisYear = Math.min(available, usageCap > 0 ? usageCap : available);
+    const remainingUsageCap = usageCap > 0 ? Math.max(0, usageCap - usedSafe) : available;
+    const usableThisYear = usageCap > 0 ? Math.min(available, remainingUsageCap) : available;
     const daysPerDay = clamp(hoursPerDay, 1, 24);
     const accruedDays = daysPerDay > 0 ? accruedHours / daysPerDay : 0;
     const availableDays = daysPerDay > 0 ? usableThisYear / daysPerDay : 0;
@@ -289,8 +315,8 @@ export default function PaidSickLeaveCalculator() {
             ["Hours Worked", num(hoursWorked, 1)],
             ["Accrued Sick Hours", num(accruedHours)],
             ["Accrued Sick Days", num(accruedDays)],
-            ["Annual Accrual Cap", `${num(accrualCap)} hrs`],
-            ["Annual Usage Cap", `${num(usageCap)} hrs`],
+            ["Annual Accrual Cap", accrualCap > 0 ? `${num(accrualCap)} hrs` : "No statutory cap"],
+            ["Annual Usage Cap", usageCap > 0 ? `${num(usageCap)} hrs` : "No statutory cap"],
             ["Carryover Cap", `${num(carryoverCap)} hrs`],
             ["Carryover Balance", `${num(carrySafe)} hrs`],
             ["Already Used", `${num(usedSafe)} hrs`],
@@ -408,7 +434,12 @@ export default function PaidSickLeaveCalculator() {
                 <Stat label="Statutory Accrual Rate" value={rateLabel} note={isCustom ? "custom input" : `${rule.name} baseline`} tone="white" />
                 <Stat label="Accrued This Period" value={`${num(accruedHours)} hrs`} note={`${num(accruedDays)} days at ${num(daysPerDay, 1)} h/day`} tone="cyan" />
                 <Stat label="Available This Year" value={`${num(usableThisYear)} hrs`} note={`${num(availableDays)} days after carryover and use`} tone="green" />
-                <Stat label="Annual Usage Cap" value={`${num(usageCap)} hrs`} note={`accrual cap ${num(accrualCap)} hrs`} tone="pink" />
+                <Stat
+                    label="Annual Usage Cap"
+                    value={usageCap > 0 ? `${num(usageCap)} hrs` : "No cap"}
+                    note={accrualCap > 0 ? `accrual cap ${num(accrualCap)} hrs` : "no statutory accrual cap"}
+                    tone="pink"
+                />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">

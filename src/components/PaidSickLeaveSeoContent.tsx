@@ -9,18 +9,18 @@ import Link from "next/link";
 import { paidSickLeaveFaqs } from "@/lib/schemas/faqs/paidSickLeave";
 
 const STATE_ROWS = [
-    { state: "California (CA)", rate: "1 hr per 30 hrs", accrualCap: "80 hrs", usageCap: "40 hrs", carry: "Carryover up to 40 hrs", waiting: "None", size: "All employers" },
-    { state: "New York (NY)", rate: "1 hr per 30 hrs", accrualCap: "40 hrs (56 hrs for 100+)", usageCap: "40 hrs", carry: "Carryover up to 40 hrs", waiting: "None", size: "5+ employees" },
-    { state: "New Jersey (NJ)", rate: "1 hr per 30 hrs", accrualCap: "40 hrs", usageCap: "40 hrs", carry: "Carryover up to 40 hrs", waiting: "None", size: "All employers" },
-    { state: "Washington (WA)", rate: "1 hr per 40 hrs", accrualCap: "40 hrs (24 hrs if under 10)", usageCap: "40 hrs", carry: "Carryover up to 40 hrs", waiting: "90 days", size: "All employers" },
+    { state: "California (CA)", rate: "1 hr per 30 hrs", accrualCap: "80 hrs", usageCap: "40 hrs", carry: "Carryover up to 80 hrs", waiting: "90 days", size: "All employers" },
+    { state: "New York (NY)", rate: "1 hr per 30 hrs", accrualCap: "40 hrs (56 hrs for 100+)", usageCap: "40 hrs (56 hrs for 100+)", carry: "Carryover up to 40 / 56 hrs", waiting: "None", size: "5+ employees" },
+    { state: "New Jersey (NJ)", rate: "1 hr per 30 hrs", accrualCap: "40 hrs", usageCap: "40 hrs", carry: "Carryover up to 40 hrs", waiting: "120 days", size: "All employers" },
+    { state: "Washington (WA)", rate: "1 hr per 40 hrs", accrualCap: "No statutory cap", usageCap: "No statutory cap", carry: "Carryover up to 40 hrs", waiting: "90 days", size: "All employers" },
     { state: "Illinois (IL)", rate: "1 hr per 40 hrs", accrualCap: "40 hrs", usageCap: "40 hrs", carry: "Carryover up to 40 hrs", waiting: "90 days", size: "All employers" },
-    { state: "Massachusetts (MA)", rate: "1 hr per 30 hrs", accrualCap: "40 hrs", usageCap: "40 hrs", carry: "Carryover up to 40 hrs", waiting: "90 days", size: "All employers" },
+    { state: "Massachusetts (MA)", rate: "1 hr per 30 hrs", accrualCap: "40 hrs", usageCap: "40 hrs", carry: "Carryover up to 40 hrs", waiting: "90 days", size: "11+ employees (paid)" },
     { state: "Colorado (CO)", rate: "1 hr per 30 hrs", accrualCap: "48 hrs", usageCap: "48 hrs", carry: "Carryover up to 48 hrs", waiting: "None", size: "All employers" },
-    { state: "Oregon (OR)", rate: "1 hr per 30 hrs", accrualCap: "40 hrs", usageCap: "40 hrs", carry: "Carryover up to 40 hrs", waiting: "90 days", size: "All employers" },
-    { state: "Arizona (AZ)", rate: "1 hr per 30 hrs", accrualCap: "24 hrs", usageCap: "24 hrs", carry: "Carryover up to 24 hrs", waiting: "90 days", size: "All employers" },
-    { state: "Maryland (MD)", rate: "1 hr per 30 hrs", accrualCap: "64 hrs", usageCap: "64 hrs", carry: "Carryover up to 40 hrs", waiting: "106 days", size: "15+ employees" },
-    { state: "Connecticut (CT)", rate: "1 hr per 40 hrs", accrualCap: "40 hrs", usageCap: "40 hrs", carry: "Carryover up to 40 hrs", waiting: "None", size: "50+ employees" },
-    { state: "Michigan (MI)", rate: "1 hr per 35 hrs", accrualCap: "40 hrs", usageCap: "40 hrs", carry: "Carryover up to 40 hrs", waiting: "90 days", size: "All employers" },
+    { state: "Oregon (OR)", rate: "1 hr per 30 hrs", accrualCap: "40 hrs", usageCap: "40 hrs", carry: "Carryover up to 40 hrs", waiting: "90 days", size: "10+ (6+ Portland)" },
+    { state: "Arizona (AZ)", rate: "1 hr per 30 hrs", accrualCap: "40 hrs (24 hrs if <15)", usageCap: "40 hrs (24 hrs if <15)", carry: "Carryover up to 40 / 24 hrs", waiting: "90 days", size: "All employers" },
+    { state: "Maryland (MD)", rate: "1 hr per 30 hrs", accrualCap: "40 hrs", usageCap: "64 hrs", carry: "Carryover up to 40 hrs", waiting: "106 days", size: "15+ employees (paid)" },
+    { state: "Connecticut (CT)", rate: "1 hr per 30 hrs", accrualCap: "40 hrs", usageCap: "40 hrs", carry: "Carryover up to 40 hrs", waiting: "120 days", size: "11+ employees (2026)" },
+    { state: "Michigan (MI)", rate: "1 hr per 30 hrs", accrualCap: "72 hrs (40 hrs if <=10)", usageCap: "72 hrs (40 hrs if <=10)", carry: "Carryover up to 72 / 40 hrs", waiting: "120 days", size: "All employers (ESTA)" },
 ];
 
 const LOCAL_ROWS = [
@@ -35,8 +35,8 @@ const STEP_ROWS = [
     { step: "2. Raw accrual", formula: "Hours worked / hours per sick hour", note: "1 per 30 gives 69.33 hrs; 1 per 40 gives 52.00 hrs." },
     { step: "3. Annual accrual cap", formula: "min(raw accrual, accrual cap)", note: "Balances stop growing once the cap is reached." },
     { step: "4. Carryover", formula: "min(carryover balance, carryover cap)", note: "Unused hours roll forward only up to the statutory cap." },
-    { step: "5. Usage", formula: "Accrued + carryover - already used", note: "Then limited by the annual usage cap." },
-    { step: "6. Waiting period", formula: "0, 90, or 106 days", note: "Applies to new hires before they may use accrued hours." },
+    { step: "5. Usage", formula: "min(Accrued + carryover - used, Usage Cap - used)", note: "Remaining usable hours cannot exceed the annual usage cap minus hours already taken." },
+    { step: "6. Waiting period", formula: "0, 90, 106, or 120 days", note: "Applies to new hires before they may use accrued hours." },
 ];
 
 export default function PaidSickLeaveSeoContent() {
@@ -72,8 +72,7 @@ export default function PaidSickLeaveSeoContent() {
                         Accrued = min(Hours Worked / Hours Per Sick Hour, Annual Accrual Cap)
                     </p>
                     <p className="text-xs text-slate-400">
-                        Available = Accrued + min(Carryover, Carryover Cap) - Already Used, then limited by the annual
-                        usage cap. Waiting periods of 0, 90, or 106 days apply to new hires.
+                        Available = min(Accrued + min(Carryover, Carryover Cap) - Already Used, Annual Usage Cap - Already Used). Waiting periods of 0, 90, 106, or 120 days apply to new hires depending on the state.
                     </p>
                 </div>
 
@@ -96,9 +95,9 @@ export default function PaidSickLeaveSeoContent() {
                 </h2>
                 <p>
                     The dominant statutory pattern is one hour of paid sick leave for every 30 hours worked, used by
-                    California, New York, New Jersey, Massachusetts, Colorado, Oregon, Arizona, and Maryland.
-                    Washington and Illinois use one hour per 40 hours worked, and Michigan uses one hour per 35. Over a
-                    2,080-hour year that is 69.33 hours, 52.00 hours, and 59.43 hours respectively, before any cap.
+                    California, New York, New Jersey, Massachusetts, Colorado, Oregon, Arizona, Maryland, Connecticut,
+                    and Michigan (ESTA). Washington and Illinois use one hour per 40 hours worked. Over a 2,080-hour
+                    full-time year, that is 69.33 hours at 1:30 and 52.00 hours at 1:40 before any statutory cap.
                 </p>
                 <div className="overflow-x-auto rounded-xl border border-white/10">
                     <table className="w-full text-left text-sm">
@@ -130,10 +129,11 @@ export default function PaidSickLeaveSeoContent() {
                 </div>
                 <p>
                     The accrual cap and the usage cap are not the same thing: a balance can grow to 80 hours in
-                    California while only 40 hours are guaranteed usable, and New York lets employers with 100 or more
-                    employees accrue up to 56 hours while smaller employers stop at 40. The waiting period is the other
-                    trap — California, Colorado, and Connecticut allow accrual and use from the first hour worked, while
-                    most of the other states allow 90 days and Maryland up to 106.
+                    California while only 40 hours are guaranteed usable per year, and New York lets employers with 100
+                    or more employees provide up to 56 hours while 5–99 employee firms stop at 40. The waiting period is
+                    the other trap — New York and Colorado allow use as soon as hours accrue, California, Washington,
+                    Illinois, Massachusetts, Oregon, and Arizona permit a 90-day waiting period, Maryland allows 106
+                    days, and New Jersey, Connecticut, and Michigan allow up to 120 days.
                 </p>
             </div>
 
@@ -190,9 +190,10 @@ export default function PaidSickLeaveSeoContent() {
                 <p>
                     A worked example makes the caps concrete. A California employee working 40 hours a week for 52
                     weeks accrues 2,080 / 30 = 69.33 hours, under the 80-hour accrual cap, so the full amount accrues.
-                    With 8 hours carried over and 16 hours already used, the balance is 61.33 hours, but the 40-hour
-                    annual usage cap limits what can be taken. Switch to Illinois and raw accrual drops to 52.00 hours,
-                    the accrual cap is 40, and the 90-day waiting period applies to a new hire.
+                    With 8 hours carried over and 16 hours already used, the balance is 61.33 hours, and under the
+                    40-hour annual usage cap the employee can take up to 24.00 more hours this year (40 - 16). Switch to
+                    Illinois and raw accrual drops to 52.00 hours, the annual cap is 40, and a 90-day waiting period
+                    applies to a new hire.
                 </p>
             </div>
 
@@ -209,13 +210,12 @@ export default function PaidSickLeaveSeoContent() {
                 <p>
                     One distinction worth keeping straight: paid sick leave is a statutory, job-protected entitlement
                     with its own accrual and cap rules, while a general paid time off bank is a broader employer-designed
-                    benefit that may combine vacation and sick time. If your organization uses a single combined bank,
-                    the{" "}
+                    benefit that may combine vacation and sick time. Use this calculator whenever a state requires
+                    statutory sick leave tracking; if your organization uses a single combined bank, the{" "}
                     <Link href="/calculator/pto-accrual" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         PTO Accrual Calculator
                     </Link>{" "}
-                    models per-period accrual, balances, and cash-out, and it is the right tool whenever a state
-                    specifically requires sick leave to be tracked separately from vacation.
+                    models per-period combined balances and cash-out.
                 </p>
             </div>
 

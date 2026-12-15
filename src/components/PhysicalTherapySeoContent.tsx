@@ -229,7 +229,7 @@ export default function PhysicalTherapySeoContent() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
             <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)] space-y-2">
               <span className="text-xs uppercase font-mono text-[var(--neon-cyan)] font-semibold">Strategy 1</span>
-              <h4 className="font-bold text-white text-base">Point-of-Service (POS) Charting</h4>
+              <h3 className="font-bold text-white text-base">Point-of-Service (POS) Charting</h3>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                 Document objective metrics (reps, resistance, gait speed, pain levels) alongside the patient during rest intervals instead of postponing everything until shift conclusion.
               </p>
@@ -237,7 +237,7 @@ export default function PhysicalTherapySeoContent() {
 
             <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)] space-y-2">
               <span className="text-xs uppercase font-mono text-[var(--neon-pink)] font-semibold">Strategy 2</span>
-              <h4 className="font-bold text-white text-base">Reverse Clock-Out Planning</h4>
+              <h3 className="font-bold text-white text-base">Reverse Clock-Out Planning</h3>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                 Use our reverse clock-out planner: once your day reaches the required billable threshold, clock out promptly without volunteering unpaid administrative labor.
               </p>
@@ -245,7 +245,7 @@ export default function PhysicalTherapySeoContent() {
 
             <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)] space-y-2">
               <span className="text-xs uppercase font-mono text-[var(--neon-purple)] font-semibold">Strategy 3</span>
-              <h4 className="font-bold text-white text-base">CMS Group & Concurrent Rules</h4>
+              <h3 className="font-bold text-white text-base">CMS Group & Concurrent Rules</h3>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                 In SNF settings, properly bill concurrent and group therapy under PDPM guidelines up to the 25% combined regulatory cap when clinically appropriate.
               </p>

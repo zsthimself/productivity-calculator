@@ -217,9 +217,9 @@ export default function PressureWashingPricingCalculator() {
     const rawTarget = sqFt * preset.target * multiplier + addOnTotal;
     const rawHigh = sqFt * preset.high * multiplier + addOnTotal;
 
-    const lowQuote = Math.max(rawLow, minCharge);
-    const targetQuote = Math.max(rawTarget, minCharge);
-    const highQuote = Math.max(rawHigh, minCharge);
+    const lowQuote = sqFt > 0 ? Math.max(rawLow, minCharge) : 0;
+    const targetQuote = sqFt > 0 ? Math.max(rawTarget, minCharge) : 0;
+    const highQuote = sqFt > 0 ? Math.max(rawHigh, minCharge) : 0;
     const minimumTriggered = sqFt > 0 && rawTarget < minCharge;
 
     const perSqFtTarget = sqFt > 0 ? targetQuote / sqFt : 0;
