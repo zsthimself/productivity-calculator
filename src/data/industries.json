@@ -1249,5 +1249,61 @@
       "good": 220,
       "excellent": 320
     }
+  },
+  {
+    "slug": "pressure-washing-pricing",
+    "name": "Pressure Washing Pricing",
+    "title": "Pressure Washing Pricing Calculator",
+    "description": "Free pressure washing pricing calculator. Quote driveways, soft wash siding, decks, and roofs per square foot with soil, story, region, and minimum charge math.",
+    "inputs": [
+      {
+        "label": "Surface Area",
+        "unit": "sq ft",
+        "key": "output",
+        "placeholder": "e.g., 600"
+      },
+      {
+        "label": "Rate per Square Foot",
+        "unit": "USD/sq ft",
+        "key": "input",
+        "placeholder": "e.g., 0.28"
+      }
+    ],
+    "resultLabel": "Recommended Quote",
+    "resultUnit": "USD",
+    "icon": "💦",
+    "benchmark": {
+      "average": 0.28,
+      "good": 0.42,
+      "excellent": 0.6
+    }
+  },
+  {
+    "slug": "paid-sick-leave",
+    "name": "Paid Sick Leave",
+    "title": "Paid Sick Leave Calculator",
+    "description": "Free paid sick leave calculator by state and employer size. Compute statutory accrual rates, annual accrual and usage caps, carryover, and new-hire waiting periods.",
+    "inputs": [
+      {
+        "label": "Hours Worked",
+        "unit": "hours",
+        "key": "output",
+        "placeholder": "e.g., 2080"
+      },
+      {
+        "label": "Hours Worked per Sick Hour",
+        "unit": "hours",
+        "key": "input",
+        "placeholder": "e.g., 30"
+      }
+    ],
+    "resultLabel": "Accrued Sick Hours",
+    "resultUnit": "hours",
+    "icon": "🩺",
+    "benchmark": {
+      "average": 40,
+      "good": 52,
+      "excellent": 69
+    }
   }
 ]

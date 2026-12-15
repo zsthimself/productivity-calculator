@@ -52,6 +52,8 @@ import { noTaxOnOvertimeFaqs } from "./noTaxOnOvertime";
 import { noTaxOnTipsFaqs } from "./noTaxOnTips";
 import { commercialCleaningPricingFaqs } from "./commercialCleaningPricing";
 import { houseCleaningPriceFaqs } from "./houseCleaningPrice";
+import { pressureWashingPricingFaqs } from "./pressureWashingPricing";
+import { paidSickLeaveFaqs } from "./paidSickLeave";
 
 export function getIndustryFaqs(slug: string): FAQItem[] {
     switch (slug) {
@@ -147,6 +149,10 @@ export function getIndustryFaqs(slug: string): FAQItem[] {
             return commercialCleaningPricingFaqs;
         case "house-cleaning-price":
             return houseCleaningPriceFaqs;
+        case "pressure-washing-pricing":
+            return pressureWashingPricingFaqs;
+        case "paid-sick-leave":
+            return paidSickLeaveFaqs;
         default:
             return [];
     }

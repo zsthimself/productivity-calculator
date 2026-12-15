@@ -58,6 +58,9 @@ const SEO_LOADERS: Record<string, SeoLoader> = {
     "commercial-cleaning-pricing": async () =>
         (await import("@/components/CommercialCleaningPricingSeoContent")).default,
     "house-cleaning-price": async () => (await import("@/components/HouseCleaningPriceSeoContent")).default,
+    "pressure-washing-pricing": async () =>
+        (await import("@/components/PressureWashingPricingSeoContent")).default,
+    "paid-sick-leave": async () => (await import("@/components/PaidSickLeaveSeoContent")).default,
 };
 
 export async function loadIndustrySuiteSeoContent(slug: string): Promise<React.ComponentType | null> {

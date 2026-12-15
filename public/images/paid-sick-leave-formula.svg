@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bgPSL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="pslGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="url(#bgPSL)"/>
+  <text x="400" y="46" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="800">PAID SICK LEAVE ACCRUAL FORMULA</text>
+  <text x="400" y="72" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="13">Accrued Hours = min(Hours Worked / Hours Per Sick Hour, Annual Cap)</text>
+
+  <rect x="60" y="105" width="680" height="14" rx="7" fill="#1E293B"/>
+  <rect x="60" y="105" width="430" height="14" rx="7" fill="#06B6D4"/>
+  <rect x="490" y="105" width="250" height="14" rx="7" fill="#10B981"/>
+  <text x="275" y="138" text-anchor="middle" fill="#06B6D4" font-family="monospace" font-size="13" font-weight="700">ACCRUAL 1 HR / 30 HRS WORKED</text>
+  <text x="615" y="138" text-anchor="middle" fill="#10B981" font-family="monospace" font-size="13" font-weight="700">CAP + CARRYOVER</text>
+
+  <rect x="60" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="80" y="195" fill="#06B6D4" font-family="monospace" font-size="13" font-weight="700">STEP 1 RATE</text>
+  <text x="80" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">Hours / Divisor</text>
+  <text x="80" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">CA / NY / NJ: 1 per 30</text>
+  <text x="80" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">WA / IL: 1 per 40 | MI: 1 per 35</text>
+  <text x="80" y="304" fill="#10B981" font-family="monospace" font-size="14" font-weight="700">2,080 / 30 = 69.33 hrs</text>
+  <text x="80" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">hours clamped &gt;= 0</text>
+
+  <rect x="292" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="312" y="195" fill="#F43F5E" font-family="monospace" font-size="13" font-weight="700">STEP 2 CAPS</text>
+  <text x="312" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">min(Accrued, Cap)</text>
+  <text x="312" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Accrual cap 40-80 hrs</text>
+  <text x="312" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Usage cap 24-64 hrs</text>
+  <text x="312" y="304" fill="#F43F5E" font-family="monospace" font-size="14" font-weight="700">69.33 -&gt; capped 48</text>
+  <text x="312" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">carryover vs frontload</text>
+
+  <rect x="525" y="165" width="215" height="190" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="545" y="195" fill="#10B981" font-family="monospace" font-size="13" font-weight="700">STEP 3 BALANCE</text>
+  <text x="545" y="225" fill="#E2E8F0" font-family="monospace" font-size="14">Balance - Used</text>
+  <text x="545" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Waiting period 0-106 days</text>
+  <text x="545" y="278" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Days = hours / 8</text>
+  <text x="545" y="304" fill="#10B981" font-family="monospace" font-size="14" font-weight="700">48 + 8 - 16 = 40 hrs</text>
+  <text x="545" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">CSV + print summary</text>
+</svg>

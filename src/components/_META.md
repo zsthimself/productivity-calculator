@@ -32,6 +32,10 @@
 | `CommercialCleaningPricingSeoContent.tsx` | 商业保洁报价深度指南，800x400 公式 SVG、各建筑类型每平方英尺基准表、Per-Sq-Ft 与工时定价选型、两个实例与 FAQ（BL-059 Batch 1） |
 | `HouseCleaningPriceCalculator.tsx` | 居家保洁报价三模式计算器：常规与深度保洁 / 搬家退租保洁 / Airbnb 短租翻台费（BL-059 Batch 1） |
 | `HouseCleaningPriceSeoContent.tsx` | 居家保洁报价深度指南，800x400 公式 SVG、面积与房型基准表、频率折扣与 Add-On 定价表、两个实例与 FAQ（BL-059 Batch 1） |
+| `PressureWashingPricingCalculator.tsx` | 高压清洗报价计算器：四类表面单价速查 / 面积 × 污渍 × 楼层 × 地区乘数 / 最低上门费与附加项（BL-092 Batch 1） |
+| `PressureWashingPricingSeoContent.tsx` | 高压清洗报价深度指南，800x400 公式 SVG、四类表面每平方英尺单价表、最低上门费与两层楼加价、地区均价与 FAQ（BL-092 Batch 1） |
+| `PaidSickLeaveCalculator.tsx` | 带薪病假法定累积计算器：州 / 雇主规模 / 工时 / 结转 / 已用，含 CSV 导出与打印摘要（BL-092 Batch 1） |
+| `PaidSickLeaveSeoContent.tsx` | 带薪病假深度指南，800x400 公式 SVG、逐州累积比率与上限对照表、地方条例补充、结转与等待期与 FAQ（BL-092 Batch 1） |
 | `Footer.tsx` | 全局页脚组件，满足 AdSense 审核合规链接、隐私声明与热门行业计算器导流 |
 | `Header.tsx` | 顶部导航栏，包含 Logo 与多语言切换器 |
 | `HistoryPanel.tsx` | 计算历史记录抽屉面板 |

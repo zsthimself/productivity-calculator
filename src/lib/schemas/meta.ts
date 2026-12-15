@@ -292,6 +292,18 @@ export function getIndustryMeta(
                 description:
                     "Free house cleaning price calculator for standard, deep, move-out, and Airbnb turnovers. Estimate crew hours, add-ons, quote ranges, and host net margin.",
             };
+        case "pressure-washing-pricing":
+            return {
+                name: "Pressure Washing Pricing Calculator",
+                description:
+                    "Free pressure washing pricing calculator. Quote driveways, siding soft washes, decks, and roofs per square foot with soil, story, and region multipliers.",
+            };
+        case "paid-sick-leave":
+            return {
+                name: "Paid Sick Leave Calculator",
+                description:
+                    "Free paid sick leave calculator by state and employer size. Compute accrual rate, annual caps, carryover, and new-hire waiting period.",
+            };
         default:
             return {
                 name: fallbackTitle,
