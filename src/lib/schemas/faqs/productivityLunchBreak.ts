@@ -28,4 +28,16 @@ export const productivityLunchBreakFaqs: FAQItem[] = [
         question: "What is the Excel formula for productivity with a lunch break?",
         answer: "If A2 is Clock-In, B2 is Clock-Out, C2 is unpaid lunch in minutes, and D2 is productive minutes, use =D2/(((B2-A2)*1440)-C2) and format the result cell as Percentage.",
     },
+    {
+        question: "Does a 12-hour shift with a 60-minute lunch change the target billable minutes?",
+        answer: "Yes. A 12-hour shift with a 60-minute unpaid lunch leaves 660 net paid minutes, so an 85% target requires 561 productive minutes instead of the 408 minutes required on an 8-hour paid shift. Longer shifts also make the deduction proportionally smaller, because the same 30-minute lunch removes 6.25% of an 8-hour day but only 4.2% of a 12-hour day.",
+    },
+    {
+        question: "Should paid rest breaks be deducted from the productivity denominator?",
+        answer: "No. Short rest breaks of 5 to 20 minutes are compensable work time under DOL guidance and stay inside the denominator. Only bona fide meal periods of 30 minutes or more, where the employee is completely relieved of duty, are deducted. Deducting paid rest breaks understates productivity.",
+    },
+    {
+        question: "How do I compare an 8-hour shift against a 10-hour shift on the same 85% target?",
+        answer: "Convert both to net paid minutes first. An 8-hour paid shift is 480 net minutes and needs 408 productive minutes at 85%. A 10-hour shift with a 30-minute lunch is 570 net paid minutes and needs 484.5 productive minutes. Comparing gross clock spans without removing lunch is what makes the longer shift look artificially unproductive.",
+    },
 ];

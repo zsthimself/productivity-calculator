@@ -1,12 +1,13 @@
 /**
- * [INPUT]: 无外部参数，纯静态 JSX 渲染
- * [OUTPUT]: 导出 ProductivityLunchBreakSeoContent 组件（涵盖公式、0-CLS 图解、午休矩阵与内链）
+ * [INPUT]: productivityLunchBreakFaqs from @/lib/schemas/faqs/productivityLunchBreak, Next/Link
+ * [OUTPUT]: 导出 ProductivityLunchBreakSeoContent 组件（涵盖公式、0-CLS 图解、午休矩阵、班次扣减章节、可见 FAQ 与内链）
  * [POS]: src/components/ProductivityLunchBreakSeoContent.tsx 为 /calculator/productivity-with-lunch-break 提供深度 SEO 内容
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import React from "react";
 import Link from "next/link";
+import { productivityLunchBreakFaqs } from "@/lib/schemas/faqs/productivityLunchBreak";
 
 export default function ProductivityLunchBreakSeoContent() {
     return (
@@ -20,6 +21,10 @@ export default function ProductivityLunchBreakSeoContent() {
                 </p>
                 <p>
                     For example, delivering 408 billable minutes across an 8:00 AM to 4:30 PM shift yields <strong>85.0% productivity</strong> after deducting a 30-minute lunch (<code className="font-mono text-cyan-300">408 ÷ 480</code>), whereas forgetting to subtract lunch understates performance at 80.0% (<code className="font-mono text-cyan-300">408 ÷ 510</code>). That 5-percentage-point gap is often the difference between meeting facility expectations and triggering an unnecessary performance review.
+                </p>
+                <p>
+                    A <strong>lunch break calculator</strong> always works from net paid minutes rather than the raw
+                    clock span, so identical output is never scored against unpaid time.
                 </p>
             </section>
 
@@ -126,10 +131,88 @@ export default function ProductivityLunchBreakSeoContent() {
                 </div>
             </section>
 
+            <section>
+                <h2 className="text-2xl font-bold text-white mb-3">
+                    How the Lunch Break Is Deducted From Shift Productivity
+                </h2>
+                <p className="mb-4">
+                    The deduction happens once, at the start of the math: the unpaid meal period leaves the gross clock
+                    span before anything is divided. A <strong>lunch break calculator</strong> therefore compares shift
+                    lengths on net paid minutes, the only denominator that means the same thing on an 8-hour and a
+                    12-hour day:
+                </p>
+                <div className="overflow-x-auto mb-4">
+                    <table className="w-full text-left border-collapse text-sm bg-slate-900/50 rounded-xl overflow-hidden">
+                        <thead>
+                            <tr className="border-b border-slate-700 text-slate-200 bg-slate-800/80">
+                                <th className="py-3 px-4">Paid Shift</th>
+                                <th className="py-3 px-4">Unpaid Lunch</th>
+                                <th className="py-3 px-4">Gross Span</th>
+                                <th className="py-3 px-4">Net Paid Mins</th>
+                                <th className="py-3 px-4 text-right">85% Target</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-800 font-mono text-xs sm:text-sm">
+                            <tr>
+                                <td className="py-2.5 px-4 text-amber-300 font-semibold">8-hour shift</td>
+                                <td className="py-2.5 px-4">30 min</td>
+                                <td className="py-2.5 px-4">510 min</td>
+                                <td className="py-2.5 px-4 text-white">480 min</td>
+                                <td className="py-2.5 px-4 text-right text-emerald-400">408 min</td>
+                            </tr>
+                            <tr>
+                                <td className="py-2.5 px-4 text-amber-300 font-semibold">10-hour shift</td>
+                                <td className="py-2.5 px-4">30 min</td>
+                                <td className="py-2.5 px-4">630 min</td>
+                                <td className="py-2.5 px-4 text-white">600 min</td>
+                                <td className="py-2.5 px-4 text-right text-emerald-400">510 min</td>
+                            </tr>
+                            <tr>
+                                <td className="py-2.5 px-4 text-amber-300 font-semibold">12-hour shift</td>
+                                <td className="py-2.5 px-4">60 min</td>
+                                <td className="py-2.5 px-4">780 min</td>
+                                <td className="py-2.5 px-4 text-white">720 min</td>
+                                <td className="py-2.5 px-4 text-right text-emerald-400">612 min</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>
+                    In practice a 12-hour shift is the case that most often breaks a spreadsheet. A technician clocks in
+                    at 6:00 AM and out at 7:00 PM, a 780-minute span, with two 30-minute unpaid meal periods deducted.
+                    Net paid time is 720 minutes, so an 85% target requires 612 productive minutes rather than the 663
+                    minutes a naive calculation would demand. Running those numbers through a{" "}
+                    <strong>lunch break calculator</strong> keeps the target honest.
+                </p>
+                <p>
+                    Two rules keep the deduction defensible: only meal periods of 30 minutes or more are removed, and
+                    the deduction is applied before the target percentage.
+                </p>
+            </section>
+
+            <section className="bg-slate-900/40 border border-slate-800 rounded-2xl p-5">
+                <h2 className="text-xl font-bold text-white mb-3">
+                    Frequently Asked Questions
+                </h2>
+                <div className="space-y-3">
+                    {productivityLunchBreakFaqs.map((faq) => (
+                        <details key={faq.question} className="group rounded-xl bg-slate-900/60 border border-white/10 p-4">
+                            <summary className="font-display text-base font-bold text-white cursor-pointer list-none">
+                                {faq.question}
+                            </summary>
+                            <p className="mt-2 text-sm text-slate-300">{faq.answer}</p>
+                        </details>
+                    ))}
+                </div>
+            </section>
+
             <section className="bg-slate-900/40 border border-slate-800 rounded-2xl p-5">
                 <h2 className="text-xl font-bold text-white mb-3">
                     Related Shift &amp; Utilization Calculators
                 </h2>
+                <p className="text-sm mb-3">
+                    Pair this <strong>lunch break calculator</strong> with the payroll tools below.
+                </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm not-prose">
                     <Link href="/calculator/productivity-percentage" className="block p-3.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-[var(--neon-cyan)] transition">
                         <div className="font-semibold text-white">Productivity Percentage</div>
@@ -142,6 +225,10 @@ export default function ProductivityLunchBreakSeoContent() {
                     <Link href="/calculator/physical-therapy" className="block p-3.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-[var(--neon-cyan)] transition">
                         <div className="font-semibold text-white">Physical Therapy</div>
                         <div className="text-xs text-slate-400 mt-1">Clinic PT/PTA billable minutes &amp; lunch</div>
+                    </Link>
+                    <Link href="/calculator/time-card-with-lunch" className="block p-3.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-[var(--neon-cyan)] transition">
+                        <div className="font-semibold text-white">Time Card with Lunch</div>
+                        <div className="text-xs text-slate-400 mt-1">Weekly punches, unpaid lunch &amp; gross pay</div>
                     </Link>
                 </div>
             </section>

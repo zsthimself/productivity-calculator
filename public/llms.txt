@@ -22,6 +22,8 @@
 - [No Tax on Tips Calculator](https://productivitycalculator.work/calculator/no-tax-on-tips): 2025-2028 qualified tips deduction up to $25,000, MAGI phaseout, tipped minimum wage, and tip credit compliance.
 - [Commercial Cleaning Pricing Calculator](https://productivitycalculator.work/calculator/commercial-cleaning-pricing): Per-square-foot janitorial bids, monthly contract value, burdened crew labor quotes, and ISSA 612 production rate audits.
 - [House Cleaning Price Calculator](https://productivitycalculator.work/calculator/house-cleaning-price): Standard, deep, move-out, and Airbnb turnover pricing with crew hours, add-ons, quote ranges, and host net margin.
+- [Pressure Washing Pricing Calculator](https://productivitycalculator.work/calculator/pressure-washing-pricing): Per-square-foot driveway, soft wash siding, deck, and roof quotes with soil, story, region, add-on, and minimum service charge math.
+- [Paid Sick Leave Calculator](https://productivitycalculator.work/calculator/paid-sick-leave): State statutory accrual rates, annual accrual and usage caps, carryover rules, employer size thresholds, and new-hire waiting periods.
 - [Rehab Productivity Calculator](https://productivitycalculator.work/calculator/rehab-productivity): PT/OT/SLP rehabilitation therapy productivity and RUG/PDPM tracking.
 - [SNF Productivity Calculator](https://productivitycalculator.work/calculator/snf-productivity): Skilled Nursing Facility therapy productivity and concurrent treatment calculator.
 - [Total Factor Productivity Calculator](https://productivitycalculator.work/calculator/total-factor-productivity): Cobb-Douglas TFP, multifactor productivity (MFP), and residual growth.

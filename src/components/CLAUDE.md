@@ -89,6 +89,10 @@ CommercialCleaningPricingCalculator.tsx: 商业保洁报价三模式计算器，
 CommercialCleaningPricingSeoContent.tsx: 商业保洁报价深度语义指南，800x400公式SVG/各建筑类型每平方英尺基准表/Per-Sq-Ft与工时选型/两个实例与FAQ
 HouseCleaningPriceCalculator.tsx: 居家保洁报价三模式计算器，常规与深度保洁/搬家退租保洁/Airbnb短租翻台费
 HouseCleaningPriceSeoContent.tsx: 居家保洁报价深度语义指南，800x400公式SVG/面积房型基准表/频率折扣与Add-On定价表/两个实例与FAQ
+PressureWashingPricingCalculator.tsx: 高压清洗报价计算器，四类表面单价速查/面积×污渍×楼层×地区乘数/最低上门费与附加项
+PressureWashingPricingSeoContent.tsx: 高压清洗报价深度语义指南，800x400公式SVG/四类表面每平方英尺单价表/最低上门费与楼层加价/FAQ
+PaidSickLeaveCalculator.tsx: 带薪病假法定累积计算器，州/雇主规模/工时/结转/已用，含CSV导出与打印摘要
+PaidSickLeaveSeoContent.tsx: 带薪病假深度语义指南，800x400公式SVG/逐州累积比率与上限对照表/地方条例/结转与等待期与FAQ
 Footer.tsx: 全局合规页脚，包含描述性Popular Tools导流与法律链接
 Header.tsx: 顶部导航栏，品牌标识与快速跳转
 HistoryPanel.tsx: 本地存储计算历史记录浮窗
