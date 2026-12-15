@@ -624,3 +624,15 @@
      - `/calculator/physical-therapy`：Meta Description 167 → 145 字符（保留完整主词），修复 `PhysicalTherapySeoContent.tsx` 3 处 `H2→H4` 标题跳级（`skips=[]`）。
   3. **零越界**：严守零改动 `/`、`/guides/*`、`/es`、`video-production`、`cleaning-services`、`billing-units`、`writing`/`data-entry`/`graphic-design`，全站 `rel="sponsored"` = `0`。
 - **验证凭证**: `npx tsc --noEmit` 0 错、`npx eslint`（15 改动/新增文件）`0 errors`、`npm run build` **258/258 静态页 PASS**、最大 JS chunk 保持 **`219.3 KB`**（66 chunks）；DSH 交付 `1b94ab0` + 总管盲审修补 `cde4967`，`--no-ff` 合入 `master`（`d3d87df`）并推送 `origin/master`。
+
+
+
+### DEC-050: `BL-050` 首页与指南意图解耦 + `BL-035` 员工页扩块 + `BL-094` 视频制作聚焦修复 (`TASK-081`, 2026-12-15)
+- **日期**: 2026-12-15
+- **决策内容**:
+  1. **首页 `/` 意图解耦与结构修复（`BL-050` + `BL-035` #3）**：Title 改 `{ absolute: "Productivity Calculator: 48 Free Tools, No Signup" }`（49 字符，清除 `Formula` 与 `2026`）、Meta 153 字符零含 `Formula`、补齐 `openGraph`/`twitter` `og-image.png`；H1 下补 51 词工具直答段；修复 `H1→H3` 跳级（`skips=[]`）；精留 2 条指向 `/guides/how-to-calculate-productivity` 的上下文出链；经 `IndustryList compact` 与文案精简将主词密度由 `8.78%` 降至 `2.46%`；拆出纯服务端 `HomeSeoContent.tsx` 将 `src/app/page.tsx` 从 840 行压回 551 行（`<= 800`）。
+  2. **指南页 `/guides/how-to-calculate-productivity` 解耦扩容（`BL-050` + `BL-035` #1）**：Title 改 `{ absolute: "How to Calculate Productivity: Formula & 3 Examples" }`（51 字符，彻底剥离模板追加的 `| Productivity Calculator` 蚕食）、Meta 153 字符零含 `calculator`、补齐 `og:image`；H1 对齐 `How to Calculate Productivity`；首屏新增 Quick Formula & Worked Example 速查卡；新增 `Productivity for Therapists (Billable Minutes ÷ Worked Minutes)` H2 章节并内链 `/calculator/physical-therapy` 与 `/calculator/billing-units`（FAQ 6=6，`skips=[]`）。
+  3. **`/calculator/employee` 高意图模块扩充（`BL-035` #2）**：保持 Title/H1 与首屏表单优先不动，新增 `Revenue per Employee` 与 `Profit per Employee` 两块公式+行业基准+算例模块，补全 3 条语义内链（`/guides/how-to-calculate-productivity`、`/calculator/cost-of-an-employee`、`/calculator/labor`）。
+  4. **`/calculator/video-production` 聚焦 69% 病灶修复（`BL-094` #6 · 方案 A 废锁解冻）**：将 H1 对齐 `Video Production Cost Calculator`（`calculatorMeta.ts` `titleSuffix`），在副标题/开篇/案例中自然写入完整 4 词短语共 4 次，不动 URL。
+  5. **盲审原则（零 `eslint-disable` + 最小改动面）**：撤销 Worker 顺手改动的 8 枚无关文件（含 3 处 `eslint-disable`），确保本批仅改 7 枚目标文件。
+- **验证凭证**: `npx tsc --noEmit` 0 错、`npx eslint`（7 改动文件）`0 errors`、`npm run build` **258/258 静态页 `3.0s` PASS**、最大 JS chunk 保持 **`219.3 KB`**（66 chunks）、`out/` `rel="sponsored"=0`、`out/es.html` `noindex` 完好；DSH `ead9c83` + 盲审清理 `d88fde7` → `--no-ff` 合入 `master`（`4744bc2`，回滚点 `433b551`）并推送 `origin/master`。

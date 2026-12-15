@@ -732,3 +732,12 @@
   - **动态拆包无退化**：`out/_next/static/chunks/` 66 chunks，最大单 JS chunk 保持 **`219.3 KB`**（`30ea11065999f7ac.js`）。
   - **4 目标页静态产物全过**：`pressure-washing-pricing`（`H1=1`, `skips=[]`, `FAQPage=True`, Title 53 / Desc 129）、`paid-sick-leave`（`H1=1`, `skips=[]`, `FAQPage=True`, Title 55 零含 `pto` / Desc 128）、`productivity-with-lunch-break`（`H1=1`, `skips=[]`, `lunch break calculator` 4 次, 可见 8 FAQ = Schema 8）、`physical-therapy`（`H1=1`, `skips=[]`, Desc 145 ≤ 155）。
   - **构建与门禁**：`npx tsc --noEmit` 0 错、`npx eslint`（15 文件）`0 errors`、`npm run build` **258/258 静态页 `2.9s` PASS**、`out/` 257 HTML 扫描 `rel="sponsored"` = **`0`**；冷却锁定页与 `/es` 零改动。
+
+
+
+## 2026-12-15 (晚班): `BL-050 + BL-035 + BL-094(video-production)` 四页解耦与聚焦修复上线 (`TASK-081` / `DEC-050`, Commit `4744bc2`)
+- **执行概要**: 派发 0 积分 `dsh (wb-proxy/minimax-m4, ctx_08a9132dd1fc)` 在隔离工作树 `productivity-calculator-bl050-eve`（分支 `feat/bl050-bl035-vp-eve`）交付 `ead9c83` → 总管独立盲审确认 7 枚目标文件全达标，并撤销 Worker 顺手改动的 8 枚无关文件（避免引入 `eslint-disable` 注释并守住最小改动面，`d88fde7`）→ `--no-ff` 合入 `master`（`4744bc2`，回滚点 `433b551`）、清理临时工作树与分支 → 主干全量复跑门禁与 Python HTML 产物验真全绿后推送 `origin/master` 触发 Cloudflare Pages 自动上线。
+- **关键量化实证**:
+  - **动态拆包无退化**：`out/_next/static/chunks/` 66 chunks，最大单 JS chunk 保持 **`219.3 KB`**（`30ea11065999f7ac.js`）。
+  - **4 目标页静态产物实测全过**：`/`（Title 49c 零 `Formula` / Desc 153c / `og:image=True` / `skips=[]` / 主词密度 `2.46%` / 2 条指南上下文出链 / `page.tsx` `840→551` 行）、`/guides/how-to-calculate-productivity`（Title 51c 零 `Calculator` / Desc 153c / `og:image=True` / `skips=[]` / `Productivity for Therapists` 节 / FAQ 6=6）、`/calculator/employee`（新增 `Revenue per Employee` + `Profit per Employee` + 3 内链 / `skips=[]`）、`/calculator/video-production`（H1 `Video Production Cost Calculator` / 精准词组 4 次正文 / `skips=[]`）。
+  - **红线与构建**：`npx tsc --noEmit` 0 错、`npx eslint`（7 文件）`0 errors`、`npm run build` **258/258 静态页 `3.0s` PASS**、`out/` `rel="sponsored"` = **`0`**、`out/es.html` `noindex, follow` + canonical `/` 完好。
