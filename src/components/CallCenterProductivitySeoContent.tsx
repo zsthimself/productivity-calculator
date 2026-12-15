@@ -282,7 +282,7 @@ export default function CallCenterProductivitySeoContent() {
               What is the difference between occupancy and utilization in a call center?
             </h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Occupancy measures how busy an agent is while logged into the queue ready to take calls: (Total Handling Time ÷ Logged-in Available Time) × 100. Utilization measures how much of the agent&apos;s total paid shift was spent logged in and available: (Logged-in Time ÷ Total Scheduled Shift Time) × 100. Occupancy reflects call arrival workload, whereas utilization reflects overall schedule adherence and shrinkage.
+              Occupancy measures how busy an agent is while logged into the queue ready to take calls: (Total Handling Time ÷ Logged-in Available Time) × 100. Utilization measures how much of the agent's total paid shift was spent logged in and available: (Logged-in Time ÷ Total Scheduled Shift Time) × 100. Occupancy reflects call arrival workload, whereas utilization reflects overall schedule adherence and shrinkage.
             </p>
           </div>
 

@@ -194,7 +194,7 @@ export default function WeldingProductivitySeoContent() {
               <h3 className="font-semibold text-sm text-foreground">Shop Scenario &amp; Baseline Conditions:</h3>
               <ul className="text-xs text-muted-foreground space-y-1 list-disc list-inside">
                 <li>Project: 300 linear feet of 5/16-inch structural fillet welds on steel columns.</li>
-                <li>Baseline Process: SMAW (Stick E7018, 5/32&quot; electrode).</li>
+                <li>Baseline Process: SMAW (Stick E7018, 5/32" electrode).</li>
                 <li>Operating Factor: 22% (frequent stub discard, electrode reloading, chip chipping).</li>
                 <li>Deposition Rate: 4.5 lbs/hr (Gross arc time); Deposition Efficiency: 65%.</li>
                 <li>Burdened Shop Labor Rate: $65.00/hour.</li>
@@ -204,7 +204,7 @@ export default function WeldingProductivitySeoContent() {
             <div className="space-y-2">
               <h3 className="font-semibold text-sm text-foreground">Lean Process Intervention (FCAW Upgrade):</h3>
               <ul className="text-xs text-muted-foreground space-y-1 list-disc list-inside">
-                <li>Upgraded to Gas-Shielded Flux-Cored (E71T-1M, 0.045&quot; wire on 33-lb spools).</li>
+                <li>Upgraded to Gas-Shielded Flux-Cored (E71T-1M, 0.045" wire on 33-lb spools).</li>
                 <li>Operating Factor improved from 22% to 45% (continuous wire feed, minimal stops).</li>
                 <li>Deposition Rate increased to 10.5 lbs/hr; Deposition Efficiency: 85%.</li>
                 <li>Total Fabrication Cost dropped to $645 ($2.15 per linear foot).</li>
@@ -262,7 +262,7 @@ export default function WeldingProductivitySeoContent() {
               <h3 className="font-semibold text-sm text-foreground">4. Prevent Over-Welding &amp; Joint Over-Filling</h3>
             </div>
             <p className="text-xs text-muted-foreground">
-              Enforce fillet gauge verification. Increasing a fillet weld leg size from 1/4&quot; to 5/16&quot; requires 56% more deposited weld metal and 56% more arc time, without providing any engineered structural benefit under AWS D1.1 specifications.
+              Enforce fillet gauge verification. Increasing a fillet weld leg size from 1/4" to 5/16" requires 56% more deposited weld metal and 56% more arc time, without providing any engineered structural benefit under AWS D1.1 specifications.
             </p>
           </div>
 
@@ -308,7 +308,7 @@ export default function WeldingProductivitySeoContent() {
               What is the arc-on operating factor in welding?
             </h3>
             <p className="text-xs text-muted-foreground">
-              The arc-on operating factor (or duty cycle) is the percentage of a welder&apos;s scheduled shift during which the welding arc is actively struck and depositing metal: <strong>Operating Factor (%) = (Actual Arc Hours ÷ Total Scheduled Shift Hours) × 100</strong>. The remainder of the shift is consumed by part positioning, preheating, tacking, slag chipping, grinding, nozzle cleaning, and inspecting joint fit-ups. Industry benchmarks range from 15%–25% for manual stick to 40%–50% for flux-cored wire.
+              The arc-on operating factor (or duty cycle) is the percentage of a welder's scheduled shift during which the welding arc is actively struck and depositing metal: <strong>Operating Factor (%) = (Actual Arc Hours ÷ Total Scheduled Shift Hours) × 100</strong>. The remainder of the shift is consumed by part positioning, preheating, tacking, slag chipping, grinding, nozzle cleaning, and inspecting joint fit-ups. Industry benchmarks range from 15%–25% for manual stick to 40%–50% for flux-cored wire.
             </p>
           </div>
 
@@ -335,7 +335,7 @@ export default function WeldingProductivitySeoContent() {
               What is the financial impact of over-welding?
             </h3>
             <p className="text-xs text-muted-foreground">
-              Over-welding occurs when a welder makes a fillet weld larger than the engineering drawing specifies. Because weld volume scales quadratically with fillet leg size (Volume ∝ Leg²), increasing a fillet weld from 3/16&quot; to 1/4&quot; increases filler metal and arc time by 78%. Increasing from 1/4&quot; to 5/16&quot; increases cost by 56%. Over-welding adds zero structural safety while causing excessive heat distortion, higher grinding time, and wasted labor dollars.
+              Over-welding occurs when a welder makes a fillet weld larger than the engineering drawing specifies. Because weld volume scales quadratically with fillet leg size (Volume ∝ Leg²), increasing a fillet weld from 3/16" to 1/4" increases filler metal and arc time by 78%. Increasing from 1/4" to 5/16" increases cost by 56%. Over-welding adds zero structural safety while causing excessive heat distortion, higher grinding time, and wasted labor dollars.
             </p>
           </div>
         </div>

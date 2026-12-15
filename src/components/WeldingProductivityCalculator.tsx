@@ -338,7 +338,7 @@ export function WeldingProductivityCalculator() {
           onClick={() => applyPreset("sub_arc")}
           className="px-2.5 py-1 rounded-md bg-muted/40 hover:bg-muted text-foreground border border-border/60 transition whitespace-nowrap"
         >
-          Vessel 1&quot; Plate (SAW)
+          Vessel 1" Plate (SAW)
         </button>
       </div>
 
@@ -379,10 +379,10 @@ export function WeldingProductivityCalculator() {
                     onChange={(e) => setWireDiameter(e.target.value)}
                     className="w-full mt-1 p-2 rounded-lg bg-background border border-border text-sm font-mono"
                   >
-                    <option value="0.035">0.035&quot; (0.9 mm)</option>
-                    <option value="0.045">0.045&quot; (1.2 mm)</option>
-                    <option value="0.052">0.052&quot; (1.4 mm)</option>
-                    <option value="0.0625">1/16&quot; (1.6 mm)</option>
+                    <option value="0.035">0.035" (0.9 mm)</option>
+                    <option value="0.045">0.045" (1.2 mm)</option>
+                    <option value="0.052">0.052" (1.4 mm)</option>
+                    <option value="0.0625">1/16" (1.6 mm)</option>
                   </select>
                 </div>
                 <div>
@@ -471,11 +471,11 @@ export function WeldingProductivityCalculator() {
                     onChange={(e) => setFilletLegSize(Number(e.target.value))}
                     className="w-full mt-1 p-2 rounded-lg bg-background border border-border text-sm font-mono"
                   >
-                    <option value={0.1875}>3/16&quot; (4.8 mm)</option>
-                    <option value={0.25}>1/4&quot; (6.4 mm)</option>
-                    <option value={0.3125}>5/16&quot; (7.9 mm)</option>
-                    <option value={0.375}>3/8&quot; (9.5 mm)</option>
-                    <option value={0.5}>1/2&quot; (12.7 mm)</option>
+                    <option value={0.1875}>3/16" (4.8 mm)</option>
+                    <option value={0.25}>1/4" (6.4 mm)</option>
+                    <option value={0.3125}>5/16" (7.9 mm)</option>
+                    <option value={0.375}>3/8" (9.5 mm)</option>
+                    <option value={0.5}>1/2" (12.7 mm)</option>
                   </select>
                 </div>
               ) : (
@@ -663,7 +663,7 @@ export function WeldingProductivityCalculator() {
                 </div>
 
                 <div className="p-3 rounded-xl bg-muted/30 border border-border/50 text-xs text-muted-foreground">
-                  Over-welding warning: Increasing a fillet leg by just 1/16&quot; (e.g. 5/16&quot; to 3/8&quot;) requires{" "}
+                  Over-welding warning: Increasing a fillet leg by just 1/16" (e.g. 5/16" to 3/8") requires{" "}
                   <strong className="text-rose-400">+44% more filler metal</strong> and 44% more arc time.
                 </div>
               </div>

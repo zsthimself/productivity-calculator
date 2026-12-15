@@ -49,7 +49,6 @@ export function useCalculationHistory(): UseCalculationHistoryReturn {
             const stored = localStorage.getItem(STORAGE_KEY);
             if (stored) {
                 const parsed = JSON.parse(stored) as CalculationRecord[];
-                // eslint-disable-next-line react-hooks/set-state-in-effect -- 客户端挂载后从 localStorage 水合，必须在 effect 内读取
                 setHistory(parsed);
             }
         } catch (error) {

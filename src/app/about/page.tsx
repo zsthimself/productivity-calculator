@@ -60,7 +60,7 @@ export default function AboutPage() {
             </h2>
             <p className="text-[var(--text-secondary)] font-body leading-relaxed">
               In an era dominated by heavy enterprise software, mandatory account registrations, and intrusive paywalls,
-              calculating basic daily productivity shouldn&apos;t be complicated. We created{" "}
+              calculating basic daily productivity shouldn't be complicated. We created{" "}
               <strong>Productivity Calculator</strong> with a singular philosophy:{" "}
               <span className="text-white font-semibold">
                 give frontline workers, clinicians, estimators, and managers immediate clarity on their work metrics in under 5 seconds.

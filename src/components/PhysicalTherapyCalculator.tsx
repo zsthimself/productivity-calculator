@@ -89,7 +89,6 @@ export default function PhysicalTherapyCalculator() {
     try {
       const savedTarget = localStorage.getItem("pt_target_percent");
       if (savedTarget) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- 客户端挂载后从 localStorage 水合，必须在 effect 内读取
         setTargetPercent(Number(savedTarget));
         setClockoutTarget(Number(savedTarget));
       }
