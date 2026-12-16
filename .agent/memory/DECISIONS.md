@@ -653,3 +653,12 @@
   2. 5 页零风险增量精修（不动 URL/Title/H1）：`manufacturing` 补 Direct Labor vs Total Hours 表与算例、`cleaning-services` 补首屏 ISSA 612 直答卡与每 sq ft 耗时表及 FAQ 9=9、`writing`/`data-entry`/`graphic-design` 统一补首屏直答卡与按行业互链模块、`logistics` 补 1 条指向 `dimensional-weight` 内链；
   3. 严守 0 `eslint-disable`、0 `rel="sponsored"`（待 `BL-008` 联盟审批通过）、`/es` `noindex` 完好。
 - **验证凭证**: `scripts/verify-bl113-phase2.mjs` `172/172` 断言 PASS + SOP-13 变异体检 `6/6 KILLED` 0 残留、`npx tsc --noEmit` 0 错、`npm run build` **278/278 静态页 `2.1s` PASS**、最大 JS chunk 保持 **`219.3 KB`**（224,520 B）、`out/` `rel="sponsored"=0`、`out/es.html` `noindex` 完好；`--no-ff` 合入 `master`（`e996913`，回滚点 `50c1e20`）并推送 `origin/master`。
+
+
+## DEC-053 (2026-12-16): 晚班落地 `BL-093` 50 州税后工资 + `BL-054` FLSA 豁免双薪酬套件 (`TASK-084`, 承接 `BL-008` B2B 联盟审批)
+- **决策依据**: `BL-093`（`take home pay calculator` 60.5K/月，KD 52）与 `BL-054`（`exempt vs non-exempt calculator` KD 16.6，0 专页）均为 04 站引擎侧最高 ROI 到期 `READY` 任务，直连明日 `12-17` `BL-008` Gusto/Rippling/Deel 薪酬软件联盟变现池。
+- **核心落地**:
+  1. 抽离零 React 依赖纯计算层 `src/lib/takeHomePay.ts`（470 行，2026 联邦三身份税表与标准扣除、FICA 社保 6.2% 封顶 $176,100 + 医保 1.45% + 附加医保 0.9%、50 州+DC 模型、401(k)/HSA 税前扣除规则与 50 州对比表）与 `src/lib/exemptStatus.ts`（462 行，三步 FLSA 判定引擎 + 联邦 $684/周与 HCE $107,432 + CA/NY/WA/CO/AK/ME 州高门槛 + 六大类别职责清单与加班费敞口）；
+  2. 新增第 53–54 套件 `/calculator/take-home-pay`（Title 52 字符零含 `overtime`/`holiday`）与 `/calculator/exempt-vs-non-exempt`（Title 58 字符），均走 `next/dynamic` 按 slug 懒加载、8 FAQ 1:1 匹配 `FAQPage` Schema、接入 `sitemap.xml` 与 `llms.txt`；
+  3. 严守 0 `eslint-disable`、0 `rel="sponsored"`、`/es` `noindex` 完好、既有老页零改动。
+- **验证凭证**: 0 积分 `dsh (wb-proxy/deepseek-v4.1-flash)` 隔离交付 `61b5469`，总管独立复跑 `scripts/verify-bl093-bl054.mjs --mutation` **16/16 KILLED** 0 残留、`318/318` 断言 PASS、`npx tsc --noEmit` 0 错、`npx eslint` 0 error、`npm run build` **288/288 静态页 `2.6s` PASS**、最大 JS chunk 保持 **`219.3 KB`**；`--no-ff` 合入 `master`（回滚点 `dde9baa`）并推送 `origin/master`。

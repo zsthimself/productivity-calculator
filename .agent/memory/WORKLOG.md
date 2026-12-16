@@ -754,3 +754,10 @@
   - **SOP-13 变异体检**：`6/6 KILLED`（边界翻转、涨幅乘数、BAH 守卫、跨午夜 `+1440`、负休息夹紧、CSV 引号转义），0 残留。
   - **动态拆包与红线**：最大单 JS chunk 保持 **`219.3 KB`**、`out/` `rel="sponsored"=0`、`out/es.html` `noindex` 完好。
   - **生产实证回读**：线上 5 路（`/calculator/military-pay-2027` 250,116 B、`/calculator/hours-tracker` 187,343 B、`/calculator/employee` 206,309 B、`/calculator/paid-sick-leave` 220,257 B、`/calculator/billing-units` 227,354 B）全 `HTTP 200` 且 Title/H1/FAQPage 生效；`growth.db #205–#209`。
+
+
+## 2026-12-16 (晚班): `BL-093` 50 州税后工资 + `BL-054` FLSA 豁免双套件上线 (`TASK-084` / `DEC-053`, 基于 `61b5469`)
+- **执行概要**: 依老板最新规则派发 0 积分 `dsh (wb-proxy/deepseek-v4.1-flash, ctx_1407f18bcf98)` 在隔离工作树 `productivity-calculator-bl093-bl054`（分支 `feat/bl093-bl054-payroll`）13 分钟交付 `61b5469`（20 文件 / +3,246 行）→ 总管逐项独立盲审并复跑 16 点变异体检（`16/16 KILLED` 0 残留）→ `--no-ff` 合入 `master`（回滚点 `dde9baa`）复跑 `tsc` / `eslint` / `next build 288/288 (2.6s)` / `verify-bl093-bl054.mjs`（`318/318 PASS`）全绿，清理临时工作树与分支并推送 `origin/master` 触发 Cloudflare Pages 上线。
+- **关键量化实证**:
+  - **SOP-13 变异体检**：`16/16 KILLED`（`THP-1..8` 覆盖 SS 封顶/税率/负薪夹紧/MFJ 附加医保门槛/401k 上限/HSA 减 FICA/累进州分界/0% 税州；`EXM-1..8` 覆盖时薪拦截/$684 边界/Duties 跳过/州门槛比较/HCE 快通道/单条职责误过/0.5x 加班敞口/负薪夹紧），0 残留。
+  - **动态拆包与红线**：最大单 JS chunk 保持 **`219.3 KB`**、`out/` `rel="sponsored"=0`、`out/es.html` `noindex` 完好、`/calculator/take-home-pay`（218.4 KB，Title 52 字符）与 `/calculator/exempt-vs-non-exempt`（201.0 KB，Title 58 字符）各 1 个 H1 + 8 条 FAQ 1:1 匹配 Schema。
