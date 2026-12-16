@@ -1,6 +1,6 @@
 /**
  * @INPUT: 纯静态 slug 元数据（badge / H1 前后缀 / meta / keywords），无 React 依赖
- * @OUTPUT: 导出 MILITARY_PAY_2027_META / HOURS_TRACKER_META / LOTTERY_TAX_META / DIMENSIONAL_WEIGHT_META，供 calculatorMeta 合并进 INDUSTRY_SUITE_META
+ * @OUTPUT: 导出 MILITARY_PAY_2027_META / HOURS_TRACKER_META / LOTTERY_TAX_META / DIMENSIONAL_WEIGHT_META / TAKE_HOME_PAY_META / EXEMPT_STATUS_META，供 calculatorMeta 合并进 INDUSTRY_SUITE_META
  * @POS: src/lib 的纯数据层扩展模块；把新增套件元数据从 calculatorMeta 主表拆出，避免主表继续膨胀
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新所属文件夹的 CLAUDE.md。
@@ -84,5 +84,45 @@ export const DIMENSIONAL_WEIGHT_META: IndustrySuiteMeta = {
         "billable weight calculator",
         "dimensional weight formula",
         "package volume weight calculator",
+    ],
+};
+
+export const TAKE_HOME_PAY_META: IndustrySuiteMeta = {
+    badgeText: "Take-Home Pay & 50-State Net Salary Suite",
+    titlePrefix: "Take-Home Pay Calculator",
+    titleSuffix: "50-State Net Salary (2026)",
+    subtitle:
+        "Turn a salary or hourly rate into net annual, monthly, biweekly and weekly pay after 2026 federal tax, FICA and state income tax, then compare all 50 states + DC.",
+    metaTitle: "Take-Home Pay Calculator: 50-State Net Salary (2026)",
+    metaDescription:
+        "Free take-home pay calculator for 2026. See net annual, monthly, biweekly and weekly pay after federal tax, FICA and state income tax, and compare all 50 states + DC.",
+    keywords: [
+        "take home pay calculator",
+        "take home pay by state",
+        "net pay calculator",
+        "paycheck calculator 2026",
+        "salary after tax calculator",
+        "state income tax calculator",
+        "biweekly pay calculator",
+    ],
+};
+
+export const EXEMPT_STATUS_META: IndustrySuiteMeta = {
+    badgeText: "FLSA Exemption Screening Suite",
+    titlePrefix: "Exempt vs Non-Exempt Calculator",
+    titleSuffix: "FLSA Salary & Duties Test",
+    subtitle:
+        "Run the FLSA salary basis, salary level and duties tests in order, compare federal and state salary thresholds, and estimate the overtime exposure of a misclassified role.",
+    metaTitle: "Exempt vs Non-Exempt Calculator: FLSA Salary & Duties Test",
+    metaDescription:
+        "Free exempt vs non-exempt calculator. Check the FLSA salary basis, salary level and duties tests, compare $684/week with CA, NY, WA, CO, AK and ME thresholds, and estimate overtime exposure.",
+    keywords: [
+        "exempt vs non-exempt calculator",
+        "flsa exemption calculator",
+        "exempt employee calculator",
+        "salary threshold calculator",
+        "exempt vs non exempt",
+        "white collar exemption test",
+        "flsa salary level test",
     ],
 };

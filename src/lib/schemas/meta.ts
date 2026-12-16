@@ -328,6 +328,18 @@ export function getIndustryMeta(
                 description:
                     "Free dimensional weight (DIM weight) calculator in inches, centimeters, kilograms and pounds. Compare UPS, FedEx, USPS and DHL divisors and get the billable weight per package.",
             };
+        case "take-home-pay":
+            return {
+                name: "Take-Home Pay Calculator",
+                description:
+                    "Free take-home pay calculator for 2026. Convert a salary or hourly rate into net annual, monthly, biweekly and weekly pay after federal tax, FICA and state income tax, and compare all 50 states + DC.",
+            };
+        case "exempt-vs-non-exempt":
+            return {
+                name: "Exempt vs Non-Exempt Calculator",
+                description:
+                    "Free exempt vs non-exempt calculator. Run the FLSA salary basis, salary level and duties tests, compare federal and state salary thresholds, and estimate the overtime exposure of a misclassified role.",
+            };
         default:
             return {
                 name: fallbackTitle,

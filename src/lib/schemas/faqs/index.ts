@@ -58,6 +58,8 @@ import { militaryPay2027Faqs } from "./militaryPay2027";
 import { hoursTrackerFaqs } from "./hoursTracker";
 import { lotteryTaxFaqs } from "./lotteryTax";
 import { dimensionalWeightFaqs } from "./dimensionalWeight";
+import { takeHomePayFaqs } from "./takeHomePay";
+import { exemptStatusFaqs } from "./exemptStatus";
 
 export function getIndustryFaqs(slug: string): FAQItem[] {
     switch (slug) {
@@ -165,6 +167,10 @@ export function getIndustryFaqs(slug: string): FAQItem[] {
             return lotteryTaxFaqs;
         case "dimensional-weight":
             return dimensionalWeightFaqs;
+        case "take-home-pay":
+            return takeHomePayFaqs;
+        case "exempt-vs-non-exempt":
+            return exemptStatusFaqs;
         default:
             return [];
     }

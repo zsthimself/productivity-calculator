@@ -1417,5 +1417,61 @@
       "good": 166,
       "excellent": 5000
     }
+  },
+  {
+    "slug": "take-home-pay",
+    "name": "Take-Home Pay",
+    "title": "Take-Home Pay Calculator",
+    "description": "Free take-home pay calculator for 2026. See net annual, monthly, biweekly and weekly pay after federal tax, FICA and state income tax, and compare all 50 states + DC.",
+    "inputs": [
+      {
+        "label": "Gross Annual Salary",
+        "unit": "USD",
+        "key": "output",
+        "placeholder": "e.g., 100000"
+      },
+      {
+        "label": "State Income Tax",
+        "unit": "percent",
+        "key": "input",
+        "placeholder": "e.g., 0"
+      }
+    ],
+    "resultLabel": "Net Annual Take-Home Pay",
+    "resultUnit": "USD",
+    "icon": "💵",
+    "benchmark": {
+      "average": 70,
+      "good": 78,
+      "excellent": 85
+    }
+  },
+  {
+    "slug": "exempt-vs-non-exempt",
+    "name": "Exempt vs Non-Exempt",
+    "title": "Exempt vs Non-Exempt Calculator",
+    "description": "Free exempt vs non-exempt calculator. Run the FLSA salary basis, salary level and duties tests, compare federal and state salary thresholds, and estimate the overtime exposure of a misclassified role.",
+    "inputs": [
+      {
+        "label": "Annual Salary",
+        "unit": "USD",
+        "key": "output",
+        "placeholder": "e.g., 60000"
+      },
+      {
+        "label": "Federal Salary Threshold",
+        "unit": "USD/week",
+        "key": "input",
+        "placeholder": "e.g., 684"
+      }
+    ],
+    "resultLabel": "Weekly Salary Equivalent",
+    "resultUnit": "USD/week",
+    "icon": "⚖️",
+    "benchmark": {
+      "average": 684,
+      "good": 1320,
+      "excellent": 1499
+    }
   }
 ]

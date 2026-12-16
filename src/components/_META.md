@@ -44,6 +44,10 @@
 | `LotteryTaxSeoContent.tsx` | 彩票税深度指南：24% 预扣 ≠ 最终税负、年金数学（#annuity-math）、口径缺口、8 条可见 FAQ（BL-069 / BL-113） |
 | `DimensionalWeightCalculator.tsx` | 体积重套件：多包裹批量列表、in/cm 与 lb/kg 切换、承运商除数与自定义除数、计费重结果、常用箱型表与 CSV 导出（BL-110 / BL-113） |
 | `DimensionalWeightSeoContent.tsx` | 体积重深度指南：公式与除数表、单位陷阱、降本手段、7 条可见 FAQ（BL-110 / BL-113） |
+| `TakeHomePayCalculator.tsx` | 实得工资套件：年薪/时薪切换 + 申报身份 + 州选择 + 401(k)/HSA 税前扣除 + 发薪频率 + 年/月/双周/周实得四卡 + 联邦/FICA/州税拆解 + 可搜索排序的 50 州+DC 对比表 + CSV 与分享链接（BL-093） |
+| `TakeHomePaySeoContent.tsx` | 实得工资深度指南：2026 联邦税与 FICA 口径、50 州差异（#state-differences）、401(k)/HSA 差异、口径缺口、3 条兄弟页内链与 8 条可见 FAQ（BL-093） |
+| `ExemptStatusCalculator.tsx` | FLSA 豁免判定套件：计薪方式 + 薪资 + 州门槛 + 实际工时 + 六大类别职责核对清单 + 三行判定卡 + 三关通过灯 + 门槛对比条 + 州门槛速查表 + CSV 与分享链接（BL-054） |
+| `ExemptStatusSeoContent.tsx` | FLSA 豁免深度指南：三步测试、州高门槛（#state-thresholds）、职责测试、误分类成本、3 条兄弟页内链与 8 条可见 FAQ（BL-054） |
 | `WritingFormulaAnswerCard.tsx` | /calculator/writing 首屏公式直答卡（SSR 直出） |
 | `DataEntryMetricsAnswerCard.tsx` | /calculator/data-entry 首屏 KPH / WPM / error rate 三行表直答卡（SSR 直出） |
 | `GraphicDesignRateAnswerCard.tsx` | /calculator/graphic-design 首屏实际时薪公式直答卡（SSR 直出） |
