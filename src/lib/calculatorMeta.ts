@@ -11,6 +11,8 @@ import {
     HOURS_TRACKER_META,
     LOTTERY_TAX_META,
     DIMENSIONAL_WEIGHT_META,
+    TAKE_HOME_PAY_META,
+    EXEMPT_STATUS_META,
 } from "./calculatorMetaExtra";
 
 export interface IndustrySuiteMeta {
@@ -864,6 +866,8 @@ export const INDUSTRY_SUITE_META: Record<string, IndustrySuiteMeta> = {
     "hours-tracker": HOURS_TRACKER_META,
     "lottery-tax": LOTTERY_TAX_META,
     "dimensional-weight": DIMENSIONAL_WEIGHT_META,
+    "take-home-pay": TAKE_HOME_PAY_META,
+    "exempt-vs-non-exempt": EXEMPT_STATUS_META,
 };
 
 export function getIndustrySuiteMeta(slug: string): IndustrySuiteMeta | undefined {
