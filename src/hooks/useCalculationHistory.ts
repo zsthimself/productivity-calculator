@@ -41,20 +41,23 @@ export function useCalculationHistory(): UseCalculationHistoryReturn {
     const [history, setHistory] = useState<CalculationRecord[]>([]);
     const [isInitialized, setIsInitialized] = useState(false);
 
-    // 从 localStorage 加载历史记录
+    // 从 localStorage 加载历史记录（延后一个宏任务，避免水合后同步 setState 触发级联渲染）
     useEffect(() => {
         if (typeof window === "undefined") return;
 
-        try {
-            const stored = localStorage.getItem(STORAGE_KEY);
-            if (stored) {
-                const parsed = JSON.parse(stored) as CalculationRecord[];
-                setHistory(parsed);
+        const timer = window.setTimeout(() => {
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                if (stored) {
+                    const parsed = JSON.parse(stored) as CalculationRecord[];
+                    setHistory(parsed);
+                }
+            } catch (error) {
+                console.error("Failed to load calculation history:", error);
             }
-        } catch (error) {
-            console.error("Failed to load calculation history:", error);
-        }
-        setIsInitialized(true);
+            setIsInitialized(true);
+        }, 0);
+        return () => window.clearTimeout(timer);
     }, []);
 
     // 保存到 localStorage

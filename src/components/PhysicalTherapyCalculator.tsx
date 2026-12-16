@@ -84,24 +84,28 @@ export default function PhysicalTherapyCalculator() {
 
   const [copied, setCopied] = useState(false);
 
-  // Load saved preferences from LocalStorage
+  // Load saved preferences from LocalStorage (deferred one macrotask so the first
+  // client render matches the server HTML and hydration never cascades renders)
   useEffect(() => {
-    try {
-      const savedTarget = localStorage.getItem("pt_target_percent");
-      if (savedTarget) {
-        setTargetPercent(Number(savedTarget));
-        setClockoutTarget(Number(savedTarget));
+    const timer = window.setTimeout(() => {
+      try {
+        const savedTarget = localStorage.getItem("pt_target_percent");
+        if (savedTarget) {
+          setTargetPercent(Number(savedTarget));
+          setClockoutTarget(Number(savedTarget));
+        }
+        const savedLunch = localStorage.getItem("pt_lunch_minutes");
+        if (savedLunch) {
+          setLunchMinutes(savedLunch);
+          setClockoutLunch(savedLunch);
+        }
+        const savedShift = localStorage.getItem("pt_shift_hours");
+        if (savedShift) setShiftHours(savedShift);
+      } catch {
+        // LocalStorage access fallback
       }
-      const savedLunch = localStorage.getItem("pt_lunch_minutes");
-      if (savedLunch) {
-        setLunchMinutes(savedLunch);
-        setClockoutLunch(savedLunch);
-      }
-      const savedShift = localStorage.getItem("pt_shift_hours");
-      if (savedShift) setShiftHours(savedShift);
-    } catch {
-      // LocalStorage access fallback
-    }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const savePreferences = (target: number, lunch: string, shift?: string) => {

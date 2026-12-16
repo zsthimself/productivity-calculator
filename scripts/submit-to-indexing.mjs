@@ -9,9 +9,12 @@
  *         npm run submit-urls:new     (只提交最近添加的行业页面)
  */
 
-const { google } = require('googleapis');
-const fs = require('fs');
-const path = require('path');
+import { google } from 'googleapis';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // 配置
 const CREDENTIALS_PATH = path.join(__dirname, '..', 'credentials.json');
@@ -39,7 +42,7 @@ function loadSubmittedUrls() {
     try {
       const data = JSON.parse(fs.readFileSync(SUBMITTED_URLS_PATH, 'utf-8'));
       return new Set(data.urls || []);
-    } catch (e) {
+    } catch {
       console.log('⚠️ 无法读取已提交URL记录，将创建新记录');
       return new Set();
     }
