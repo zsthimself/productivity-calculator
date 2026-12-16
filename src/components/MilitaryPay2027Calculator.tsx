@@ -351,7 +351,11 @@ export default function MilitaryPay2027Calculator() {
                             value={bahMonthly}
                             onChange={(event) => {
                                 const raw = Number.parseFloat(event.target.value);
-                                setBahMonthly(Number.isFinite(raw) ? Math.min(20000, Math.max(0, raw)) : 0);
+                                const clamped = Number.isFinite(raw) ? Math.min(20000, Math.max(0, raw)) : 0;
+                                setBahMonthly(clamped);
+                                if (clamped > 0 && !withDependents) {
+                                    setWithDependents(true);
+                                }
                             }}
                             className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                         />
