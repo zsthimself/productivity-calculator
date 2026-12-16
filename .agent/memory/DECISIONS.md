@@ -645,3 +645,11 @@
   2. 手术微修 `/calculator/employee` Title（63→50c）、`/calculator/paid-sick-leave`（补 2 H2 + 州表 `<caption>` + FAQ 6→8，Title 零含 `pto`）、`/calculator/billing-units`（补 `8 Minute Rule Billing Units` H2 与换算表 + 内链，Title/H1/URL 严守未动）；
   3. 盲审发现 `MilitaryPay2027Calculator.tsx` 在未勾选 BAH 时输入正数 BAH 会被静默清零，补齐正值输入自动勾选联动（`8c4c2b4`）；
 - **验证凭证**: `scripts/verify-bl113-calculators.mjs` `118/118` 断言 PASS + SOP-13 变异体检 `6/6 KILLED` 0 残留、`npx tsc --noEmit` 0 错、`npm run build` **268/268 静态页 `3.3s` PASS**、最大 JS chunk 保持 **`219.3 KB`**、`out/` `rel="sponsored"=0`、`out/es.html` `noindex` 完好；`--no-ff` 合入 `master`（`07bfd83`，回滚点 `0b7662c`）推送 `origin/master`，线上 5 路 `HTTP 200` 生效，`growth.db #205–#209`。
+
+## DEC-052 (2026-12-16): 冲刺波次落地 `BL-113` Phase 2 双高价值套件与 5 页零风险精修 (`TASK-083`, Commit `e996913`)
+- **决策依据**: 2026-12-16 免费 500 分产线（`free500_20261216.md` §4.1/§7.1/§12/§13.3）确证 `lottery tax calculator`（18,100/月、顶部出价 $19.03、KD 30.7）与 `dimensional weight calculator`（1,900/月、KD 39.9）为高价值新套件，并给出 `manufacturing`/`cleaning-services`/`writing`/`data-entry`/`graphic-design` 五张高曝光页零风险增量处方。
+- **核心落地**:
+  1. 抽离零 React 依赖纯计算层 `src/lib/lotteryTax.ts`（460 行）与 `src/lib/dimensionalWeight.ts`（264 行），新增第 51–52 套件 `/calculator/lottery-tax`（24% 联邦预扣 vs 37% 顶档差额警示、50 州+DC 税率表、一次性 vs 30 年年金总额守恒对比、两张 CSV、分享链接、8 FAQ）与 `/calculator/dimensional-weight`（UPS/FedEx 139、USPS 166、DHL 5000 与自定义除数、多包裹汇总与 CSV，Title 零含 `logistics`/`shipping cost`），全量接入 `next/dynamic` 懒加载、`sitemap.xml` 与 `llms.txt`；
+  2. 5 页零风险增量精修（不动 URL/Title/H1）：`manufacturing` 补 Direct Labor vs Total Hours 表与算例、`cleaning-services` 补首屏 ISSA 612 直答卡与每 sq ft 耗时表及 FAQ 9=9、`writing`/`data-entry`/`graphic-design` 统一补首屏直答卡与按行业互链模块、`logistics` 补 1 条指向 `dimensional-weight` 内链；
+  3. 严守 0 `eslint-disable`、0 `rel="sponsored"`（待 `BL-008` 联盟审批通过）、`/es` `noindex` 完好。
+- **验证凭证**: `scripts/verify-bl113-phase2.mjs` `172/172` 断言 PASS + SOP-13 变异体检 `6/6 KILLED` 0 残留、`npx tsc --noEmit` 0 错、`npm run build` **278/278 静态页 `2.1s` PASS**、最大 JS chunk 保持 **`219.3 KB`**（224,520 B）、`out/` `rel="sponsored"=0`、`out/es.html` `noindex` 完好；`--no-ff` 合入 `master`（`e996913`，回滚点 `50c1e20`）并推送 `origin/master`。

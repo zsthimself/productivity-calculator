@@ -1,5 +1,9 @@
 # WORKLOG.md - Site 04 Engineering Activity Log
 
+## 2026-12-16: 冲刺波次上线第 51–52 套件 `/calculator/lottery-tax` & `/calculator/dimensional-weight` 及 5 页零风险精修 (`TASK-083` / `DEC-052`)
+- **执行概要**: 承接母舰 `BL-113` Phase 2，由 0 积分 `dsh (wb-proxy/minimax-m4)` 在 `.wt-bl113-p2` 隔离分支 `feat/bl113-phase2`（`18f5a95`）交付并经总管独立盲审合入 `master`（`e996913`，回滚基线 `50c1e20`）推送生产。
+- **验证证据**: `scripts/verify-bl113-phase2.mjs` **172/172 PASS**、SOP-13 变异体检 **6/6 KILLED** 0 残留、`npx tsc --noEmit` 0 错、`npm run build` **278/278 静态页 `2.1s` PASS**、最大 JS chunk **`219.3 KB`**（224,520 B）、`out/` `rel="sponsored"=0`、`out/es.html` `noindex` 完好；`lottery-tax.html`（213,150 B）与 `dimensional-weight.html`（185,390 B）实抓含交互输入与 `FAQPage` Schema。
+
 ## 2026-11-15: 上线第 33 套件 `/calculator/productivity-index` 与第 34 套件 `/calculator/rehab-productivity` (`TASK-063` / `DEC-037`)
 
 - **执行概要**:
