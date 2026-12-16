@@ -4,7 +4,9 @@
 成员清单
 analytics.ts: 转化可观测性统一埋点层，封装 PVUV 目标事件 (tool_use / calc_complete / aff_click) 与 Clarity 声明
 calculatorRegistry.tsx: 兼容出口层，重新导出 calculatorMeta 元数据与 calculatorSeoLoaders 服务端懒加载入口
-calculatorMeta.ts: 39 个垂直行业套件的纯元数据注册表（badge / H1 / meta / keywords），零 React 组件依赖
+calculatorMeta.ts: 62 套垂直行业套件纯元数据注册表的汇总出口（IndustrySuiteMeta 接口 + 合并 calculatorMetaCore / calculatorMetaExtended / calculatorMetaExtra + getIndustrySuiteMeta），零 React 组件依赖
+calculatorMetaCore.ts: 26 套核心行业套件元数据子模块（physical-therapy → general），由 calculatorMeta 合并，零 React 依赖
+calculatorMetaExtended.ts: 22 套计费 / 工时 / 薪资与报价类套件元数据子模块（billing-units → paid-sick-leave），由 calculatorMeta 合并，零 React 依赖
 calculatorMetaExtra.ts: 新增套件元数据扩展模块（military-pay-2027 / hours-tracker），由 calculatorMeta 合并，零 React 依赖
 lotteryTax.ts: 彩票税纯函数层：50 州 + DC 税率表、24% 预扣 vs 实际联邦税、一次性 vs 30 年递增年金（总额守恒）、金额梯度表与两张 CSV（BL-069 / BL-113）
 dimensionalWeight.ts: 体积重纯函数层：in/cm 与 lb/kg 换算、承运商除数预设与取整规则、DIM 体积重、计费重、多包裹汇总与 CSV（BL-110 / BL-113）
