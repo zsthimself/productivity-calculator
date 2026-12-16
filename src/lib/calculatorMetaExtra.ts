@@ -1,7 +1,8 @@
 /**
  * @INPUT: 纯静态 slug 元数据（badge / H1 前后缀 / meta / keywords），无 React 依赖
  * @OUTPUT: 导出 MILITARY_PAY_2027_META / HOURS_TRACKER_META / LOTTERY_TAX_META / DIMENSIONAL_WEIGHT_META / TAKE_HOME_PAY_META / EXEMPT_STATUS_META /
- *          PERCENT_TO_GOAL_META / BILLABLE_HOURS_META / CONTRACTOR_VS_EMPLOYEE_META / EMPLOYEE_BURDEN_RATE_META，供 calculatorMeta 合并进 INDUSTRY_SUITE_META
+ *          PERCENT_TO_GOAL_META / BILLABLE_HOURS_META / CONTRACTOR_VS_EMPLOYEE_META / EMPLOYEE_BURDEN_RATE_META /
+ *          EMPLOYEE_UTILIZATION_META / WORK_EFFICIENCY_META / LAWN_MOWING_COST_META / HANDYMAN_PRICING_META，供 calculatorMeta 合并进 INDUSTRY_SUITE_META
  * @POS: src/lib 的纯数据层扩展模块；把新增套件元数据从 calculatorMeta 主表拆出，避免主表继续膨胀
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新所属文件夹的 CLAUDE.md。
@@ -205,5 +206,85 @@ export const EMPLOYEE_BURDEN_RATE_META: IndustrySuiteMeta = {
         "employee burden multiplier",
         "fully loaded hourly cost",
         "payroll burden rate",
+    ],
+};
+
+export const EMPLOYEE_UTILIZATION_META: IndustrySuiteMeta = {
+    badgeText: "Team Capacity & Utilization Suite",
+    titlePrefix: "Employee Utilization",
+    titleSuffix: "Calculator",
+    subtitle:
+        "Turn team size, weekly hours, PTO and billable hours into billable utilization, total productive utilization, the hours gap to a 75%-85% target, and the dollar opportunity cost of unused capacity.",
+    metaTitle: "Employee Utilization Calculator – Capacity & Billable Rate",
+    metaDescription:
+        "Free employee utilization calculator. Measure individual and team billable utilization, total productive utilization, the hours gap to target and the monthly and annual dollar cost of unused capacity.",
+    keywords: [
+        "employee utilization calculator",
+        "billable utilization calculator",
+        "team utilization calculator",
+        "capacity utilization calculator",
+        "utilization rate calculator",
+        "productive utilization calculator",
+        "unused capacity cost calculator",
+    ],
+};
+
+export const WORK_EFFICIENCY_META: IndustrySuiteMeta = {
+    badgeText: "Standard vs Actual Time Suite",
+    titlePrefix: "Work Efficiency",
+    titleSuffix: "Calculator",
+    subtitle:
+        "Compare standard hours allowed against actual hours worked, separate rework and downtime losses, and see gross efficiency, net first-pass efficiency and hidden labor cost per batch.",
+    metaTitle: "Work Efficiency Calculator – Standard vs Actual Hours",
+    metaDescription:
+        "Free work efficiency calculator. Compare standard hours allowed with actual hours worked, subtract rework and downtime, and get gross efficiency, net first-pass efficiency and hidden labor cost.",
+    keywords: [
+        "work efficiency calculator",
+        "standard hours vs actual hours",
+        "standard hour calculator",
+        "labor efficiency calculator",
+        "first pass efficiency calculator",
+        "rework cost calculator",
+        "downtime cost calculator",
+    ],
+};
+
+export const LAWN_MOWING_COST_META: IndustrySuiteMeta = {
+    badgeText: "Lawn Care Pricing & Route Suite",
+    titlePrefix: "Lawn Mowing Cost",
+    titleSuffix: "Calculator",
+    subtitle:
+        "Quote any lawn in square feet or acres with grass height, slope and obstacle multipliers, trimming, blowing and bagging add-ons, frequency discounts and a full contractor cost breakdown.",
+    metaTitle: "Lawn Mowing Cost Calculator – Per Sq Ft, Acre & Frequency",
+    metaDescription:
+        "Free lawn mowing cost calculator. Quote lawns per square foot or acre with grass height, slope and obstacle multipliers, add-ons, weekly or biweekly season discounts and net margin.",
+    keywords: [
+        "lawn mowing cost calculator",
+        "lawn mowing price calculator",
+        "lawn care cost per acre",
+        "lawn mowing cost per square foot",
+        "lawn mowing estimate calculator",
+        "lawn service pricing calculator",
+        "mowing quote calculator",
+    ],
+};
+
+export const HANDYMAN_PRICING_META: IndustrySuiteMeta = {
+    badgeText: "Flat Rate & Markup Pricing Suite",
+    titlePrefix: "Handyman Pricing",
+    titleSuffix: "Calculator",
+    subtitle:
+        "Turn target hourly rate, estimated hours, helpers, material markup, mileage and overhead into a flat-rate quote, with a minimum service call fee floor and net profit per hour.",
+    metaTitle: "Handyman Pricing Calculator – Hourly, Flat Rate & Markup",
+    metaDescription:
+        "Free handyman pricing calculator. Build a flat-rate quote from target hourly rate, hours, helpers, material markup, mileage and overhead, with a minimum service call fee floor.",
+    keywords: [
+        "handyman pricing calculator",
+        "handyman hourly rate calculator",
+        "handyman flat rate calculator",
+        "handyman quote calculator",
+        "service call fee calculator",
+        "material markup calculator",
+        "handyman profit calculator",
     ],
 };

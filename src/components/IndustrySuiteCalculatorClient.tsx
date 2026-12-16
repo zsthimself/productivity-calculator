@@ -1,7 +1,7 @@
 /**
- * @INPUT: slug 字符串（来自服务端页面），以及 58 个客户端计算器的 next/dynamic 懒加载映射
+ * @INPUT: slug 字符串（来自服务端页面），以及 62 个客户端计算器的 next/dynamic 懒加载映射
  * @OUTPUT: 导出 IndustrySuiteCalculatorClient —— 按 slug 只加载本行业那一个计算器 chunk
- * @POS: src/components 的客户端懒加载边界：把 58 个 "use client" 计算器拆成 58 个独立 async chunk，
+ * @POS: src/components 的客户端懒加载边界：把 62 个 "use client" 计算器拆成 62 个独立 async chunk，
  *       根治 /calculator/[slug] 每页都要下载 835KB 单体 JS 的 CWV 根因；ssr 默认开启，SSR HTML 仍完整
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新所属文件夹的 _META.md。
@@ -86,6 +86,10 @@ const CALCULATORS: Record<string, Calc> = {
     "billable-hours": dynamic(() => import("@/components/BillableHoursCalculator")),
     "contractor-vs-employee-cost": dynamic(() => import("@/components/ContractorVsEmployeeCalculator")),
     "employee-burden-rate": dynamic(() => import("@/components/EmployeeBurdenRateCalculator")),
+    "employee-utilization": dynamic(() => import("@/components/EmployeeUtilizationCalculator")),
+    "work-efficiency": dynamic(() => import("@/components/WorkEfficiencyCalculator")),
+    "lawn-mowing-cost": dynamic(() => import("@/components/LawnMowingCostCalculator")),
+    "handyman-pricing": dynamic(() => import("@/components/HandymanPricingCalculator")),
 };
 
 export default function IndustrySuiteCalculatorClient({ slug }: { slug: string }) {

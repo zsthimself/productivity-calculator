@@ -64,6 +64,10 @@ import { percentToGoalFaqs } from "./percentToGoal";
 import { billableHoursFaqs } from "./billableHours";
 import { contractorVsEmployeeFaqs } from "./contractorVsEmployee";
 import { employeeBurdenRateFaqs } from "./employeeBurdenRate";
+import { employeeUtilizationFaqs } from "./employeeUtilization";
+import { workEfficiencyFaqs } from "./workEfficiency";
+import { lawnMowingCostFaqs } from "./lawnMowingCost";
+import { handymanPricingFaqs } from "./handymanPricing";
 
 export function getIndustryFaqs(slug: string): FAQItem[] {
     switch (slug) {
@@ -183,6 +187,14 @@ export function getIndustryFaqs(slug: string): FAQItem[] {
             return contractorVsEmployeeFaqs;
         case "employee-burden-rate":
             return employeeBurdenRateFaqs;
+        case "employee-utilization":
+            return employeeUtilizationFaqs;
+        case "work-efficiency":
+            return workEfficiencyFaqs;
+        case "lawn-mowing-cost":
+            return lawnMowingCostFaqs;
+        case "handyman-pricing":
+            return handymanPricingFaqs;
         default:
             return [];
     }

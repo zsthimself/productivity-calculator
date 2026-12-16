@@ -364,6 +364,30 @@ export function getIndustryMeta(
                 description:
                     "Free employee burden rate calculator. Add payroll taxes, workers comp, health insurance, benefits, paid leave and training to direct wages to get burden rate, multiplier and fully loaded hourly cost.",
             };
+        case "employee-utilization":
+            return {
+                name: "Employee Utilization Calculator",
+                description:
+                    "Free employee utilization calculator. Measure individual and team billable utilization, total productive utilization, the hours gap to a 75%-85% target, and the dollar opportunity cost of unused capacity.",
+            };
+        case "work-efficiency":
+            return {
+                name: "Work Efficiency Calculator",
+                description:
+                    "Free work efficiency calculator. Compare standard hours allowed against actual hours worked, separate rework and downtime, and see gross efficiency, net first-pass efficiency and hidden labor cost.",
+            };
+        case "lawn-mowing-cost":
+            return {
+                name: "Lawn Mowing Cost Calculator",
+                description:
+                    "Free lawn mowing cost calculator. Quote lawns per square foot or acre with grass height, slope and obstacle multipliers, add-ons, frequency discounts, contractor job hours and net margin.",
+            };
+        case "handyman-pricing":
+            return {
+                name: "Handyman Pricing Calculator",
+                description:
+                    "Free handyman pricing calculator. Turn target hourly rate, hours, helpers, material markup, mileage and overhead into a flat-rate quote with a minimum service call fee floor.",
+            };
         default:
             return {
                 name: fallbackTitle,

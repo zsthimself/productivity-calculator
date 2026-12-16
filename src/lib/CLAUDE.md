@@ -14,6 +14,10 @@ percentToGoal.ts: 目标达成进度纯函数层：达成率 / 剩余缺口 / �
 billableHours.ts: 可计费工时纯函数层：利用率 / 变现率 / 有效时薪 / 6 分钟与 15 分钟向上取整边界 / 增量对比 / 年化营收与 CSV（BL-077）
 contractorVsEmployee.ts: 1099 vs W-2 成本纯函数层：2026 雇主 FICA 7.65%（$176,100 社保上限）/ FUTA / SUTA / 医保 / 401(k) / PTO / 设备、盈亏平衡时薪与倍数、CSV（BL-059）
 employeeBurdenRate.ts: 员工负担率纯函数层：工资税 / 工伤险 / 医保 / 福利 / 带薪假 / 培训工具、Burden Rate %、Fully Loaded 成本、Multiplier、Fully Loaded 时薪、行业基准与 CSV（BL-059）
+employeeUtilization.ts: 团队产能利用率纯函数层：团队人数 / 每周工时 / 带薪休假扣除 / 可计费与内部工时 / 目标利用率 / 平均计费时薪 → Billable Utilization %、Total Productive Utilization %、目标工时缺口、未利用产能月/年美元机会成本、5 行业基准表与 CSV（BL-077）
+workEfficiency.ts: 工作工时效率纯函数层：标准定额工时 vs 实际投入工时、返工与停机夹紧、Gross Efficiency %、Net First-Pass Efficiency %、浪费工时与隐性人力成本、有效标准小时成本、多批次对比与 CSV（BL-077）
+lawnMowingCost.ts: 割草报价纯函数层：sq ft ↔ acres 双向换算（43,560）、草高 / 坡度 / 障碍物难度系数、修边 / 吹扫 / 装袋附加项、频次折扣与季节合同折扣表、作业时长与成本拆解、报价区间与 CSV（BL-059）
+handymanPricing.ts: 维修工报价纯函数层：目标时薪 / 最低起步费保底 / 帮工 / 材料加价 / 里程 / 运营摊销 → Flat Rate 一口价、单小时有效净利、毛利率、10 类工种参考工时表与 CSV（BL-059）
 militaryPay2027.ts: 2026 DFAS 基准表 + 2027 涨幅换算 + 军衔薪酬与税费粗估 + CSV 导出的纯函数层（BL-068）
 hoursTracker.ts: 工时日志纯函数层：时钟解析、跨午夜班次、休息夹紧、汇总、CSV 与摘要文本（BL-110）
 calculatorSeoLoaders.ts: 服务端 SEO 内容按 slug 动态 import() 映射，输出 loadIndustrySuiteSeoContent(slug)，零客户端体积

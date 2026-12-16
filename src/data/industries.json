@@ -1585,5 +1585,117 @@
       "good": 35,
       "excellent": 42
     }
+  },
+  {
+    "slug": "employee-utilization",
+    "name": "Employee Utilization",
+    "title": "Employee Utilization Calculator",
+    "description": "Free employee utilization calculator. Measure individual and team billable utilization, total productive utilization, the hours gap to target and the dollar opportunity cost of unused capacity.",
+    "inputs": [
+      {
+        "label": "Team Size (FTE)",
+        "unit": "people",
+        "key": "output",
+        "placeholder": "e.g., 10"
+      },
+      {
+        "label": "Target Utilization",
+        "unit": "%",
+        "key": "input",
+        "placeholder": "e.g., 80"
+      }
+    ],
+    "resultLabel": "Billable Utilization",
+    "resultUnit": "%",
+    "icon": "📈",
+    "benchmark": {
+      "average": 65,
+      "good": 75,
+      "excellent": 85
+    }
+  },
+  {
+    "slug": "work-efficiency",
+    "name": "Work Efficiency",
+    "title": "Work Efficiency Calculator",
+    "description": "Free work efficiency calculator. Compare standard hours allowed with actual hours worked, subtract rework and downtime, and get gross efficiency, net first-pass efficiency and hidden labor cost.",
+    "inputs": [
+      {
+        "label": "Standard Hours Allowed",
+        "unit": "hours",
+        "key": "output",
+        "placeholder": "e.g., 8"
+      },
+      {
+        "label": "Actual Hours Worked",
+        "unit": "hours",
+        "key": "input",
+        "placeholder": "e.g., 10"
+      }
+    ],
+    "resultLabel": "Gross Efficiency",
+    "resultUnit": "%",
+    "icon": "⏱️",
+    "benchmark": {
+      "average": 85,
+      "good": 95,
+      "excellent": 100
+    }
+  },
+  {
+    "slug": "lawn-mowing-cost",
+    "name": "Lawn Mowing Cost",
+    "title": "Lawn Mowing Cost Calculator",
+    "description": "Free lawn mowing cost calculator. Quote lawns per square foot or acre with grass height, slope and obstacle multipliers, add-ons, weekly or biweekly season discounts and net margin.",
+    "inputs": [
+      {
+        "label": "Lawn Area",
+        "unit": "sq ft",
+        "key": "output",
+        "placeholder": "e.g., 10890"
+      },
+      {
+        "label": "Target Net Margin",
+        "unit": "%",
+        "key": "input",
+        "placeholder": "e.g., 35"
+      }
+    ],
+    "resultLabel": "Quote per Visit",
+    "resultUnit": "USD",
+    "icon": "🌿",
+    "benchmark": {
+      "average": 0.006,
+      "good": 0.008,
+      "excellent": 0.011
+    }
+  },
+  {
+    "slug": "handyman-pricing",
+    "name": "Handyman Pricing",
+    "title": "Handyman Pricing Calculator",
+    "description": "Free handyman pricing calculator. Build a flat-rate quote from target hourly rate, hours, helpers, material markup, mileage and overhead, with a minimum service call fee floor.",
+    "inputs": [
+      {
+        "label": "Target Hourly Rate",
+        "unit": "USD/hr",
+        "key": "output",
+        "placeholder": "e.g., 75"
+      },
+      {
+        "label": "Estimated Hours",
+        "unit": "hours",
+        "key": "input",
+        "placeholder": "e.g., 2.5"
+      }
+    ],
+    "resultLabel": "Flat Rate Quote",
+    "resultUnit": "USD",
+    "icon": "🛠️",
+    "benchmark": {
+      "average": 65,
+      "good": 85,
+      "excellent": 110
+    }
   }
 ]
