@@ -6,6 +6,8 @@
  */
 
 import React from "react";
+import Link from "next/link";
+import { technicianFaqs } from "@/lib/schemas/faqs/technician";
 import {
   Wrench,
   Gauge,
@@ -277,66 +279,99 @@ export default function TechnicianProductivitySeoContent() {
         </div>
       </section>
 
-      {/* 6. FAQ Section */}
+      {/* 6. Flat-Rate Efficiency Comparison Module */}
+      <section className="space-y-6">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <Car className="w-5 h-5 text-cyan-500" />
+          <span>Automotive vs HVAC vs Field Service Technician: Flat-Rate Efficiency Comparison</span>
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Flat-rate efficiency looks different depending on where the technician works. Automotive shops sell published book hours, HVAC and field service teams dispatch calls against drive time and parts runs, and plant maintenance measures wrench time against scheduled shift hours. The table below compares typical performance bands across the six most common service technician roles so you can benchmark the number from the calculator above.
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-border/60 bg-card/30">
+          <table className="w-full text-xs text-left">
+            <thead className="bg-muted/60 text-muted-foreground font-mono uppercase tracking-wider text-[11px] border-b border-border/50">
+              <tr>
+                <th className="py-3 px-4">Technician Role</th>
+                <th className="py-3 px-3">Flat-Rate Efficiency</th>
+                <th className="py-3 px-3">Productivity</th>
+                <th className="py-3 px-3">Wrench Time</th>
+                <th className="py-3 px-3">Billed Hrs / 40-hr Week</th>
+                <th className="py-3 px-4">Primary Lever</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border/40 font-mono">
+              <tr className="hover:bg-muted/20">
+                <td className="py-3 px-4 font-sans font-semibold text-foreground">Automotive Master Diagnostic Technician</td>
+                <td className="py-3 px-3 text-cyan-400 font-bold">125% – 145%</td>
+                <td className="py-3 px-3">88% – 95%</td>
+                <td className="py-3 px-3">70% – 80%</td>
+                <td className="py-3 px-3 text-emerald-400">50 – 58 hrs</td>
+                <td className="py-3 px-4 font-sans text-muted-foreground">Multi-bay staging and pre-pulled parts for complex diagnostics.</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="py-3 px-4 font-sans font-semibold text-foreground">Independent Auto Repair Technician</td>
+                <td className="py-3 px-3 text-cyan-400">100% – 120%</td>
+                <td className="py-3 px-3">85% – 92%</td>
+                <td className="py-3 px-3">65% – 75%</td>
+                <td className="py-3 px-3">40 – 48 hrs</td>
+                <td className="py-3 px-4 font-sans text-muted-foreground">Digital inspections and faster customer estimate approvals.</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="py-3 px-4 font-sans font-semibold text-foreground">Commercial HVAC Technician</td>
+                <td className="py-3 px-3 text-cyan-400">100% – 110%</td>
+                <td className="py-3 px-3">80% – 90%</td>
+                <td className="py-3 px-3">50% – 60%</td>
+                <td className="py-3 px-3">40 – 44 hrs</td>
+                <td className="py-3 px-4 font-sans text-muted-foreground">Van stock coverage and route density across service zones.</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="py-3 px-4 font-sans font-semibold text-foreground">Residential HVAC &amp; Plumbing Service Technician</td>
+                <td className="py-3 px-3 text-cyan-400">95% – 110%</td>
+                <td className="py-3 px-3">82% – 92%</td>
+                <td className="py-3 px-3">45% – 55%</td>
+                <td className="py-3 px-3">38 – 44 hrs</td>
+                <td className="py-3 px-4 font-sans text-muted-foreground">Tighter dispatch windows and flat-rate repair menus.</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="py-3 px-4 font-sans font-semibold text-foreground">Telecom &amp; Security Field Service Technician</td>
+                <td className="py-3 px-3 text-cyan-400">95% – 105%</td>
+                <td className="py-3 px-3">85% – 95%</td>
+                <td className="py-3 px-3">55% – 65%</td>
+                <td className="py-3 px-3">40 – 44 hrs</td>
+                <td className="py-3 px-4 font-sans text-muted-foreground">First-time fix rate and GPS-assisted zone dispatching.</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="py-3 px-4 font-sans font-semibold text-foreground">Fleet Diesel &amp; Heavy Truck Technician</td>
+                <td className="py-3 px-3 text-cyan-400">95% – 115%</td>
+                <td className="py-3 px-3">85% – 92%</td>
+                <td className="py-3 px-3">65% – 75%</td>
+                <td className="py-3 px-3">38 – 46 hrs</td>
+                <td className="py-3 px-4 font-sans text-muted-foreground">Preventive maintenance scheduling and DOT inspection throughput.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-muted-foreground">
+          Use the flat-rate efficiency column when the shop sells book hours (automotive, diesel), and use productivity and wrench time when the work is dispatched by call (HVAC, telecom, field service). For the payroll side of the same crew, the <Link href="/calculator/labor" className="text-cyan-400 hover:underline font-semibold">Labor Productivity Calculator</Link> turns billed hours into revenue per labor hour, and the <Link href="/calculator/employee" className="text-cyan-400 hover:underline font-semibold">Employee Productivity Calculator</Link> converts the same shop into revenue per FTE.
+        </p>
+      </section>
+
+      {/* 7. FAQ Section */}
       <section className="space-y-6">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-cyan-500" />
           <span>Frequently Asked Questions About Technician Productivity</span>
         </h2>
-        <div className="space-y-4">
-          <div className="p-4 rounded-xl bg-card/50 border border-border/50 space-y-2">
-            <h3 className="font-semibold text-sm text-foreground">
-              How do you calculate technician productivity?
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Technician productivity is calculated by dividing actual clocked hours spent actively working on repair orders by total available scheduled shift hours: <strong>Productivity (%) = (Clock Hours Worked on Jobs ÷ Available Shift Hours) × 100</strong>. For example, if a technician works 36 hours on assigned vehicles during a 40-hour scheduled week, their labor productivity is 90%. The remaining 4 hours represent shop meetings, shop cleaning, or unassigned idle time.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/50 border border-border/50 space-y-2">
-            <h3 className="font-semibold text-sm text-foreground">
-              What is the difference between technician efficiency and technician productivity?
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              <strong>Technician Efficiency</strong> measures task speed against flat-rate standards: Billed Hours ÷ Actual Clocked Hours. If a job is estimated at 3.0 book hours and the technician finishes it in 2.0 clock hours, efficiency is 150%. <strong>Technician Productivity</strong> measures schedule utilization: Clocked Hours on Jobs ÷ Available Scheduled Hours. Efficiency reflects mechanical skill and hustle, while productivity reflects shop dispatch flow and lack of downtime.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/50 border border-border/50 space-y-2">
-            <h3 className="font-semibold text-sm text-foreground">
-              What is a good technician efficiency percentage in automotive repair?
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              In automotive dealerships and independent repair facilities, a standard baseline is <strong>100% to 115% efficiency</strong> for experienced certified technicians. Master technicians with specialized diagnostic equipment frequently sustain <strong>125% to 145%+ efficiency</strong>. A shop average below 90% indicates diagnostic struggles, poor tooling, or frequent comeback rework.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/50 border border-border/50 space-y-2">
-            <h3 className="font-semibold text-sm text-foreground">
-              What is wrench time in maintenance and field service?
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Wrench time (or tool time) is the proportion of a field or industrial maintenance technician&apos;s shift spent physically executing repair and maintenance work on equipment: <strong>Wrench Time (%) = (Direct Hands-on Hours ÷ Total Paid Shift Hours) × 100</strong>. Across industrial maintenance, average unoptimized wrench time is only 30% to 40% due to travel, permit delays, and part retrieval. World-class maintenance operations achieve 55% to 65% wrench time.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/50 border border-border/50 space-y-2">
-            <h3 className="font-semibold text-sm text-foreground">
-              What is technician proficiency (or effective labor utilization)?
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Technician proficiency represents total revenue-generating capacity, combining efficiency and productivity into a single metric: <strong>Proficiency (%) = (Total Billed Flat-Rate Hours ÷ Total Available Scheduled Hours) × 100</strong> (which mathematically equals Efficiency × Productivity). A technician who bills 50 flat-rate hours during a 40-hour paid week achieves 125% proficiency.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/50 border border-border/50 space-y-2">
-            <h3 className="font-semibold text-sm text-foreground">
-              How can service managers improve technician billable hours?
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Service managers increase billable hours by targeting non-wrench bottlenecks: 1) Pre-ordering required maintenance parts based on scheduled appointments, 2) Assigning dedicated service porters to stage vehicles in bays, 3) Implementing digital multipoint inspections to secure instant mobile customer approvals, and 4) Balancing technician dispatch by pairing complex diagnostic work with high-velocity maintenance jobs.
-            </p>
-          </div>
+        <div className="space-y-3">
+          {technicianFaqs.map((faq) => (
+            <details key={faq.question} className="rounded-xl bg-card/50 border border-border/50 p-4">
+              <summary className="font-semibold text-sm text-foreground cursor-pointer list-none">
+                {faq.question}
+              </summary>
+              <p className="mt-2 text-xs text-muted-foreground">{faq.answer}</p>
+            </details>
+          ))}
         </div>
       </section>
     </article>

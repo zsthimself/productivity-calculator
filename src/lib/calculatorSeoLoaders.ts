@@ -67,6 +67,10 @@ const SEO_LOADERS: Record<string, SeoLoader> = {
     "dimensional-weight": async () => (await import("@/components/DimensionalWeightSeoContent")).default,
     "take-home-pay": async () => (await import("@/components/TakeHomePaySeoContent")).default,
     "exempt-vs-non-exempt": async () => (await import("@/components/ExemptStatusSeoContent")).default,
+    "percent-to-goal": async () => (await import("@/components/PercentToGoalSeoContent")).default,
+    "billable-hours": async () => (await import("@/components/BillableHoursSeoContent")).default,
+    "contractor-vs-employee-cost": async () => (await import("@/components/ContractorVsEmployeeSeoContent")).default,
+    "employee-burden-rate": async () => (await import("@/components/EmployeeBurdenRateSeoContent")).default,
 };
 
 export async function loadIndustrySuiteSeoContent(slug: string): Promise<React.ComponentType | null> {

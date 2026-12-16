@@ -6,6 +6,7 @@
  */
 
 import React from "react";
+import { weldingFaqs } from "@/lib/schemas/faqs/welding";
 import {
   Flame,
   Gauge,
@@ -194,7 +195,7 @@ export default function WeldingProductivitySeoContent() {
               <h3 className="font-semibold text-sm text-foreground">Shop Scenario &amp; Baseline Conditions:</h3>
               <ul className="text-xs text-muted-foreground space-y-1 list-disc list-inside">
                 <li>Project: 300 linear feet of 5/16-inch structural fillet welds on steel columns.</li>
-                <li>Baseline Process: SMAW (Stick E7018, 5/32" electrode).</li>
+                <li>Baseline Process: SMAW (Stick E7018, 5/32&quot; electrode).</li>
                 <li>Operating Factor: 22% (frequent stub discard, electrode reloading, chip chipping).</li>
                 <li>Deposition Rate: 4.5 lbs/hr (Gross arc time); Deposition Efficiency: 65%.</li>
                 <li>Burdened Shop Labor Rate: $65.00/hour.</li>
@@ -204,7 +205,7 @@ export default function WeldingProductivitySeoContent() {
             <div className="space-y-2">
               <h3 className="font-semibold text-sm text-foreground">Lean Process Intervention (FCAW Upgrade):</h3>
               <ul className="text-xs text-muted-foreground space-y-1 list-disc list-inside">
-                <li>Upgraded to Gas-Shielded Flux-Cored (E71T-1M, 0.045" wire on 33-lb spools).</li>
+                <li>Upgraded to Gas-Shielded Flux-Cored (E71T-1M, 0.045&quot; wire on 33-lb spools).</li>
                 <li>Operating Factor improved from 22% to 45% (continuous wire feed, minimal stops).</li>
                 <li>Deposition Rate increased to 10.5 lbs/hr; Deposition Efficiency: 85%.</li>
                 <li>Total Fabrication Cost dropped to $645 ($2.15 per linear foot).</li>
@@ -262,7 +263,7 @@ export default function WeldingProductivitySeoContent() {
               <h3 className="font-semibold text-sm text-foreground">4. Prevent Over-Welding &amp; Joint Over-Filling</h3>
             </div>
             <p className="text-xs text-muted-foreground">
-              Enforce fillet gauge verification. Increasing a fillet weld leg size from 1/4" to 5/16" requires 56% more deposited weld metal and 56% more arc time, without providing any engineered structural benefit under AWS D1.1 specifications.
+              Enforce fillet gauge verification. Increasing a fillet weld leg size from 1/4&quot; to 5/16&quot; requires 56% more deposited weld metal and 56% more arc time, without providing any engineered structural benefit under AWS D1.1 specifications.
             </p>
           </div>
 
@@ -278,66 +279,103 @@ export default function WeldingProductivitySeoContent() {
         </div>
       </section>
 
-      {/* 6. FAQ Section */}
+      {/* 6. Deposition Rate & Operating Factor */}
+      <section className="space-y-6">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <Flame className="w-5 h-5 text-amber-500" />
+          <span>Welding Deposition Rate Formula: Deposition Rate (lb/hr) × Operating Factor</span>
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          A welding productivity calculator answers one question first: how much weld metal actually lands in the joint
+          per scheduled hour? The deposition efficiency formula is{" "}
+          <strong>Effective Deposition Rate (lb/hr) = Deposition Rate (lb/hr) × Operating Factor</strong>. The raw
+          deposition rate measures filler metal melted during continuous arc-on time; the operating factor (arc-on
+          percentage) shrinks that number to what a real shift delivers after tacking, positioning, slag chipping, nozzle
+          cleaning and fit-up. Multiply the result by scheduled hours and you have the weld metal a welder can deposit in
+          a day.
+        </p>
+        <p className="text-sm text-muted-foreground">
+          Process deposition efficiency sits on top of the raw rate — roughly 60% to 68% for stick electrodes, 82% to
+          88% for flux-cored wire, 92% to 95% for MIG, 95% to 98% for TIG and 98% to 99% for submerged arc. That is why
+          two welders with the same raw wire feed speed can post very different daily output: the operating factor and
+          deposition efficiency do most of the work.
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-border/60 bg-card/30">
+          <table className="w-full text-xs text-left">
+            <thead className="bg-muted/60 text-muted-foreground font-mono uppercase tracking-wider text-[11px] border-b border-border/50">
+              <tr>
+                <th className="py-3 px-4">Process</th>
+                <th className="py-3 px-3">Typical Operating Factor</th>
+                <th className="py-3 px-3">Deposition Efficiency</th>
+                <th className="py-3 px-4">Effect on Effective Deposition Rate</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border/40 font-mono">
+              <tr className="hover:bg-muted/20">
+                <td className="py-3 px-4 font-sans font-semibold text-foreground">SMAW (Stick / E7018)</td>
+                <td className="py-3 px-3 text-rose-400">18% – 25%</td>
+                <td className="py-3 px-3">60% – 68%</td>
+                <td className="py-3 px-4 font-sans text-muted-foreground">
+                  Electrode changes and slag chipping cap arc-on time.
+                </td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="py-3 px-4 font-sans font-semibold text-foreground">GMAW / MIG (Solid Wire)</td>
+                <td className="py-3 px-3 text-emerald-400">35% – 45%</td>
+                <td className="py-3 px-3">92% – 95%</td>
+                <td className="py-3 px-4 font-sans text-muted-foreground">
+                  Continuous wire feed and minimal cleanup lift arc time.
+                </td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="py-3 px-4 font-sans font-semibold text-foreground">GTAW / TIG (Gas Tungsten Arc)</td>
+                <td className="py-3 px-3 text-rose-400">15% – 25%</td>
+                <td className="py-3 px-3">95% – 98%</td>
+                <td className="py-3 px-4 font-sans text-muted-foreground">
+                  Precision work with manual filler and frequent repositioning.
+                </td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="py-3 px-4 font-sans font-semibold text-foreground">FCAW (Flux-Cored)</td>
+                <td className="py-3 px-3 text-emerald-400">40% – 50%</td>
+                <td className="py-3 px-3">82% – 88%</td>
+                <td className="py-3 px-4 font-sans text-muted-foreground">
+                  Highest shop arc time for structural steel in position.
+                </td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="py-3 px-4 font-sans font-semibold text-foreground">SAW (Submerged Arc)</td>
+                <td className="py-3 px-3 text-emerald-400">55% – 70%</td>
+                <td className="py-3 px-3">98% – 99%</td>
+                <td className="py-3 px-4 font-sans text-muted-foreground">
+                  Mechanized travel with almost no spatter or cleanup.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-muted-foreground">
+          Plug the operating factor and deposition efficiency into the <strong>welding productivity calculator</strong>{" "}
+          above to see how a switch from stick (22% operating factor) to flux-cored (45%) changes daily deposited pounds,
+          labor hours and cost per linear foot — the same comparison the case study walks through.
+        </p>
+      </section>
+
+      {/* 7. FAQ Section */}
       <section className="space-y-6">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-amber-500" />
           <span>Frequently Asked Questions About Welding Productivity</span>
         </h2>
-        <div className="space-y-4">
-          <div className="p-4 rounded-xl bg-card/50 border border-border/50 space-y-2">
-            <h3 className="font-semibold text-sm text-foreground">
-              How do you calculate welding productivity?
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Welding productivity is calculated using two primary metrics: Deposition Productivity and Labor Velocity. In deposition terms: <strong>Effective Deposition Rate (lbs/hr) = Gross Deposition Rate × Deposition Efficiency × Arc-On Operating Factor</strong>. In fabrication terms: <strong>Welding Labor Productivity = Completed Linear Feet (or Joint Inches) ÷ Total Scheduled Welder Hours</strong>. Comparing this against theoretical arc time reveals true shop operating efficiency.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/50 border border-border/50 space-y-2">
-            <h3 className="font-semibold text-sm text-foreground">
-              What is welder productivity per day?
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Average welder productivity per 8-hour shift depends heavily on the welding process and shop environment. In structural manual stick welding (SMAW), a welder typically deposits <strong>8 to 14 pounds of weld metal per day</strong> (approx. 20% to 25% arc time). In semi-automatic MIG (GMAW) or flux-cored (FCAW) shop fabrication, output rises to <strong>25 to 45 pounds of deposited metal per day</strong> (approx. 35% to 45% arc time). Automated submerged arc (SAW) cells frequently exceed <strong>100 to 180 pounds per day</strong>.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/50 border border-border/50 space-y-2">
-            <h3 className="font-semibold text-sm text-foreground">
-              What is the arc-on operating factor in welding?
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              The arc-on operating factor (or duty cycle) is the percentage of a welder's scheduled shift during which the welding arc is actively struck and depositing metal: <strong>Operating Factor (%) = (Actual Arc Hours ÷ Total Scheduled Shift Hours) × 100</strong>. The remainder of the shift is consumed by part positioning, preheating, tacking, slag chipping, grinding, nozzle cleaning, and inspecting joint fit-ups. Industry benchmarks range from 15%–25% for manual stick to 40%–50% for flux-cored wire.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/50 border border-border/50 space-y-2">
-            <h3 className="font-semibold text-sm text-foreground">
-              How do you calculate welding deposition rate?
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Welding deposition rate measures the weight of filler metal deposited into the joint per unit of continuous arc time (lbs/hr or kg/hr): <strong>Deposition Rate = (Wire Feed Speed in in/min × 60 min/hr × Weight per Inch of Wire) × Deposition Efficiency</strong>. Alternatively, it can be tested empirically by weighing a test steel plate before and after exactly 2 minutes of continuous arc welding, then extrapolating the net weight gain to an hour.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/50 border border-border/50 space-y-2">
-            <h3 className="font-semibold text-sm text-foreground">
-              Why does labor represent 80% to 85% of total welding costs?
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Welding is a labor-intensive craft requiring skilled certified tradespeople. While solid wire consumables cost approximately $1.80 to $2.80 per pound and shielding gases add $0.30 to $0.60 per pound, burdened shop labor (wages, healthcare, insurance, payroll taxes, facility overhead) typically costs $55 to $85+ per hour. Because deposition rates are limited by operating factor, reducing labor hours through higher wire efficiency saves dramatically more money than buying cheaper electrodes.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/50 border border-border/50 space-y-2">
-            <h3 className="font-semibold text-sm text-foreground">
-              What is the financial impact of over-welding?
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Over-welding occurs when a welder makes a fillet weld larger than the engineering drawing specifies. Because weld volume scales quadratically with fillet leg size (Volume ∝ Leg²), increasing a fillet weld from 3/16" to 1/4" increases filler metal and arc time by 78%. Increasing from 1/4" to 5/16" increases cost by 56%. Over-welding adds zero structural safety while causing excessive heat distortion, higher grinding time, and wasted labor dollars.
-            </p>
-          </div>
+        <div className="space-y-3">
+          {weldingFaqs.map((faq) => (
+            <details key={faq.question} className="rounded-xl bg-card/50 border border-border/50 p-4">
+              <summary className="font-semibold text-sm text-foreground cursor-pointer list-none">
+                {faq.question}
+              </summary>
+              <p className="mt-2 text-xs text-muted-foreground">{faq.answer}</p>
+            </details>
+          ))}
         </div>
       </section>
     </article>

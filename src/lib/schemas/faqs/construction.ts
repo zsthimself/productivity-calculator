@@ -32,4 +32,20 @@ export const constructionFaqs: FAQItem[] = [
         question: "How can general contractors improve construction labor productivity using Lean Construction?",
         answer: "Contractors achieve 20% to 35% productivity gains by adopting Lean Construction principles: 1. Prefabrication and modular sub-assemblies to shift hazardous jobsite work into controlled factory conditions; 2. The Last Planner System (LPS) with daily 15-minute subcontractor huddles; 3. Just-In-Time (JIT) material delivery directly to installation floors; 4. 5S jobsite organization to minimize walking waste; and 5. Digital mobile time-tracking to record production quantities daily.",
     },
+    {
+        question: "What is the construction labor output ratio?",
+        answer: "The labor output ratio is output units divided by total labor hours — for example, 55 cubic yards of concrete placed in 50 man-hours gives an output ratio of 1.10 yd³ per man-hour. Its inverse is the unit rate: labor hours divided by output units (50 ÷ 55 = 0.91 man-hours per cubic yard). Bidders usually price from the unit rate, while superintendents track the output ratio because it reads in the same direction as productivity gains.",
+    },
+    {
+        question: "What are typical earthwork and masonry productivity rates?",
+        answer: "Field benchmarks from RSMeans and CII place bulk excavator earthwork at roughly 10 to 18 cubic yards per man-hour, trench excavation at 2 to 4 yd³ per man-hour, cast-in-place concrete at 0.85 to 1.15 man-hours per cubic yard, CMU block laying at 12 to 16 man-hours per 100 blocks, and brick masonry at 12 to 16 man-hours per 1,000 bricks. Access, soil type, elevation and staging can move these rates by 30% or more, so treat them as a baseline and adjust for site conditions.",
+    },
+    {
+        question: "How much should weather delays discount construction productivity?",
+        answer: "Apply a weather delay discount to the baseline output rate: Weather-Adjusted Output = Baseline Output × (1 − Weather Loss %). Typical planning discounts are 0% to 5% for clear dry days, 10% to 20% for light rain, 30% to 50% for heavy rain that halts concrete or steel work, 15% to 25% for extreme heat above 95°F, 10% to 20% for freezing conditions, and up to 100% for steel erection when sustained wind exceeds 25 mph. Build the expected number of lost weather days into the schedule instead of treating them as surprises.",
+    },
+    {
+        question: "How do you convert output per hour into crew days?",
+        answer: "Multiply the crew size by the working hours in a shift to get crew man-hours per day, then multiply by the output ratio (units per man-hour) to get daily crew output. Divide the remaining scope by daily crew output to get the working days required. For example, a 6-person crew working 8 hours at 1.10 yd³ per man-hour places 52.8 yd³ per day, so a 300 yd³ pour takes about 5.7 working days before weather and staging allowances.",
+    },
 ];

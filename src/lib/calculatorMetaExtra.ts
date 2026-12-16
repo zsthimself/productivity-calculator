@@ -1,6 +1,7 @@
 /**
  * @INPUT: 纯静态 slug 元数据（badge / H1 前后缀 / meta / keywords），无 React 依赖
- * @OUTPUT: 导出 MILITARY_PAY_2027_META / HOURS_TRACKER_META / LOTTERY_TAX_META / DIMENSIONAL_WEIGHT_META / TAKE_HOME_PAY_META / EXEMPT_STATUS_META，供 calculatorMeta 合并进 INDUSTRY_SUITE_META
+ * @OUTPUT: 导出 MILITARY_PAY_2027_META / HOURS_TRACKER_META / LOTTERY_TAX_META / DIMENSIONAL_WEIGHT_META / TAKE_HOME_PAY_META / EXEMPT_STATUS_META /
+ *          PERCENT_TO_GOAL_META / BILLABLE_HOURS_META / CONTRACTOR_VS_EMPLOYEE_META / EMPLOYEE_BURDEN_RATE_META，供 calculatorMeta 合并进 INDUSTRY_SUITE_META
  * @POS: src/lib 的纯数据层扩展模块；把新增套件元数据从 calculatorMeta 主表拆出，避免主表继续膨胀
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新所属文件夹的 CLAUDE.md。
@@ -124,5 +125,85 @@ export const EXEMPT_STATUS_META: IndustrySuiteMeta = {
         "exempt vs non exempt",
         "white collar exemption test",
         "flsa salary level test",
+    ],
+};
+
+export const PERCENT_TO_GOAL_META: IndustrySuiteMeta = {
+    badgeText: "Goal Tracking & Pace Suite",
+    titlePrefix: "Percent to Goal",
+    titleSuffix: "Calculator",
+    subtitle:
+        "Track target progress against expected pace, see the remaining gap, and project whether your current daily rate will hit the goal by the end of the period.",
+    metaTitle: "Percent to Goal Calculator – Track Target Progress & Gap",
+    metaDescription:
+        "Free percent to goal calculator. Track target progress against expected pace, see the remaining gap, project end-of-period attainment, and export a multi-goal CSV.",
+    keywords: [
+        "percent to goal calculator",
+        "goal progress calculator",
+        "progress toward goal calculator",
+        "percent of goal calculator",
+        "goal tracking calculator",
+        "target progress calculator",
+        "gap to goal calculator",
+    ],
+};
+
+export const BILLABLE_HOURS_META: IndustrySuiteMeta = {
+    badgeText: "Billable Utilization & Realization Suite",
+    titlePrefix: "Billable Hours",
+    titleSuffix: "Calculator",
+    subtitle:
+        "Turn total, billable and invoiced hours into utilization, realization, effective hourly rate and annualized revenue, with 6-minute and 15-minute rounding comparisons.",
+    metaTitle: "Billable Hours Calculator – Realization, Rate & Revenue",
+    metaDescription:
+        "Free billable hours calculator. Measure billable utilization, realization rate, effective hourly rate and annualized revenue, and compare 6-minute vs 15-minute billing increments.",
+    keywords: [
+        "billable hours calculator",
+        "billable utilization calculator",
+        "realization rate calculator",
+        "effective hourly rate calculator",
+        "billable hours tracker",
+        "6 minute billing calculator",
+        "attorney billable hours calculator",
+    ],
+};
+
+export const CONTRACTOR_VS_EMPLOYEE_META: IndustrySuiteMeta = {
+    badgeText: "W-2 vs 1099 Cost Comparison Suite",
+    titlePrefix: "Contractor vs Employee Cost",
+    titleSuffix: "Calculator",
+    subtitle:
+        "Compare a W-2 employee's fully loaded cost — salary, employer FICA, FUTA/SUTA, health, 401(k), PTO and equipment — against a 1099 contractor quote and find the breakeven hourly multiplier.",
+    metaTitle: "Contractor vs Employee Cost Calculator (2026 W-2 vs 1099)",
+    metaDescription:
+        "Free contractor vs employee cost calculator for 2026. Compare W-2 employer FICA, FUTA/SUTA, health, 401(k) and PTO against a 1099 hourly rate and find the breakeven multiplier.",
+    keywords: [
+        "contractor vs employee cost calculator",
+        "w2 vs 1099 calculator",
+        "1099 vs w2 cost comparison",
+        "contractor cost calculator",
+        "employee vs contractor calculator",
+        "breakeven contractor rate",
+        "true cost of an employee",
+    ],
+};
+
+export const EMPLOYEE_BURDEN_RATE_META: IndustrySuiteMeta = {
+    badgeText: "Fully Loaded Labor Cost Suite",
+    titlePrefix: "Employee Burden Rate",
+    titleSuffix: "Calculator",
+    subtitle:
+        "Add payroll taxes, workers comp, health insurance, benefits, paid leave and training to direct wages to get burden rate, fully loaded hourly cost and the burden multiplier.",
+    metaTitle: "Employee Burden Rate Calculator – Fully Loaded Labor Cost",
+    metaDescription:
+        "Free employee burden rate calculator. Add payroll taxes, workers comp, health insurance, benefits, PTO and training to direct wages to get burden rate, multiplier and fully loaded hourly cost.",
+    keywords: [
+        "employee burden rate calculator",
+        "burden rate calculator",
+        "fully loaded labor cost calculator",
+        "labor burden calculator",
+        "employee burden multiplier",
+        "fully loaded hourly cost",
+        "payroll burden rate",
     ],
 };

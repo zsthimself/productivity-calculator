@@ -10,6 +10,10 @@ lotteryTax.ts: 彩票税纯函数层：50 州 + DC 税率表、24% 预扣 vs 实
 dimensionalWeight.ts: 体积重纯函数层：in/cm 与 lb/kg 换算、承运商除数预设与取整规则、DIM 体积重、计费重、多包裹汇总与 CSV（BL-110 / BL-113）
 takeHomePay.ts: 实得工资纯函数层：2026 联邦累进税表与标准扣除、FICA（社保 6.2% 封顶 $176,100 + 医保 1.45% + 附加 0.9%）、51 个州级所得税模型、年/月/双周/周实得、50 州+DC 对比表与 CSV（BL-093）
 exemptStatus.ts: FLSA 豁免判定纯函数层：薪资基准 / 薪资门槛（$684/周 + HCE $107,432 + CA/NY/WA/CO/AK/ME 州门槛）/ 六大类别职责测试、门槛差额、误分类加班敞口与 CSV（BL-054）
+percentToGoal.ts: 目标达成进度纯函数层：达成率 / 剩余缺口 / 期望进度 / 当前日均 / 期末预测达成率 / 追平节奏与加速、多目标批量表与 CSV（BL-077）
+billableHours.ts: 可计费工时纯函数层：利用率 / 变现率 / 有效时薪 / 6 分钟与 15 分钟向上取整边界 / 增量对比 / 年化营收与 CSV（BL-077）
+contractorVsEmployee.ts: 1099 vs W-2 成本纯函数层：2026 雇主 FICA 7.65%（$176,100 社保上限）/ FUTA / SUTA / 医保 / 401(k) / PTO / 设备、盈亏平衡时薪与倍数、CSV（BL-059）
+employeeBurdenRate.ts: 员工负担率纯函数层：工资税 / 工伤险 / 医保 / 福利 / 带薪假 / 培训工具、Burden Rate %、Fully Loaded 成本、Multiplier、Fully Loaded 时薪、行业基准与 CSV（BL-059）
 militaryPay2027.ts: 2026 DFAS 基准表 + 2027 涨幅换算 + 军衔薪酬与税费粗估 + CSV 导出的纯函数层（BL-068）
 hoursTracker.ts: 工时日志纯函数层：时钟解析、跨午夜班次、休息夹紧、汇总、CSV 与摘要文本（BL-110）
 calculatorSeoLoaders.ts: 服务端 SEO 内容按 slug 动态 import() 映射，输出 loadIndustrySuiteSeoContent(slug)，零客户端体积
