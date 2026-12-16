@@ -17,6 +17,10 @@ import {
     BILLABLE_HOURS_META,
     CONTRACTOR_VS_EMPLOYEE_META,
     EMPLOYEE_BURDEN_RATE_META,
+    EMPLOYEE_UTILIZATION_META,
+    WORK_EFFICIENCY_META,
+    LAWN_MOWING_COST_META,
+    HANDYMAN_PRICING_META,
 } from "./calculatorMetaExtra";
 
 export interface IndustrySuiteMeta {
@@ -877,6 +881,10 @@ export const INDUSTRY_SUITE_META: Record<string, IndustrySuiteMeta> = {
     "billable-hours": BILLABLE_HOURS_META,
     "contractor-vs-employee-cost": CONTRACTOR_VS_EMPLOYEE_META,
     "employee-burden-rate": EMPLOYEE_BURDEN_RATE_META,
+    "employee-utilization": EMPLOYEE_UTILIZATION_META,
+    "work-efficiency": WORK_EFFICIENCY_META,
+    "lawn-mowing-cost": LAWN_MOWING_COST_META,
+    "handyman-pricing": HANDYMAN_PRICING_META,
 };
 
 export function getIndustrySuiteMeta(slug: string): IndustrySuiteMeta | undefined {

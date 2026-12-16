@@ -56,6 +56,14 @@
 | `ContractorVsEmployeeSeoContent.tsx` | 1099 vs W-2 成本深度指南：2026 雇主 FICA 7.65% 与 $176,100 社保上限、FUTA/SUTA、盈亏平衡 1.25x–1.40x 倍数、口径缺口、3 条兄弟页内链与 8 条可见 FAQ（BL-059） |
 | `EmployeeBurdenRateCalculator.tsx` | 员工负担率套件：直接年薪 + 工资税 / 工伤险 / 医保 / 福利 / 带薪假 / 培训工具输入 + Burden Rate / Fully Loaded 成本 / Multiplier / Fully Loaded 时薪四卡 + 成本拆解表 + 行业基准对比表 + CSV 与分享链接（BL-059） |
 | `EmployeeBurdenRateSeoContent.tsx` | 员工负担率深度指南：负担率与乘数公式、间接成本明细、行业基准对比、投标用法、3 条兄弟页内链与 8 条可见 FAQ（BL-059） |
+| `EmployeeUtilizationCalculator.tsx` | 团队产能利用率套件：团队人数 / 每周工时 / 带薪休假 / 可计费工时 / 内部工时 / 目标利用率 / 计费时薪输入 + 利用率 / 总生产利用率 / 工时缺口 / 未利用产能四卡 + 机会成本拆解表 + 行业基准表 + CSV 与分享链接（BL-077） |
+| `EmployeeUtilizationSeoContent.tsx` | 团队产能利用率深度指南：可用工时与目标带公式、Billable vs Total Productive 口径、未利用产能美元机会成本、行业基准表、3 条兄弟页内链与 8 条可见 FAQ（BL-077） |
+| `WorkEfficiencyCalculator.tsx` | 工作工时效率套件：标准定额工时 / 实际投入工时 / 返工 / 停机 / 小时人力成本 / 月批次数输入 + 总效率 / 一次通过净效率 / 浪费工时 / 隐性成本四卡 + 成本拆解 + 可增删多批次对比表 + CSV 与分享链接（BL-077） |
+| `WorkEfficiencySeoContent.tsx` | 工作工时效率深度指南：总效率公式、返工与停机夹紧口径、一次通过净效率、隐性人力成本、多批次对比、3 条兄弟页内链与 8 条可见 FAQ（BL-077） |
+| `LawnMowingCostCalculator.tsx` | 割草报价套件：sq ft ↔ acres 双向切换 + 草高 / 坡度 / 障碍物 + 修边 / 吹扫 / 装袋 + 频次 + 成本与毛利输入 + 报价区间 / 作业时长 / 单次成本 / 净利率四卡 + 成本拆解表 + 季节合同折扣表 + CSV 与分享链接（BL-059） |
+| `LawnMowingCostSeoContent.tsx` | 割草报价深度指南：每平方英尺 / 英亩基础数学、难度系数表、附加项与频次折扣、承包商成本拆解、3 条兄弟页内链与 8 条可见 FAQ（BL-059） |
+| `HandymanPricingCalculator.tsx` | 维修工报价套件：目标时薪 / 最低起步费 / 工时 / 帮工 / 材料与加价 / 里程 / 运营摊销输入 + 一口价报价 / 单小时有效净利 / 有效计费时薪 / 毛利率四卡 + 报价拆解表 + 10 类工种参考工时表 + CSV 与分享链接（BL-059） |
+| `HandymanPricingSeoContent.tsx` | 维修工报价深度指南：一口价公式、最低起步费保底、材料加价 / 里程 / 运营摊销、10 类工种参考表、3 条兄弟页内链与 8 条可见 FAQ（BL-059） |
 | `WritingFormulaAnswerCard.tsx` | /calculator/writing 首屏公式直答卡（SSR 直出） |
 | `DataEntryMetricsAnswerCard.tsx` | /calculator/data-entry 首屏 KPH / WPM / error rate 三行表直答卡（SSR 直出） |
 | `GraphicDesignRateAnswerCard.tsx` | /calculator/graphic-design 首屏实际时薪公式直答卡（SSR 直出） |
