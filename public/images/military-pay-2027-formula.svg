@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Military pay chart 2027 formula: 2026 DFAS baseline times raise assumption plus BAH and BAS equals gross monthly pay">
+  <defs>
+    <linearGradient id="mpBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0b1226"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#mpBg)"/>
+  <rect x="24" y="24" width="752" height="352" rx="18" fill="none" stroke="#00fff2" stroke-opacity="0.35"/>
+
+  <text x="400" y="70" fill="#00fff2" font-family="monospace" font-size="15" text-anchor="middle" letter-spacing="3">2027 MILITARY BASIC PAY PROJECTION</text>
+
+  <rect x="60" y="110" width="200" height="90" rx="12" fill="#0f172a" stroke="#00fff2" stroke-opacity="0.5"/>
+  <text x="160" y="145" fill="#ffffff" font-family="monospace" font-size="16" text-anchor="middle">2026 DFAS baseline</text>
+  <text x="160" y="175" fill="#94a3b8" font-family="monospace" font-size="13" text-anchor="middle">grade x longevity cell</text>
+
+  <text x="290" y="165" fill="#ff4ecd" font-family="monospace" font-size="28" text-anchor="middle">x</text>
+
+  <rect x="320" y="110" width="200" height="90" rx="12" fill="#0f172a" stroke="#ff4ecd" stroke-opacity="0.5"/>
+  <text x="420" y="145" fill="#ffffff" font-family="monospace" font-size="16" text-anchor="middle">(1 + raise %)</text>
+  <text x="420" y="175" fill="#94a3b8" font-family="monospace" font-size="13" text-anchor="middle">3.8 / 4.0 / 4.5 / custom</text>
+
+  <text x="550" y="165" fill="#00fff2" font-family="monospace" font-size="28" text-anchor="middle">=</text>
+
+  <rect x="580" y="110" width="160" height="90" rx="12" fill="#0f172a" stroke="#00fff2" stroke-opacity="0.7"/>
+  <text x="660" y="145" fill="#00fff2" font-family="monospace" font-size="16" text-anchor="middle">2027 basic pay</text>
+  <text x="660" y="175" fill="#94a3b8" font-family="monospace" font-size="13" text-anchor="middle">rounded to $1</text>
+
+  <rect x="60" y="240" width="200" height="90" rx="12" fill="#0f172a" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="160" y="275" fill="#34d399" font-family="monospace" font-size="16" text-anchor="middle">+ BAH (untaxed)</text>
+  <text x="160" y="305" fill="#94a3b8" font-family="monospace" font-size="13" text-anchor="middle">your ZIP + dependents</text>
+
+  <rect x="300" y="240" width="200" height="90" rx="12" fill="#0f172a" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="400" y="275" fill="#34d399" font-family="monospace" font-size="16" text-anchor="middle">+ BAS (untaxed)</text>
+  <text x="400" y="305" fill="#94a3b8" font-family="monospace" font-size="13" text-anchor="middle">2026: $476.95 / $328.48</text>
+
+  <rect x="540" y="240" width="200" height="90" rx="12" fill="#0f172a" stroke="#ffffff" stroke-opacity="0.4"/>
+  <text x="640" y="275" fill="#ffffff" font-family="monospace" font-size="16" text-anchor="middle">= gross monthly</text>
+  <text x="640" y="305" fill="#94a3b8" font-family="monospace" font-size="13" text-anchor="middle">tax applies to basic pay</text>
+
+  <text x="400" y="362" fill="#64748b" font-family="monospace" font-size="12" text-anchor="middle">Projection only — 2027 rates are not final until the FY2027 NDAA is signed.</text>
+</svg>

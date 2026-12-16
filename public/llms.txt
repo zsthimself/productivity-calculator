@@ -24,6 +24,8 @@
 - [House Cleaning Price Calculator](https://productivitycalculator.work/calculator/house-cleaning-price): Standard, deep, move-out, and Airbnb turnover pricing with crew hours, add-ons, quote ranges, and host net margin.
 - [Pressure Washing Pricing Calculator](https://productivitycalculator.work/calculator/pressure-washing-pricing): Per-square-foot driveway, soft wash siding, deck, and roof quotes with soil, story, region, add-on, and minimum service charge math.
 - [Paid Sick Leave Calculator](https://productivitycalculator.work/calculator/paid-sick-leave): State statutory accrual rates, annual accrual and usage caps, carryover rules, employer size thresholds, and new-hire waiting periods.
+- [Military Pay Chart 2027](https://productivitycalculator.work/calculator/military-pay-2027): Projected 2027 monthly basic pay by grade and years of service from the 2026 DFAS baseline, with a switchable raise assumption, BAH and BAS estimates, and a full-table CSV export.
+- [Hours Tracker](https://productivitycalculator.work/calculator/hours-tracker): Daily work hours log with overnight shift handling, break clamping, HH:MM and decimal totals, billable hours and amounts, localStorage persistence, and CSV timesheet export.
 - [Rehab Productivity Calculator](https://productivitycalculator.work/calculator/rehab-productivity): PT/OT/SLP rehabilitation therapy productivity and RUG/PDPM tracking.
 - [SNF Productivity Calculator](https://productivitycalculator.work/calculator/snf-productivity): Skilled Nursing Facility therapy productivity and concurrent treatment calculator.
 - [Total Factor Productivity Calculator](https://productivitycalculator.work/calculator/total-factor-productivity): Cobb-Douglas TFP, multifactor productivity (MFP), and residual growth.

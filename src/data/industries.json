@@ -1305,5 +1305,61 @@
       "good": 52,
       "excellent": 69
     }
+  },
+  {
+    "slug": "military-pay-2027",
+    "name": "Military Pay Chart 2027",
+    "title": "Military Pay Chart 2027",
+    "description": "Projected 2027 military pay chart built from the 2026 DFAS basic pay table. Switch the raise assumption, compare 2026 vs 2027 by grade and years of service, add BAH and BAS, and export the full chart as CSV.",
+    "inputs": [
+      {
+        "label": "2026 Monthly Basic Pay",
+        "unit": "USD",
+        "key": "output",
+        "placeholder": "e.g., 4110"
+      },
+      {
+        "label": "2027 Raise Assumption",
+        "unit": "%",
+        "key": "input",
+        "placeholder": "e.g., 4.0"
+      }
+    ],
+    "resultLabel": "2027 Monthly Basic Pay",
+    "resultUnit": "USD/month",
+    "icon": "🎖️",
+    "benchmark": {
+      "average": 3.8,
+      "good": 4.0,
+      "excellent": 4.5
+    }
+  },
+  {
+    "slug": "hours-tracker",
+    "name": "Hours Tracker",
+    "title": "Hours Tracker",
+    "description": "Free hours tracker for daily work logs. Enter start, end and break minutes, handle overnight shifts, see total and billable hours in HH:MM and decimal, and export a CSV timesheet.",
+    "inputs": [
+      {
+        "label": "Net Minutes Worked",
+        "unit": "minutes",
+        "key": "output",
+        "placeholder": "e.g., 450"
+      },
+      {
+        "label": "Minutes per Hour",
+        "unit": "minutes",
+        "key": "input",
+        "placeholder": "e.g., 60"
+      }
+    ],
+    "resultLabel": "Total Logged Hours",
+    "resultUnit": "hours",
+    "icon": "⏱️",
+    "benchmark": {
+      "average": 35,
+      "good": 40,
+      "excellent": 45
+    }
   }
 ]
