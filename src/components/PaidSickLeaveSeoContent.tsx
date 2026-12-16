@@ -1,7 +1,7 @@
 /**
  * [INPUT]: Next/Link, paidSickLeaveFaqs from @/lib/schemas/faqs/paidSickLeave
  * [OUTPUT]: PaidSickLeaveSeoContent component for /calculator/paid-sick-leave
- * [POS]: 带薪病假法定累积深度攻略：逐州累积比率与年度上限对照表、地方条例补充、等待期与结转、6 条 FAQ 与内链闭环
+ * [POS]: 带薪病假法定累积深度攻略：逐州累积比率与年度上限对照表（带 caption）、地方条例补充、等待期与结转、8 条 FAQ 与内链闭环
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from "react";
@@ -101,6 +101,11 @@ export default function PaidSickLeaveSeoContent() {
                 </p>
                 <div className="overflow-x-auto rounded-xl border border-white/10">
                     <table className="w-full text-left text-sm">
+                        <caption className="px-4 py-3 text-left text-xs text-slate-400">
+                            State paid sick leave laws compared: statutory accrual rate, accrual cap, annual usage
+                            cap, carryover rule, new-hire waiting period, and employer-size threshold, verified as of
+                            2026-12-15.
+                        </caption>
                         <thead className="bg-slate-900/90 text-xs uppercase tracking-wider text-white">
                             <tr>
                                 <th className="px-4 py-3">State</th>
@@ -134,6 +139,35 @@ export default function PaidSickLeaveSeoContent() {
                     the other trap — New York and Colorado allow use as soon as hours accrue, California, Washington,
                     Illinois, Massachusetts, Oregon, and Arizona permit a 90-day waiting period, Maryland allows 106
                     days, and New Jersey, Connecticut, and Michigan allow up to 120 days.
+                </p>
+            </div>
+
+            <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+                    How to Use This Paid Sick Leave Calculator by State
+                </h2>
+                <p>
+                    A <strong className="text-white">paid sick leave calculator</strong> is only as good as the
+                    jurisdiction you feed it, because the divisor, the caps, and the waiting period are all set by
+                    state statute rather than by a single federal rule. Pick the state, then pick the employer-size
+                    tier that matches your headcount — several statutes switch the cap at a threshold, so the same
+                    state can return two different answers for a 9-person shop and a 120-person company. Enter the
+                    hours actually worked in the period rather than a salary equivalent, because accrual is driven by
+                    hours worked, not by pay.
+                </p>
+            </div>
+
+            <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+                    State Paid Sick Leave Laws: What Actually Changes by Jurisdiction
+                </h2>
+                <p>
+                    <strong className="text-white">State paid sick leave laws</strong> differ on five dimensions, and
+                    a policy that is generous in one of them can still be non-compliant in another. The accrual
+                    divisor is either 1 hour per 30 hours worked or 1 hour per 40 hours worked. The accrual cap and
+                    the usage cap are frequently different numbers. Carryover may be required up to a fixed ceiling or
+                    left to the employer. The new-hire waiting period runs from zero days to 120 days. And coverage
+                    itself can depend on headcount, as it does in Maryland, Massachusetts, Oregon, and Connecticut.
                 </p>
             </div>
 

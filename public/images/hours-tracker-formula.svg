@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Hours tracker formula: end time minus start time minus break minutes equals net minutes, divided by 60 for decimal hours, times hourly rate for amount">
+  <defs>
+    <linearGradient id="htBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0b1226"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#htBg)"/>
+  <rect x="24" y="24" width="752" height="352" rx="18" fill="none" stroke="#00fff2" stroke-opacity="0.35"/>
+
+  <text x="400" y="70" fill="#00fff2" font-family="monospace" font-size="15" text-anchor="middle" letter-spacing="3">HOURS TRACKER ARITHMETIC</text>
+
+  <rect x="50" y="105" width="180" height="80" rx="12" fill="#0f172a" stroke="#00fff2" stroke-opacity="0.5"/>
+  <text x="140" y="140" fill="#ffffff" font-family="monospace" font-size="15" text-anchor="middle">end - start</text>
+  <text x="140" y="165" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">+24h if overnight</text>
+
+  <text x="255" y="152" fill="#ff4ecd" font-family="monospace" font-size="26" text-anchor="middle">-</text>
+
+  <rect x="280" y="105" width="170" height="80" rx="12" fill="#0f172a" stroke="#ff4ecd" stroke-opacity="0.5"/>
+  <text x="365" y="140" fill="#ffffff" font-family="monospace" font-size="15" text-anchor="middle">break minutes</text>
+  <text x="365" y="165" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">clamped 0..shift</text>
+
+  <text x="475" y="152" fill="#00fff2" font-family="monospace" font-size="26" text-anchor="middle">=</text>
+
+  <rect x="500" y="105" width="250" height="80" rx="12" fill="#0f172a" stroke="#00fff2" stroke-opacity="0.7"/>
+  <text x="625" y="140" fill="#00fff2" font-family="monospace" font-size="15" text-anchor="middle">net minutes</text>
+  <text x="625" y="165" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">never below zero</text>
+
+  <rect x="50" y="235" width="220" height="80" rx="12" fill="#0f172a" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="160" y="270" fill="#34d399" font-family="monospace" font-size="15" text-anchor="middle">net / 60</text>
+  <text x="160" y="295" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">decimal hours (7.5)</text>
+
+  <rect x="300" y="235" width="220" height="80" rx="12" fill="#0f172a" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="410" y="270" fill="#34d399" font-family="monospace" font-size="15" text-anchor="middle">x hourly rate</text>
+  <text x="410" y="295" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">billable rows only</text>
+
+  <rect x="530" y="235" width="220" height="80" rx="12" fill="#0f172a" stroke="#ffffff" stroke-opacity="0.4"/>
+  <text x="640" y="270" fill="#ffffff" font-family="monospace" font-size="15" text-anchor="middle">= row amount</text>
+  <text x="640" y="295" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">summed in the TOTAL row</text>
+
+  <text x="400" y="358" fill="#64748b" font-family="monospace" font-size="12" text-anchor="middle">Rows stay in this browser (localStorage) and export as hours-tracker-timesheet.csv.</text>
+</svg>

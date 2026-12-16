@@ -93,6 +93,10 @@ PressureWashingPricingCalculator.tsx: 高压清洗报价计算器，四类表面
 PressureWashingPricingSeoContent.tsx: 高压清洗报价深度语义指南，800x400公式SVG/四类表面每平方英尺单价表/最低上门费与楼层加价/FAQ
 PaidSickLeaveCalculator.tsx: 带薪病假法定累积计算器，州/雇主规模/工时/结转/已用，含CSV导出与打印摘要
 PaidSickLeaveSeoContent.tsx: 带薪病假深度语义指南，800x400公式SVG/逐州累积比率与上限对照表/地方条例/结转与等待期与FAQ
+MilitaryPay2027Calculator.tsx: 2027军衔薪酬套件，口径条+首屏完整基准表+2026vs2027对照+BAH/BAS税后估算+CSV（BL-068/BL-113）
+MilitaryPay2027SeoContent.tsx: 2027军衔薪酬深度指南，读表四步/军种区块/BAH与BAS/退休内链与6条可见FAQ（BL-068/BL-113）
+HoursTrackerCalculator.tsx: 工时日志套件，动态行+localStorage+跨午夜与休息夹紧+HH:MM与十进制双显+CSV与复制摘要（BL-110/BL-113）
+HoursTrackerSeoContent.tsx: 工时日志深度指南，边界处理/HH:MM换算表/字段说明/导出与隐私/6条可见FAQ（BL-110/BL-113）
 Footer.tsx: 全局合规页脚，包含描述性Popular Tools导流与法律链接
 Header.tsx: 顶部导航栏，品牌标识与快速跳转
 HistoryPanel.tsx: 本地存储计算历史记录浮窗

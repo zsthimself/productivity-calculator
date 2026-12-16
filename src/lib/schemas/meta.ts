@@ -304,6 +304,18 @@ export function getIndustryMeta(
                 description:
                     "Free paid sick leave calculator by state and employer size. Compute accrual rate, annual caps, carryover, and new-hire waiting period.",
             };
+        case "military-pay-2027":
+            return {
+                name: "Military Pay Chart 2027",
+                description:
+                    "Projected 2027 military pay chart built from the 2026 DFAS basic pay table. Switch the raise assumption, compare 2026 vs 2027 by grade and years of service, add BAH and BAS, and export the full chart as CSV.",
+            };
+        case "hours-tracker":
+            return {
+                name: "Hours Tracker",
+                description:
+                    "Free hours tracker for daily work logs. Enter start, end and break minutes, handle overnight shifts, see total and billable hours in HH:MM and decimal, and export a CSV timesheet.",
+            };
         default:
             return {
                 name: fallbackTitle,

@@ -1,10 +1,12 @@
 /**
  * @INPUT: 纯静态 slug 元数据（badge / 标题 / 副标题 / meta / keywords），无任何 React 组件依赖
- * @OUTPUT: 导出 IndustrySuiteMeta 接口、INDUSTRY_SUITE_META 注册表与 getIndustrySuiteMeta(slug)
+ * @OUTPUT: 导出 IndustrySuiteMeta 接口、INDUSTRY_SUITE_META 注册表（合并 calculatorMetaExtra 的新增套件）与 getIndustrySuiteMeta(slug)
  * @POS: src/lib 的纯数据层，供 generateMetadata 与页面骨架使用，避免把 36 个客户端计算器打进同一个 JS chunk
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新所属文件夹的 _META.md。
  */
+
+import { MILITARY_PAY_2027_META, HOURS_TRACKER_META } from "./calculatorMetaExtra";
 
 export interface IndustrySuiteMeta {
     badgeText: string;
@@ -72,7 +74,7 @@ export const INDUSTRY_SUITE_META: Record<string, IndustrySuiteMeta> = {
         badgeText: "Workforce Executive Suite",
         titlePrefix: "Employee",
         subtitle: "Evaluate revenue per full-time employee (FTE), department output ratios, and quota pacing.",
-        metaTitle: "Employee Productivity Calculator | Revenue per FTE & Target ROI",
+        metaTitle: "Employee Productivity Calculator | Revenue per FTE",
         metaDescription: "Free employee productivity calculator. Measure revenue per employee, net profit per FTE, and employee compensation ROI with industry-level benchmarks.",
         keywords: [
             "employee productivity calculator",
@@ -853,6 +855,8 @@ export const INDUSTRY_SUITE_META: Record<string, IndustrySuiteMeta> = {
             "sick leave carryover calculator",
         ],
     },
+    "military-pay-2027": MILITARY_PAY_2027_META,
+    "hours-tracker": HOURS_TRACKER_META,
 };
 
 export function getIndustrySuiteMeta(slug: string): IndustrySuiteMeta | undefined {

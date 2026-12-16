@@ -193,6 +193,18 @@ export default function Footer({ locale = DEFAULT_LOCALE }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href={`${basePath}/calculator/military-pay-2027`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
+                  <span>Military Pay Chart 2027</span>
+                  <span className="text-[10px] text-emerald-400 font-mono font-bold">NEW</span>
+                </Link>
+              </li>
+              <li>
+                <Link href={`${basePath}/calculator/hours-tracker`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
+                  <span>Hours Tracker</span>
+                  <span className="text-[10px] text-emerald-400 font-mono font-bold">NEW</span>
+                </Link>
+              </li>
+              <li>
                 <Link href="/guides/how-to-calculate-productivity" className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
                   <span>Productivity Formula Guide</span>
                   <span className="text-[10px] text-emerald-300 font-mono font-bold">GUIDE</span>

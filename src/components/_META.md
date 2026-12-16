@@ -36,6 +36,10 @@
 | `PressureWashingPricingSeoContent.tsx` | 高压清洗报价深度指南，800x400 公式 SVG、四类表面每平方英尺单价表、最低上门费与两层楼加价、地区均价与 FAQ（BL-092 Batch 1） |
 | `PaidSickLeaveCalculator.tsx` | 带薪病假法定累积计算器：州 / 雇主规模 / 工时 / 结转 / 已用，含 CSV 导出与打印摘要（BL-092 Batch 1） |
 | `PaidSickLeaveSeoContent.tsx` | 带薪病假深度指南，800x400 公式 SVG、逐州累积比率与上限对照表、地方条例补充、结转与等待期与 FAQ（BL-092 Batch 1） |
+| `MilitaryPay2027Calculator.tsx` | 2027 军衔薪酬套件：顶部口径条、涨幅切换器、首屏完整基准表、2026 vs 2027 对照表、BAH/BAS 与税后估算、CSV 导出（BL-068 / BL-113） |
+| `MilitaryPay2027SeoContent.tsx` | 2027 军衔薪酬深度指南，读表四步、军种区块、BAH/BAS 说明、退休与内链、6 条可见 FAQ（BL-068 / BL-113） |
+| `HoursTrackerCalculator.tsx` | 工时日志套件：动态增删行、localStorage 持久化、跨午夜与休息夹紧、HH:MM 与十进制双显、CSV 与复制摘要（BL-110 / BL-113） |
+| `HoursTrackerSeoContent.tsx` | 工时日志深度指南，跨午夜与边界说明、HH:MM 换算表、字段说明、导出与隐私、6 条可见 FAQ（BL-110 / BL-113） |
 | `Footer.tsx` | 全局页脚组件，满足 AdSense 审核合规链接、隐私声明与热门行业计算器导流 |
 | `Header.tsx` | 顶部导航栏，包含 Logo 与多语言切换器 |
 | `HistoryPanel.tsx` | 计算历史记录抽屉面板 |

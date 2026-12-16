@@ -1,6 +1,6 @@
 /**
  * [INPUT]: FAQItem 类型
- * [OUTPUT]: 导出 paidSickLeaveFaqs 问答数组（6 条，与页面可见 FAQ 严格一致）
+ * [OUTPUT]: 导出 paidSickLeaveFaqs 问答数组（8 条，与页面可见 FAQ 严格一致）
  * [POS]: src/lib/schemas/faqs/paidSickLeave.ts 为 /calculator/paid-sick-leave 提供 FAQPage 结构化数据
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -36,5 +36,15 @@ export const paidSickLeaveFaqs: FAQItem[] = [
         question: "Does employer size change the sick leave obligation?",
         answer:
             "In several states it does. New York distinguishes employers with 5 to 99 employees (40 hours) from those with 100 or more (56 hours); Arizona distinguishes under 15 employees (24 hours) from 15 or more (40 hours); Michigan ESTA distinguishes 10 or fewer (40 hours) from 11 or more (72 hours); and Maryland (15+), Massachusetts (11+), Oregon (10+, or 6+ in Portland), and Connecticut (11+ in 2026) set headcount thresholds for paid coverage. Always confirm how each statute counts employees.",
+    },
+    {
+        question: "How many hours of sick leave do you accrue in a year?",
+        answer:
+            "A full-time employee working 2,080 hours a year accrues 69.33 hours in a state that grants 1 hour per 30 hours worked, and 52.00 hours in a state that grants 1 hour per 40 hours worked — before any statutory cap is applied. Part-time employees accrue proportionally: 1,040 hours worked in a 1-per-30 state produces 34.67 hours. Once the balance reaches the annual accrual cap, additional hours stop accruing until the employee uses some.",
+    },
+    {
+        question: "Is paid sick leave the same as paid time off?",
+        answer:
+            "No. Statutory paid sick leave is a job-protected entitlement with a required accrual rate, accrual cap, usage cap, carryover rule, and new-hire waiting period set by state law, and it can generally be used only for qualifying health or safety reasons. Paid time off (PTO) is a broader employer-designed bank that may combine vacation, personal, and sick time under one balance with no statutory accrual formula. Where a state requires statutory sick leave, a combined PTO bank is only compliant if it is at least as generous as the statutory sick leave entitlement.",
     },
 ];

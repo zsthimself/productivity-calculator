@@ -20,6 +20,16 @@ const EIGHT_MIN_CHART = [
   { units: 10, range: "143 – 157 minutes", midpoint: "150 mins", hours: "2.50 hrs", note: "Upper threshold for extended timed rehab claims" },
 ];
 
+const MINUTE_LOOKUP = [
+  { minutes: 8, units: 1, hours: "0.13 hrs", why: "Exactly the substantial-portion floor: the first minute that bills anything at all." },
+  { minutes: 15, units: 1, hours: "0.25 hrs", why: "One full 15-minute block, still inside the 8–22 minute single-unit bracket." },
+  { minutes: 23, units: 2, hours: "0.38 hrs", why: "First minute of the two-unit bracket, so the leftover 8 minutes become a second unit." },
+  { minutes: 30, units: 2, hours: "0.50 hrs", why: "A standard half-hour timed session; two 15-minute blocks, two units." },
+  { minutes: 45, units: 3, hours: "0.75 hrs", why: "Three 15-minute blocks, and still inside the 38–52 minute three-unit bracket." },
+  { minutes: 55, units: 4, hours: "0.92 hrs", why: "53–67 minute bracket, so the 10 minutes past 45 clear the 8-minute threshold for a fourth unit." },
+  { minutes: 60, units: 4, hours: "1.00 hrs", why: "Four exact 15-minute blocks; the fifth unit does not unlock until 68 minutes." },
+];
+
 export default function BillingUnitsSeoContent() {
   return (
     <section className="mt-20 max-w-4xl mx-auto space-y-12 text-left">
@@ -140,6 +150,84 @@ export default function BillingUnitsSeoContent() {
       </div>
 
       {/* Section 3: CMS 8-Minute Rule vs AMA Rule & Remainder Splitting */}
+      {/* Section 2b: exact-minute quick lookup (complements the answer card above) */}
+      <div className="card-neon rounded-2xl p-8 md:p-12 space-y-6">
+        <div className="border-b border-[var(--border)] pb-4">
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+            8 Minute Rule Billing Units: How Units Are Counted
+          </h2>
+          <p className="text-sm text-[var(--text-secondary)] font-body mt-2">
+            A minute-by-minute lookup for the seven durations clinics ask about most, using the same CMS pooling
+            formula the calculator applies.
+          </p>
+        </div>
+
+        <div className="space-y-4 text-[var(--text-secondary)] font-body text-sm md:text-base leading-relaxed">
+          <p>
+            The bracket chart above is organized by unit count. When you are standing at a workstation with a stopwatch,
+            the question is usually the reverse: given these exact minutes, how many units do I have? The table below
+            answers that directly. It is the same arithmetic —{" "}
+            <code className="text-white">FLOOR((minutes + 7) ÷ 15)</code> once minutes reach 8 — restated for the
+            durations that come up most often, and it is the fastest way to sanity-check{" "}
+            <strong className="text-white">8 minute rule billing units</strong> before a claim goes out.
+          </p>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs md:text-sm font-body border-collapse">
+            <caption className="pb-3 text-left text-xs text-[var(--text-muted)]">
+              Exact-minute lookup: timed treatment minutes, the billable unit count under the Medicare 8-minute rule,
+              the decimal-hour equivalent, and why that duration lands in its bracket.
+            </caption>
+            <thead>
+              <tr className="border-b border-[var(--border)] text-[var(--text-muted)] font-display uppercase tracking-wider text-[11px]">
+                <th className="py-3 px-4">Timed minutes</th>
+                <th className="py-3 px-4">Billing units</th>
+                <th className="py-3 px-4">Decimal hours</th>
+                <th className="py-3 px-4">Why it lands there</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border)]/50 font-mono text-[var(--text-secondary)]">
+              {MINUTE_LOOKUP.map((row) => (
+                <tr key={row.minutes} className="hover:bg-white/5">
+                  <td className="py-3 px-4 font-bold text-white">{row.minutes} min</td>
+                  <td className="py-3 px-4 text-[var(--neon-cyan)] font-bold">{row.units}</td>
+                  <td className="py-3 px-4 text-[var(--neon-pink)]">{row.hours}</td>
+                  <td className="py-3 px-4 font-body text-xs">{row.why}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="space-y-4 text-[var(--text-secondary)] font-body text-sm md:text-base leading-relaxed">
+          <p>
+            Two rows deserve a second look. At 45 minutes you have three units even though the session is only 0.75
+            hours, because the bracket runs from 38 to 52 minutes. At 55 minutes you have four units even though the
+            session is under one hour, because the leftover 10 minutes after the third block clear the 8-minute
+            substantial-portion threshold. Both are the reason{" "}
+            <strong className="text-white">8 minute rule billing units</strong> cannot be estimated by dividing hours
+            by 0.25.
+          </p>
+          <p>
+            If a session is split across several timed CPT codes, the pooled total decides the unit ceiling first, and
+            only then are units distributed to individual codes — the dedicated{" "}
+            <Link href="/calculator/8-minute-rule" className="text-[var(--neon-cyan)] underline hover:text-white">
+              8 Minute Rule Calculator
+            </Link>{" "}
+            handles that remainder allocation, and the{" "}
+            <Link href="/calculator/snf-productivity" className="text-[var(--neon-cyan)] underline hover:text-white">
+              SNF Productivity Calculator
+            </Link>{" "}
+            tracks the same units against a full shift. For the productivity side of the same day, the{" "}
+            <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] underline hover:text-white">
+              PT Productivity Suite
+            </Link>{" "}
+            converts units into clinical productivity percentage.
+          </p>
+        </div>
+      </div>
+
       <div className="card-neon rounded-2xl p-8 md:p-12 space-y-6">
         <div className="border-b border-[var(--border)] pb-4">
           <h2 className="font-display text-2xl md:text-3xl font-bold text-white">

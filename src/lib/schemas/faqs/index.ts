@@ -54,6 +54,8 @@ import { commercialCleaningPricingFaqs } from "./commercialCleaningPricing";
 import { houseCleaningPriceFaqs } from "./houseCleaningPrice";
 import { pressureWashingPricingFaqs } from "./pressureWashingPricing";
 import { paidSickLeaveFaqs } from "./paidSickLeave";
+import { militaryPay2027Faqs } from "./militaryPay2027";
+import { hoursTrackerFaqs } from "./hoursTracker";
 
 export function getIndustryFaqs(slug: string): FAQItem[] {
     switch (slug) {
@@ -153,6 +155,10 @@ export function getIndustryFaqs(slug: string): FAQItem[] {
             return pressureWashingPricingFaqs;
         case "paid-sick-leave":
             return paidSickLeaveFaqs;
+        case "military-pay-2027":
+            return militaryPay2027Faqs;
+        case "hours-tracker":
+            return hoursTrackerFaqs;
         default:
             return [];
     }
