@@ -60,6 +60,10 @@ import { lotteryTaxFaqs } from "./lotteryTax";
 import { dimensionalWeightFaqs } from "./dimensionalWeight";
 import { takeHomePayFaqs } from "./takeHomePay";
 import { exemptStatusFaqs } from "./exemptStatus";
+import { percentToGoalFaqs } from "./percentToGoal";
+import { billableHoursFaqs } from "./billableHours";
+import { contractorVsEmployeeFaqs } from "./contractorVsEmployee";
+import { employeeBurdenRateFaqs } from "./employeeBurdenRate";
 
 export function getIndustryFaqs(slug: string): FAQItem[] {
     switch (slug) {
@@ -171,6 +175,14 @@ export function getIndustryFaqs(slug: string): FAQItem[] {
             return takeHomePayFaqs;
         case "exempt-vs-non-exempt":
             return exemptStatusFaqs;
+        case "percent-to-goal":
+            return percentToGoalFaqs;
+        case "billable-hours":
+            return billableHoursFaqs;
+        case "contractor-vs-employee-cost":
+            return contractorVsEmployeeFaqs;
+        case "employee-burden-rate":
+            return employeeBurdenRateFaqs;
         default:
             return [];
     }

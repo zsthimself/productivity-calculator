@@ -13,6 +13,10 @@ import {
     DIMENSIONAL_WEIGHT_META,
     TAKE_HOME_PAY_META,
     EXEMPT_STATUS_META,
+    PERCENT_TO_GOAL_META,
+    BILLABLE_HOURS_META,
+    CONTRACTOR_VS_EMPLOYEE_META,
+    EMPLOYEE_BURDEN_RATE_META,
 } from "./calculatorMetaExtra";
 
 export interface IndustrySuiteMeta {
@@ -216,9 +220,10 @@ export const INDUSTRY_SUITE_META: Record<string, IndustrySuiteMeta> = {
     },
     technician: {
         badgeText: "Automotive & Field Service Operations Suite",
-        titlePrefix: "Technician & Field Service",
+        titlePrefix: "Technician",
+        titleSuffix: "Productivity Calculator",
         subtitle: "Compare billed flat-rate hours against clocked shop time and measure field service wrench-time utilization.",
-        metaTitle: "Technician Productivity Calculator | Efficiency & Hours",
+        metaTitle: "Technician Productivity Calculator | Flat-Rate Efficiency",
         metaDescription: "Free technician productivity calculator to measure automotive flat-rate efficiency, labor productivity, wrench-time utilization, and shop billable gross margin.",
         keywords: [
             "technician productivity calculator",
@@ -254,7 +259,7 @@ export const INDUSTRY_SUITE_META: Record<string, IndustrySuiteMeta> = {
     },
     construction: {
         badgeText: "Heavy Civil & Commercial Construction Suite",
-        titlePrefix: "Construction & Crew Labor",
+        titlePrefix: "Construction",
         subtitle: "Measure trade man-hours per completed unit, crew daily output pacing, and Earned Value cost performance.",
         metaTitle: "Construction Productivity Calculator | Labor & Crew Rate",
         metaDescription: "Free construction productivity calculator to measure labor output rate, man-hours per unit, crew daily velocity, project duration, and CPI cost efficiency.",
@@ -868,6 +873,10 @@ export const INDUSTRY_SUITE_META: Record<string, IndustrySuiteMeta> = {
     "dimensional-weight": DIMENSIONAL_WEIGHT_META,
     "take-home-pay": TAKE_HOME_PAY_META,
     "exempt-vs-non-exempt": EXEMPT_STATUS_META,
+    "percent-to-goal": PERCENT_TO_GOAL_META,
+    "billable-hours": BILLABLE_HOURS_META,
+    "contractor-vs-employee-cost": CONTRACTOR_VS_EMPLOYEE_META,
+    "employee-burden-rate": EMPLOYEE_BURDEN_RATE_META,
 };
 
 export function getIndustrySuiteMeta(slug: string): IndustrySuiteMeta | undefined {

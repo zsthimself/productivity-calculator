@@ -48,6 +48,14 @@
 | `TakeHomePaySeoContent.tsx` | 实得工资深度指南：2026 联邦税与 FICA 口径、50 州差异（#state-differences）、401(k)/HSA 差异、口径缺口、3 条兄弟页内链与 8 条可见 FAQ（BL-093） |
 | `ExemptStatusCalculator.tsx` | FLSA 豁免判定套件：计薪方式 + 薪资 + 州门槛 + 实际工时 + 六大类别职责核对清单 + 三行判定卡 + 三关通过灯 + 门槛对比条 + 州门槛速查表 + CSV 与分享链接（BL-054） |
 | `ExemptStatusSeoContent.tsx` | FLSA 豁免深度指南：三步测试、州高门槛（#state-thresholds）、职责测试、误分类成本、3 条兄弟页内链与 8 条可见 FAQ（BL-054） |
+| `PercentToGoalCalculator.tsx` | 目标达成进度套件：目标 / 已完成 / 周期天数 / 已过天数输入 + 达成率 / 剩余缺口 / 期末预测 / 追平节奏四卡 + 进度对照条 + 多目标批量进度表 + CSV 与分享链接（BL-077） |
+| `PercentToGoalSeoContent.tsx` | 目标达成进度深度指南：达成率与期望进度公式、期末预测外推、追平加速数学、多目标追踪、3 条兄弟页内链与 8 条可见 FAQ（BL-077） |
+| `BillableHoursCalculator.tsx` | 可计费工时套件：总工时 / 可计费工时 / 开票工时 / 费率 / 计费增量输入 + 利用率 / 变现率 / 有效时薪 / 年化营收四卡 + 6 分钟 vs 15 分钟取整对比表 + CSV 与分享链接（BL-077） |
+| `BillableHoursSeoContent.tsx` | 可计费工时深度指南：利用率与变现率口径、有效时薪、6 分钟 / 15 分钟增量取整、46 周 vs 52 周年化、3 条兄弟页内链与 8 条可见 FAQ（BL-077） |
+| `ContractorVsEmployeeCalculator.tsx` | 1099 vs W-2 成本套件：W-2 薪资 / 医保 / 401(k) / PTO / 设备 / SUTA 与 1099 时薪输入 + 真总雇佣成本 / 真实时薪 / 1099 年成本 / 盈亏平衡时薪四卡 + 成本拆解表 + CSV 与分享链接（BL-059） |
+| `ContractorVsEmployeeSeoContent.tsx` | 1099 vs W-2 成本深度指南：2026 雇主 FICA 7.65% 与 $176,100 社保上限、FUTA/SUTA、盈亏平衡 1.25x–1.40x 倍数、口径缺口、3 条兄弟页内链与 8 条可见 FAQ（BL-059） |
+| `EmployeeBurdenRateCalculator.tsx` | 员工负担率套件：直接年薪 + 工资税 / 工伤险 / 医保 / 福利 / 带薪假 / 培训工具输入 + Burden Rate / Fully Loaded 成本 / Multiplier / Fully Loaded 时薪四卡 + 成本拆解表 + 行业基准对比表 + CSV 与分享链接（BL-059） |
+| `EmployeeBurdenRateSeoContent.tsx` | 员工负担率深度指南：负担率与乘数公式、间接成本明细、行业基准对比、投标用法、3 条兄弟页内链与 8 条可见 FAQ（BL-059） |
 | `WritingFormulaAnswerCard.tsx` | /calculator/writing 首屏公式直答卡（SSR 直出） |
 | `DataEntryMetricsAnswerCard.tsx` | /calculator/data-entry 首屏 KPH / WPM / error rate 三行表直答卡（SSR 直出） |
 | `GraphicDesignRateAnswerCard.tsx` | /calculator/graphic-design 首屏实际时薪公式直答卡（SSR 直出） |

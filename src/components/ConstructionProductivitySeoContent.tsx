@@ -6,6 +6,8 @@
  */
 
 import React from "react";
+import Link from "next/link";
+import { constructionFaqs } from "@/lib/schemas/faqs/construction";
 import {
   HardHat,
   Gauge,
@@ -252,54 +254,166 @@ export default function ConstructionProductivitySeoContent() {
         </div>
       </section>
 
-      {/* 6. Frequently Asked Questions (PAA Integration) */}
+      {/* 6. Labor Output Ratio */}
+      <section className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <Gauge className="w-5 h-5 text-amber-500" />
+          <span>Construction Labor Output Ratio: Output Units per Labor Hour</span>
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          The labor output ratio is the number of work units a crew completes per man-hour: <code className="text-amber-300 font-mono">Labor Output Ratio = Output Units ÷ Labor Hours</code>. A crew that places 55 cubic yards of concrete in 50 man-hours runs at 1.10 yd³ per man-hour. Flip the fraction and you get the unit rate estimators bid from: <code className="text-amber-300 font-mono">Unit Rate = Labor Hours ÷ Output Units</code> (0.91 man-hours per cubic yard).
+        </p>
+        <p className="text-sm text-muted-foreground">
+          Track the output ratio for progress and the unit rate for pricing. If the output ratio rises from 0.82 to 1.10 yd³ per man-hour while the crew size stays fixed, the same payroll installs 34% more work — the same math the calculator uses when it converts crew size, shift hours and productivity rate into daily crew velocity.
+        </p>
+      </section>
+
+      {/* 7. Earthwork & Masonry Benchmarks */}
+      <section className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <Layers className="w-5 h-5 text-amber-500" />
+          <span>Earthwork &amp; Masonry Productivity Benchmarks: Excavation, Concrete and CMU Rates</span>
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Use these field baselines from RSMeans and the Construction Industry Institute (CII) as a starting point, then adjust for soil type, access, elevation and staging. They pair with the trade matrix above so estimators can price excavation and masonry from the same table.
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-border/60 bg-card/40">
+          <table className="w-full text-xs text-left">
+            <thead className="bg-muted/50 text-foreground font-semibold border-b border-border/60">
+              <tr>
+                <th className="p-3">Work Activity</th>
+                <th className="p-3">Output per Man-Hour</th>
+                <th className="p-3">Unit Rate (mh/unit)</th>
+                <th className="p-3">Typical Site Factor</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border/40 text-muted-foreground">
+              <tr className="hover:bg-muted/30 transition">
+                <td className="p-3 font-semibold text-foreground">Bulk Excavation (Excavator)</td>
+                <td className="p-3 font-mono text-amber-400">10 – 18 yd³/mh</td>
+                <td className="p-3 font-mono">0.06 – 0.10 mh/yd³</td>
+                <td className="p-3">Spoil haul distance and dewatering</td>
+              </tr>
+              <tr className="hover:bg-muted/30 transition">
+                <td className="p-3 font-semibold text-foreground">Trench Excavation</td>
+                <td className="p-3 font-mono text-amber-400">2.0 – 4.0 yd³/mh</td>
+                <td className="p-3 font-mono">0.25 – 0.50 mh/yd³</td>
+                <td className="p-3">Shoring, utility crossings, hand trim</td>
+              </tr>
+              <tr className="hover:bg-muted/30 transition">
+                <td className="p-3 font-semibold text-foreground">Cast-in-Place Concrete Slab</td>
+                <td className="p-3 font-mono text-cyan-400">0.87 – 1.18 yd³/mh</td>
+                <td className="p-3 font-mono">0.85 – 1.15 mh/yd³</td>
+                <td className="p-3">Pump staging and rebar clearance</td>
+              </tr>
+              <tr className="hover:bg-muted/30 transition">
+                <td className="p-3 font-semibold text-foreground">CMU Block Laying</td>
+                <td className="p-3 font-mono text-emerald-400">6.3 – 8.3 blocks/mh</td>
+                <td className="p-3 font-mono">12 – 16 mh per 100 blocks</td>
+                <td className="p-3">Scaffold height and mortar mixing pace</td>
+              </tr>
+              <tr className="hover:bg-muted/30 transition">
+                <td className="p-3 font-semibold text-foreground">Brick Masonry</td>
+                <td className="p-3 font-mono text-emerald-400">62 – 83 bricks/mh</td>
+                <td className="p-3 font-mono">12 – 16 mh per 1,000 bricks</td>
+                <td className="p-3">Tender ratio and wall openings</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* 8. Weather Delay Discount */}
+      <section className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <Calendar className="w-5 h-5 text-amber-500" />
+          <span>Weather Delay Discount: How Rain, Heat and Cold Cut Jobsite Productivity</span>
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Weather does not just stop work — it slows every task around it. Apply a weather delay discount to the baseline output rate before you commit to a schedule: <code className="text-amber-300 font-mono">Weather-Adjusted Output = Baseline Output × (1 − Weather Loss %)</code>. A crew that normally places 60 yd³ per shift at a 25% weather discount plans for 45 yd³.
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-border/60 bg-card/40">
+          <table className="w-full text-xs text-left">
+            <thead className="bg-muted/50 text-foreground font-semibold border-b border-border/60">
+              <tr>
+                <th className="p-3">Site Condition</th>
+                <th className="p-3">Planning Discount</th>
+                <th className="p-3">Primary Impact</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border/40 text-muted-foreground">
+              <tr className="hover:bg-muted/30 transition">
+                <td className="p-3 font-semibold text-foreground">Clear / dry</td>
+                <td className="p-3 font-mono text-emerald-400">0% – 5%</td>
+                <td className="p-3">Normal pace with routine breaks</td>
+              </tr>
+              <tr className="hover:bg-muted/30 transition">
+                <td className="p-3 font-semibold text-foreground">Light rain</td>
+                <td className="p-3 font-mono text-amber-400">10% – 20%</td>
+                <td className="p-3">Slower material handling, wet surfaces</td>
+              </tr>
+              <tr className="hover:bg-muted/30 transition">
+                <td className="p-3 font-semibold text-foreground">Moderate / heavy rain</td>
+                <td className="p-3 font-mono text-rose-400">30% – 50%</td>
+                <td className="p-3">Concrete pours and steel work may stop</td>
+              </tr>
+              <tr className="hover:bg-muted/30 transition">
+                <td className="p-3 font-semibold text-foreground">Extreme heat (&gt; 95°F)</td>
+                <td className="p-3 font-mono text-amber-400">15% – 25%</td>
+                <td className="p-3">Mandatory heat-stress rest cycles</td>
+              </tr>
+              <tr className="hover:bg-muted/30 transition">
+                <td className="p-3 font-semibold text-foreground">Freezing (&lt; 32°F)</td>
+                <td className="p-3 font-mono text-amber-400">10% – 20%</td>
+                <td className="p-3">Concrete curing protection and ice clearing</td>
+              </tr>
+              <tr className="hover:bg-muted/30 transition">
+                <td className="p-3 font-semibold text-foreground">Sustained wind &gt; 25 mph</td>
+                <td className="p-3 font-mono text-rose-400">Up to 100% (crane picks)</td>
+                <td className="p-3">Steel erection and hoisting suspended</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* 9. Using the Calculator */}
+      <section className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <HardHat className="w-5 h-5 text-amber-500" />
+          <span>How to Use the Construction Productivity Calculator for Bids and Crew Planning</span>
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Enter the work quantity and total man-hours to get the labor output rate and unit rate, then add crew size and shift hours to project daily crew velocity and the working days required. Apply the weather delay discount to the baseline before you commit a completion date, and compare earned value against actual labor cost to read the Cost Performance Index (CPI).
+        </p>
+        <p className="text-sm text-muted-foreground">
+          For the payroll side of the same crew, the{" "}
+          <Link href="/calculator/labor" className="text-amber-400 hover:underline font-semibold">
+            Labor Productivity Calculator
+          </Link>{" "}
+          turns output into revenue per labor dollar, and the{" "}
+          <Link href="/calculator/employee" className="text-amber-400 hover:underline font-semibold">
+            Employee Productivity Calculator
+          </Link>{" "}
+          converts the same crew cost into revenue per FTE.
+        </p>
+      </section>
+
+      {/* 10. Frequently Asked Questions (PAA Integration) */}
       <section className="space-y-4">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-amber-500" />
           <span>Construction Productivity FAQs: Industry Answers &amp; Estimating Rules</span>
         </h2>
         <div className="space-y-3">
-          <div className="p-4 rounded-xl bg-card/40 border border-border/50 space-y-1.5">
-            <h3 className="text-sm font-semibold text-foreground">How do you calculate construction labor productivity?</h3>
-            <p className="text-xs text-muted-foreground">
-              Construction labor productivity is calculated as the ratio of work units completed to total labor hours expended: <code className="text-amber-400 font-mono">Productivity Rate = Output Units ÷ Total Man-Hours worked</code> (e.g., cubic yards of concrete per man-hour, square feet of drywall per hour). Estimators also calculate the inverse Unit Rate: Man-Hours per Unit (<code className="text-amber-400 font-mono">mh/unit = Total Labor Hours ÷ Output Units</code>), which directly dictates jobsite labor pricing.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/40 border border-border/50 space-y-1.5">
-            <h3 className="text-sm font-semibold text-foreground">What are standard labor productivity rates in construction?</h3>
-            <p className="text-xs text-muted-foreground">
-              Standard industry benchmarks derived from RSMeans and CII include: (1) Concrete Slab Pouring &amp; Finishing: 0.8 to 1.2 man-hours per cubic yard; (2) Brick &amp; Block Masonry: 12 to 16 man-hours per 1,000 standard bricks; (3) Structural Steel Erection: 8 to 14 man-hours per ton; and (4) Commercial Drywall &amp; Metal Framing: 25 to 35 square feet per man-hour (0.028–0.040 mh/sq ft).
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/40 border border-border/50 space-y-1.5">
-            <h3 className="text-sm font-semibold text-foreground">How do you measure crew productivity and daily velocity on a jobsite?</h3>
-            <p className="text-xs text-muted-foreground">
-              Crew daily velocity measures the total physical production a specialized crew completes during one standard shift: <code className="text-cyan-400 font-mono">Daily Crew Output = Crew Size × Working Shift Hours × Average Productivity Rate (Units/mh)</code>. Dividing remaining project scope by daily crew velocity yields the net working days required, enabling project managers to detect schedule slippage before critical path milestones are compromised.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/40 border border-border/50 space-y-1.5">
-            <h3 className="text-sm font-semibold text-foreground">What is the Cost Performance Index (CPI) in construction projects?</h3>
-            <p className="text-xs text-muted-foreground">
-              The Cost Performance Index (CPI) is an Earned Value Management (EVM) metric indicating labor cost efficiency: <code className="text-emerald-400 font-mono">CPI = Earned Value (EV) ÷ Actual Cost (AC)</code>, where Earned Value is budgeted cost of work completed and Actual Cost is incurred payroll. A CPI greater than 1.0 indicates work is completing under budget; a CPI below 1.0 alerts superintendents that labor overruns are eroding project contingency.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/40 border border-border/50 space-y-1.5">
-            <h3 className="text-sm font-semibold text-foreground">What are the primary causes of low productivity on construction jobsites?</h3>
-            <p className="text-xs text-muted-foreground">
-              Research by the Construction Industry Institute (CII) shows the top five productivity drains are: (1) Crew stacking and trade congestion (loss of 15%–30% efficiency); (2) Material handling and travel delays (up to 40% non-wrench time); (3) Rework due to drawing conflicts or design RFIs; (4) Inadequate supervisor daily planning; and (5) Adverse weather disruptions without staging contingencies.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/40 border border-border/50 space-y-1.5">
-            <h3 className="text-sm font-semibold text-foreground">How can general contractors improve construction labor productivity using Lean Construction?</h3>
-            <p className="text-xs text-muted-foreground">
-              Contractors achieve 20% to 35% productivity gains by adopting Lean Construction principles: (1) Prefabrication and modular sub-assemblies to shift hazardous jobsite work into controlled factory conditions; (2) The Last Planner System (LPS) with daily 15-minute subcontractor huddles; (3) Just-In-Time (JIT) material delivery directly to installation floors; (4) 5S jobsite organization to minimize walking waste; and (5) Digital mobile time-tracking to record production quantities daily.
-            </p>
-          </div>
+          {constructionFaqs.map((faq) => (
+            <details key={faq.question} className="rounded-xl bg-card/40 border border-border/50 p-4">
+              <summary className="text-sm font-semibold text-foreground cursor-pointer list-none">
+                {faq.question}
+              </summary>
+              <p className="mt-2 text-xs text-muted-foreground">{faq.answer}</p>
+            </details>
+          ))}
         </div>
       </section>
     </article>

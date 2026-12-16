@@ -340,6 +340,30 @@ export function getIndustryMeta(
                 description:
                     "Free exempt vs non-exempt calculator. Run the FLSA salary basis, salary level and duties tests, compare federal and state salary thresholds, and estimate the overtime exposure of a misclassified role.",
             };
+        case "percent-to-goal":
+            return {
+                name: "Percent to Goal Calculator",
+                description:
+                    "Free percent to goal calculator. Track target progress against expected pace, see the remaining gap, project end-of-period attainment from your daily rate, and export a multi-goal CSV.",
+            };
+        case "billable-hours":
+            return {
+                name: "Billable Hours Calculator",
+                description:
+                    "Free billable hours calculator. Measure billable utilization, realization rate, effective hourly rate and annualized revenue, and compare 6-minute vs 15-minute billing increments.",
+            };
+        case "contractor-vs-employee-cost":
+            return {
+                name: "Contractor vs Employee Cost Calculator",
+                description:
+                    "Free contractor vs employee cost calculator for 2026. Compare W-2 employer FICA, FUTA/SUTA, health insurance, 401(k) match, PTO and equipment against a 1099 hourly quote and find the breakeven multiplier.",
+            };
+        case "employee-burden-rate":
+            return {
+                name: "Employee Burden Rate Calculator",
+                description:
+                    "Free employee burden rate calculator. Add payroll taxes, workers comp, health insurance, benefits, paid leave and training to direct wages to get burden rate, multiplier and fully loaded hourly cost.",
+            };
         default:
             return {
                 name: fallbackTitle,

@@ -1473,5 +1473,117 @@
       "good": 1320,
       "excellent": 1499
     }
+  },
+  {
+    "slug": "percent-to-goal",
+    "name": "Percent to Goal",
+    "title": "Percent to Goal Calculator",
+    "description": "Free percent to goal calculator. Track target progress against expected pace, see the remaining gap, project end-of-period attainment, and export a multi-goal CSV.",
+    "inputs": [
+      {
+        "label": "Target Value",
+        "unit": "units",
+        "key": "output",
+        "placeholder": "e.g., 100000"
+      },
+      {
+        "label": "Completed So Far",
+        "unit": "units",
+        "key": "input",
+        "placeholder": "e.g., 42000"
+      }
+    ],
+    "resultLabel": "Percent to Goal",
+    "resultUnit": "%",
+    "icon": "🎯",
+    "benchmark": {
+      "average": 50,
+      "good": 80,
+      "excellent": 100
+    }
+  },
+  {
+    "slug": "billable-hours",
+    "name": "Billable Hours",
+    "title": "Billable Hours Calculator",
+    "description": "Free billable hours calculator. Measure billable utilization, realization rate, effective hourly rate and annualized revenue, and compare 6-minute vs 15-minute billing increments.",
+    "inputs": [
+      {
+        "label": "Total Hours Worked",
+        "unit": "hours",
+        "key": "output",
+        "placeholder": "e.g., 40"
+      },
+      {
+        "label": "Billable Hours",
+        "unit": "hours",
+        "key": "input",
+        "placeholder": "e.g., 30"
+      }
+    ],
+    "resultLabel": "Billable Utilization",
+    "resultUnit": "%",
+    "icon": "⏱️",
+    "benchmark": {
+      "average": 65,
+      "good": 75,
+      "excellent": 85
+    }
+  },
+  {
+    "slug": "contractor-vs-employee-cost",
+    "name": "Contractor vs Employee Cost",
+    "title": "Contractor vs Employee Cost Calculator",
+    "description": "Free contractor vs employee cost calculator for 2026. Compare W-2 employer FICA, FUTA/SUTA, health, 401(k) and PTO against a 1099 hourly rate and find the breakeven multiplier.",
+    "inputs": [
+      {
+        "label": "W-2 Base Salary",
+        "unit": "USD",
+        "key": "output",
+        "placeholder": "e.g., 100000"
+      },
+      {
+        "label": "1099 Hourly Rate",
+        "unit": "USD/hr",
+        "key": "input",
+        "placeholder": "e.g., 60"
+      }
+    ],
+    "resultLabel": "True W-2 Employer Cost",
+    "resultUnit": "USD/yr",
+    "icon": "🧾",
+    "benchmark": {
+      "average": 1.25,
+      "good": 1.3,
+      "excellent": 1.4
+    }
+  },
+  {
+    "slug": "employee-burden-rate",
+    "name": "Employee Burden Rate",
+    "title": "Employee Burden Rate Calculator",
+    "description": "Free employee burden rate calculator. Add payroll taxes, workers comp, health insurance, benefits, PTO and training to direct wages to get burden rate, multiplier and fully loaded hourly cost.",
+    "inputs": [
+      {
+        "label": "Direct Annual Salary",
+        "unit": "USD",
+        "key": "output",
+        "placeholder": "e.g., 100000"
+      },
+      {
+        "label": "Payroll Tax Rate",
+        "unit": "%",
+        "key": "input",
+        "placeholder": "e.g., 7.65"
+      }
+    ],
+    "resultLabel": "Burden Rate",
+    "resultUnit": "%",
+    "icon": "📊",
+    "benchmark": {
+      "average": 30,
+      "good": 35,
+      "excellent": 42
+    }
   }
 ]
