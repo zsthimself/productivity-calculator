@@ -741,3 +741,12 @@
   - **动态拆包无退化**：`out/_next/static/chunks/` 66 chunks，最大单 JS chunk 保持 **`219.3 KB`**（`30ea11065999f7ac.js`）。
   - **4 目标页静态产物实测全过**：`/`（Title 49c 零 `Formula` / Desc 153c / `og:image=True` / `skips=[]` / 主词密度 `2.46%` / 2 条指南上下文出链 / `page.tsx` `840→551` 行）、`/guides/how-to-calculate-productivity`（Title 51c 零 `Calculator` / Desc 153c / `og:image=True` / `skips=[]` / `Productivity for Therapists` 节 / FAQ 6=6）、`/calculator/employee`（新增 `Revenue per Employee` + `Profit per Employee` + 3 内链 / `skips=[]`）、`/calculator/video-production`（H1 `Video Production Cost Calculator` / 精准词组 4 次正文 / `skips=[]`）。
   - **红线与构建**：`npx tsc --noEmit` 0 错、`npx eslint`（7 文件）`0 errors`、`npm run build` **258/258 静态页 `3.0s` PASS**、`out/` `rel="sponsored"` = **`0`**、`out/es.html` `noindex, follow` + canonical `/` 完好。
+
+
+
+## 2026-12-16 (午班): `BL-113 + BL-068 + BL-110` 双新套件与三页手术微修上线 (`TASK-082` / `DEC-051`, Commit `07bfd83`)
+- **执行概要**: 派发 0 积分 `dsh (wb-proxy/minimax-m4, ctx_1f561020d89f)` 在隔离分支 `feat/bl113-bl068-site04` 交付 `844ae2c`（28 文件 / +2,591 行）→ 总管独立盲审发现并修补 `MilitaryPay2027Calculator.tsx` 未勾选 BAH 开关时输入正数被静默清零的 UX 盲区（`8c4c2b4`）→ 复跑 118 断言单测、`tsc 0`、`eslint 0`、`next build 268/268 (3.3s)` 后 `--no-ff` 合入 `master`（`07bfd83`，回滚点 `0b7662c`）、删临时分支与 Orca 子工作树并推送 `origin/master` 触发 Cloudflare Pages 上线。
+- **关键量化实证**:
+  - **SOP-13 变异体检**：`6/6 KILLED`（边界翻转、涨幅乘数、BAH 守卫、跨午夜 `+1440`、负休息夹紧、CSV 引号转义），0 残留。
+  - **动态拆包与红线**：最大单 JS chunk 保持 **`219.3 KB`**、`out/` `rel="sponsored"=0`、`out/es.html` `noindex` 完好。
+  - **生产实证回读**：线上 5 路（`/calculator/military-pay-2027` 250,116 B、`/calculator/hours-tracker` 187,343 B、`/calculator/employee` 206,309 B、`/calculator/paid-sick-leave` 220,257 B、`/calculator/billing-units` 227,354 B）全 `HTTP 200` 且 Title/H1/FAQPage 生效；`growth.db #205–#209`。

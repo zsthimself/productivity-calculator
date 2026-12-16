@@ -636,3 +636,12 @@
   4. **`/calculator/video-production` 聚焦 69% 病灶修复（`BL-094` #6 · 方案 A 废锁解冻）**：将 H1 对齐 `Video Production Cost Calculator`（`calculatorMeta.ts` `titleSuffix`），在副标题/开篇/案例中自然写入完整 4 词短语共 4 次，不动 URL。
   5. **盲审原则（零 `eslint-disable` + 最小改动面）**：撤销 Worker 顺手改动的 8 枚无关文件（含 3 处 `eslint-disable`），确保本批仅改 7 枚目标文件。
 - **验证凭证**: `npx tsc --noEmit` 0 错、`npx eslint`（7 改动文件）`0 errors`、`npm run build` **258/258 静态页 `3.0s` PASS**、最大 JS chunk 保持 **`219.3 KB`**（66 chunks）、`out/` `rel="sponsored"=0`、`out/es.html` `noindex` 完好；DSH `ead9c83` + 盲审清理 `d88fde7` → `--no-ff` 合入 `master`（`4744bc2`，回滚点 `433b551`）并推送 `origin/master`。
+
+
+## DEC-051 (2026-12-16): 午班落地 `BL-113 + BL-068 + BL-110` 双新套件与三页手术微修 (`TASK-082`, Commit `07bfd83`)
+- **决策依据**: 2026-12-16 免费 500 分产线（`free500_20261216.md`）确认 `military pay chart 2027`（KD 16.2 / 最新月 18,100 +124%，1 月涨薪窗）与 `hours tracker`（KD 14.5 / 2,400 月搜）为 04 站最高 ROI 新页；同时 `employee` Title 超 60 字符、`paid-sick-leave` 聚焦 80、`billing-units` 缺 `8 minute rule billing units` H2 换算表。
+- **核心落地**:
+  1. 抽离零 React 依赖纯计算层 `src/lib/militaryPay2027.ts` / `src/lib/hoursTracker.ts` 及 `src/lib/calculatorMetaExtra.ts`（守住 `calculatorMeta.ts` 行数预算），新增第 49–50 套件 `/calculator/military-pay-2027` 与 `/calculator/hours-tracker`（`hours-tracker` Title 零含 `time card`/`overtime`/`PTO`/`accrual`），全量接入 `next/dynamic` 按 slug 懒加载与 `sitemap.xml`/`llms.txt`/`Footer.tsx`；
+  2. 手术微修 `/calculator/employee` Title（63→50c）、`/calculator/paid-sick-leave`（补 2 H2 + 州表 `<caption>` + FAQ 6→8，Title 零含 `pto`）、`/calculator/billing-units`（补 `8 Minute Rule Billing Units` H2 与换算表 + 内链，Title/H1/URL 严守未动）；
+  3. 盲审发现 `MilitaryPay2027Calculator.tsx` 在未勾选 BAH 时输入正数 BAH 会被静默清零，补齐正值输入自动勾选联动（`8c4c2b4`）；
+- **验证凭证**: `scripts/verify-bl113-calculators.mjs` `118/118` 断言 PASS + SOP-13 变异体检 `6/6 KILLED` 0 残留、`npx tsc --noEmit` 0 错、`npm run build` **268/268 静态页 `3.3s` PASS**、最大 JS chunk 保持 **`219.3 KB`**、`out/` `rel="sponsored"=0`、`out/es.html` `noindex` 完好；`--no-ff` 合入 `master`（`07bfd83`，回滚点 `0b7662c`）推送 `origin/master`，线上 5 路 `HTTP 200` 生效，`growth.db #205–#209`。
