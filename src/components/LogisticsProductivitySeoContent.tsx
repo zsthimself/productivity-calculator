@@ -308,6 +308,13 @@ export default function LogisticsProductivitySeoContent() {
           </Link>{" "}
           for the general equation and worked examples.
         </p>
+        <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
+          If the question is how a carton is billed rather than how fast it is picked, the{" "}
+          <Link href="/calculator/dimensional-weight" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            Dimensional Weight Calculator
+          </Link>{" "}
+          turns package dimensions and scale weight into the billable weight carriers charge for.
+        </p>
       </section>
     </article>
   );

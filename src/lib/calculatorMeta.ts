@@ -6,7 +6,12 @@
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新所属文件夹的 _META.md。
  */
 
-import { MILITARY_PAY_2027_META, HOURS_TRACKER_META } from "./calculatorMetaExtra";
+import {
+    MILITARY_PAY_2027_META,
+    HOURS_TRACKER_META,
+    LOTTERY_TAX_META,
+    DIMENSIONAL_WEIGHT_META,
+} from "./calculatorMetaExtra";
 
 export interface IndustrySuiteMeta {
     badgeText: string;
@@ -857,6 +862,8 @@ export const INDUSTRY_SUITE_META: Record<string, IndustrySuiteMeta> = {
     },
     "military-pay-2027": MILITARY_PAY_2027_META,
     "hours-tracker": HOURS_TRACKER_META,
+    "lottery-tax": LOTTERY_TAX_META,
+    "dimensional-weight": DIMENSIONAL_WEIGHT_META,
 };
 
 export function getIndustrySuiteMeta(slug: string): IndustrySuiteMeta | undefined {

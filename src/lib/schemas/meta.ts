@@ -316,6 +316,18 @@ export function getIndustryMeta(
                 description:
                     "Free hours tracker for daily work logs. Enter start, end and break minutes, handle overnight shifts, see total and billable hours in HH:MM and decimal, and export a CSV timesheet.",
             };
+        case "lottery-tax":
+            return {
+                name: "Lottery Tax Calculator",
+                description:
+                    "Free lottery tax calculator for lump sum vs 30-year annuity payouts. Compare 24% federal withholding against your actual federal tax, add state lottery tax, and export the 50-state rate table.",
+            };
+        case "dimensional-weight":
+            return {
+                name: "Dimensional Weight Calculator",
+                description:
+                    "Free dimensional weight (DIM weight) calculator in inches, centimeters, kilograms and pounds. Compare UPS, FedEx, USPS and DHL divisors and get the billable weight per package.",
+            };
         default:
             return {
                 name: fallbackTitle,

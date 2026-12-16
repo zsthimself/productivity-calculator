@@ -6,6 +6,7 @@
  */
 
 import React from "react";
+import IndustryCalculatorCrossLinks from "@/components/IndustryCalculatorCrossLinks";
 import {
   Palette,
   TrendingUp,
@@ -387,6 +388,7 @@ export default function GraphicDesignProductivitySeoContent() {
           </li>
         </ul>
       </section>
+      <IndustryCalculatorCrossLinks currentSlug="graphic-design" />
     </article>
   );
 }

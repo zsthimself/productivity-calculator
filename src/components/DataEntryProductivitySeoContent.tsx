@@ -6,6 +6,7 @@
  */
 
 import React from "react";
+import IndustryCalculatorCrossLinks from "@/components/IndustryCalculatorCrossLinks";
 import {
   Keyboard,
   Clock,
@@ -289,6 +290,7 @@ export default function DataEntryProductivitySeoContent() {
           </div>
         </div>
       </section>
+      <IndustryCalculatorCrossLinks currentSlug="data-entry" />
     </article>
   );
 }

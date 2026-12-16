@@ -6,6 +6,7 @@
  */
 
 import React from "react";
+import IndustryCalculatorCrossLinks from "@/components/IndustryCalculatorCrossLinks";
 import {
   PenTool,
   TrendingUp,
@@ -387,6 +388,7 @@ export default function WritingProductivitySeoContent() {
           </li>
         </ul>
       </section>
+      <IndustryCalculatorCrossLinks currentSlug="writing" />
     </article>
   );
 }

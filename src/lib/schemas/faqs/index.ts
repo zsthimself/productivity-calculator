@@ -56,6 +56,8 @@ import { pressureWashingPricingFaqs } from "./pressureWashingPricing";
 import { paidSickLeaveFaqs } from "./paidSickLeave";
 import { militaryPay2027Faqs } from "./militaryPay2027";
 import { hoursTrackerFaqs } from "./hoursTracker";
+import { lotteryTaxFaqs } from "./lotteryTax";
+import { dimensionalWeightFaqs } from "./dimensionalWeight";
 
 export function getIndustryFaqs(slug: string): FAQItem[] {
     switch (slug) {
@@ -159,6 +161,10 @@ export function getIndustryFaqs(slug: string): FAQItem[] {
             return militaryPay2027Faqs;
         case "hours-tracker":
             return hoursTrackerFaqs;
+        case "lottery-tax":
+            return lotteryTaxFaqs;
+        case "dimensional-weight":
+            return dimensionalWeightFaqs;
         default:
             return [];
     }

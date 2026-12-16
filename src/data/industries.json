@@ -742,7 +742,7 @@
     "icon": "⏱️",
     "benchmark": {
       "average": 0.85,
-      "good": 1.0,
+      "good": 1,
       "excellent": 1.15
     }
   },
@@ -881,7 +881,7 @@
     "resultUnit": "index",
     "icon": "📈",
     "benchmark": {
-      "average": 1.0,
+      "average": 1,
       "good": 1.05,
       "excellent": 1.12
     }
@@ -1330,7 +1330,7 @@
     "icon": "🎖️",
     "benchmark": {
       "average": 3.8,
-      "good": 4.0,
+      "good": 4,
       "excellent": 4.5
     }
   },
@@ -1360,6 +1360,62 @@
       "average": 35,
       "good": 40,
       "excellent": 45
+    }
+  },
+  {
+    "slug": "lottery-tax",
+    "name": "Lottery Tax",
+    "title": "Lottery Tax Calculator",
+    "description": "Free lottery tax calculator. Compare a lump sum against the 30-year graduated annuity, see 24% federal withholding versus your actual federal tax, and check state lottery tax rates.",
+    "inputs": [
+      {
+        "label": "Jackpot Amount",
+        "unit": "USD",
+        "key": "output",
+        "placeholder": "e.g., 100000000"
+      },
+      {
+        "label": "Cash Option Ratio",
+        "unit": "ratio",
+        "key": "input",
+        "placeholder": "e.g., 0.52"
+      }
+    ],
+    "resultLabel": "Net Cash After Tax",
+    "resultUnit": "USD",
+    "icon": "🎟️",
+    "benchmark": {
+      "average": 45,
+      "good": 52,
+      "excellent": 60
+    }
+  },
+  {
+    "slug": "dimensional-weight",
+    "name": "Dimensional Weight",
+    "title": "Dimensional Weight Calculator",
+    "description": "Free dimensional weight (DIM weight) calculator. Enter package dimensions and actual weight to compare UPS, FedEx, USPS and DHL divisors and get the billable weight.",
+    "inputs": [
+      {
+        "label": "Cubic Inches",
+        "unit": "in3",
+        "key": "output",
+        "placeholder": "e.g., 960"
+      },
+      {
+        "label": "DIM Divisor",
+        "unit": "in3/lb",
+        "key": "input",
+        "placeholder": "e.g., 139"
+      }
+    ],
+    "resultLabel": "Billable Weight",
+    "resultUnit": "lb",
+    "icon": "📦",
+    "benchmark": {
+      "average": 139,
+      "good": 166,
+      "excellent": 5000
     }
   }
 ]
