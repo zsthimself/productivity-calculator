@@ -1,6 +1,6 @@
 /**
  * @INPUT: 纯静态 slug 元数据（badge / H1 前后缀 / meta / keywords），无 React 依赖
- * @OUTPUT: 导出 MILITARY_PAY_2027_META 与 HOURS_TRACKER_META，供 calculatorMeta 合并进 INDUSTRY_SUITE_META
+ * @OUTPUT: 导出 MILITARY_PAY_2027_META / HOURS_TRACKER_META / LOTTERY_TAX_META / DIMENSIONAL_WEIGHT_META，供 calculatorMeta 合并进 INDUSTRY_SUITE_META
  * @POS: src/lib 的纯数据层扩展模块；把新增套件元数据从 calculatorMeta 主表拆出，避免主表继续膨胀
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新所属文件夹的 CLAUDE.md。
@@ -45,5 +45,44 @@ export const HOURS_TRACKER_META: IndustrySuiteMeta = {
         "work hours log template",
         "billable hours tracker",
         "hours worked tracker",
+    ],
+};
+
+export const LOTTERY_TAX_META: IndustrySuiteMeta = {
+    badgeText: "Lottery Payout & Tax Suite",
+    titlePrefix: "Lottery Tax",
+    titleSuffix: "Calculator",
+    subtitle:
+        "Compare a lottery lump sum against the 30-year graduated annuity, see why 24% federal withholding is not your final tax bill, and check your state's lottery tax rate.",
+    metaTitle: "Lottery Tax Calculator: Lump Sum vs Annuity & State Tax",
+    metaDescription:
+        "Free lottery tax calculator. Compare lump sum vs 30-year annuity, see 24% federal withholding against your real federal tax, add state lottery tax, and export the 50-state table.",
+    keywords: [
+        "lottery tax calculator",
+        "lottery lump sum vs annuity",
+        "lottery winnings tax calculator",
+        "how much tax on lottery winnings",
+        "lottery annuity calculator",
+        "state lottery tax rates",
+        "lottery payout calculator",
+    ],
+};
+
+export const DIMENSIONAL_WEIGHT_META: IndustrySuiteMeta = {
+    badgeText: "Parcel DIM & Billable Weight Suite",
+    titlePrefix: "Dimensional Weight Calculator",
+    titleSuffix: "(DIM Weight) – in, cm, kg, lb",
+    subtitle:
+        "Calculate DIM weight from package dimensions, compare UPS, FedEx, USPS and DHL divisors, and get the billable weight for a single box or a multi-package shipment.",
+    metaTitle: "Dimensional Weight Calculator (DIM Weight) – in, cm, kg, lb",
+    metaDescription:
+        "Free dimensional weight calculator (DIM weight) in inches, centimeters, kilograms and pounds. Compare UPS 139, FedEx 139, USPS 166 and DHL 5000 divisors and get billable weight.",
+    keywords: [
+        "dimensional weight calculator",
+        "dim weight calculator",
+        "ups dimensional weight",
+        "billable weight calculator",
+        "dimensional weight formula",
+        "package volume weight calculator",
     ],
 };

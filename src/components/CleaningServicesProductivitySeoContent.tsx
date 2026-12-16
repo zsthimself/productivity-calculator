@@ -340,6 +340,33 @@ export default function CleaningServicesProductivitySeoContent() {
               Commercial cleaning velocity drops significantly due to high furniture clutter and cable congestion, inadequate electrical outlet spacing requiring frequent cord repositioning, heavy restroom fixture densities, obsolete upright vacuum cleaners, manual mop-bucket water changes, and lack of clear standardized cleaning route mapping.
             </p>
           </div>
+
+          <div className="p-4 rounded-xl bg-card/40 border border-border/50 space-y-2">
+            <h3 className="text-sm font-semibold text-foreground">
+              How do ISSA 612 cleaning times convert into labor hours?
+            </h3>
+            <p className="text-xs text-muted-foreground">
+              Divide the cleanable square footage of each area by the ISSA 612 production rate for the task to get task hours, then add the task hours together. Add 10% to 15% for non-cleaning allowances such as trash haulage, equipment setup, and chemical preparation, and divide the total by crew size to get the shift length. A 20,000 sq ft office cleaned at 3,500 sq ft per hour is about 5.7 task hours, roughly 6.5 hours after allowances.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-xl bg-card/40 border border-border/50 space-y-2">
+            <h3 className="text-sm font-semibold text-foreground">
+              How long does it take to clean a restroom under ISSA 612?
+            </h3>
+            <p className="text-xs text-muted-foreground">
+              Restroom cleaning is fixture-driven rather than square-footage-driven. Plan on roughly 1 to 2 minutes per fixture for sanitizing, plus 150 to 250 square feet per hour for floors, mirrors, and consumables. A six-fixture restroom typically takes 15 to 25 minutes per service, which is why restroom density is one of the biggest drivers of janitorial labor hours.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-xl bg-card/40 border border-border/50 space-y-2">
+            <h3 className="text-sm font-semibold text-foreground">
+              How do you build a cleaning schedule from ISSA 612 task times?
+            </h3>
+            <p className="text-xs text-muted-foreground">
+              List every task per area with its frequency — daily, weekly, or monthly — then multiply each task time by the number of occurrences in the period and total the result. Divide the period hours by the shift length to get the crew size, and keep the 10% to 15% non-cleaning allowance as a separate line so it is visible when a contract changes scope.
+            </p>
+          </div>
         </div>
       </section>
 

@@ -5,6 +5,7 @@
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import Image from "next/image";
+import Link from "next/link";
 
 export default function ManufacturingSeoContent() {
   return (
@@ -258,6 +259,129 @@ export default function ManufacturingSeoContent() {
               <strong className="text-white block">Deploy Real-Time IoT Machine Telemetry</strong>
               Monitor cycle times and micro-stoppages automatically via PLC sensors instead of relying on end-of-shift paper logs, catching speed dips before they compound.
             </div>
+          </li>
+        </ul>
+      </div>
+
+      <div className="card-neon rounded-2xl p-8 md:p-12 space-y-6">
+        <div className="text-center">
+          <span className="text-xs uppercase font-mono tracking-widest text-[var(--neon-cyan)] block mb-2">
+            Labor Accounting
+          </span>
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+            Direct Labor Hours vs. Total Hours
+          </h2>
+          <p className="text-sm md:text-base text-[var(--text-secondary)] font-body max-w-2xl mx-auto mt-2">
+            The two numbers look interchangeable and are not. Mixing them is the most common reason a plant&apos;s
+            reported productivity does not match the floor reality.
+          </p>
+        </div>
+
+        <div className="overflow-x-auto rounded-xl border border-white/10">
+          <table className="w-full text-left text-xs md:text-sm">
+            <caption className="px-4 py-3 text-left text-xs text-slate-400">
+              What each labor-hour definition includes and which productivity metric it belongs in.
+            </caption>
+            <thead className="bg-slate-900/90 text-xs uppercase tracking-wider text-white">
+              <tr>
+                <th className="px-4 py-3">Measure</th>
+                <th className="px-4 py-3">Includes</th>
+                <th className="px-4 py-3">Excludes</th>
+                <th className="px-4 py-3">Use it for</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/10 font-mono tabular-nums">
+              <tr className="hover:bg-white/5">
+                <td className="px-4 py-3 text-white">Direct labor hours</td>
+                <td className="px-4 py-3 text-slate-300">Operators touching the product, setup, in-line inspection</td>
+                <td className="px-4 py-3 text-slate-400">Maintenance, material handling, supervision, breaks</td>
+                <td className="px-4 py-3 text-[var(--neon-cyan)]">Units per labor hour</td>
+              </tr>
+              <tr className="hover:bg-white/5">
+                <td className="px-4 py-3 text-white">Total hours (paid)</td>
+                <td className="px-4 py-3 text-slate-300">Every paid hour on the shift, including idle and support time</td>
+                <td className="px-4 py-3 text-slate-400">Nothing on payroll</td>
+                <td className="px-4 py-3 text-[var(--neon-cyan)]">Labor cost per unit</td>
+              </tr>
+              <tr className="hover:bg-white/5">
+                <td className="px-4 py-3 text-white">Machine hours</td>
+                <td className="px-4 py-3 text-slate-300">Time the equipment is scheduled and available</td>
+                <td className="px-4 py-3 text-slate-400">Unplanned downtime outside the schedule</td>
+                <td className="px-4 py-3 text-[var(--neon-cyan)]">OEE and throughput</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
+          A 6-person line running an 8-hour shift logs 48 direct labor hours. If the same shift also carries 6 paid
+          hours of changeover, waiting on material, and breaks, total paid hours are 54. The same 4,800 good units
+          therefore read as 100 units per direct labor hour but only 88.9 units per paid hour — a 11% gap that comes
+          entirely from the denominator you picked.
+        </p>
+      </div>
+
+      <div className="card-neon rounded-2xl p-8 md:p-12 space-y-5">
+        <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+          Productivity per Employee: A Worked Example
+        </h2>
+        <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
+          Productivity per employee answers a different question from line productivity: how much output each person
+          on the payroll carries, regardless of how the hours were split.
+        </p>
+        <div className="neon-border rounded-xl p-5 text-center">
+          <code className="font-display text-base md:text-lg text-[var(--neon-cyan)]">
+            Productivity per employee = Total good units ÷ Total employees on the line
+          </code>
+        </div>
+        <ul className="space-y-2 text-xs md:text-sm text-[var(--text-secondary)] font-body">
+          <li>A line produces 4,800 good units in a shift with 6 operators on the floor.</li>
+          <li>Productivity per employee = 4,800 ÷ 6 = <strong className="text-white">800 units per employee</strong>.</li>
+          <li>Cross-check with hours: 800 units ÷ 8 hours = 100 units per direct labor hour, the same number the line rate reports.</li>
+          <li>Add a seventh operator without adding output and productivity per employee falls to 686 units — the metric flags the overstaffing immediately.</li>
+        </ul>
+        <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
+          Track both numbers. Units per labor hour tells you how hard the line runs; units per employee tells you
+          whether the headcount is justified.
+        </p>
+      </div>
+
+      <div className="card-neon rounded-2xl p-8 md:p-12 space-y-4">
+        <h2 className="font-display text-2xl md:text-3xl font-bold text-white">Related Industrial Calculators</h2>
+        <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
+          The same output ÷ input logic drives the rest of the industrial suite. Pick the calculator that matches the
+          asset you are measuring.
+        </p>
+        <ul className="space-y-2 text-xs md:text-sm text-[var(--text-secondary)] font-body">
+          <li>
+            <Link href="/calculator/machine" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+              Machine Productivity Calculator
+            </Link>{" "}
+            — OEE availability × performance × quality, cycle time versus takt time, and downtime cost.
+          </li>
+          <li>
+            <Link href="/calculator/welding" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+              Welding Productivity Calculator
+            </Link>{" "}
+            — deposition rate, arc-on operating factor, and fabrication cost per foot.
+          </li>
+          <li>
+            <Link href="/calculator/construction" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+              Construction Productivity Calculator
+            </Link>{" "}
+            — man-hours per unit, crew daily velocity, and earned-value cost performance.
+          </li>
+          <li>
+            <Link href="/calculator/logistics" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+              UPH Calculator (Units Per Hour)
+            </Link>{" "}
+            — warehouse pick rate, dock-to-stock speed, and fulfillment labor cost per order.
+          </li>
+          <li>
+            <Link href="/calculator/labor" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+              Labor Productivity Calculator
+            </Link>{" "}
+            — the general output per labor hour formula with blended payroll rates.
           </li>
         </ul>
       </div>

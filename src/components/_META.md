@@ -40,6 +40,15 @@
 | `MilitaryPay2027SeoContent.tsx` | 2027 军衔薪酬深度指南，读表四步、军种区块、BAH/BAS 说明、退休与内链、6 条可见 FAQ（BL-068 / BL-113） |
 | `HoursTrackerCalculator.tsx` | 工时日志套件：动态增删行、localStorage 持久化、跨午夜与休息夹紧、HH:MM 与十进制双显、CSV 与复制摘要（BL-110 / BL-113） |
 | `HoursTrackerSeoContent.tsx` | 工时日志深度指南，跨午夜与边界说明、HH:MM 换算表、字段说明、导出与隐私、6 条可见 FAQ（BL-110 / BL-113） |
+| `LotteryTaxCalculator.tsx` | 彩票税套件：金额预设 + 50 州选择 + 申报身份 + 一次性/年金切换 + 24% 预扣警示条 + 双栏对比 + 梯度表 + 可搜索州表 + 两张 CSV + 分享链接（BL-069 / BL-113） |
+| `LotteryTaxSeoContent.tsx` | 彩票税深度指南：24% 预扣 ≠ 最终税负、年金数学（#annuity-math）、口径缺口、8 条可见 FAQ（BL-069 / BL-113） |
+| `DimensionalWeightCalculator.tsx` | 体积重套件：多包裹批量列表、in/cm 与 lb/kg 切换、承运商除数与自定义除数、计费重结果、常用箱型表与 CSV 导出（BL-110 / BL-113） |
+| `DimensionalWeightSeoContent.tsx` | 体积重深度指南：公式与除数表、单位陷阱、降本手段、7 条可见 FAQ（BL-110 / BL-113） |
+| `WritingFormulaAnswerCard.tsx` | /calculator/writing 首屏公式直答卡（SSR 直出） |
+| `DataEntryMetricsAnswerCard.tsx` | /calculator/data-entry 首屏 KPH / WPM / error rate 三行表直答卡（SSR 直出） |
+| `GraphicDesignRateAnswerCard.tsx` | /calculator/graphic-design 首屏实际时薪公式直答卡（SSR 直出） |
+| `CleaningIssaAnswerCard.tsx` | /calculator/cleaning-services 首屏 ISSA 612 直答卡 + 每任务耗时参考表（SSR 直出） |
+| `IndustryCalculatorCrossLinks.tsx` | 页面底部「按行业选计算器」统一互链模块，供 writing / data-entry / graphic-design 复用 |
 | `Footer.tsx` | 全局页脚组件，满足 AdSense 审核合规链接、隐私声明与热门行业计算器导流 |
 | `Header.tsx` | 顶部导航栏，包含 Logo 与多语言切换器 |
 | `HistoryPanel.tsx` | 计算历史记录抽屉面板 |
