@@ -662,3 +662,15 @@
   2. 新增第 53–54 套件 `/calculator/take-home-pay`（Title 52 字符零含 `overtime`/`holiday`）与 `/calculator/exempt-vs-non-exempt`（Title 58 字符），均走 `next/dynamic` 按 slug 懒加载、8 FAQ 1:1 匹配 `FAQPage` Schema、接入 `sitemap.xml` 与 `llms.txt`；
   3. 严守 0 `eslint-disable`、0 `rel="sponsored"`、`/es` `noindex` 完好、既有老页零改动。
 - **验证凭证**: 0 积分 `dsh (wb-proxy/deepseek-v4.1-flash)` 隔离交付 `61b5469`，总管独立复跑 `scripts/verify-bl093-bl054.mjs --mutation` **16/16 KILLED** 0 残留、`318/318` 断言 PASS、`npx tsc --noEmit` 0 错、`npx eslint` 0 error、`npm run build` **288/288 静态页 `2.6s` PASS**、最大 JS chunk 保持 **`219.3 KB`**；`--no-ff` 合入 `master`（回滚点 `dde9baa`）并推送 `origin/master`。
+
+## DEC-054 (2026-12-16): Wave D 上线第 55–58 套件与 `BL-086` 三老页精修 (`TASK-085`, Commit `2c19077`)
+- **核心落地**: 0 积分 `dsh (wb-proxy/deepseek-v4.1-flash)` 隔离交付 `8e8587f` 并经总管盲审合入 `2c19077`（回滚基线 `da7165f`），上线 `/calculator/percent-to-goal`（Title 零含 `percentage`）、`/calculator/billable-hours`、`/calculator/contractor-vs-employee-cost`（2026 W-2 vs 1099 含 `$176,100` SS 上限）与 `/calculator/employee-burden-rate`，并零 URL 改动精修 `construction` / `welding` / `technician` 三老页。
+- **验证凭证**: `scripts/verify-waveD-bl059-077.mjs` `497/497` + SOP-13 变异体检 `6/6 KILLED` 0 残留、`next build 308/308`、最大 JS chunk `219.3 KB`、`out/` `rel="sponsored"=0`、`/es` `noindex` 完好、线上全 `HTTP 200` + IndexNow 7/7 `200`（`growth.db #244–#250`）。
+
+## DEC-055 (2026-12-16): Wave F 收官上线第 59–62 套件清空 `BL-077 + BL-059` 词池 (`TASK-086`, Commit `3e33a67`)
+- **核心落地**: 0 积分 `dsh (wb-proxy/deepseek-v4.1-flash)` 隔离交付 `069289f` 并经总管盲审合入 `3e33a67`（回滚基线 `2c19077`），新增 `/calculator/employee-utilization`、`/calculator/work-efficiency`（全链路 0 `percentage`）、`/calculator/lawn-mowing-cost` 与 `/calculator/handyman-pricing`，全站计算器扩至 62 套 / 328 静态页。
+- **验证凭证**: `scripts/verify-waveF-suites59-62.mjs` `569/569` + SOP-13 变异体检 `6/6 KILLED` 0 残留、`next build 328/328`、最大 JS chunk `219.3 KB`、`out/` `rel="sponsored"=0`、`/es` `noindex` 完好、线上 4 路 `HTTP 200` + IndexNow 4/4 `200`（`growth.db #267–#270`）。
+
+## DEC-056 (2026-12-16): Wave H GEB 架构除锈——`calculatorMeta.ts` 拆分与全仓 ESLint 24→0 真修 (`TASK-087`, Commit `c1712aa`)
+- **核心落地**: 将 `src/lib/calculatorMeta.ts`（892 行）零行为漂移拆为汇总出口 `calculatorMeta.ts`（59 行）+ `calculatorMetaCore.ts`（490 行）+ `calculatorMetaExtended.ts`（371 行），62 套编译 JSON 48,367 B 逐字节一致、`src/` 全仓 0 个超 800 行文件；真修 24 个历史 ESLint error（0 新增 `eslint-disable`/`@ts-ignore`，`scripts/submit-to-indexing.js` 迁 `.mjs` ESM）。
+- **验证凭证**: `npm run lint` 退出码 `0`（0 errors）、`tsc 0`、`next build 328/328`、最大 JS chunk `219.3 KB`、四套验证脚本共 1,556 断言 + `6/6 KILLED` 全绿，推送 `origin/master`（`c1712aa`）。
