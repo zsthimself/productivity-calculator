@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/employeeUtilization 纯计算模块（团队利用率 / 总生产利用率 / 目标缺口 / 未利用产能美元机会成本 / 行业基准表 / CSV / 分享参数）
+ * @INPUT: src/lib/employeeUtilization 纯计算模块（团队利用率 / 总生产利用率 / 目标缺口 / 未利用产能美元机会成本 / 行业基准表 / CSV / 分享参数）；src/lib/numericInput（parseQueryNumber）
  * @OUTPUT: EmployeeUtilizationCalculator —— 团队人数 / 每周工时 / 带薪休假 / 可计费工时 / 内部工时 / 目标利用率 / 计费时薪输入区
  *         + 利用率 / 总生产利用率 / 工时缺口 / 未利用产能四卡 + 机会成本拆解 + 行业基准表 + CSV 导出 + 分享链接
  * @POS: src/components 的 /calculator/employee-utilization 客户端套件，按 slug 懒加载，SSR 直出首屏表单
@@ -10,6 +10,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Download } from "lucide-react";
+import { parseQueryNumber } from "@/lib/numericInput";
 import {
     DEFAULT_TARGET_UTILIZATION_PCT,
     EMPLOYEE_UTILIZATION_CSV_FILENAME,
@@ -49,22 +50,23 @@ export default function EmployeeUtilizationCalculator() {
     const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
     useEffect(() => {
+        if (!window.location.search) return;
         const timer = window.setTimeout(() => {
             const params = new URLSearchParams(window.location.search);
-            const team = Number(params.get("team"));
-            if (Number.isFinite(team) && team >= 0) setTeamSize(Math.min(team, 10000));
-            const hours = Number(params.get("hours"));
-            if (Number.isFinite(hours) && hours >= 0) setWeeklyHours(Math.min(hours, 80));
-            const pto = Number(params.get("pto"));
-            if (Number.isFinite(pto) && pto >= 0) setPtoWeeks(Math.min(pto, 52));
-            const billable = Number(params.get("billable"));
-            if (Number.isFinite(billable) && billable >= 0) setBillablePerWeek(Math.min(billable, 80));
-            const internal = Number(params.get("internal"));
-            if (Number.isFinite(internal) && internal >= 0) setInternalPerWeek(Math.min(internal, 80));
-            const target = Number(params.get("target"));
-            if (Number.isFinite(target) && target >= 0) setTargetPct(Math.min(target, 100));
-            const rate = Number(params.get("rate"));
-            if (Number.isFinite(rate) && rate >= 0) setAvgRate(rate);
+            const team = parseQueryNumber(params, "team");
+            if (team !== null && team >= 0) setTeamSize(Math.min(team, 10000));
+            const hours = parseQueryNumber(params, "hours");
+            if (hours !== null && hours >= 0) setWeeklyHours(Math.min(hours, 80));
+            const pto = parseQueryNumber(params, "pto");
+            if (pto !== null && pto >= 0) setPtoWeeks(Math.min(pto, 52));
+            const billable = parseQueryNumber(params, "billable");
+            if (billable !== null && billable >= 0) setBillablePerWeek(Math.min(billable, 80));
+            const internal = parseQueryNumber(params, "internal");
+            if (internal !== null && internal >= 0) setInternalPerWeek(Math.min(internal, 80));
+            const target = parseQueryNumber(params, "target");
+            if (target !== null && target >= 0) setTargetPct(Math.min(target, 100));
+            const rate = parseQueryNumber(params, "rate");
+            if (rate !== null && rate >= 0) setAvgRate(rate);
         }, 0);
         return () => window.clearTimeout(timer);
     }, []);

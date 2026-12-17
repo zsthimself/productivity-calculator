@@ -3,8 +3,8 @@
  *          支持 CLI 参数 --root <dir>、--check-html、--json
  * [OUTPUT]: 导出 ALLOW_SPONSORED_AFFILIATE 常量与 runArchGuard()；CLI 退出码 0 = 0 违规，1 = 存在违规或缺失产物；
  *          --json 输出 { root, errors, findings: [{ rule, file, message }] }
- * [POS]: scripts/ 的确定性静态架构与构建门禁（A01-A07；A02 全仓 0 豁免、A01 存量 42 文件/315 标签只减不增、A07 校验 10 条迁移路由 SSR inputMode），将历史故障固化为 <1s 机械护栏，接替散文约束
- * [PROTOCOL]: 新增或清理存量棘轮条目、修改规则阈值 A01-A07 时同步更新本文件头部与 scripts/test-arch-guard.mjs
+ * [POS]: scripts/ 的确定性静态架构与构建门禁（A01-A08；A02/A08 全仓 0 豁免、A01 存量 42 文件/315 标签只减不增、A07 校验 10 条迁移路由 SSR inputMode），将历史故障固化为 <1s 机械护栏，接替散文约束
+ * [PROTOCOL]: 新增或清理存量棘轮条目、修改规则阈值 A01-A08 时同步更新本文件头部与 scripts/test-arch-guard.mjs
  */
 
 import fs from "node:fs";
@@ -110,43 +110,101 @@ function scanQuoted(code, idx, quote) {
   return code.length;
 }
 
-function stripComments(code) {
-  let out = "";
-  for (let i = 0; i < code.length;) {
-    const ch = code[i];
-    if (ch === '"' || ch === "'" || ch === "`") {
-      const end = scanQuoted(code, i, ch);
-      out += code.slice(i, end);
-      i = end;
-    } else if (ch === "/" && code[i + 1] === "/" && code[i - 1] !== ":") {
-      i += 2;
-      while (i < code.length && code[i] !== "\n") i++;
-    } else if (ch === "/" && code[i + 1] === "*") {
-      out += " ";
-      i += 2;
-      while (i < code.length && !(code[i] === "*" && code[i + 1] === "/")) {
-        if (code[i] === "\n") out += "\n";
+function stripComments(code, { maskStrings = false } = {}) {
+  function scan(startIdx, stopOnBrace) {
+    let out = "";
+    let i = startIdx;
+    let braceDepth = stopOnBrace ? 1 : 0;
+    while (i < code.length) {
+      const ch = code[i];
+      if (stopOnBrace) {
+        if (ch === "{") { braceDepth++; out += ch; i++; continue; }
+        if (ch === "}") {
+          braceDepth--;
+          out += ch;
+          i++;
+          if (braceDepth === 0) return { text: out, end: i };
+          continue;
+        }
+      }
+      if (ch === '"' || ch === "'") {
+        const end = scanQuoted(code, i, ch);
+        const isClosed = end > i + 1 && code[end - 1] === ch;
+        out += maskStrings && isClosed ? `${ch}${ch}` : code.slice(i, end);
+        i = end;
+      } else if (ch === "`") {
+        if (!maskStrings) {
+          const end = scanQuoted(code, i, ch);
+          out += code.slice(i, end);
+          i = end;
+        } else {
+          out += "`";
+          i++;
+          while (i < code.length) {
+            if (code[i] === "\\") { i += 2; continue; }
+            if (code[i] === "`") { out += "`"; i++; break; }
+            if (code[i] === "$" && code[i + 1] === "{") {
+              out += "${";
+              const nested = scan(i + 2, true);
+              out += nested.text;
+              i = nested.end;
+              continue;
+            }
+            if (code[i] === "\n") out += "\n";
+            i++;
+          }
+        }
+      } else if (ch === "/" && code[i + 1] === "/" && code[i - 1] !== ":") {
+        i += 2;
+        while (i < code.length && code[i] !== "\n") i++;
+      } else if (ch === "/" && code[i + 1] === "*") {
+        out += " ";
+        i += 2;
+        while (i < code.length && !(code[i] === "*" && code[i + 1] === "/")) {
+          if (code[i] === "\n") out += "\n";
+          i++;
+        }
+        i += 2;
+      } else {
+        out += ch;
         i++;
       }
-      i += 2;
-    } else {
-      out += ch;
-      i++;
     }
+    return { text: out, end: i };
   }
-  return out;
+  return scan(0, false).text;
 }
 
-function extractBalancedBraces(code, startIdx) {
+function extractBalanced(code, startIdx, openCh, closeCh) {
   let depth = 0;
   for (let i = startIdx; i < code.length;) {
     const ch = code[i];
     if (ch === '"' || ch === "'" || ch === "`") { i = scanQuoted(code, i, ch); continue; }
-    if (ch === "{") depth++;
-    else if (ch === "}" && --depth === 0) return { text: code.slice(startIdx, i + 1), end: i + 1 };
+    if (ch === openCh) depth++;
+    else if (ch === closeCh && --depth === 0) return { text: code.slice(startIdx, i + 1), end: i + 1 };
     i++;
   }
   return { text: code.slice(startIdx), end: code.length };
+}
+
+function firstTopLevelArg(parensText) {
+  const inner = parensText.startsWith("(") && parensText.endsWith(")")
+    ? parensText.slice(1, -1)
+    : parensText.slice(1);
+  let pDepth = 0, bDepth = 0, cDepth = 0;
+  for (let i = 0; i < inner.length;) {
+    const ch = inner[i];
+    if (ch === '"' || ch === "'" || ch === "`") { i = scanQuoted(inner, i, ch); continue; }
+    if (ch === "(") pDepth++;
+    else if (ch === ")" && pDepth > 0) pDepth--;
+    else if (ch === "[") bDepth++;
+    else if (ch === "]" && bDepth > 0) bDepth--;
+    else if (ch === "{") cDepth++;
+    else if (ch === "}" && cDepth > 0) cDepth--;
+    else if (ch === "," && pDepth === 0 && bDepth === 0 && cDepth === 0) return inner.slice(0, i);
+    i++;
+  }
+  return inner;
 }
 
 function countInputNumberTags(stripped) {
@@ -176,14 +234,51 @@ function countOnChangeClamps(stripped) {
   const re = /\bonChange\s*=\s*\{/g;
   let match;
   while ((match = re.exec(stripped)) !== null) {
-    const { text, end } = extractBalancedBraces(stripped, match.index + match[0].length - 1);
+    const { text, end } = extractBalanced(stripped, match.index + match[0].length - 1, "{", "}");
     if (/\bMath\.(?:max|min)\s*\(/.test(text)) count++;
     re.lastIndex = end;
   }
   return count;
 }
 
-/* ==================== Rule Evaluators (A01 - A07) ==================== */
+const UNARY_PREFIX_CHARS = "=([{,;?:!~&|^<>*/%+-}";
+const UNARY_PREFIX_KEYWORDS = new Set([
+  "return", "throw", "yield", "await", "case", "default", "else",
+  "typeof", "void", "delete", "in", "of", "instanceof",
+]);
+const GET_CALL_RE = /(?:\?\.)?\.\s*get\s*\(/;
+const UNARY_GET_TAIL_RE = /^\s*(?:\(\s*)*[A-Za-z_$][\w$]*(?:\s*(?:\?\.)?\.\s*[A-Za-z_$][\w$]*|\s*\[[^\]\n;]*\])*\s*(?:\?\.)?\.\s*get\s*\(/;
+
+function isUnaryPosition(code, plusIdx) {
+  let j = plusIdx - 1;
+  while (j >= 0 && /\s/.test(code[j])) j--;
+  if (j < 0) return true;
+  if (UNARY_PREFIX_CHARS.includes(code[j])) return true;
+  if (/[A-Za-z0-9_$]/.test(code[j])) {
+    let start = j;
+    while (start > 0 && /[A-Za-z0-9_$]/.test(code[start - 1])) start--;
+    return UNARY_PREFIX_KEYWORDS.has(code.slice(start, j + 1));
+  }
+  return false;
+}
+
+function countBareQueryCoercions(masked) {
+  let count = 0;
+  const fnRe = /\b(?:Number|parseFloat|parseInt)\s*\(/g;
+  let match;
+  while ((match = fnRe.exec(masked)) !== null) {
+    const openIdx = match.index + match[0].length - 1;
+    const { text } = extractBalanced(masked, openIdx, "(", ")");
+    if (GET_CALL_RE.test(firstTopLevelArg(text))) count++;
+  }
+  for (let i = 0; i < masked.length; i++) {
+    if (masked[i] !== "+" || masked[i - 1] === "+" || masked[i + 1] === "+") continue;
+    if (isUnaryPosition(masked, i) && UNARY_GET_TAIL_RE.test(masked.slice(i + 1))) count++;
+  }
+  return count;
+}
+
+/* ==================== Rule Evaluators (A01 - A08) ==================== */
 
 function pushRatchetFinding(findings, rule, file, actual, legacyMap, defaultLimit, formatMsg) {
   const isLegacy = Object.hasOwn(legacyMap, file);
@@ -227,6 +322,14 @@ function checkSourceAndScripts(root, findings) {
     }
     if (!ALLOW_SPONSORED_AFFILIATE && SPONSORED_JSX_RE.test(stripComments(raw))) {
       findings.push({ rule: "A06", file, message: 'rel="sponsored" is blocked while ALLOW_SPONSORED_AFFILIATE = false.' });
+    }
+    const bareQueryCoercions = countBareQueryCoercions(stripComments(raw, { maskStrings: true }));
+    if (bareQueryCoercions > 0) {
+      findings.push({
+        rule: "A08",
+        file,
+        message: `Found ${bareQueryCoercions} bare numeric coercion(s) on .get(...); use parseQueryNumber(params, key) from @/lib/numericInput.`,
+      });
     }
   }
 }

@@ -1,20 +1,26 @@
 /**
- * [INPUT]: 依赖 Node 内置 assert/child_process/fs/os/path/process；通过子进程调用 scripts/arch-guard.mjs
- * [OUTPUT]: 离线测试套件（覆盖干净放行、假阳性免疫、A01-A07 全规则单测、A07 全部子项、A01-A03 +1 棘轮阻断与 A02 零豁免严格阻断）；
+ * [INPUT]: 依赖 Node 内置 assert/child_process/fs/module/os/path/process 与 typescript；通过子进程调用 scripts/arch-guard.mjs 并编译测验 src/lib/numericInput.ts
+ * [OUTPUT]: 离线测试套件（覆盖干净放行、假阳性免疫、A01-A08 全规则单测、A07 全部子项、A01-A03 +1 棘轮阻断、A02/A08 零豁免严格阻断与 parseQueryNumber 运行时单测）；
  *          全部通过退出码 0，任一断言失败抛错并以非零码退出，tmp 目录在 finally 中强制清理
- * [POS]: scripts/ 的 arch-guard 自证与回归守卫（npm run test:guard 核心执行体），零外部依赖
+ * [POS]: scripts/ 的 arch-guard 自证与回归守卫（npm run test:guard 核心执行体），零外部生产依赖
  * [PROTOCOL]: 新增或调整 scripts/arch-guard.mjs 规则或子项时同步增补对应断言用例
  */
 
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
-const GUARD_PATH = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "arch-guard.mjs");
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const rootFlagIdx = process.argv.indexOf("--root");
+const TARGET_ROOT = rootFlagIdx > -1 && process.argv[rootFlagIdx + 1]
+  ? path.resolve(process.argv[rootFlagIdx + 1])
+  : REPO_ROOT;
+const GUARD_PATH = path.join(TARGET_ROOT, "scripts", "arch-guard.mjs");
 
 function writeRel(root, rel, content) {
   const abs = path.join(root, rel);
@@ -278,6 +284,94 @@ const CASES = [
     expectedStatus: 1,
     expectedRule: "A03",
   },
+  {
+    name: 'A08 fails on Number(params.get("salary"))',
+    setup: (tmp) =>
+      writeRel(
+        tmp,
+        "src/components/BadQueryNumber.tsx",
+        'export const f = (params: URLSearchParams) => Number(params.get("salary"));',
+      ),
+    expectedStatus: 1,
+    expectedRule: "A08",
+  },
+  {
+    name: 'A08 fails on parseFloat(p.get("rate"))',
+    setup: (tmp) =>
+      writeRel(
+        tmp,
+        "src/components/BadQueryFloat.tsx",
+        'export const f = (p: URLSearchParams) => parseFloat(p.get("rate") || "");',
+      ),
+    expectedStatus: 1,
+    expectedRule: "A08",
+  },
+  {
+    name: 'A08 fails on parseInt(qs.get("days"), 10)',
+    setup: (tmp) =>
+      writeRel(
+        tmp,
+        "src/components/BadQueryInt.tsx",
+        'export const f = (qs: URLSearchParams) => parseInt(qs.get("days") ?? "", 10);',
+      ),
+    expectedStatus: 1,
+    expectedRule: "A08",
+  },
+  {
+    name: 'A08 fails on unary +params.get("amount") and return +p.get("v")',
+    setup: (tmp) =>
+      writeRel(
+        tmp,
+        "src/components/BadQueryUnary.tsx",
+        [
+          'export const a = (params: URLSearchParams) => +params.get("amount");',
+          "export function b(p: URLSearchParams) { return +p.get('v'); }",
+        ].join("\n"),
+      ),
+    expectedStatus: 1,
+    expectedRule: "A08",
+    assertReport: (r) => {
+      const f = r.findings.find((x) => x.rule === "A08");
+      assert.ok(f?.message.includes("Found 2 "), `expected 2 unary findings, got ${JSON.stringify(f)}`);
+    },
+  },
+  {
+    name: "A08 fails with zero exemptions in src/lib/, legacy components, and template interpolation",
+    setup: (tmp) => {
+      writeRel(tmp, "src/lib/badQuery.ts", 'export const x = (p: URLSearchParams) => Number(p.get("k"));');
+      writeRel(tmp, "src/components/LotteryTaxCalculator.tsx", 'export const x = (p: URLSearchParams) => `${+p.get("amount")}`;');
+    },
+    expectedStatus: 1,
+    expectedRule: "A08",
+    assertReport: (r) => {
+      const files = new Set(r.findings.filter((x) => x.rule === "A08").map((x) => x.file));
+      assert.ok(files.has("src/lib/badQuery.ts"));
+      assert.ok(files.has("src/components/LotteryTaxCalculator.tsx"));
+    },
+  },
+  {
+    name: 'A08 passes on parseQueryNumber(params, "salary"), comments, string literals, and binary +',
+    setup: (tmp) =>
+      writeRel(
+        tmp,
+        "src/components/SafeQuery.tsx",
+        [
+          'import { parseQueryNumber } from "@/lib/numericInput";',
+          '// Number(params.get("x"))',
+          '/* parseFloat(p.get("rate")) + parseInt(qs.get("days"), 10) + +params.get("amount") */',
+          'const doc = "Number(params.get(\\"salary\\")) + +params.get(\\"amount\\")";',
+          "const tmpl = `parseFloat(p.get('rate'))`;",
+          'export function Safe({ total, params }: { total: number; params: URLSearchParams }) {',
+          '  const salary = parseQueryNumber(params, "salary");',
+          '  const label = "q=" + params.get("q");',
+          '  const joined = total + (params.get("tag") ?? "");',
+          "  return { salary, label, joined, doc, tmpl };",
+          "}",
+        ].join("\n"),
+      ),
+    expectedStatus: 0,
+    assertReport: (r) => assert.equal(r.errors, 0),
+  },
 ];
 
 for (const tc of CASES) {
@@ -294,4 +388,61 @@ for (const tc of CASES) {
   });
 }
 
-console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites green.`);
+function loadNumericInputModule() {
+  const tsc = path.join(REPO_ROOT, "node_modules", "typescript", "bin", "tsc");
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "arch-guard-ni-"));
+  try {
+    execFileSync(
+      process.execPath,
+      [
+        tsc,
+        "--module", "commonjs",
+        "--target", "es2022",
+        "--moduleResolution", "node",
+        "--strict",
+        "--skipLibCheck",
+        "--outDir", outDir,
+        path.join(TARGET_ROOT, "src", "lib", "numericInput.ts"),
+      ],
+      { stdio: "pipe" },
+    );
+    fs.writeFileSync(path.join(outDir, "package.json"), JSON.stringify({ type: "commonjs" }));
+    const require = createRequire(import.meta.url);
+    return require(path.join(outDir, "numericInput.js"));
+  } finally {
+    fs.rmSync(outDir, { recursive: true, force: true });
+  }
+}
+
+function runParseQueryNumberUnitTests() {
+  const { parseQueryNumber } = loadNumericInputModule();
+  const cases = [
+    ["missing key (empty query)", new URLSearchParams(""), "salary", null],
+    ["missing key (other params)", new URLSearchParams("state=CA"), "salary", null],
+    ["empty string", new URLSearchParams("salary="), "salary", null],
+    ["whitespace only", new URLSearchParams("salary=   "), "salary", null],
+    ["non-numeric", new URLSearchParams("salary=abc"), "salary", null],
+    ["Infinity", new URLSearchParams("salary=Infinity"), "salary", null],
+    ["-Infinity", new URLSearchParams("salary=-Infinity"), "salary", null],
+    ["NaN", new URLSearchParams("salary=NaN"), "salary", null],
+    ["explicit zero", new URLSearchParams("salary=0"), "salary", 0],
+    ["negative zero normalized to +0", new URLSearchParams("salary=-0"), "salary", 0],
+    ["trimmed decimal", new URLSearchParams("salary= 42.5 "), "salary", 42.5],
+    ["negative integer", new URLSearchParams("salary=-10"), "salary", -10],
+  ];
+
+  for (const [label, params, key, expected] of cases) {
+    const actual = parseQueryNumber(params, key);
+    assert.ok(
+      Object.is(actual, expected),
+      `parseQueryNumber [${label}]: expected ${String(expected)} (Object.is), got ${String(actual)}`,
+    );
+  }
+
+  assert.equal(parseQueryNumber({ get: () => null }, "k"), null);
+  assert.equal(parseQueryNumber({ get: () => "100000" }, "k"), 100000);
+  return cases.length + 2;
+}
+
+const unitCount = runParseQueryNumberUnitTests();
+console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber assertions green.`);

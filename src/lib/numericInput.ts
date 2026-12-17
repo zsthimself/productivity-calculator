@@ -1,7 +1,7 @@
 /**
- * [INPUT]: NumericInputConstraints（min / max / emptyFallback）与用户输入草稿字符串
- * [OUTPUT]: 导出 formatNumericValue、resolveEmptyFallback、clampNumericValue、applyNumericDraftChange、commitNumericDraft 纯函数与类型
- * [POS]: src/lib 的受控数字输入纯状态机辅助模块，供 NumericInput 与 Node 离线单测共用，零 React/DOM 依赖
+ * [INPUT]: NumericInputConstraints（min / max / emptyFallback）、用户输入草稿字符串与 URLSearchParams 查询参数
+ * [OUTPUT]: 导出 formatNumericValue、resolveEmptyFallback、clampNumericValue、applyNumericDraftChange、commitNumericDraft、parseQueryNumber 纯函数与类型
+ * [POS]: src/lib 的受控数字输入与查询参数纯辅助模块，供 NumericInput、计算器 URL 水合与 Node 离线单测共用，零 React/DOM 依赖
  * [PROTOCOL]: 变更时更新此头部，并同步更新 src/lib/CLAUDE.md
  */
 
@@ -106,4 +106,16 @@ export function commitNumericDraft(
     value: committed,
     draft: formatNumericValue(committed),
   };
+}
+
+export function parseQueryNumber(
+  params: Pick<URLSearchParams, "get">,
+  key: string
+): number | null {
+  const raw = params.get(key);
+  if (raw === null) return null;
+  const trimmed = raw.trim();
+  if (trimmed === "") return null;
+  const parsed = Number(trimmed);
+  return Number.isFinite(parsed) ? normalizeZero(parsed) : null;
 }

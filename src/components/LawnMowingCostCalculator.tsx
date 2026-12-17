@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/lawnMowingCost 纯计算模块（面积换算 / 难度系数 / 附加项 / 作业时长 / 成本拆解 / 报价区间 / 频次折扣 / 季节合同折扣表 / CSV / 分享参数）
+ * @INPUT: src/lib/lawnMowingCost 纯计算模块（面积换算 / 难度系数 / 附加项 / 作业时长 / 成本拆解 / 报价区间 / 频次折扣 / 季节合同折扣表 / CSV / 分享参数）；src/lib/numericInput（parseQueryNumber）
  * @OUTPUT: LawnMowingCostCalculator —— sq ft ↔ acres 双向切换 + 草高 / 坡度 / 障碍物 + 修边 / 吹扫 / 装袋 + 频次 + 成本与毛利输入区
  *         + 报价区间 / 作业时长 / 单次成本 / 净毛利率四卡 + 成本拆解表 + 季节合同折扣表 + CSV 导出 + 分享链接
  * @POS: src/components 的 /calculator/lawn-mowing-cost 客户端套件，按 slug 懒加载，SSR 直出首屏表单
@@ -10,6 +10,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Download } from "lucide-react";
+import { parseQueryNumber } from "@/lib/numericInput";
 import {
     GRASS_HEIGHT_OPTIONS,
     MOWING_ADD_ONS,
@@ -59,15 +60,16 @@ export default function LawnMowingCostCalculator() {
     const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
     useEffect(() => {
+        if (!window.location.search) return;
         const timer = window.setTimeout(() => {
             const params = new URLSearchParams(window.location.search);
             const rawUnit = params.get("unit");
             const parsedUnit: AreaUnit = rawUnit === "acres" ? "acres" : "sqft";
-            const rawArea = Number(params.get("area"));
-            if (Number.isFinite(rawArea) && rawArea >= 0) {
+            const rawArea = parseQueryNumber(params, "area");
+            if (rawArea !== null && rawArea >= 0) {
                 setArea(parsedUnit === "acres" ? Math.min(rawArea, 100) : Math.min(rawArea, 2000000));
             }
-            setUnit(parsedUnit);
+            if (rawUnit === "acres" || rawUnit === "sqft") setUnit(rawUnit);
             const grass = params.get("grass");
             if (grass === "short" || grass === "medium" || grass === "tall") setGrassHeight(grass);
             const slopeParam = params.get("slope");
@@ -84,18 +86,18 @@ export default function LawnMowingCostCalculator() {
             }
             const freq = params.get("freq");
             if (freq === "single" || freq === "weekly" || freq === "biweekly") setFrequency(freq);
-            const labor = Number(params.get("labor"));
-            if (Number.isFinite(labor) && labor >= 0) setLaborRate(labor);
-            const fuel = Number(params.get("fuel"));
-            if (Number.isFinite(fuel) && fuel >= 0) setFuelPerHour(fuel);
-            const equip = Number(params.get("equip"));
-            if (Number.isFinite(equip) && equip >= 0) setEquipmentPerHour(equip);
-            const supplies = Number(params.get("supplies"));
-            if (Number.isFinite(supplies) && supplies >= 0) setSuppliesPerVisit(supplies);
-            const drive = Number(params.get("drive"));
-            if (Number.isFinite(drive) && drive >= 0) setDriveMinutes(Math.min(drive, 240));
-            const margin = Number(params.get("margin"));
-            if (Number.isFinite(margin) && margin >= 0) setTargetMargin(Math.min(margin, 90));
+            const labor = parseQueryNumber(params, "labor");
+            if (labor !== null && labor >= 0) setLaborRate(labor);
+            const fuel = parseQueryNumber(params, "fuel");
+            if (fuel !== null && fuel >= 0) setFuelPerHour(fuel);
+            const equip = parseQueryNumber(params, "equip");
+            if (equip !== null && equip >= 0) setEquipmentPerHour(equip);
+            const supplies = parseQueryNumber(params, "supplies");
+            if (supplies !== null && supplies >= 0) setSuppliesPerVisit(supplies);
+            const drive = parseQueryNumber(params, "drive");
+            if (drive !== null && drive >= 0) setDriveMinutes(Math.min(drive, 240));
+            const margin = parseQueryNumber(params, "margin");
+            if (margin !== null && margin >= 0) setTargetMargin(Math.min(margin, 90));
         }, 0);
         return () => window.clearTimeout(timer);
     }, []);

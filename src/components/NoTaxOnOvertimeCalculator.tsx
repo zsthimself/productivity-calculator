@@ -1,5 +1,5 @@
 /**
- * [INPUT]: React useState/useEffect, lucide-react 图标
+ * [INPUT]: React useState/useEffect, lucide-react 图标, src/lib/numericInput (parseQueryNumber)
  * [OUTPUT]: NoTaxOnOvertimeCalculator 双标签计算器（工资单与年度节税 / Schedule 1-A 上限与 MAGI 递减表）
  * [POS]: src/components/NoTaxOnOvertimeCalculator.tsx 为 /calculator/no-tax-on-overtime 提供 OBBBA IRC §225 加班税前扣除估算
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -8,6 +8,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Calculator as CalcIcon, Link2, Check } from "lucide-react";
+import { parseQueryNumber } from "@/lib/numericInput";
 
 type Tab = "savings" | "cap";
 type FilingStatus = "single" | "hoh" | "mfj" | "mfs";
@@ -121,14 +122,12 @@ export default function NoTaxOnOvertimeCalculator() {
     const [copied, setCopied] = useState<boolean>(false);
 
     useEffect(() => {
-        if (typeof window === "undefined") return;
+        if (typeof window === "undefined" || !window.location.search) return;
         const id = window.setTimeout(() => {
             const p = new URLSearchParams(window.location.search);
             const num = (key: string, setter: (v: number) => void, allowed?: number[]) => {
-                const raw = p.get(key);
-                if (raw === null) return;
-                const v = Number(raw);
-                if (!Number.isFinite(v)) return;
+                const v = parseQueryNumber(p, key);
+                if (v === null) return;
                 if (allowed && !allowed.includes(v)) return;
                 setter(Math.max(0, v));
             };
@@ -139,8 +138,8 @@ export default function NoTaxOnOvertimeCalculator() {
             num("bracket", setBracket, BRACKETS);
             const st = p.get("status");
             if (st && STATUSES.some((s) => s.value === st)) setStatus(st as FilingStatus);
-            const mt = Number(p.get("mult"));
-            if (MULTIPLIERS.some((m) => m.value === mt)) setMultiplier(mt);
+            const mt = parseQueryNumber(p, "mult");
+            if (mt !== null && MULTIPLIERS.some((m) => m.value === mt)) setMultiplier(mt);
         }, 0);
         return () => window.clearTimeout(id);
     }, []);

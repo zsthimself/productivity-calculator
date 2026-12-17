@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/exemptStatus 纯计算模块（三步 FLSA 判定 / 联邦与州薪资门槛 / 六大类别职责清单 / 加班敞口 / CSV / 分享参数）；src/components/NumericInput 受控数字输入组件
+ * @INPUT: src/lib/exemptStatus 纯计算模块（三步 FLSA 判定 / 联邦与州薪资门槛 / 六大类别职责清单 / 加班敞口 / CSV / 分享参数）；src/lib/numericInput（parseQueryNumber）；src/components/NumericInput 受控数字输入组件
  * @OUTPUT: ExemptStatusCalculator —— 首屏判定卡片（三行结论）+ 三关通过灯 + 薪资门槛对比条 + 职责核对清单 + 州门槛速查表 + CSV 导出 + 可分享链接
  * @POS: src/components 的 /calculator/exempt-vs-non-exempt 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
@@ -11,6 +11,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, CheckCircle2, Copy, Download, XCircle } from "lucide-react";
 import { NumericInput } from "@/components/NumericInput";
+import { parseQueryNumber } from "@/lib/numericInput";
 import {
     CATEGORY_LABELS,
     DUTY_CHECKLISTS,
@@ -60,18 +61,19 @@ export default function ExemptStatusCalculator() {
     const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
     useEffect(() => {
+        if (!window.location.search) return;
         const timer = window.setTimeout(() => {
             const params = new URLSearchParams(window.location.search);
             const basis = params.get("basis");
             if (basis === "hourly" || basis === "salary" || basis === "fee") setPayBasis(basis);
-            const salary = Number(params.get("salary"));
-            if (Number.isFinite(salary) && salary >= 0) setAnnualSalary(salary);
-            const rate = Number(params.get("rate"));
-            if (Number.isFinite(rate) && rate >= 0) setHourlyRate(rate);
-            const hours = Number(params.get("hours"));
-            if (Number.isFinite(hours) && hours > 0 && hours <= 168) setHoursPerWeek(hours);
-            const worked = Number(params.get("worked"));
-            if (Number.isFinite(worked) && worked > 0 && worked <= 168) setHoursWorkedPerWeek(worked);
+            const salary = parseQueryNumber(params, "salary");
+            if (salary !== null && salary >= 0) setAnnualSalary(salary);
+            const rate = parseQueryNumber(params, "rate");
+            if (rate !== null && rate >= 0) setHourlyRate(rate);
+            const hours = parseQueryNumber(params, "hours");
+            if (hours !== null && hours > 0 && hours <= 168) setHoursPerWeek(hours);
+            const worked = parseQueryNumber(params, "worked");
+            if (worked !== null && worked > 0 && worked <= 168) setHoursWorkedPerWeek(worked);
             const state = params.get("state");
             if (state && STATE_SALARY_THRESHOLDS.some((item) => item.code === state.toUpperCase())) {
                 setStateCode(state.toUpperCase());
