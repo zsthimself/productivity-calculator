@@ -1,5 +1,5 @@
 /**
- * [INPUT]: React useState, lucide-react 图标
+ * [INPUT]: React useState, lucide-react 图标, src/components/NumericInput
  * [OUTPUT]: ShiftDifferentialCalculator 三模式计算器（百分比津贴 / 固定金额津贴 / 混合班次与 FLSA 加权加班）
  * [POS]: src/components/ShiftDifferentialCalculator.tsx 为 /calculator/shift-differential 提供 SSR 可交互的班次津贴计算
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -8,6 +8,7 @@
 
 import React, { useState } from "react";
 import { Calculator as CalcIcon, Moon } from "lucide-react";
+import { NumericInput } from "@/components/NumericInput";
 
 type Mode = "percent" | "flat" | "split";
 
@@ -40,14 +41,13 @@ function Field({ id, label, value, onChange, step = 1, max }: FieldProps) {
             <label htmlFor={id} className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                 {label}
             </label>
-            <input
+            <NumericInput
                 id={id}
-                type="number"
                 min={0}
                 max={max}
                 step={step}
                 value={value}
-                onChange={(e) => onChange(Math.max(0, Number(e.target.value) || 0))}
+                onValueChange={onChange}
                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
             />
         </div>

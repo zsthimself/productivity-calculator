@@ -1,5 +1,5 @@
 /**
- * [INPUT]: React useState, lucide-react 图标
+ * [INPUT]: React useState, lucide-react 图标, src/components/NumericInput
  * [OUTPUT]: CostOfAnEmployeeCalculator 双模式计算器（雇主全成本负担 / W-2 与 1099 对比）
  * [POS]: src/components/CostOfAnEmployeeCalculator.tsx 为 /calculator/cost-of-an-employee 提供 SSR 可交互的全成本测算
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -8,6 +8,7 @@
 
 import React, { useState } from "react";
 import { Briefcase, Calculator as CalcIcon, Check, Copy } from "lucide-react";
+import { NumericInput } from "@/components/NumericInput";
 
 type Mode = "burden" | "compare";
 
@@ -38,14 +39,13 @@ function Field({ id, label, value, onChange, step = 1, max }: FieldProps) {
             <label htmlFor={id} className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                 {label}
             </label>
-            <input
+            <NumericInput
                 id={id}
-                type="number"
                 min={0}
                 max={max}
                 step={step}
                 value={value}
-                onChange={(e) => onChange(Math.max(0, Number(e.target.value) || 0))}
+                onValueChange={onChange}
                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
             />
         </div>

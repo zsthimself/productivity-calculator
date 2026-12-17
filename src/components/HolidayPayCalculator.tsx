@@ -1,5 +1,5 @@
 /**
- * [INPUT]: React useState, lucide-react 图标
+ * [INPUT]: React useState, lucide-react 图标, src/components/NumericInput
  * [OUTPUT]: HolidayPayCalculator 三模式计算器（假日工作薪酬 / 带薪假日价值 / 含假日工时的 FLSA 周薪）
  * [POS]: src/components/HolidayPayCalculator.tsx 为 /calculator/holiday-pay 提供 SSR 可交互的假日薪酬计算
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -8,6 +8,7 @@
 
 import React, { useState } from "react";
 import { Calculator as CalcIcon, Calendar } from "lucide-react";
+import { NumericInput } from "@/components/NumericInput";
 
 type Mode = "worked" | "dayoff" | "weekly";
 
@@ -42,14 +43,13 @@ function Field({ id, label, value, onChange, step = 1, max }: FieldProps) {
             <label htmlFor={id} className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                 {label}
             </label>
-            <input
+            <NumericInput
                 id={id}
-                type="number"
                 min={0}
                 max={max}
                 step={step}
                 value={value}
-                onChange={(e) => onChange(Math.max(0, Number(e.target.value) || 0))}
+                onValueChange={onChange}
                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
             />
         </div>

@@ -1,5 +1,5 @@
 /**
- * [INPUT]: React useState, lucide-react 图标
+ * [INPUT]: React useState, lucide-react 图标, src/components/NumericInput
  * [OUTPUT]: PtoAccrualCalculator 带薪休假三模式计算器（按薪资周期累积与余额 / 按工时累积 / 未休假折现）
  * [POS]: src/components/PtoAccrualCalculator.tsx 为 /calculator/pto-accrual 提供 SSR 可交互的 PTO 累积与兑现计算
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -8,6 +8,7 @@
 
 import React, { useState } from "react";
 import { CalendarCheck, Coins } from "lucide-react";
+import { NumericInput } from "@/components/NumericInput";
 
 type Mode = "period" | "hours" | "payout";
 
@@ -152,14 +153,12 @@ export default function PtoAccrualCalculator() {
                             <label htmlFor="ptoAnnual" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Annual PTO ({unit === "days" ? "days" : "hours"})
                             </label>
-                            <input
+                            <NumericInput
                                 id="ptoAnnual"
-                                type="number"
                                 min={0}
                                 step={0.5}
                                 value={unit === "days" ? annualDays : annualHoursInput}
-                                onChange={(e) => {
-                                    const v = Math.max(0, Number(e.target.value) || 0);
+                                onValueChange={(v) => {
                                     if (unit === "days") setAnnualDays(v);
                                     else setAnnualHoursInput(v);
                                 }}
@@ -170,14 +169,14 @@ export default function PtoAccrualCalculator() {
                             <label htmlFor="ptoHpd" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Hours per Workday
                             </label>
-                            <input
+                            <NumericInput
                                 id="ptoHpd"
-                                type="number"
                                 min={1}
                                 max={24}
                                 step={0.5}
+                                emptyFallback={8}
                                 value={hoursPerDay}
-                                onChange={(e) => setHoursPerDay(Math.max(1, Number(e.target.value) || 8))}
+                                onValueChange={setHoursPerDay}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
@@ -205,13 +204,12 @@ export default function PtoAccrualCalculator() {
                             <label htmlFor="ptoCompleted" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Completed Pay Periods
                             </label>
-                            <input
+                            <NumericInput
                                 id="ptoCompleted"
-                                type="number"
                                 min={0}
                                 max={periods}
                                 value={completedPeriods}
-                                onChange={(e) => setCompletedPeriods(Math.max(0, Number(e.target.value) || 0))}
+                                onValueChange={setCompletedPeriods}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
@@ -219,13 +217,12 @@ export default function PtoAccrualCalculator() {
                             <label htmlFor="ptoCarry" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Carryover Hours
                             </label>
-                            <input
+                            <NumericInput
                                 id="ptoCarry"
-                                type="number"
                                 min={0}
                                 step={0.5}
                                 value={carryover}
-                                onChange={(e) => setCarryover(Math.max(0, Number(e.target.value) || 0))}
+                                onValueChange={setCarryover}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
@@ -233,13 +230,12 @@ export default function PtoAccrualCalculator() {
                             <label htmlFor="ptoUsed" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 PTO Already Used (hours)
                             </label>
-                            <input
+                            <NumericInput
                                 id="ptoUsed"
-                                type="number"
                                 min={0}
                                 step={0.5}
                                 value={used}
-                                onChange={(e) => setUsed(Math.max(0, Number(e.target.value) || 0))}
+                                onValueChange={setUsed}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
@@ -247,13 +243,12 @@ export default function PtoAccrualCalculator() {
                             <label htmlFor="ptoCap" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Rollover Cap (0 = none)
                             </label>
-                            <input
+                            <NumericInput
                                 id="ptoCap"
-                                type="number"
                                 min={0}
                                 step={1}
                                 value={rolloverCap}
-                                onChange={(e) => setRolloverCap(Math.max(0, Number(e.target.value) || 0))}
+                                onValueChange={setRolloverCap}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
@@ -291,13 +286,12 @@ export default function PtoAccrualCalculator() {
                             <label htmlFor="ratioEarned" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 PTO Hours Earned
                             </label>
-                            <input
+                            <NumericInput
                                 id="ratioEarned"
-                                type="number"
                                 min={0}
                                 step={0.1}
                                 value={earnedPerRatio}
-                                onChange={(e) => setEarnedPerRatio(Math.max(0, Number(e.target.value) || 0))}
+                                onValueChange={setEarnedPerRatio}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
@@ -305,13 +299,13 @@ export default function PtoAccrualCalculator() {
                             <label htmlFor="ratioWorked" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Per Hours Worked
                             </label>
-                            <input
+                            <NumericInput
                                 id="ratioWorked"
-                                type="number"
                                 min={1}
                                 step={1}
+                                emptyFallback={1}
                                 value={workedPerRatio}
-                                onChange={(e) => setWorkedPerRatio(Math.max(1, Number(e.target.value) || 1))}
+                                onValueChange={setWorkedPerRatio}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
@@ -319,13 +313,12 @@ export default function PtoAccrualCalculator() {
                             <label htmlFor="hoursWorked" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Hours Worked
                             </label>
-                            <input
+                            <NumericInput
                                 id="hoursWorked"
-                                type="number"
                                 min={0}
                                 step={1}
                                 value={hoursWorked}
-                                onChange={(e) => setHoursWorked(Math.max(0, Number(e.target.value) || 0))}
+                                onValueChange={setHoursWorked}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
@@ -378,13 +371,12 @@ export default function PtoAccrualCalculator() {
                             <label htmlFor="unusedHours" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Unused PTO Hours
                             </label>
-                            <input
+                            <NumericInput
                                 id="unusedHours"
-                                type="number"
                                 min={0}
                                 step={0.5}
                                 value={unusedHours}
-                                onChange={(e) => setUnusedHours(Math.max(0, Number(e.target.value) || 0))}
+                                onValueChange={setUnusedHours}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
@@ -392,13 +384,12 @@ export default function PtoAccrualCalculator() {
                             <label htmlFor="payoutRate" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Hourly Rate ($)
                             </label>
-                            <input
+                            <NumericInput
                                 id="payoutRate"
-                                type="number"
                                 min={0}
                                 step={0.25}
                                 value={payoutRate}
-                                onChange={(e) => setPayoutRate(Math.max(0, Number(e.target.value) || 0))}
+                                onValueChange={setPayoutRate}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
@@ -406,13 +397,12 @@ export default function PtoAccrualCalculator() {
                             <label htmlFor="annualSal" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Or Annual Salary (÷ 2,080)
                             </label>
-                            <input
+                            <NumericInput
                                 id="annualSal"
-                                type="number"
                                 min={0}
                                 step={500}
                                 value={annualSalary}
-                                onChange={(e) => setAnnualSalary(Math.max(0, Number(e.target.value) || 0))}
+                                onValueChange={setAnnualSalary}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>

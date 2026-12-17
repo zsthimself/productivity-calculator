@@ -3,6 +3,7 @@
 
 成员清单
 analytics.ts: 转化可观测性统一埋点层，封装 PVUV 目标事件 (tool_use / calc_complete / aff_click) 与 Clarity 声明
+numericInput.ts: 受控数字输入纯状态机辅助模块（草稿校验、空值兜底、失焦夹紧），零 React 依赖
 calculatorRegistry.tsx: 兼容出口层，重新导出 calculatorMeta 元数据与 calculatorSeoLoaders 服务端懒加载入口
 calculatorMeta.ts: 62 套垂直行业套件纯元数据注册表的汇总出口（IndustrySuiteMeta 接口 + 合并 calculatorMetaCore / calculatorMetaExtended / calculatorMetaExtra + getIndustrySuiteMeta），零 React 组件依赖
 calculatorMetaCore.ts: 26 套核心行业套件元数据子模块（physical-therapy → general），由 calculatorMeta 合并，零 React 依赖

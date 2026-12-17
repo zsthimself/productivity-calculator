@@ -1,5 +1,5 @@
 /**
- * [INPUT]: React useState, lucide-react 图标
+ * [INPUT]: React useState, lucide-react 图标, src/components/NumericInput
  * [OUTPUT]: TimeCardWithLunchCalculator 周时间卡与单班次工时计算器（含未付午休扣减、加班拆分与周薪计算）
  * [POS]: src/components/TimeCardWithLunchCalculator.tsx 为 /calculator/time-card-with-lunch 提供 SSR 可交互的考勤打卡与薪资计算
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -8,6 +8,7 @@
 
 import React, { useState } from "react";
 import { Clock, Copy, RotateCcw, Check } from "lucide-react";
+import { NumericInput } from "@/components/NumericInput";
 
 type Mode = "weekly" | "shift";
 
@@ -166,13 +167,12 @@ export default function TimeCardWithLunchCalculator() {
                     <label htmlFor="tcRate" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                         Hourly Pay Rate ($)
                     </label>
-                    <input
+                    <NumericInput
                         id="tcRate"
-                        type="number"
                         min={0}
                         step={0.25}
                         value={hourlyRate}
-                        onChange={(e) => setHourlyRate(Math.max(0, Number(e.target.value) || 0))}
+                        onValueChange={setHourlyRate}
                         className="input-neon w-full px-4 py-3 rounded-xl text-white font-mono text-lg font-bold"
                     />
                 </div>
@@ -180,13 +180,12 @@ export default function TimeCardWithLunchCalculator() {
                     <label htmlFor="tcThreshold" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                         Overtime Threshold (hrs/week)
                     </label>
-                    <input
+                    <NumericInput
                         id="tcThreshold"
-                        type="number"
                         min={0}
                         max={168}
                         value={otThreshold}
-                        onChange={(e) => setOtThreshold(Math.max(0, Number(e.target.value) || 0))}
+                        onValueChange={setOtThreshold}
                         className="input-neon w-full px-4 py-3 rounded-xl text-white font-mono text-lg font-bold"
                     />
                 </div>
@@ -253,14 +252,13 @@ export default function TimeCardWithLunchCalculator() {
                                     />
                                 </div>
                                 <div className="md:col-span-2">
-                                    <input
-                                        type="number"
+                                    <NumericInput
                                         min={0}
                                         max={240}
                                         aria-label={`${d.day} unpaid lunch minutes`}
                                         value={d.lunch}
                                         disabled={!d.enabled}
-                                        onChange={(e) => updateDay(d.id, { lunch: Math.max(0, Number(e.target.value) || 0) })}
+                                        onValueChange={(lunch) => updateDay(d.id, { lunch })}
                                         className="w-full px-2.5 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs font-mono text-white font-bold disabled:opacity-40"
                                     />
                                 </div>
@@ -373,13 +371,12 @@ export default function TimeCardWithLunchCalculator() {
                             <label htmlFor="shiftLunch" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Unpaid Break (minutes)
                             </label>
-                            <input
+                            <NumericInput
                                 id="shiftLunch"
-                                type="number"
                                 min={0}
                                 max={240}
                                 value={shiftLunch}
-                                onChange={(e) => setShiftLunch(Math.max(0, Number(e.target.value) || 0))}
+                                onValueChange={setShiftLunch}
                                 className="input-neon w-full px-4 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
