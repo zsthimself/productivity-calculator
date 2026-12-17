@@ -765,3 +765,7 @@
 - **关键量化实证**:
   - **SOP-13 变异体检**：`16/16 KILLED`（`THP-1..8` 覆盖 SS 封顶/税率/负薪夹紧/MFJ 附加医保门槛/401k 上限/HSA 减 FICA/累进州分界/0% 税州；`EXM-1..8` 覆盖时薪拦截/$684 边界/Duties 跳过/州门槛比较/HCE 快通道/单条职责误过/0.5x 加班敞口/负薪夹紧），0 残留。
   - **动态拆包与红线**：最大单 JS chunk 保持 **`219.3 KB`**、`out/` `rel="sponsored"=0`、`out/es.html` `noindex` 完好、`/calculator/take-home-pay`（218.4 KB，Title 52 字符）与 `/calculator/exempt-vs-non-exempt`（201.0 KB，Title 58 字符）各 1 个 H1 + 8 条 FAQ 1:1 匹配 Schema。
+
+
+## 2026-12-17 (Wave I): `BL-075 + BL-094` 五页零风险摘要与聚焦精修上线 (`TASK-088` / `DEC-057`, Commit `e3f1747`)
+- **执行概要**: 派发 0 积分 `dsh (wb-proxy/deepseek-v4.1-flash)` 隔离分支 `feat/bl075-094-polish` 11 分钟交付 `c239a5f` → 总管盲审合入 `e3f1747`、安全解链清理 `.wt-bl075-094` 与分支，独立复跑 `tsc 0` / `npm run lint` `0 errors` / `next build 328/328` / `verify-bl075-094.mjs --mutation` `127/127` + `6/6 KILLED` 0 残留，推送 `origin/master` 触发 Cloudflare Pages 自动上线。

@@ -674,3 +674,8 @@
 ## DEC-056 (2026-12-16): Wave H GEB 架构除锈——`calculatorMeta.ts` 拆分与全仓 ESLint 24→0 真修 (`TASK-087`, Commit `c1712aa`)
 - **核心落地**: 将 `src/lib/calculatorMeta.ts`（892 行）零行为漂移拆为汇总出口 `calculatorMeta.ts`（59 行）+ `calculatorMetaCore.ts`（490 行）+ `calculatorMetaExtended.ts`（371 行），62 套编译 JSON 48,367 B 逐字节一致、`src/` 全仓 0 个超 800 行文件；真修 24 个历史 ESLint error（0 新增 `eslint-disable`/`@ts-ignore`，`scripts/submit-to-indexing.js` 迁 `.mjs` ESM）。
 - **验证凭证**: `npm run lint` 退出码 `0`（0 errors）、`tsc 0`、`next build 328/328`、最大 JS chunk `219.3 KB`、四套验证脚本共 1,556 断言 + `6/6 KILLED` 全绿，推送 `origin/master`（`c1712aa`）。
+
+
+## DEC-057 (2026-12-17): Wave I `BL-075 + BL-094` 五页纯增量摘要与正文聚焦精修 (`TASK-088`, Commit `e3f1747`)
+- **核心落地**: 按 90/10 算力分流由 0 积分 `dsh (wb-proxy/deepseek-v4.1-flash)` 隔离交付 `c239a5f` 并经总管盲审合入 `e3f1747`（回滚基线 `7f2b76c`）：① `BL-075` 零改动 Title/H1/URL 升级 `graphic-design`（136c）、`writing`（142c）、`data-entry`（138c）三页 Meta Description 前置主词并双源同步 `calculatorMetaCore.ts` + `schemas/meta.ts`；② `BL-094` 零改动 Title/H1/URL 精修 `time-card-with-lunch`（实用 H2 + 正文短语 3 次、密度 1.26%–2.41% `<=2.8%`、7 `<details>` == 7 FAQPage）与 `logistics`（2 个 UPH Calculator H2 含拣货/打包基准表与单均成本公式、6 `<details>` == 6 FAQPage）。
+- **验证凭证**: `tsc 0`、`npm run lint` **`0 errors`**、`next build 328/328 (2.7s)`、最大 JS chunk `219.3 KB`、`scripts/verify-bl075-094.mjs --mutation` **`127/127` + `6/6 KILLED`** 0 残留、`out/` `rel="sponsored"=0`、`/es noindex` 完好，已推送 `origin/master`。
