@@ -7,6 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "guard": "node scripts/arch-guard.mjs",
+    "guard:all": "node scripts/arch-guard.mjs --check-html",
+    "test:guard": "node scripts/test-arch-guard.mjs",
+    "check": "npx tsc --noEmit && npm run lint && npm run guard && npm run test:guard",
     "submit-urls": "node scripts/submit-to-indexing.mjs",
     "submit-urls:force": "node scripts/submit-to-indexing.mjs --force",
     "submit-urls:new": "node scripts/submit-to-indexing.mjs --new"
