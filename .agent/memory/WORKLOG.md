@@ -781,3 +781,8 @@
 
 ## 2026-12-17 (晚间 `D3`): `NumericInput` 统一迁移 13 套计算器根治 Clarity 255 击怒点 Bug (`TASK-091` / `DEC-060`)
 - **执行概要**: 依 `GFW-03` Clarity 实证（英国访客 `rexn5b` 255 击怒点），按 `DEC-20261217-323` 派 `gemini-4-hydrogen-xhigh`（`ctx_784c28dc0f83`）在隔离工作树 `d3-numeric-input` 交付 `96e85fe` → 总管盲审并独立复跑 `scripts/verify-numeric-input.mjs --mutation`（`269/269 PASS`、`8/8 KILLED` 0 残留）→ `--no-ff` 合入 `master`（回滚基线 `0ced5a7`），复跑 `tsc 0`、`eslint 0 errors`、`next build 328/328`（最大 chunk **`219.3 KB`**、`rel="sponsored"=0`、`/es noindex` 完好）全绿，推送 `origin/master` 触发 Cloudflare Pages 自动部署并清理临时工作树与分支。
+
+
+## 2026-12-17 (晚间 · 工程硬化): 落地 04 站确定性静态架构硬门禁 A01–A07 (`TASK-092` / `DEC-061`, Commit `588898a`)
+- **执行概要**: 按 `DEC-20261217-323` 派 `gemini-4-hydrogen-xhigh`（`ctx_2143e293a403`）在隔离分支 `feat/arch-guard` 交付 `scripts/arch-guard.mjs`（328 行）、`scripts/test-arch-guard.mjs`（231 行）与 `package.json` 统一 `check` 脚本（`16d6411`）；Neon CTO 独立选注 6 项对抗变异全部 `6/6 KILLED` 0 残留，实跑 `npm run check` 与 `npm run guard:all` 全绿后 `--no-ff` 合入 `master`（`588898a`，回滚基线 `16be8bf`）并删净临时分支。
+- **门禁首扫战果**: 立即揪出 8 个近期新上线计算器仍残存 25 处 `onChange Math.max/min` 夹紧（已以棘轮基线锁死只减不增并登记后续优先迁移）、50 个组件 358 处裸 `type="number"` 与 3 个历史超 800 行组件，并冻结 9 份旧 `verify-*.mjs` 阻止一次性脚本继续膨胀。
