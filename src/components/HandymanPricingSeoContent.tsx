@@ -1,7 +1,7 @@
 /**
  * @INPUT: Next/Link, handymanPricingFaqs from @/lib/schemas/faqs/handymanPricing
  * @OUTPUT: HandymanPricingSeoContent component for /calculator/handyman-pricing
- * @POS: 维修工报价深度指南：时薪与一口价、最低起步费保底、材料加价与运营摊销、10 类工种参考工时表与 8 条可见 FAQ
+ * @POS: 维修工报价深度指南：时薪与一口价、最低起步费保底、材料加价与运营摊销、10 类工种参考工时表与 8 条可见 FAQ（BL-131 主词 handyman pricing calculator 落地）
  * @PROTOCOL: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from "react";
@@ -27,18 +27,19 @@ export default function HandymanPricingSeoContent() {
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-                    Handyman Pricing Formula: From Target Hourly Rate to Flat-Rate Quote
+                    Handyman Pricing Formula: How the Handyman Pricing Calculator Builds a Quote
                 </h2>
                 <p>
-                    A flat-rate quote is built from the bottom up. Start with your target hourly rate multiplied by the
-                    estimated hours, add helper labor if a second pair of hands is on site, apply overhead to labor, mark
-                    up materials, and add round-trip mileage. The total is your unfloored quote — the number that covers
-                    every cost and pays you the rate you decided you need.
+                    This handyman pricing calculator builds a flat-rate quote from the bottom up. Start with your target
+                    hourly rate multiplied by the estimated hours, add helper labor if a second pair of hands is on
+                    site, apply overhead to labor, mark up materials, and add round-trip mileage. The total is your
+                    unfloored quote — the number that covers every cost and pays you the rate you decided you need.
                 </p>
                 <p>
-                    The calculator also prints net profit per hour and the effective billable hourly rate. Because the
-                    owner&apos;s target rate is a profit goal rather than a cost, net profit per hour is what the job really
-                    pays you after helper wages, overhead, materials and mileage — compare it directly with your target.
+                    The handyman pricing calculator also prints net profit per hour and the effective billable hourly
+                    rate. Because the owner&apos;s target rate is a profit goal rather than a cost, net profit per hour is
+                    what the job really pays you after helper wages, overhead, materials and mileage — compare it
+                    directly with your target.
                 </p>
                 <div className="neon-border rounded-xl p-4 text-center">
                     <code className="font-mono text-sm md:text-base text-[var(--neon-cyan)]">
@@ -49,17 +50,18 @@ export default function HandymanPricingSeoContent() {
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-                    Minimum Service Call Fee: Protecting Short Jobs
+                    How the Handyman Pricing Calculator Applies the Minimum Service Call Fee
                 </h2>
                 <p>
                     A 20-minute faucet swap still costs a truck roll: drive time, fuel, setup and the gap it leaves in the
-                    day. A minimum service call fee — commonly $99 to $175 — sets the floor for showing up. The calculator
-                    applies the floor after the cost-based quote and tells you whether it bound and by how much.
+                    day. A minimum service call fee — commonly $99 to $175 — sets the floor for showing up. The handyman
+                    pricing calculator applies the floor after the cost-based quote and tells you whether it bound and by
+                    how much.
                 </p>
                 <p>
                     When the floor binds, the job is effectively more profitable per hour than your target — which is fine,
-                    but watch for the pattern. If most quotes hit the floor, either your hourly estimate is too low or your
-                    minimum is too low; raise whichever number is mispriced.
+                    but watch for the pattern. If most quotes from the handyman pricing calculator hit the floor, either
+                    your hourly estimate is too low or your minimum is too low; raise whichever number is mispriced.
                 </p>
             </div>
 
@@ -89,7 +91,8 @@ export default function HandymanPricingSeoContent() {
                     A 20%–35% material markup covers sourcing time, warranty risk and the cash float until the invoice is
                     paid; 25% is a practical default. Mileage at the IRS rate — around 67 to 70 cents per mile — keeps the
                     truck from being a silent subsidy. Overhead of 15%–25% on labor funds insurance, tools, software,
-                    marketing and accounting.
+                    marketing and accounting. Enter all three into the handyman pricing calculator to see materials
+                    billed and the markup profit separated from labor.
                 </p>
                 <p>
                     To check what your own labor really costs per hour, run the same wage through the{" "}
@@ -135,9 +138,9 @@ export default function HandymanPricingSeoContent() {
                     </table>
                 </div>
                 <p>
-                    Use the table as a sanity check, not a price list. Click any row in the calculator to load its typical
-                    hours into the form, then let your own rate, materials and overhead produce the quote. Export the CSV
-                    to keep the reference table and the full quote breakdown together.
+                    Use the table as a sanity check, not a price list. Click any row in the handyman pricing calculator
+                    to load its typical hours into the form, then let your own rate, materials and overhead produce the
+                    quote. Export the CSV to keep the reference table and the full quote breakdown together.
                 </p>
             </div>
 

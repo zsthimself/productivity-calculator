@@ -1420,9 +1420,9 @@
   },
   {
     "slug": "take-home-pay",
-    "name": "Take-Home Pay",
-    "title": "Take-Home Pay Calculator",
-    "description": "Free take-home pay calculator for 2026. See net annual, monthly, biweekly and weekly pay after federal tax, FICA and state income tax, and compare all 50 states + DC.",
+    "name": "Take Home Pay",
+    "title": "Take Home Pay Calculator",
+    "description": "Free take home pay calculator for 2026. See net annual, monthly, biweekly and weekly pay after federal tax, FICA and state income tax in all 50 states.",
     "inputs": [
       {
         "label": "Gross Annual Salary",
@@ -1437,7 +1437,7 @@
         "placeholder": "e.g., 0"
       }
     ],
-    "resultLabel": "Net Annual Take-Home Pay",
+    "resultLabel": "Net Annual Take Home Pay",
     "resultUnit": "USD",
     "icon": "💵",
     "benchmark": {

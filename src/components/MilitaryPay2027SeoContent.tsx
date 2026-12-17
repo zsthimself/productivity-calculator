@@ -1,7 +1,7 @@
 /**
  * @INPUT: Next/Link, militaryPay2027Faqs from @/lib/schemas/faqs/militaryPay2027
  * @OUTPUT: MilitaryPay2027SeoContent component for /calculator/military-pay-2027
- * @POS: 2027 军衔薪酬深度指南：口径说明、军衔与年限读表法、军种区块、BAH/BAS、退休与内链、6 条可见 FAQ
+ * @POS: 2027 军衔薪酬深度指南：口径说明、军衔与年限读表法、军种区块、BAH/BAS、4/5 词长尾小节、退休与内链、6 条可见 FAQ（BL-131）
  * @PROTOCOL: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from "react";
@@ -69,6 +69,12 @@ export default function MilitaryPay2027SeoContent() {
                     Values are rounded to the nearest whole dollar, which is how DFAS publishes monthly basic pay. A
                     rounding step matters: at a 3.8% assumption an E-2 at $2,698 becomes $2,801 per month, not
                     $2,800.50, because the published table has no cents.
+                </p>
+                <p>
+                    Long-tail searches around this page usually add one more word: military pay chart 2027 raise,
+                    military pay chart 2027 with BAH, or military pay chart 2027 E-5. Every variant resolves to the same
+                    grade-by-longevity table; only the raise assumption, the allowance inputs and the pay grade you
+                    select change the number this military pay chart 2027 projection returns.
                 </p>
             </div>
 

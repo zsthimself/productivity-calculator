@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Take Home Pay Calculator formula: gross salary minus federal income tax, FICA and state income tax equals net take home pay across 50 states">
+  <defs>
+    <linearGradient id="thpBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0b1226"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#thpBg)"/>
+  <rect x="24" y="24" width="752" height="352" rx="18" fill="none" stroke="#00fff2" stroke-opacity="0.35"/>
+
+  <text x="400" y="70" fill="#00fff2" font-family="monospace" font-size="15" text-anchor="middle" letter-spacing="3">TAKE HOME PAY CALCULATOR ARITHMETIC</text>
+
+  <rect x="50" y="105" width="190" height="84" rx="12" fill="#0f172a" stroke="#00fff2" stroke-opacity="0.5"/>
+  <text x="145" y="140" fill="#ffffff" font-family="monospace" font-size="15" text-anchor="middle">gross salary</text>
+  <text x="145" y="165" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">annual or hourly</text>
+
+  <text x="262" y="154" fill="#ff4ecd" font-family="monospace" font-size="24" text-anchor="middle">-</text>
+
+  <rect x="285" y="105" width="190" height="84" rx="12" fill="#0f172a" stroke="#ff4ecd" stroke-opacity="0.5"/>
+  <text x="380" y="140" fill="#ffffff" font-family="monospace" font-size="15" text-anchor="middle">federal income tax</text>
+  <text x="380" y="165" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">2026 brackets + deduction</text>
+
+  <text x="497" y="154" fill="#ff4ecd" font-family="monospace" font-size="24" text-anchor="middle">-</text>
+
+  <rect x="520" y="105" width="230" height="84" rx="12" fill="#0f172a" stroke="#ff4ecd" stroke-opacity="0.5"/>
+  <text x="635" y="140" fill="#ffffff" font-family="monospace" font-size="15" text-anchor="middle">FICA</text>
+  <text x="635" y="165" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">6.2% SS cap + 1.45% Medicare</text>
+
+  <rect x="50" y="235" width="220" height="84" rx="12" fill="#0f172a" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="160" y="270" fill="#34d399" font-family="monospace" font-size="15" text-anchor="middle">- state income tax</text>
+  <text x="160" y="295" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">50 states + DC model</text>
+
+  <rect x="300" y="235" width="220" height="84" rx="12" fill="#0f172a" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="410" y="270" fill="#34d399" font-family="monospace" font-size="15" text-anchor="middle">401(k) / HSA</text>
+  <text x="410" y="295" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">pre-tax deferrals applied</text>
+
+  <rect x="550" y="235" width="200" height="84" rx="12" fill="#0f172a" stroke="#ffffff" stroke-opacity="0.45"/>
+  <text x="650" y="270" fill="#ffffff" font-family="monospace" font-size="15" text-anchor="middle">= net take home pay</text>
+  <text x="650" y="295" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">annual / monthly / biweekly</text>
+
+  <text x="400" y="358" fill="#64748b" font-family="monospace" font-size="12" text-anchor="middle">Planning estimate for the 2026 tax year — confirm withholding with IRS Publication 15-T and your state.</text>
+</svg>

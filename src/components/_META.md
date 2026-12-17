@@ -11,9 +11,10 @@
 | `CalculatorTelemetryBoundary.tsx` | 行业套件计算器统一遥测包装边界，捕获 46 套计算器 `tool_use`/`calc_complete` |
 | `PhysicalTherapyCalculator.tsx` | 物理治疗师专用临床绩效与倒推打卡计算器（支持 85% 绩效达标、Clock-Out Planner 与 Medicare 8-Minute Rule） |
 | `BillingUnitsCalculator.tsx` | 医疗与物理治疗 8 分钟计费单元计算器（分钟转单元、多 CPT 余数分拆、单元转工时折算） |
-| `BillingUnitsSeoContent.tsx` | 8 分钟规则计费单元深度指南、CMS vs AMA 规则表、Excel 公式与 FAQ |
+| `BillingUnitsAnswerCard.tsx` | /calculator/billing-units 首屏直答卡：55 分钟 = 4 个计费单位 + 8 Minute Rule Billing Units 取整表（SSR 直出，BL-135） |
+| `BillingUnitsSeoContent.tsx` | 8 分钟规则计费单元深度指南：8 Minute Rule Billing Units Chart H2、CMS vs AMA 规则表、Excel 公式与 13 条 FAQ（与 FAQPage 1:1，BL-131） |
 | `TimeCardWithLunchCalculator.tsx` | 周时间卡与单班次工时计算器，含未付午休扣减、加班拆分与周薪（BL-044 Wave 1） |
-| `TimeCardWithLunchSeoContent.tsx` | 时间卡与午休扣减深度指南：实操步骤 H2、十进制小时表、各州用餐休息概览、Excel 公式与 details 可见 FAQ（BL-044 / BL-094） |
+| `TimeCardWithLunchSeoContent.tsx` | 时间卡与午休扣减深度指南：time card with lunch 首段 + H2、十进制小时表、各州用餐休息概览、Excel 公式与 details 可见 FAQ（BL-044 / BL-094 / BL-131） |
 | `LogisticsProductivitySeoContent.tsx` | 仓储物流权威深度语义指南：SVG 公式图、UPH 拣货/打包基准表、UPH 到单均人工成本 H2 与 details 可见 FAQ（与 FAQPage 1:1，BL-094） |
 | `OvertimePayCalculator.tsx` | 加班费三模式计算器：加班拆解 / 1.5x 与 2x 速查表 / 固定薪资非豁免（BL-044 Wave 1） |
 | `OvertimePaySeoContent.tsx` | 加班费与 time and a half 深度指南，时薪对照表、FLSA 与加州日加班对照与 FAQ |
@@ -38,17 +39,17 @@
 | `PaidSickLeaveCalculator.tsx` | 带薪病假法定累积计算器：州 / 雇主规模 / 工时 / 结转 / 已用，含 CSV 导出与打印摘要（BL-092 Batch 1） |
 | `PaidSickLeaveSeoContent.tsx` | 带薪病假深度指南，800x400 公式 SVG、逐州累积比率与上限对照表、地方条例补充、结转与等待期与 FAQ（BL-092 Batch 1） |
 | `MilitaryPay2027Calculator.tsx` | 2027 军衔薪酬套件：顶部口径条、涨幅切换器、首屏完整基准表、2026 vs 2027 对照表、BAH/BAS 与税后估算、CSV 导出（BL-068 / BL-113） |
-| `MilitaryPay2027SeoContent.tsx` | 2027 军衔薪酬深度指南，读表四步、军种区块、BAH/BAS 说明、退休与内链、6 条可见 FAQ（BL-068 / BL-113） |
+| `MilitaryPay2027SeoContent.tsx` | 2027 军衔薪酬深度指南，读表四步、军种区块、BAH/BAS 说明、4/5 词长尾小节、退休与内链、6 条可见 FAQ（BL-068 / BL-113 / BL-131） |
 | `HoursTrackerCalculator.tsx` | 工时日志套件：动态增删行、localStorage 持久化、跨午夜与休息夹紧、HH:MM 与十进制双显、CSV 与复制摘要（BL-110 / BL-113） |
 | `HoursTrackerSeoContent.tsx` | 工时日志深度指南，跨午夜与边界说明、HH:MM 换算表、字段说明、导出与隐私、6 条可见 FAQ（BL-110 / BL-113） |
 | `LotteryTaxCalculator.tsx` | 彩票税套件：金额预设 + 50 州选择 + 申报身份 + 一次性/年金切换 + 24% 预扣警示条 + 双栏对比 + 梯度表 + 可搜索州表 + 两张 CSV + 分享链接（BL-069 / BL-113） |
-| `LotteryTaxSeoContent.tsx` | 彩票税深度指南：24% 预扣 ≠ 最终税负、年金数学（#annuity-math）、口径缺口、8 条可见 FAQ（BL-069 / BL-113） |
+| `LotteryTaxSeoContent.tsx` | 彩票税深度指南：24% 预扣 ≠ 最终税负、lottery tax calculator 公式 SVG、年金数学（#annuity-math）、口径缺口、8 条可见 FAQ（BL-069 / BL-113 / BL-131） |
 | `DimensionalWeightCalculator.tsx` | 体积重套件：多包裹批量列表、in/cm 与 lb/kg 切换、承运商除数与自定义除数、计费重结果、常用箱型表与 CSV 导出（BL-110 / BL-113） |
-| `DimensionalWeightSeoContent.tsx` | 体积重深度指南：公式与除数表、单位陷阱、降本手段、7 条可见 FAQ（BL-110 / BL-113） |
-| `TakeHomePayCalculator.tsx` | 实得工资套件：年薪/时薪切换 + 申报身份 + 州选择 + 401(k)/HSA 税前扣除 + 发薪频率 + 年/月/双周/周实得四卡 + 联邦/FICA/州税拆解 + 可搜索排序的 50 州+DC 对比表 + CSV 与分享链接（BL-093） |
-| `TakeHomePaySeoContent.tsx` | 实得工资深度指南：2026 联邦税与 FICA 口径、50 州差异（#state-differences）、401(k)/HSA 差异、口径缺口、3 条兄弟页内链与 8 条可见 FAQ（BL-093） |
+| `DimensionalWeightSeoContent.tsx` | 体积重深度指南：dimensional weight calculator 公式 SVG、除数表、单位陷阱、降本手段、7 条可见 FAQ（BL-110 / BL-113 / BL-131） |
+| `TakeHomePayCalculator.tsx` | 实得工资套件：年薪/时薪切换 + 申报身份 + 州选择 + 401(k)/HSA 税前扣除 + 发薪频率 + 年/月/双周/周实得四卡 + 联邦/FICA/州税拆解 + 可搜索排序的 50 州+DC 对比表 + CSV 与分享链接（BL-093 / BL-131 去连字符） |
+| `TakeHomePaySeoContent.tsx` | 实得工资深度指南：take home pay calculator 首段 + H2 + 公式 SVG、2026 联邦税与 FICA 口径、50 州差异（#state-differences）、401(k)/HSA 差异、3 条兄弟页内链与 8 条可见 FAQ（BL-093 / BL-131） |
 | `ExemptStatusCalculator.tsx` | FLSA 豁免判定套件：计薪方式 + 薪资 + 州门槛 + 实际工时 + 六大类别职责核对清单 + 三行判定卡 + 三关通过灯 + 门槛对比条 + 州门槛速查表 + CSV 与分享链接（BL-054） |
-| `ExemptStatusSeoContent.tsx` | FLSA 豁免深度指南：三步测试、州高门槛（#state-thresholds）、职责测试、误分类成本、3 条兄弟页内链与 8 条可见 FAQ（BL-054） |
+| `ExemptStatusSeoContent.tsx` | FLSA 豁免深度指南：exempt vs non-exempt calculator 公式 SVG、三步测试、州高门槛（#state-thresholds）、职责测试、误分类成本、3 条兄弟页内链与 8 条可见 FAQ（BL-054 / BL-131） |
 | `PercentToGoalCalculator.tsx` | 目标达成进度套件：目标 / 已完成 / 周期天数 / 已过天数输入 + 达成率 / 剩余缺口 / 期末预测 / 追平节奏四卡 + 进度对照条 + 多目标批量进度表 + CSV 与分享链接（BL-077） |
 | `PercentToGoalSeoContent.tsx` | 目标达成进度深度指南：达成率与期望进度公式、期末预测外推、追平加速数学、多目标追踪、3 条兄弟页内链与 8 条可见 FAQ（BL-077） |
 | `BillableHoursCalculator.tsx` | 可计费工时套件：总工时 / 可计费工时 / 开票工时 / 费率 / 计费增量输入 + 利用率 / 变现率 / 有效时薪 / 年化营收四卡 + 6 分钟 vs 15 分钟取整对比表 + CSV 与分享链接（BL-077） |
@@ -64,7 +65,7 @@
 | `LawnMowingCostCalculator.tsx` | 割草报价套件：sq ft ↔ acres 双向切换 + 草高 / 坡度 / 障碍物 + 修边 / 吹扫 / 装袋 + 频次 + 成本与毛利输入 + 报价区间 / 作业时长 / 单次成本 / 净利率四卡 + 成本拆解表 + 季节合同折扣表 + CSV 与分享链接（BL-059） |
 | `LawnMowingCostSeoContent.tsx` | 割草报价深度指南：每平方英尺 / 英亩基础数学、难度系数表、附加项与频次折扣、承包商成本拆解、3 条兄弟页内链与 8 条可见 FAQ（BL-059） |
 | `HandymanPricingCalculator.tsx` | 维修工报价套件：目标时薪 / 最低起步费 / 工时 / 帮工 / 材料与加价 / 里程 / 运营摊销输入 + 一口价报价 / 单小时有效净利 / 有效计费时薪 / 毛利率四卡 + 报价拆解表 + 10 类工种参考工时表 + CSV 与分享链接（BL-059） |
-| `HandymanPricingSeoContent.tsx` | 维修工报价深度指南：一口价公式、最低起步费保底、材料加价 / 里程 / 运营摊销、10 类工种参考表、3 条兄弟页内链与 8 条可见 FAQ（BL-059） |
+| `HandymanPricingSeoContent.tsx` | 维修工报价深度指南：handyman pricing calculator 首段 + 2 个 H2、一口价公式、最低起步费保底、材料加价 / 里程 / 运营摊销、10 类工种参考表、3 条兄弟页内链与 8 条可见 FAQ（BL-059 / BL-131） |
 | `WritingFormulaAnswerCard.tsx` | /calculator/writing 首屏公式直答卡（SSR 直出） |
 | `DataEntryMetricsAnswerCard.tsx` | /calculator/data-entry 首屏 KPH / WPM / error rate 三行表直答卡（SSR 直出） |
 | `GraphicDesignRateAnswerCard.tsx` | /calculator/graphic-design 首屏实际时薪公式直答卡（SSR 直出） |

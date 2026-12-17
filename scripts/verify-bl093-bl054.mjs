@@ -532,10 +532,10 @@ function checkBuildArtifacts() {
     const pages = [
         {
             slug: "take-home-pay",
-            expectedTitle: "Take-Home Pay Calculator: 50-State Net Salary (2026)",
+            expectedTitle: "Take Home Pay Calculator: 50-State Net Salary (2026)",
             forbiddenTitleWords: ["overtime", "holiday"],
             requiredLinks: ["/calculator/employee", "/calculator/cost-of-an-employee", "/calculator/exempt-vs-non-exempt"],
-            requiredPhrases: ["2026 tax year baseline", "Informational estimate only, not tax advice", "50 States + DC take-home comparison"],
+            requiredPhrases: ["2026 tax year baseline", "Informational estimate only, not tax advice", "50 States + DC take home comparison"],
             requiredInputTypes: ["number", "search"],
             faqCount: 8,
         },

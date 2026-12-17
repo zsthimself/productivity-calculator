@@ -1,10 +1,11 @@
 /**
  * @INPUT: Next/Link, exemptStatusFaqs from @/lib/schemas/faqs/exemptStatus
  * @OUTPUT: ExemptStatusSeoContent component for /calculator/exempt-vs-non-exempt
- * @POS: FLSA 豁免判定深度指南：三步测试口径、$684/周与 HCE 门槛、州高门槛、六大类别职责、误分类敞口、免责与 8 条可见 FAQ
+ * @POS: FLSA 豁免判定深度指南：三步测试口径、$684/周与 HCE 门槛、州高门槛、六大类别职责、误分类敞口、公式 SVG（alt 含主词）与 8 条可见 FAQ（BL-131）
  * @PROTOCOL: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { exemptStatusFaqs } from "@/lib/schemas/faqs/exemptStatus";
 
@@ -21,7 +22,7 @@ export default function ExemptStatusSeoContent() {
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-                    The Three Tests That Decide Exempt vs Non-Exempt
+                    How the Exempt vs Non-Exempt Calculator Runs the Three FLSA Tests
                 </h2>
                 <p>
                     The Fair Labor Standards Act does not ask whether an employee is important, well paid or on a salary.
@@ -29,6 +30,16 @@ export default function ExemptStatusSeoContent() {
                     salary that is not reduced for the quality or quantity of work? Hourly and fee-basis pay fail this
                     test immediately, which is why an hourly employee is overtime eligible no matter how senior the role.
                 </p>
+                <div className="my-6 flex justify-center">
+                    <Image
+                        src="/images/exempt-vs-non-exempt-formula.svg"
+                        alt="Exempt vs Non-Exempt Calculator decision flow: FLSA salary basis test, salary level test, and duties test lead to exempt or non-exempt status"
+                        width={800}
+                        height={400}
+                        className="rounded-xl border border-white/10 w-full max-w-2xl h-auto shadow-2xl"
+                        loading="lazy"
+                    />
+                </div>
                 <p>
                     Second, the salary level test: does the salary clear the floor? The federal floor used in this
                     screening is $684 per week, about $35,568 per year, with a highly compensated employee fast track at
@@ -123,7 +134,7 @@ export default function ExemptStatusSeoContent() {
                     </Link>{" "}
                     turns the exposure into 1.5x and double-time paycheck math. The{" "}
                     <Link href="/calculator/take-home-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                        Take-Home Pay Calculator
+                        Take Home Pay Calculator
                     </Link>{" "}
                     shows what the salary actually nets after federal tax, FICA and state tax in all 50 states, and the{" "}
                     <Link href="/calculator/paid-sick-leave" className="text-[var(--neon-cyan)] hover:underline font-semibold">

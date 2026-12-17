@@ -144,7 +144,7 @@ export default function HowToCalculateProductivityGuide() {
             Formula &amp; Operations Guide
           </span>
           <h1 className="font-display text-3xl md:text-5xl font-bold text-white tracking-tight leading-tight">
-            How to Calculate Productivity
+            Productivity Formula: How to Calculate Productivity Step-by-Step
           </h1>
           <p className="text-base md:text-lg text-[var(--text-secondary)] font-body leading-relaxed">
             Whether you manage a warehouse floor, a software team, or an outpatient clinic, knowing <strong>how to calculate productivity</strong> starts with one universal equation: dividing measurable output by the resources consumed to produce it. Below are the exact formulas, worked examples, Excel templates, and the reasoning behind each denominator. Need a number right now? Run your own figures on the{" "}
@@ -301,6 +301,12 @@ export default function HowToCalculateProductivityGuide() {
                   <td className="p-3.5"><Link href="/calculator/logistics" className="text-[var(--neon-cyan)] hover:underline font-semibold">Logistics Calculator</Link></td>
                 </tr>
                 <tr>
+                  <td className="p-3.5 text-white font-semibold">Cleaning Services</td>
+                  <td className="p-3.5 font-mono text-[var(--neon-cyan)]">Cleanable Sq Ft ÷ (Labor Hours × Cleaners)</td>
+                  <td className="p-3.5 text-slate-400">Sq ft per hour from ISSA 612 production rates</td>
+                  <td className="p-3.5"><Link href="/calculator/cleaning-services" className="text-[var(--neon-cyan)] hover:underline font-semibold">Cleaning Services Calculator</Link></td>
+                </tr>
+                <tr>
                   <td className="p-3.5 text-white font-semibold">Software Development</td>
                   <td className="p-3.5 font-mono text-[var(--neon-cyan)]">Delivered Work Items ÷ Effective Engineering Hours</td>
                   <td className="p-3.5 text-slate-400">Story points or shipped increments per effective hour</td>
@@ -419,6 +425,10 @@ export default function HowToCalculateProductivityGuide() {
             <Link href="/calculator/8-minute-rule" className="p-4 rounded-xl bg-slate-950/70 border border-white/10 hover:border-[var(--neon-cyan)] transition">
               <div className="font-bold text-white">8 Minute Rule Calculator</div>
               <div className="text-xs text-slate-400 mt-1">Medicare Part B timed CPT units and multi-code allocator.</div>
+            </Link>
+            <Link href="/calculator/cleaning-services" className="p-4 rounded-xl bg-slate-950/70 border border-white/10 hover:border-[var(--neon-cyan)] transition">
+              <div className="font-bold text-white">Cleaning Services Productivity Calculator</div>
+              <div className="text-xs text-slate-400 mt-1">ISSA 612 sq ft per hour rates, crew hours, and janitorial bid margins.</div>
             </Link>
           </div>
         </section>

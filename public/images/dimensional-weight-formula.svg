@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Dimensional weight calculator diagram showing length times width times height divided by the carrier divisor, rounded up, then compared with actual weight for billable weight">
+  <defs>
+    <linearGradient id="dimBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0b1226"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#dimBg)"/>
+  <rect x="24" y="24" width="752" height="352" rx="18" fill="none" stroke="#00fff2" stroke-opacity="0.35"/>
+
+  <text x="400" y="70" fill="#00fff2" font-family="monospace" font-size="15" text-anchor="middle" letter-spacing="3">DIMENSIONAL WEIGHT CALCULATOR · DIM WEIGHT FORMULA</text>
+
+  <rect x="50" y="105" width="200" height="86" rx="12" fill="#0f172a" stroke="#00fff2" stroke-opacity="0.5"/>
+  <text x="150" y="140" fill="#ffffff" font-family="monospace" font-size="15" text-anchor="middle">L × W × H</text>
+  <text x="150" y="165" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">cubic size (in³ or cm³)</text>
+
+  <text x="272" y="154" fill="#ff4ecd" font-family="monospace" font-size="24" text-anchor="middle">÷</text>
+
+  <rect x="300" y="105" width="200" height="86" rx="12" fill="#0f172a" stroke="#ff4ecd" stroke-opacity="0.5"/>
+  <text x="400" y="140" fill="#ffffff" font-family="monospace" font-size="15" text-anchor="middle">carrier divisor</text>
+  <text x="400" y="165" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">139 · 166 · 5000</text>
+
+  <text x="522" y="154" fill="#00fff2" font-family="monospace" font-size="24" text-anchor="middle">=</text>
+
+  <rect x="550" y="105" width="200" height="86" rx="12" fill="#0f172a" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="650" y="140" fill="#ffffff" font-family="monospace" font-size="15" text-anchor="middle">DIM weight</text>
+  <text x="650" y="165" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">rounded up to next lb / 0.5 kg</text>
+
+  <rect x="120" y="240" width="260" height="86" rx="12" fill="#0f172a" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="250" y="275" fill="#34d399" font-family="monospace" font-size="15" text-anchor="middle">max(actual, DIM)</text>
+  <text x="250" y="300" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">billable weight rule</text>
+
+  <rect x="420" y="240" width="260" height="86" rx="12" fill="#0f172a" stroke="#ffffff" stroke-opacity="0.45"/>
+  <text x="550" y="275" fill="#ffffff" font-family="monospace" font-size="15" text-anchor="middle">= billable weight</text>
+  <text x="550" y="300" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">UPS · FedEx · USPS · DHL</text>
+
+  <text x="400" y="362" fill="#64748b" font-family="monospace" font-size="12" text-anchor="middle">Divisors and rounding rules change — confirm the current rule with your carrier before printing a label.</text>
+</svg>

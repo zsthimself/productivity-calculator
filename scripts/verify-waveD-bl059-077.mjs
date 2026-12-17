@@ -597,7 +597,7 @@ const PAGES = [
         slug: "welding",
         expectedTitle: "Welding Productivity Calculator | Deposition Rate & AWS",
         forbiddenTitleWords: [],
-        expectedH1: "Welding & Fabrication Productivity Calculator",
+        expectedH1: "Welding Productivity Calculator",
         forbiddenH1Words: [],
         faqCount: 6,
         requiredInputTypes: ["number"],

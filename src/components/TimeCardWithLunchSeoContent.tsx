@@ -1,7 +1,7 @@
 /**
  * [INPUT]: Next/Link, timeCardWithLunchFaqs from @/lib/schemas/faqs/timeCardWithLunch
  * [OUTPUT]: TimeCardWithLunchSeoContent component for /calculator/time-card-with-lunch
- * [POS]: 考勤打卡与午休扣减深度语义攻略：实操步骤 H2（Time Card Calculator with Lunch）、公式拆解、算例、分钟转十进制表、各州用餐休息概览、Excel 公式、details 可见 FAQ（与 FAQPage 1:1）与内链闭环（BL-094）
+ * [POS]: 考勤打卡与午休扣减深度语义攻略：首段与 H2 落地 time card with lunch 词组、公式拆解、算例、分钟转十进制表、各州用餐休息概览、Excel 公式、details 可见 FAQ（与 FAQPage 1:1）与内链闭环（BL-094 / BL-131）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from "react";
@@ -44,11 +44,12 @@ export default function TimeCardWithLunchSeoContent() {
                     How to Use a Time Card Calculator with Lunch Breaks for Weekly Payroll
                 </h2>
                 <p>
-                    A <strong className="text-white">time card calculator with lunch</strong> turns raw punch data into
-                    payable hours. You enter a clock-in time, a clock-out time, and the unpaid meal minutes taken that
-                    day. The tool converts the elapsed interval into minutes, subtracts the meal period, and stores the
-                    remainder as net paid time. Daily net minutes are summed across the workweek, split into regular and
-                    overtime buckets, and multiplied by your hourly rate and overtime factor to produce gross wages.
+                    A <strong className="text-white">time card with lunch</strong> turns raw punch data into payable
+                    hours, and a <strong className="text-white">time card calculator with lunch</strong> does the
+                    arithmetic for you. You enter a clock-in time, a clock-out time, and the unpaid meal minutes taken
+                    that day. The tool converts the elapsed interval into minutes, subtracts the meal period, and stores
+                    the remainder as net paid time. Daily net minutes are summed across the workweek, split into regular
+                    and overtime buckets, and multiplied by your hourly rate and overtime factor to produce gross wages.
                 </p>
                 <ol className="list-decimal list-inside space-y-2 text-sm md:text-base">
                     <li>Enter the clock-in and clock-out time for each day; shifts that cross midnight are detected automatically.</li>
@@ -123,6 +124,16 @@ export default function TimeCardWithLunchSeoContent() {
                     calculator exposes a separate lunch field: a 15-minute coffee break and a 30-minute meal period have
                     very different payroll consequences. A payroll tool that lumps both into one break box will overpay
                     or underpay someone every week.
+                </p>
+
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+                    How a time card with lunch handles unpaid meal minutes
+                </h2>
+                <p>
+                    A time card with lunch keeps the meal period as its own line instead of folding it into the shift.
+                    Under the FLSA, a bona fide meal period of 30 minutes or more is unpaid when the employee is
+                    completely relieved of duties, while rest breaks of 5 to 20 minutes stay paid. Keeping the lunch
+                    field separate is what lets the weekly total split cleanly into regular and overtime hours.
                 </p>
             </div>
 

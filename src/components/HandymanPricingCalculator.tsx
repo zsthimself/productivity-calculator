@@ -1,6 +1,6 @@
 /**
  * @INPUT: src/lib/handymanPricing 纯计算模块（目标时薪 / 最低起步费 / 工时 / 帮工 / 材料加价 / 里程 / 运营摊销 / 一口价报价 / 净利 / 10 类工种参考 / CSV / 分享参数）
- * @OUTPUT: HandymanPricingCalculator —— 目标时薪 / 最低起步费 / 预计工时 / 帮工 / 材料与加价 / 里程与油费 / 运营摊销输入区
+ * @OUTPUT: HandymanPricingCalculator —— 目标时薪 / 最低起步费 / 预计工时 / 帮工 / 材料与加价 / 里程与油费 / 运营摊销输入区（BL-131 结果区说明含 handyman pricing calculator 主词）
  *         + 一口价报价 / 单小时有效净利 / 有效计费时薪 / 毛利率四卡 + 报价拆解表 + 最低起步费保底提示 + 10 类维修工种参考工时表 + CSV 导出 + 分享链接
  * @POS: src/components 的 /calculator/handyman-pricing 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
@@ -291,9 +291,9 @@ export default function HandymanPricingCalculator() {
                     </button>
                 </div>
                 <p className="text-xs text-slate-400">
-                    Flat rate = max(minimum service call fee, labor + helpers + overhead + materials with markup + travel).
-                    Overhead is applied to labor only, and the final quote is compared with the minimum fee so short jobs
-                    still cover the truck roll.
+                    This handyman pricing calculator builds the quote as flat rate = max(minimum service call fee, labor
+                    + helpers + overhead + materials with markup + travel). Overhead is applied to labor only, and the
+                    final quote is compared with the minimum fee so short jobs still cover the truck roll.
                 </p>
             </div>
 

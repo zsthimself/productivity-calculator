@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Lottery tax calculator diagram comparing lump sum vs 30-year annuity payouts, 24% federal withholding, estimated federal tax, and state lottery tax">
+  <defs>
+    <linearGradient id="lotBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0b1226"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#lotBg)"/>
+  <rect x="24" y="24" width="752" height="352" rx="18" fill="none" stroke="#00fff2" stroke-opacity="0.35"/>
+
+  <text x="400" y="70" fill="#00fff2" font-family="monospace" font-size="15" text-anchor="middle" letter-spacing="3">LOTTERY TAX CALCULATOR · LUMP SUM VS ANNUITY</text>
+
+  <rect x="50" y="105" width="220" height="88" rx="12" fill="#0f172a" stroke="#00fff2" stroke-opacity="0.5"/>
+  <text x="160" y="140" fill="#ffffff" font-family="monospace" font-size="15" text-anchor="middle">lump sum</text>
+  <text x="160" y="165" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">~52% cash option, taxed in 1 year</text>
+
+  <rect x="50" y="225" width="220" height="88" rx="12" fill="#0f172a" stroke="#00fff2" stroke-opacity="0.5"/>
+  <text x="160" y="260" fill="#ffffff" font-family="monospace" font-size="15" text-anchor="middle">30-year annuity</text>
+  <text x="160" y="285" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">~5% annual step-up, taxed per year</text>
+
+  <text x="300" y="215" fill="#ff4ecd" font-family="monospace" font-size="24" text-anchor="middle">→</text>
+
+  <rect x="330" y="105" width="200" height="88" rx="12" fill="#0f172a" stroke="#ff4ecd" stroke-opacity="0.5"/>
+  <text x="430" y="140" fill="#ffffff" font-family="monospace" font-size="15" text-anchor="middle">24% withheld</text>
+  <text x="430" y="165" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">prepayment, not final tax</text>
+
+  <rect x="330" y="225" width="200" height="88" rx="12" fill="#0f172a" stroke="#ff4ecd" stroke-opacity="0.5"/>
+  <text x="430" y="260" fill="#ffffff" font-family="monospace" font-size="15" text-anchor="middle">actual federal tax</text>
+  <text x="430" y="285" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">up to the 37% top bracket</text>
+
+  <text x="560" y="215" fill="#ff4ecd" font-family="monospace" font-size="24" text-anchor="middle">→</text>
+
+  <rect x="590" y="160" width="160" height="96" rx="12" fill="#0f172a" stroke="#34d399" stroke-opacity="0.7"/>
+  <text x="670" y="198" fill="#34d399" font-family="monospace" font-size="15" text-anchor="middle">net payout</text>
+  <text x="670" y="223" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">after state lottery tax</text>
+
+  <text x="400" y="362" fill="#64748b" font-family="monospace" font-size="12" text-anchor="middle">Estimate only — state rules and top marginal rates change; confirm with a CPA before claiming a prize.</text>
+</svg>
