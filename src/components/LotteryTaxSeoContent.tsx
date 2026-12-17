@@ -1,10 +1,11 @@
 /**
  * @INPUT: Next/Link, lotteryTaxFaqs from @/lib/schemas/faqs/lotteryTax
  * @OUTPUT: LotteryTaxSeoContent component for /calculator/lottery-tax
- * @POS: 彩票税深度指南：24% 预扣 ≠ 最终税负、一次性 vs 年金、50 州口径、年金数学（#annuity-math）、免责与 8 条可见 FAQ
+ * @POS: 彩票税深度指南：24% 预扣 ≠ 最终税负、一次性 vs 年金、50 州口径、公式 SVG（alt 含主词）、年金数学（#annuity-math）、免责与 8 条可见 FAQ（BL-131）
  * @PROTOCOL: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { lotteryTaxFaqs } from "@/lib/schemas/faqs/lotteryTax";
 
@@ -20,7 +21,7 @@ export default function LotteryTaxSeoContent() {
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-                    Why 24% Withholding Is Not the Final Lottery Tax
+                    Lottery Tax Calculator: Why 24% Withholding Is Not the Final Tax
                 </h2>
                 <p>
                     The single most expensive misunderstanding about lottery prizes is that the 24% the IRS withholds
@@ -36,6 +37,16 @@ export default function LotteryTaxSeoContent() {
                     who budgets from the withheld amount alone ends up short at filing time, which is why the warning
                     banner at the top of this page shows the shortfall before the net cash number.
                 </p>
+                <div className="my-6 flex justify-center">
+                    <Image
+                        src="/images/lottery-tax-formula.svg"
+                        alt="Lottery tax calculator diagram comparing lump sum vs 30-year annuity payouts, 24% federal withholding, estimated federal tax, and state lottery tax"
+                        width={800}
+                        height={400}
+                        className="rounded-xl border border-white/10 w-full max-w-2xl h-auto shadow-2xl"
+                        loading="lazy"
+                    />
+                </div>
                 <p>
                     State tax is a second, separate layer. Nine states have no state income tax at all — Alaska,
                     Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming — and

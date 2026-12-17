@@ -1,10 +1,11 @@
 /**
  * @INPUT: Next/Link, dimensionalWeightFaqs from @/lib/schemas/faqs/dimensionalWeight
  * @OUTPUT: DimensionalWeightSeoContent component for /calculator/dimensional-weight
- * @POS: 体积重深度指南：公式与除数、计费重规则、单位陷阱、常用箱型、承运商口径提醒与 7 条可见 FAQ
+ * @POS: 体积重深度指南：公式与除数、计费重规则、公式 SVG（alt 含主词）、单位陷阱、常用箱型、承运商口径提醒与 7 条可见 FAQ（BL-131）
  * @PROTOCOL: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { dimensionalWeightFaqs } from "@/lib/schemas/faqs/dimensionalWeight";
 
@@ -25,7 +26,7 @@ export default function DimensionalWeightSeoContent() {
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-                    How Dimensional Weight Works
+                    How the Dimensional Weight Calculator Works
                 </h2>
                 <p>
                     A truck or an aircraft runs out of space long before it runs out of weight capacity, so carriers
@@ -42,6 +43,22 @@ export default function DimensionalWeightSeoContent() {
                     . A 12 × 10 × 8 inch box is 960 cubic inches; divided by 139 that is 6.91 lb, which rounds up to
                     7 lb. If the box weighs 5 lb on the scale, you pay for 7 lb. If it weighs 20 lb, you pay for 20 lb
                     and the DIM rule costs you nothing.
+                </p>
+                <div className="my-6 flex justify-center">
+                    <Image
+                        src="/images/dimensional-weight-formula.svg"
+                        alt="Dimensional weight calculator diagram showing length times width times height divided by the carrier divisor, rounded up, then compared with actual weight for billable weight"
+                        width={800}
+                        height={400}
+                        className="rounded-xl border border-white/10 w-full max-w-2xl h-auto shadow-2xl"
+                        loading="lazy"
+                    />
+                </div>
+                <p>
+                    Long-tail searches such as dimensional weight calculator DIM weight, dimensional weight calculator
+                    UPS or dimensional weight calculator inches pounds all resolve to the same formula: length × width
+                    × height ÷ the carrier divisor. Pick the carrier in the dimensional weight calculator above, then
+                    compare the rounded DIM weight with the actual scale weight for the billable weight.
                 </p>
                 <div className="overflow-x-auto rounded-xl border border-white/10">
                     <table className="w-full text-left text-sm">

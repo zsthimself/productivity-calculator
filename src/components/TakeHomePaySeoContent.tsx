@@ -1,10 +1,11 @@
 /**
- * @INPUT: Next/Link, takeHomePayFaqs from @/lib/schemas/faqs/takeHomePay
+ * @INPUT: Next/Image, Next/Link, takeHomePayFaqs from @/lib/schemas/faqs/takeHomePay
  * @OUTPUT: TakeHomePaySeoContent component for /calculator/take-home-pay
- * @POS: 实得工资深度指南：2026 联邦税与 FICA 口径、50 州差异、401(k)/HSA 影响、双周薪换算、免责与 8 条可见 FAQ
+ * @POS: 实得工资深度指南：2026 联邦税与 FICA 口径、50 州差异、401(k)/HSA 影响、双周薪换算、免责与 8 条可见 FAQ（BL-131 去连字符 + 主词词组落地）
  * @PROTOCOL: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { takeHomePayFaqs } from "@/lib/schemas/faqs/takeHomePay";
 
@@ -20,23 +21,24 @@ export default function TakeHomePaySeoContent() {
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-                    How Take-Home Pay Is Calculated in 2026
+                    How the Take Home Pay Calculator Works in 2026
                 </h2>
                 <p>
-                    Take-home pay is what is left after three separate layers of payroll tax. Federal income tax is
-                    progressive: the calculator subtracts your pre-tax deductions and the standard deduction, then runs
-                    the remainder through the 2026 bracket table. FICA is flat on the way up and capped on Social
-                    Security: 6.2% on wages up to $176,100, plus 1.45% Medicare on every dollar, plus the 0.9%
-                    additional Medicare surtax above $200,000 for single and head of household filers or $250,000 for
-                    married couples filing jointly. State income tax is the third layer, and it is the layer that moves
-                    the most between states.
+                    This take home pay calculator subtracts three separate layers of payroll tax from your gross pay.
+                    Federal income tax is progressive: the calculator subtracts your pre-tax deductions and the standard
+                    deduction, then runs the remainder through the 2026 bracket table. FICA is flat on the way up and
+                    capped on Social Security: 6.2% on wages up to $176,100, plus 1.45% Medicare on every dollar, plus
+                    the 0.9% additional Medicare surtax above $200,000 for single and head of household filers or
+                    $250,000 for married couples filing jointly. State income tax is the third layer, and it is the
+                    layer that moves the most between states.
                 </p>
                 <p>
-                    A $100,000 salary for a single filer in Texas illustrates the arithmetic. Pre-tax deductions are zero
-                    and the standard deduction is $16,100, so federal taxable income is $83,900. That lands in the 22%
-                    bracket and produces $13,170 of federal income tax. FICA is $6,200 of Social Security plus $1,450 of
-                    Medicare, or $7,650, because the salary is below the $176,100 wage base. Texas has no wage income
-                    tax, so take-home pay is $79,180 a year, about $6,598 a month, $3,045 biweekly and $1,523 a week.
+                    A $100,000 salary for a single filer in Texas illustrates the arithmetic the take home pay calculator
+                    runs. Pre-tax deductions are zero and the standard deduction is $16,100, so federal taxable income is
+                    $83,900. That lands in the 22% bracket and produces $13,170 of federal income tax. FICA is $6,200 of
+                    Social Security plus $1,450 of Medicare, or $7,650, because the salary is below the $176,100 wage
+                    base. Texas has no wage income tax, so take home pay is $79,180 a year, about $6,598 a month, $3,045
+                    biweekly and $1,523 a week.
                 </p>
                 <p>
                     Move the same salary to a state with a graduated income tax and the state line appears. That is why
@@ -44,11 +46,21 @@ export default function TakeHomePaySeoContent() {
                     number: you can see exactly which layer is eating the paycheck before you renegotiate, relocate or
                     change a deferral election.
                 </p>
+                <div className="my-6 flex justify-center">
+                    <Image
+                        src="/images/take-home-pay-formula.svg"
+                        alt="Take Home Pay Calculator formula diagram showing gross salary minus federal income tax, FICA and state income tax equals net annual take home pay across 50 states"
+                        width={800}
+                        height={400}
+                        className="rounded-xl border border-white/10 w-full max-w-2xl h-auto shadow-2xl"
+                        loading="lazy"
+                    />
+                </div>
             </div>
 
             <div id="state-differences" className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-                    Why the State You Live In Changes Net Pay So Much
+                    Take Home Pay Calculator: How Each State Withholds
                 </h2>
                 <p>
                     Nine states have no wage income tax at all — Alaska, Florida, Nevada, New Hampshire, South Dakota,
@@ -74,7 +86,7 @@ export default function TakeHomePaySeoContent() {
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-                    What 401(k) and HSA Contributions Actually Change
+                    What 401(k) and HSA Contributions Change in the Take Home Pay Calculator
                 </h2>
                 <p>
                     Pre-tax deferrals are not all treated the same. A traditional 401(k) contribution lowers your federal
@@ -84,15 +96,15 @@ export default function TakeHomePaySeoContent() {
                     the same time.
                 </p>
                 <p>
-                    The calculator applies that difference directly, and it caps total deductions at gross pay so a large
-                    deferral can never produce a negative paycheck. If you are weighing a raise against a deferral, run
-                    both numbers and compare the net annual figure rather than the gross offer.
+                    The take home pay calculator applies that difference directly, and it caps total deductions at gross
+                    pay so a large deferral can never produce a negative paycheck. If you are weighing a raise against a
+                    deferral, run both numbers and compare the net annual figure rather than the gross offer.
                 </p>
             </div>
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-                    What This Calculator Does Not Know
+                    What This Take Home Pay Calculator Does Not Know
                 </h2>
                 <p>
                     It does not know your other income, itemized deductions, credits, dependents, local taxes or

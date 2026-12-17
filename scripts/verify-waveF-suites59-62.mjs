@@ -379,8 +379,8 @@ check("hp share", hp.buildShareQuery({ ...hpBaseInput, helpers: 1 }), "rate=75&m
 const newMetas = [
     ["employee-utilization", metaExtra.EMPLOYEE_UTILIZATION_META, "Employee Utilization Calculator – Capacity & Billable Rate", "Employee Utilization Calculator"],
     ["work-efficiency", metaExtra.WORK_EFFICIENCY_META, "Work Efficiency Calculator – Standard vs Actual Hours", "Work Efficiency Calculator"],
-    ["lawn-mowing-cost", metaExtra.LAWN_MOWING_COST_META, "Lawn Mowing Cost Calculator – Per Sq Ft, Acre & Frequency", "Lawn Mowing Cost Calculator"],
-    ["handyman-pricing", metaExtra.HANDYMAN_PRICING_META, "Handyman Pricing Calculator – Hourly, Flat Rate & Markup", "Handyman Pricing Calculator"],
+    ["lawn-mowing-cost", metaExtra.LAWN_MOWING_COST_META, "Lawn Mowing Cost Calculator: Price Per Acre & Sq Ft", "Lawn Mowing Cost Calculator"],
+    ["handyman-pricing", metaExtra.HANDYMAN_PRICING_META, "Handyman Pricing Calculator: Hourly & Flat Rate Estimator", "Handyman Pricing Calculator"],
 ];
 for (const [slug, meta, expectedTitle, expectedH1] of newMetas) {
     truthy([
@@ -481,7 +481,7 @@ const PAGES = [
     },
     {
         slug: "lawn-mowing-cost",
-        expectedTitle: "Lawn Mowing Cost Calculator – Per Sq Ft, Acre & Frequency",
+        expectedTitle: "Lawn Mowing Cost Calculator: Price Per Acre & Sq Ft",
         forbiddenTitleWords: [],
         expectedH1: "Lawn Mowing Cost Calculator",
         forbiddenH1Words: [],
@@ -492,7 +492,7 @@ const PAGES = [
     },
     {
         slug: "handyman-pricing",
-        expectedTitle: "Handyman Pricing Calculator – Hourly, Flat Rate & Markup",
+        expectedTitle: "Handyman Pricing Calculator: Hourly & Flat Rate Estimator",
         forbiddenTitleWords: [],
         expectedH1: "Handyman Pricing Calculator",
         forbiddenH1Words: [],

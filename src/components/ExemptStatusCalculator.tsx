@@ -563,7 +563,7 @@ export default function ExemptStatusCalculator() {
                     </li>
                     <li>
                         <Link href="/calculator/take-home-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                            Take-Home Pay Calculator
+                        Take Home Pay Calculator
                         </Link>{" "}
                         shows what the salary above actually nets after federal tax, FICA and state tax in all 50 states.
                     </li>

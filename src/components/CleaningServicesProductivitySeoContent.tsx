@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 react；依赖 lucide-react 图标
  * [OUTPUT]: 导出 CleaningServicesProductivitySeoContent 组件
- * [POS]: src/components 的商业清洁保洁与 ISSA 612 深度权威 SEO 内容与基准矩阵，承接 /calculator/cleaning-services 路由
+ * [POS]: src/components 的商业清洁保洁与 ISSA 612 深度权威 SEO 内容与基准矩阵，承接 /calculator/cleaning-services 路由（BL-131：首 H2 补全 cleaning services productivity calculator 主词）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -27,7 +27,7 @@ export default function CleaningServicesProductivitySeoContent() {
       <section className="space-y-4">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
           <Sparkles className="w-5 h-5 text-emerald-500" />
-          <span>Commercial Cleaning Time Calculator Architecture &amp; ISSA 612 Formulas</span>
+          <span>Cleaning Services Productivity Calculator Architecture &amp; ISSA 612 Formulas</span>
         </h2>
         <p className="text-sm text-muted-foreground">
           This <strong>cleaning services productivity calculator</strong> turns facility square footage into defensible labor hours, crew production rates, and profitable janitorial bids. Facility directors, janitorial contractors, and building operations managers use a <strong>cleaning services productivity calculator</strong> to forecast daily cleaning labor hours and measure crew output per square foot before a contract is signed. In modern facilities management, cleaning productivity is governed by standardized time-and-motion studies published under the ISSA 612 Cleaning Times standard, balancing facility floor density, restroom fixture counts, and specialized surface care protocols.

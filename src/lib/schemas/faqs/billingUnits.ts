@@ -17,6 +17,18 @@ export const billingUnitsFaqs: FAQItem[] = [
         answer: "Under the Medicare 8-Minute Rule, both 55 minutes and 60 minutes equal 4 billable units because the 4-unit bracket spans 53 through 67 total timed minutes. You only advance to 5 billable units when cumulative direct timed treatment reaches 68 minutes or longer.",
     },
     {
+        question: "How many units is 55 minutes?",
+        answer: "55 minutes equals 4 billing units under the Medicare 8-Minute Rule. The 4-unit bracket runs from 53 to 67 total timed minutes, so 55 minutes bills 4 units — not 3 — because the 10 minutes past 45 clear the 8-minute substantial-portion threshold.",
+    },
+    {
+        question: "How many units is 55 minutes for insurance reimbursement?",
+        answer: "Under the Medicare 8-Minute Rule, 55 timed minutes bill as 4 units, so a payer that follows CMS rules reimburses 4 units. Commercial insurers using AMA substantial portion rules may evaluate each CPT code separately and reimburse fewer units, so confirm which rule your payer applies before you submit the claim.",
+    },
+    {
+        question: "What is the 8-minute rule cheat sheet?",
+        answer: "The 8-minute rule cheat sheet is one line: 8-22 minutes = 1 unit, 23-37 = 2 units, 38-52 = 3 units, 53-67 = 4 units, 68-82 = 5 units, 83-97 = 6 units, 98-112 = 7 units, and 113-127 = 8 units. In a spreadsheet the whole chart collapses to =IF(A2<8,0,INT((A2+7)/15)).",
+    },
+    {
         question: "What is the Medicare 8-minute rule formula for Excel?",
         answer: "To convert total timed minutes in cell A2 into Medicare 8-minute rule billing units in Excel or Google Sheets, enter =IF(A2<8,0,INT((A2+7)/15)). For example, A2 = 7 returns 0 units, A2 = 8 returns 1 unit, A2 = 38 returns 3 units, and A2 = 55 returns 4 units. Multiply units by 0.25 (=B2*0.25) to convert units into decimal billing hours.",
     },

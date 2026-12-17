@@ -140,10 +140,10 @@ export const INDUSTRY_SUITE_META_CORE: Record<string, IndustrySuiteMeta> = {
     },
     "cleaning-services": {
         badgeText: "Commercial Janitorial & ISSA 612 Suite",
-        titlePrefix: "Cleaning Services",
-        titleSuffix: "Productivity Calculator",
+        titlePrefix: "Cleaning Services Productivity Calculator",
+        titleSuffix: "(Sq Ft Per Hour)",
         subtitle: "This cleaning services productivity calculator turns ISSA 612 rates into square feet per hour, labor hours per 1,000 sq ft, and profitable janitorial bids.",
-        metaTitle: "Cleaning Services Productivity Calculator: ISSA Rates & Sq Ft per Hour",
+        metaTitle: "Cleaning Services Productivity Calculator (ISSA Rates)",
         metaDescription: "Free cleaning services productivity calculator for janitorial crews. Estimate square feet per hour, labor hours per 1,000 sq ft, and bid margins with ISSA 612.",
         keywords: [
             "cleaning services productivity calculator",
@@ -180,7 +180,8 @@ export const INDUSTRY_SUITE_META_CORE: Record<string, IndustrySuiteMeta> = {
     },
     welding: {
         badgeText: "Structural Welding & AWS D1.1 Suite",
-        titlePrefix: "Welding & Fabrication",
+        titlePrefix: "Welding",
+        titleSuffix: "Productivity Calculator",
         subtitle: "Calculate weld metal deposition rates, arc-on time utilization, and fabrication labor cost per foot.",
         metaTitle: "Welding Productivity Calculator | Deposition Rate & AWS",
         metaDescription: "Free welding productivity calculator to measure filler metal deposition rate, arc-on operating factor, joint volume consumption, and fabrication cost per foot.",

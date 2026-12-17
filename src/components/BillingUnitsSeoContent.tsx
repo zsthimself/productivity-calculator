@@ -1,11 +1,12 @@
 /**
  * [INPUT]: Next/Image, Next/Link
  * [OUTPUT]: BillingUnitsSeoContent component for /calculator/billing-units
- * [POS]: 医疗与物理治疗 8 分钟计费规则深度指南、Excel 公式表、CMS vs AMA 差异及 FAQ 语义正文
+ * [POS]: 医疗与物理治疗 8 分钟计费规则深度指南：8 Minute Rule Billing Units Chart H2、Excel 公式表、CMS vs AMA 差异及 13 条 FAQ 语义正文（与 FAQPage 1:1，BL-131 / BL-135）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import Image from "next/image";
 import Link from "next/link";
+import { billingUnitsFaqs } from "@/lib/schemas/faqs/billingUnits";
 
 const EIGHT_MIN_CHART = [
   { units: 1, range: "8 – 22 minutes", midpoint: "15 mins", hours: "0.25 hrs", note: "Minimum 8-minute threshold to bill 1 unit" },
@@ -40,17 +41,17 @@ export default function BillingUnitsSeoContent() {
             Visual Reference &amp; Medicare 8-Minute Thresholds
           </span>
           <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-            How the Billing Units Calculator Converts Minutes to Units
+            How the 8 Minute Rule Billing Units Calculator Converts Minutes to Units
           </h2>
           <p className="text-sm md:text-base text-[var(--text-secondary)] font-body max-w-2xl mx-auto mt-2">
-            A medical unit conversion tool turns total direct one-on-one timed treatment minutes into compliant 15-minute CPT increments without risking audit underbilling or overbilling.
+            This 8 minute rule billing units calculator turns total direct one-on-one timed treatment minutes into compliant 15-minute CPT increments without risking audit underbilling or overbilling.
           </p>
         </div>
 
         <div className="my-6 flex justify-center">
           <Image
             src="/images/billing-units-formula.svg"
-            alt="Billing units calculator formula architecture showing Medicare 8-minute rule brackets and multi-CPT allocation"
+            alt="8 minute rule billing units calculator formula architecture showing Medicare 8-minute rule brackets and multi-CPT allocation"
             width={800}
             height={400}
             className="rounded-xl border border-white/10 w-full max-w-2xl h-auto shadow-2xl"
@@ -114,7 +115,7 @@ export default function BillingUnitsSeoContent() {
       <div className="card-neon rounded-2xl p-8 md:p-12 space-y-6">
         <div className="border-b border-[var(--border)] pb-4">
           <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-            Complete Minutes to Units Chart (1 to 10 Units)
+            8 Minute Rule Billing Units Chart (1 to 10 Units)
           </h2>
           <p className="text-sm text-[var(--text-secondary)] font-body mt-2">
             Reference table verified against CMS Medicare Benefit Policy Manual (Pub. 100-02, Chapter 15) plus equivalent decimal hours for payroll and daily timecard audits.
@@ -363,95 +364,15 @@ export default function BillingUnitsSeoContent() {
         </div>
 
         <div className="space-y-4 text-sm font-body">
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white mb-2 text-base">
-              How is a billing units calculator used under the Medicare 8-Minute Rule?
-            </h3>
-            <p className="text-[var(--text-secondary)] leading-relaxed">
-              This billing units calculator sums all direct one-on-one timed treatment minutes from your visit and checks Medicare’s 8-minute substantial portion rule (also available on our dedicated <Link href="/calculator/8-minute-rule" className="text-[var(--neon-cyan)] underline hover:text-white">8 Minute Rule Calculator</Link>). You need at least 8 total timed minutes to bill 1 unit, and every 15-minute midpoint adds 1 additional unit via <code className="text-white">FLOOR((Minutes + 7) ÷ 15)</code>.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white mb-2 text-base">
-              How many billing units is 55 minutes or 60 minutes?
-            </h3>
-            <p className="text-[var(--text-secondary)] leading-relaxed">
-              Both 55 minutes and 60 minutes equal <strong>4 billing units</strong> under Medicare guidelines because the 4-unit bracket covers 53 through 67 timed minutes. A session must reach 68 timed minutes before billing 5 units.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white mb-2 text-base">
-              What is the Medicare 8-minute rule formula for Excel?
-            </h3>
-            <p className="text-[var(--text-secondary)] leading-relaxed">
-              Use <code className="text-emerald-300">=IF(A2&lt;8, 0, INT((A2+7)/15))</code> in Excel or Google Sheets with minutes placed in cell <code className="text-white">A2</code>. To convert unit volume back into paid shift hours, multiply units by <code className="text-white">0.25</code>.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white mb-2 text-base">
-              What is the difference between Medicare 8-Minute Rule and AMA billing rules?
-            </h3>
-            <p className="text-[var(--text-secondary)] leading-relaxed">
-              Medicare allows providers to pool cumulative timed minutes and assign leftover units to the CPT code with the largest remainder. Many commercial payers following AMA guidelines require each individual CPT code to stand on its own without combining two sub-8-minute remainders.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white mb-2 text-base">
-              What happens if two CPT codes tie for remainder minutes?
-            </h3>
-            <p className="text-[var(--text-secondary)] leading-relaxed">
-              When cumulative timed minutes allow an extra unit and two CPT codes have the exact same remaining minutes (for example, 11 minutes of 97110 and 11 minutes of 97140 totaling 22 minutes = 1 unit), the clinician selects whichever service consumed higher clinical skill or represented the primary treatment goal.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white mb-2 text-base">
-              Do untimed codes like PT evaluations count toward timed billing units?
-            </h3>
-            <p className="text-[var(--text-secondary)] leading-relaxed">
-              No. Untimed service-based codes—including PT evaluations (97161–97163), OT evaluations (97165–97167), attended hot/cold packs (97010), and unattended modalities—are always billed as a single unit per date of service regardless of duration and must be excluded from your timed-minute pool.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white mb-2 text-base">
-              How many units is 55 minutes for Medicare billing?
-            </h3>
-            <p className="text-[var(--text-secondary)] leading-relaxed">
-              <strong>4 units.</strong> For Medicare billing, 55 timed minutes fall inside the 53–67 minute bracket, so the claim supports 4 billable units.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white mb-2 text-base">
-              How many units is 23 minutes?
-            </h3>
-            <p className="text-[var(--text-secondary)] leading-relaxed">
-              <strong>2 units.</strong> 23 minutes is the first minute of the 23–37 minute bracket, so it unlocks the second unit.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white mb-2 text-base">
-              How many units is 38 minutes?
-            </h3>
-            <p className="text-[var(--text-secondary)] leading-relaxed">
-              <strong>3 units.</strong> 38 minutes opens the 38–52 minute bracket, which allows 3 billable units.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white mb-2 text-base">
-              What is the minimum time for 3 units?
-            </h3>
-            <p className="text-[var(--text-secondary)] leading-relaxed">
-              <strong>38 minutes.</strong> You need at least 38 timed minutes to bill 3 units; 37 minutes still bills only 2 units.
-            </p>
-          </div>
+          {billingUnitsFaqs.map((faq) => (
+            <div
+              key={faq.question}
+              className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]"
+            >
+              <h3 className="font-bold text-white mb-2 text-base">{faq.question}</h3>
+              <p className="text-[var(--text-secondary)] leading-relaxed">{faq.answer}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

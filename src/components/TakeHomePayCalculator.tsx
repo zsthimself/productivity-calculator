@@ -1,6 +1,6 @@
 /**
  * @INPUT: src/lib/takeHomePay 纯计算模块（2026 联邦税表 / FICA / 51 州模型 / 50 州对比表 / CSV / 分享参数）
- * @OUTPUT: TakeHomePayCalculator —— 首屏输入区 + 年/月/双周/周实得四卡 + 联邦/FICA/州税拆解 + 可搜索排序的 50 州+DC 对比表 + CSV 导出 + 可分享链接
+ * @OUTPUT: TakeHomePayCalculator —— 首屏输入区 + 年/月/双周/周实得四卡 + 联邦/FICA/州税拆解 + 可搜索排序的 50 州+DC 对比表 + CSV 导出 + 可分享链接（BL-131 去连字符主词）
  * @POS: src/components 的 /calculator/take-home-pay 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新所属文件夹的 _META.md。
@@ -306,8 +306,9 @@ export default function TakeHomePayCalculator() {
                 </div>
 
                 <p className="text-xs text-slate-400">
-                    {TAX_YEAR_LABEL} · Informational estimate only, not tax advice. 401(k) deferrals lower income tax but
-                    not FICA wages; payroll HSA contributions lower both. Deductions are capped at gross pay.
+                    {TAX_YEAR_LABEL} · Informational estimate only, not tax advice. This take home pay calculator
+                    applies 401(k) deferrals to income tax but not FICA wages; payroll HSA contributions lower both.
+                    Deductions are capped at gross pay.
                 </p>
             </div>
 
@@ -375,7 +376,7 @@ export default function TakeHomePayCalculator() {
                             <dd className="text-white">{money2(result.stateTax)}</dd>
                         </div>
                         <div className="flex justify-between border-t border-white/10 pt-2">
-                            <dt className="font-display text-white">Net take-home pay</dt>
+                            <dt className="font-display text-white">Net take home pay</dt>
                             <dd className="font-display text-xl text-emerald-300">{money(result.netAnnual)}</dd>
                         </div>
                     </dl>
@@ -433,7 +434,7 @@ export default function TakeHomePayCalculator() {
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--neon-cyan)] text-black font-display font-semibold text-sm"
                 >
                     <Download className="w-4 h-4" />
-                    Export 50-state take-home table ({TAKE_HOME_CSV_FILENAME})
+                    Export 50-state take home table ({TAKE_HOME_CSV_FILENAME})
                 </button>
                 <button
                     type="button"
@@ -448,7 +449,7 @@ export default function TakeHomePayCalculator() {
             <div id="state-comparison-table" className="card-neon rounded-2xl p-5 md:p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 className="font-display text-xl md:text-2xl font-bold text-white">
-                        50 States + DC take-home comparison
+                        50 States + DC take home comparison
                     </h2>
                     <div className="flex flex-wrap items-center gap-3">
                         <label className="relative">
@@ -458,7 +459,7 @@ export default function TakeHomePayCalculator() {
                                 value={stateFilter}
                                 onChange={(event) => setStateFilter(event.target.value)}
                                 placeholder="Search state"
-                                aria-label="Search the 50-state take-home comparison table"
+                                aria-label="Search the 50-state take home comparison table"
                                 className="input-neon pl-8 pr-3 py-1.5 rounded-xl text-white text-xs"
                             />
                         </label>

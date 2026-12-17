@@ -18,7 +18,7 @@ export const MILITARY_PAY_2027_META: IndustrySuiteMeta = {
         "Project 2027 monthly basic pay for every grade and longevity step from the 2026 DFAS baseline, then add BAH and BAS for a gross and after-tax estimate.",
     metaTitle: "Military Pay Chart 2027: Raise Calculator & Pay Table",
     metaDescription:
-        "Military pay chart 2027 projected from the 2026 DFAS table. Switch the raise assumption, compare 2026 vs 2027 by grade and years of service, and export the full chart as CSV.",
+        "Military pay chart 2027 projected from the 2026 DFAS table. Switch the raise assumption, compare 2026 vs 2027 by grade and years of service, and export CSV.",
     keywords: [
         "military pay chart 2027",
         "2027 military pay raise",
@@ -58,7 +58,7 @@ export const LOTTERY_TAX_META: IndustrySuiteMeta = {
         "Compare a lottery lump sum against the 30-year graduated annuity, see why 24% federal withholding is not your final tax bill, and check your state's lottery tax rate.",
     metaTitle: "Lottery Tax Calculator: Lump Sum vs Annuity & State Tax",
     metaDescription:
-        "Free lottery tax calculator. Compare lump sum vs 30-year annuity, see 24% federal withholding against your real federal tax, add state lottery tax, and export the 50-state table.",
+        "Free lottery tax calculator. Compare lump sum vs 30-year annuity, see 24% federal withholding against your real federal tax, and add state lottery tax.",
     keywords: [
         "lottery tax calculator",
         "lottery lump sum vs annuity",
@@ -78,7 +78,7 @@ export const DIMENSIONAL_WEIGHT_META: IndustrySuiteMeta = {
         "Calculate DIM weight from package dimensions, compare UPS, FedEx, USPS and DHL divisors, and get the billable weight for a single box or a multi-package shipment.",
     metaTitle: "Dimensional Weight Calculator (DIM Weight) – in, cm, kg, lb",
     metaDescription:
-        "Free dimensional weight calculator (DIM weight) in inches, centimeters, kilograms and pounds. Compare UPS 139, FedEx 139, USPS 166 and DHL 5000 divisors and get billable weight.",
+        "Free dimensional weight calculator (DIM weight) in inches, centimeters, kilograms and pounds. Compare UPS, FedEx, USPS and DHL divisors and billable weight.",
     keywords: [
         "dimensional weight calculator",
         "dim weight calculator",
@@ -90,14 +90,14 @@ export const DIMENSIONAL_WEIGHT_META: IndustrySuiteMeta = {
 };
 
 export const TAKE_HOME_PAY_META: IndustrySuiteMeta = {
-    badgeText: "Take-Home Pay & 50-State Net Salary Suite",
-    titlePrefix: "Take-Home Pay Calculator",
+    badgeText: "Take Home Pay & 50-State Net Salary Suite",
+    titlePrefix: "Take Home Pay Calculator:",
     titleSuffix: "50-State Net Salary (2026)",
     subtitle:
-        "Turn a salary or hourly rate into net annual, monthly, biweekly and weekly pay after 2026 federal tax, FICA and state income tax, then compare all 50 states + DC.",
-    metaTitle: "Take-Home Pay Calculator: 50-State Net Salary (2026)",
+        "This take home pay calculator turns a salary or hourly rate into net annual, monthly, biweekly and weekly pay after 2026 federal tax, FICA and state income tax, then compares all 50 states + DC.",
+    metaTitle: "Take Home Pay Calculator: 50-State Net Salary (2026)",
     metaDescription:
-        "Free take-home pay calculator for 2026. See net annual, monthly, biweekly and weekly pay after federal tax, FICA and state income tax, and compare all 50 states + DC.",
+        "Free take home pay calculator for 2026. See net annual, monthly, biweekly and weekly pay after federal tax, FICA and state income tax in all 50 states.",
     keywords: [
         "take home pay calculator",
         "take home pay by state",
@@ -117,7 +117,7 @@ export const EXEMPT_STATUS_META: IndustrySuiteMeta = {
         "Run the FLSA salary basis, salary level and duties tests in order, compare federal and state salary thresholds, and estimate the overtime exposure of a misclassified role.",
     metaTitle: "Exempt vs Non-Exempt Calculator: FLSA Salary & Duties Test",
     metaDescription:
-        "Free exempt vs non-exempt calculator. Check the FLSA salary basis, salary level and duties tests, compare $684/week with CA, NY, WA, CO, AK and ME thresholds, and estimate overtime exposure.",
+        "Free exempt vs non-exempt calculator. Check the FLSA salary basis, salary level and duties tests, compare state thresholds, and estimate overtime exposure.",
     keywords: [
         "exempt vs non-exempt calculator",
         "flsa exemption calculator",
@@ -255,9 +255,9 @@ export const LAWN_MOWING_COST_META: IndustrySuiteMeta = {
     titleSuffix: "Calculator",
     subtitle:
         "Quote any lawn in square feet or acres with grass height, slope and obstacle multipliers, trimming, blowing and bagging add-ons, frequency discounts and a full contractor cost breakdown.",
-    metaTitle: "Lawn Mowing Cost Calculator – Per Sq Ft, Acre & Frequency",
+    metaTitle: "Lawn Mowing Cost Calculator: Price Per Acre & Sq Ft",
     metaDescription:
-        "Free lawn mowing cost calculator. Quote lawns per square foot or acre with grass height, slope and obstacle multipliers, add-ons, weekly or biweekly season discounts and net margin.",
+        "Free lawn mowing cost calculator. Quote lawns per square foot or acre with grass height, slope and obstacle multipliers, add-ons and season discounts.",
     keywords: [
         "lawn mowing cost calculator",
         "lawn mowing price calculator",
@@ -274,10 +274,10 @@ export const HANDYMAN_PRICING_META: IndustrySuiteMeta = {
     titlePrefix: "Handyman Pricing",
     titleSuffix: "Calculator",
     subtitle:
-        "Turn target hourly rate, estimated hours, helpers, material markup, mileage and overhead into a flat-rate quote, with a minimum service call fee floor and net profit per hour.",
-    metaTitle: "Handyman Pricing Calculator – Hourly, Flat Rate & Markup",
+        "This handyman pricing calculator turns target hourly rate, estimated hours, helpers, material markup, mileage and overhead into a flat-rate quote, with a minimum service call fee floor and net profit per hour.",
+    metaTitle: "Handyman Pricing Calculator: Hourly & Flat Rate Estimator",
     metaDescription:
-        "Free handyman pricing calculator. Build a flat-rate quote from target hourly rate, hours, helpers, material markup, mileage and overhead, with a minimum service call fee floor.",
+        "Free handyman pricing calculator. Turn hourly rate, hours, helpers, material markup, mileage and overhead into a flat-rate quote with a minimum service fee.",
     keywords: [
         "handyman pricing calculator",
         "handyman hourly rate calculator",

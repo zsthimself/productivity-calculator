@@ -90,7 +90,7 @@ export default function ContractorVsEmployeeSeoContent() {
                     </Link>{" "}
                     adds overhead on top of payroll. If you want to compare what the worker keeps, the{" "}
                     <Link href="/calculator/take-home-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                        Take-Home Pay Calculator
+                        Take Home Pay Calculator
                     </Link>{" "}
                     shows net pay after federal, FICA and state tax.
                 </p>

@@ -20,7 +20,7 @@ CallCenterProductivitySeoContent.tsx: 呼叫中心深度权威指南，SVG图表
 LogisticsProductivityCalculator.tsx: 仓储物流生产力计算器，UPH分拣率/循环周期/单件履约成本，465行
 LogisticsProductivitySeoContent.tsx: 仓储物流权威深度语义指南，SVG图表/UPH公式/拣货打包基准表/UPH到单均人工成本/FAQ（BL-094）
 CleaningServicesProductivityCalculator.tsx: 商业清洁保洁生产力计算器，ISSA 612工时/团队流速/保洁合同报价，475行
-CleaningServicesProductivitySeoContent.tsx: 商业清洁保洁权威深度语义指南，SVG架构图/ISSA基准表/成本案例/FAQ，295行
+CleaningServicesProductivitySeoContent.tsx: 商业清洁保洁权威深度语义指南，SVG架构图/ISSA基准表/成本案例/FAQ（BL-131：H2 补全主词 + H1 sq ft per hour）
 HealthcareProductivityCalculator.tsx: 医疗卫生与临床运营生产力计算器，wRVU医生考核/住院护士HPPD/门诊负荷，465行
 HealthcareProductivitySeoContent.tsx: 医疗卫生权威深度语义指南，SVG架构图/MGMA基准表/住院排班案例/FAQ，295行
 WeldingProductivityCalculator.tsx: 焊接与构件制造生产力计算器，AWS熔敷率/电弧持续率/焊缝用量/单英尺成本，730行
@@ -58,7 +58,7 @@ WritingProductivitySeoContent.tsx: 内容创作权威深度语义指南，SVG架
 GeneralProductivityCalculator.tsx: 全行业通用生产力计算器，单要素工时产出/柯布道格拉斯TFP/复合要素边际模型，520行
 GeneralProductivitySeoContent.tsx: 全行业通用权威深度语义指南，SVG架构图/BLS与OECD宏观基准表/密尔沃基重工业案例/FAQ，340行
 BillingUnitsCalculator.tsx: CMS 8分钟计费单元三模式计算器，分钟转单元/多CPT余数拆分配额/单元转工时折算
-BillingUnitsSeoContent.tsx: 8分钟规则计费单元深度指南，CMS vs AMA对照/1-10U查找表/Excel公式与FAQ
+BillingUnitsSeoContent.tsx: 8分钟规则计费单元深度指南，8 Minute Rule Billing Units Chart H2/CMS vs AMA对照/1-10U查找表/Excel公式与13条FAQ（BL-131）
 TimeEfficiencyCalculator.tsx: 时间效率与工时利用率三模式计算器，标准实际耗时比/班次有效利用率/团队年化省时收益
 TimeEfficiencySeoContent.tsx: 时间效率深度语义指南，SVG架构图/Excel公式表/行业基准表与FAQ
 TotalFactorProductivityCalculator.tsx: 全要素(TFP)与多要素(MFP)三模式计算器，Cobb-Douglas/KLEMS指数/Solow增长核算
@@ -70,7 +70,7 @@ ProductivityPercentageSeoContent.tsx: 生产力百分比深度语义指南，800
 ProductivityLunchBreakCalculator.tsx: 含午休扣减生产力三模式计算器，打卡起止与30/45/60m午休扣减%/目标下班倒推/五日周汇总
 ProductivityLunchBreakSeoContent.tsx: 含午休扣减生产力深度语义指南，800x400公式SVG/午休矩阵表/DOL 29 CFR § 785.19参照与Excel公式
 TimeCardWithLunchCalculator.tsx: 时间卡与午休扣减双模式计算器，7日打卡表/未付午休扣减/加班拆分/周薪与复制摘要
-TimeCardWithLunchSeoContent.tsx: 时间卡与午休扣减深度语义指南，实操步骤H2/800x400公式SVG/十进制小时表/各州用餐休息概览/Excel公式/details可见FAQ（BL-094）
+TimeCardWithLunchSeoContent.tsx: 时间卡与午休扣减深度语义指南，time card with lunch 首段与 H2/800x400公式SVG/十进制小时表/各州用餐休息概览/Excel公式/details可见FAQ（BL-094/BL-131）
 OvertimePayCalculator.tsx: 加班费三模式计算器，加班拆解/1.5x与2x速查矩阵/固定薪资非豁免隐含时薪
 OvertimePaySeoContent.tsx: 加班费与time and a half深度语义指南，800x400公式SVG/时薪对照表/FLSA与加州日加班对照与FAQ
 PtoAccrualCalculator.tsx: PTO三模式计算器，按薪资周期累积与余额/按工时比率累积/未休假折现
@@ -94,7 +94,7 @@ PressureWashingPricingSeoContent.tsx: 高压清洗报价深度语义指南，800
 PaidSickLeaveCalculator.tsx: 带薪病假法定累积计算器，州/雇主规模/工时/结转/已用，含CSV导出与打印摘要
 PaidSickLeaveSeoContent.tsx: 带薪病假深度语义指南，800x400公式SVG/逐州累积比率与上限对照表/地方条例/结转与等待期与FAQ
 MilitaryPay2027Calculator.tsx: 2027军衔薪酬套件，口径条+首屏完整基准表+2026vs2027对照+BAH/BAS税后估算+CSV（BL-068/BL-113）
-MilitaryPay2027SeoContent.tsx: 2027军衔薪酬深度指南，读表四步/军种区块/BAH与BAS/退休内链与6条可见FAQ（BL-068/BL-113）
+MilitaryPay2027SeoContent.tsx: 2027军衔薪酬深度指南，读表四步/军种区块/BAH与BAS/4-5词长尾小节/退休内链与6条可见FAQ（BL-068/BL-113/BL-131）
 HoursTrackerCalculator.tsx: 工时日志套件，动态行+localStorage+跨午夜与休息夹紧+HH:MM与十进制双显+CSV与复制摘要（BL-110/BL-113）
 HoursTrackerSeoContent.tsx: 工时日志深度指南，边界处理/HH:MM换算表/字段说明/导出与隐私/6条可见FAQ（BL-110/BL-113）
 Footer.tsx: 全局合规页脚，包含描述性Popular Tools导流与法律链接

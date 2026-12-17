@@ -10,7 +10,7 @@ export const handymanPricingFaqs: FAQItem[] = [
     {
         question: "How should a handyman price a job?",
         answer:
-            "Start from a target hourly rate, multiply by estimated hours, add helper labor if any, apply an overhead percentage, mark up materials, and add round-trip mileage. The result is your flat-rate quote before any minimum charge. This calculator builds that number line by line, then enforces your minimum service call fee so short jobs still cover the truck roll.",
+            "Start from a target hourly rate, multiply by estimated hours, add helper labor if any, apply an overhead percentage, mark up materials, and add round-trip mileage. The result is your flat-rate quote before any minimum charge. This handyman pricing calculator builds that number line by line, then enforces your minimum service call fee so short jobs still cover the truck roll.",
     },
     {
         question: "What is a minimum service call fee?",
@@ -20,7 +20,7 @@ export const handymanPricingFaqs: FAQItem[] = [
     {
         question: "How much should a handyman charge per hour in 2026?",
         answer:
-            "Solo handymen commonly charge $60 to $95 per hour, while licensed and insured operators in high-cost metros reach $100 to $125. Your target rate should cover labor, insurance, tools, vehicle and non-billable admin time. The calculator reports effective net profit per hour after overhead and materials, so you can see whether a flat-rate quote actually pays your target.",
+            "Solo handymen commonly charge $60 to $95 per hour, while licensed and insured operators in high-cost metros reach $100 to $125. Your target rate should cover labor, insurance, tools, vehicle and non-billable admin time. The handyman pricing calculator reports effective net profit per hour after overhead and materials, so you can see whether a flat-rate quote actually pays your target.",
     },
     {
         question: "What material markup should a handyman charge?",
@@ -40,7 +40,7 @@ export const handymanPricingFaqs: FAQItem[] = [
     {
         question: "Should I quote flat rate or hourly?",
         answer:
-            "Flat-rate pricing is better for common repair tasks because the customer knows the price up front and you keep the upside if you finish early. Hourly billing works for open-ended punch lists and diagnostics. Use the flat-rate quote as your headline and keep the hourly equivalent visible — the calculator prints the effective billable hourly rate and revenue per labor hour for the same job.",
+            "Flat-rate pricing is better for common repair tasks because the customer knows the price up front and you keep the upside if you finish early. Hourly billing works for open-ended punch lists and diagnostics. Use the flat-rate quote as your headline and keep the hourly equivalent visible — the handyman pricing calculator prints the effective billable hourly rate and revenue per labor hour for the same job.",
     },
     {
         question: "How long do common handyman jobs take?",

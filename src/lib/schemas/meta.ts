@@ -60,9 +60,9 @@ export function getIndustryMeta(
             };
         case "cleaning-services":
             return {
-                name: "Commercial Cleaning Time Calculator",
+                name: "Cleaning Services Productivity Calculator",
                 description:
-                    "Free commercial cleaning time calculator to estimate janitorial labor hours, square footage production rates, and contract bidding costs with ISSA standards.",
+                    "Free cleaning services productivity calculator for janitorial crews. Estimate square feet per hour, labor hours per 1,000 sq ft, and bid margins with ISSA 612.",
             };
         case "healthcare":
             return {
@@ -174,9 +174,9 @@ export function getIndustryMeta(
             };
         case "billing-units":
             return {
-                name: "Billing Units Calculator",
+                name: "8 Minute Rule Billing Units Calculator",
                 description:
-                    "Free billing units calculator for Medicare 8-minute rule and medical CPT billing. Convert therapy minutes to units, compare CMS vs AMA rules, and audit claims.",
+                    "8 minute rule billing units calculator: 55 minutes equals 4 billing units under Medicare. See the full minutes-to-units chart, rounding table and FAQ.",
             };
         case "time-efficiency":
             return {
@@ -296,7 +296,7 @@ export function getIndustryMeta(
             return {
                 name: "Pressure Washing Pricing Calculator",
                 description:
-                    "Free pressure washing pricing calculator. Quote driveways, siding soft washes, decks, and roofs per square foot with soil, story, and region multipliers.",
+                    "Free pressure washing pricing calculator. Quote driveways, soft wash siding, decks, and roofs per sq ft with minimum charge math.",
             };
         case "paid-sick-leave":
             return {
@@ -308,7 +308,7 @@ export function getIndustryMeta(
             return {
                 name: "Military Pay Chart 2027",
                 description:
-                    "Projected 2027 military pay chart built from the 2026 DFAS basic pay table. Switch the raise assumption, compare 2026 vs 2027 by grade and years of service, add BAH and BAS, and export the full chart as CSV.",
+                    "Military pay chart 2027 projected from the 2026 DFAS table. Switch the raise assumption, compare 2026 vs 2027 by grade and years of service, and export CSV.",
             };
         case "hours-tracker":
             return {
@@ -320,25 +320,25 @@ export function getIndustryMeta(
             return {
                 name: "Lottery Tax Calculator",
                 description:
-                    "Free lottery tax calculator for lump sum vs 30-year annuity payouts. Compare 24% federal withholding against your actual federal tax, add state lottery tax, and export the 50-state rate table.",
+                    "Free lottery tax calculator. Compare lump sum vs 30-year annuity, see 24% federal withholding against your real federal tax, and add state lottery tax.",
             };
         case "dimensional-weight":
             return {
                 name: "Dimensional Weight Calculator",
                 description:
-                    "Free dimensional weight (DIM weight) calculator in inches, centimeters, kilograms and pounds. Compare UPS, FedEx, USPS and DHL divisors and get the billable weight per package.",
+                    "Free dimensional weight calculator (DIM weight) in inches, centimeters, kilograms and pounds. Compare UPS, FedEx, USPS and DHL divisors and billable weight.",
             };
         case "take-home-pay":
             return {
-                name: "Take-Home Pay Calculator",
+                name: "Take Home Pay Calculator",
                 description:
-                    "Free take-home pay calculator for 2026. Convert a salary or hourly rate into net annual, monthly, biweekly and weekly pay after federal tax, FICA and state income tax, and compare all 50 states + DC.",
+                    "Free take home pay calculator for 2026. See net annual, monthly, biweekly and weekly pay after federal tax, FICA and state income tax in all 50 states.",
             };
         case "exempt-vs-non-exempt":
             return {
                 name: "Exempt vs Non-Exempt Calculator",
                 description:
-                    "Free exempt vs non-exempt calculator. Run the FLSA salary basis, salary level and duties tests, compare federal and state salary thresholds, and estimate the overtime exposure of a misclassified role.",
+                    "Free exempt vs non-exempt calculator. Check the FLSA salary basis, salary level and duties tests, compare state thresholds, and estimate overtime exposure.",
             };
         case "percent-to-goal":
             return {
@@ -380,13 +380,13 @@ export function getIndustryMeta(
             return {
                 name: "Lawn Mowing Cost Calculator",
                 description:
-                    "Free lawn mowing cost calculator. Quote lawns per square foot or acre with grass height, slope and obstacle multipliers, add-ons, frequency discounts, contractor job hours and net margin.",
+                    "Free lawn mowing cost calculator. Quote lawns per square foot or acre with grass height, slope and obstacle multipliers, add-ons and season discounts.",
             };
         case "handyman-pricing":
             return {
                 name: "Handyman Pricing Calculator",
                 description:
-                    "Free handyman pricing calculator. Turn target hourly rate, hours, helpers, material markup, mileage and overhead into a flat-rate quote with a minimum service call fee floor.",
+                    "Free handyman pricing calculator. Turn hourly rate, hours, helpers, material markup, mileage and overhead into a flat-rate quote with a minimum service fee.",
             };
         default:
             return {
