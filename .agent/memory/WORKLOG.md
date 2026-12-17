@@ -1,5 +1,9 @@
 # WORKLOG.md - Site 04 Engineering Activity Log
 
+## 2026-12-17: `BL-135` Phase 2 八页纯增量词群互链、首屏直答卡与主词分工 (`TASK-090` / `DEC-059`, Commit `eee8747`)
+- **执行概要**: 由双擎主力 B `antigravity (gemini-4-hydrogen-xhigh)` 在隔离 worktree `productivity-calculator-bl135p2` 交付 `a8ce93b`（20 文件，均 `<=790` 行），经总管 Neon 独立盲审与 SOP-13 复测 `--no-ff` 合入 `master`（`eee8747`，回滚基线 `0da7a25`）推送生产：9 页 Title/Description/H1/URL 与基线逐字节 0 改动，落地 8 页词群互链组件、`time-efficiency`/`productivity-percentage` 首屏直答卡、首页与 `manufacturing` 及 `writing`/`data-entry` 主词分工并修复 4 页 FAQ 漂移至 9/9 1:1 一致。
+- **验证证据**: `scripts/verify-bl135-phase2.mjs --mutation` **`392/392` + `8/8 KILLED`** 0 残留、`verify-bl131-bl135.mjs` `437/437`、`tsc 0`、`eslint 0`、`npm run build 328/328 (2.7s)`、最大 JS chunk `219.3 KB`、`out/` `rel="sponsored"=0`、`/es noindex` 完好（`growth.db #323–#326`）。
+
 ## 2026-12-17: 午班 `BL-131 + BL-135` 全部 C/B 病灶修复与高优纯增量 (`TASK-089` / `DEC-058`, Commit `ebad3af`)
 - **执行概要**: 承接母舰 12-17 12:30 免费 500 分出厂复检处方，由 0 积分 `dsh (wb-proxy/deepseek-v4.1-flash)` 在隔离 worktree `productivity-calculator-bl131` 交付 `b25e3c5`（34 文件），经总管独立盲审与 SOP-13 复测 `--no-ff` 合入 `master`（`ebad3af`，回滚基线 `5f0c7ef`）推送生产：① `/calculator/take-home-pay` 65 C 去连字符修复（Title/H1 52c、Desc 151c、密度 2.11%、SVG alt）；② `/calculator/handyman-pricing` 65 C 主词落地（Title 57c、Desc 156c、密度 2.14%）；③ `/calculator/billing-units` 87 B 对齐 `8 Minute Rule Billing Units Calculator`（Title 53c + 首屏 55 分钟=4 单位直答卡 + 5 条真实搜索 FAQ 13=13 + Schema）；④ 4 新套件 Desc 压至 151–156c 并补 4 张公式 SVG alt；⑤ `cleaning-services`/`time-card-with-lunch`/`welding`/`lawn-mowing-cost`/`pressure-washing-pricing` 与 `/guides/how-to-calculate-productivity` H1 `Productivity Formula` + 3 条互链。
 - **验证证据**: `scripts/verify-bl131-bl135.mjs --mutation` **`437/437` + `9/9 KILLED`** 0 残留、`npx tsc --noEmit` 0 错、`npm run lint` 0 errors、`npm run build` **328/328 静态页**、最大 JS chunk **`219.3 KB`**、`out/` `rel="sponsored"=0`、`/es noindex` 完好。
