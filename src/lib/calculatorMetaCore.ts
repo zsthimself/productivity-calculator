@@ -279,7 +279,7 @@ export const INDUSTRY_SUITE_META_CORE: Record<string, IndustrySuiteMeta> = {
         titlePrefix: "Data Entry Speed & Accuracy",
         subtitle: "Calculate gross and net keystrokes per hour (KPH), error-adjusted speed, and BPO record processing costs.",
         metaTitle: "Data Entry Productivity Calculator: KPH, WPM & Error Rate",
-        metaDescription: "Measure data entry speed in keystrokes and words per hour. Enter your totals and error count to see throughput, accuracy and the cost of every mistake.",
+        metaDescription: "Data entry productivity calculator: convert KPH and WPM into accuracy-adjusted net speed and estimate batch completion time for any queue.",
         keywords: [
             "data entry productivity calculator",
             "data entry speed calculator",
@@ -441,7 +441,7 @@ export const INDUSTRY_SUITE_META_CORE: Record<string, IndustrySuiteMeta> = {
         titlePrefix: "Graphic Design & Creative Studio",
         subtitle: "Measure asset turnaround time, client revision drag percentage, and realized effective hourly rate.",
         metaTitle: "Graphic Design Productivity Calculator: Real Hourly Rate",
-        metaDescription: "See what your design hours actually earn. Enter billable hours, project fees and revision time to get your effective hourly rate and revision cost.",
+        metaDescription: "Graphic design productivity calculator: turn billable hours into your real hourly rate, billable ratio and effective income per project.",
         keywords: [
             "graphic design productivity calculator",
             "designer productivity calculator",
@@ -459,7 +459,7 @@ export const INDUSTRY_SUITE_META_CORE: Record<string, IndustrySuiteMeta> = {
         titlePrefix: "Writing & Content Creation",
         subtitle: "Calculate drafted words per hour (WPH), editing overhead ratio, and effective per-word hourly pay.",
         metaTitle: "Writing Productivity Calculator: Words Per Hour to Rate",
-        metaDescription: "Turn your writing speed into real money. Enter words per hour and hours worked to get your effective hourly rate, daily output and where you lose time.",
+        metaDescription: "Writing productivity calculator: turn words per hour, draft-to-publish velocity and editing hours into your effective hourly rate per article.",
         keywords: [
             "freelance writing productivity calculator",
             "writing productivity calculator",

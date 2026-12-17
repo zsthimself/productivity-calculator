@@ -1,12 +1,13 @@
 /**
- * [INPUT]: 依赖 react；依赖 lucide-react 图标
+ * [INPUT]: 依赖 react；依赖 lucide-react 图标；依赖 logisticsFaqs（与 FAQPage JSON-LD 同源）
  * [OUTPUT]: 导出 LogisticsProductivitySeoContent 组件
- * [POS]: src/components 的仓储物流与供应链深度权威 SEO 内容与基准矩阵，承接 /calculator/logistics 路由
+ * [POS]: src/components 的仓储物流与供应链深度权威 SEO 内容与基准矩阵，承接 /calculator/logistics 路由；含 UPH Calculator 拣货/打包基准表、UPH 到单均人工成本 H2 与 details 可见 FAQ（BL-094）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import React from "react";
 import Link from "next/link";
+import { logisticsFaqs } from "@/lib/schemas/faqs/logistics";
 import {
   Truck,
   Package,
@@ -246,54 +247,115 @@ export default function LogisticsProductivitySeoContent() {
         </div>
       </section>
 
+      {/* 5b. UPH Calculator: Pick Rate vs Pack Rate Benchmarks */}
+      <section className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <Boxes className="w-5 h-5 text-amber-500" />
+          <span>How to Use the UPH Calculator: Pick Rate vs Pack Rate Benchmarks</span>
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          A warehouse <strong>UPH calculator</strong> separates picking from packing so each stage is measured against
+          the right target. Pick rate counts units pulled from inventory bins per direct pick hour (Units Picked ÷ Pick
+          Labor Hours), while pack rate counts orders boxed and labeled per pack hour (Orders Packed ÷ Pack Labor
+          Hours). Blending the two hides where labor hours are actually lost, so benchmark them side by side with the
+          table below.
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-border/60 bg-card/30">
+          <table className="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr className="border-b border-border/60 bg-muted/40 font-semibold text-foreground">
+                <th className="p-3">Warehouse Profile</th>
+                <th className="p-3">Pick Rate (UPH)</th>
+                <th className="p-3">Pack Rate (Orders / Hour)</th>
+                <th className="p-3">Units per Order</th>
+                <th className="p-3">Packing Labor Cost / Order</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border/40 font-mono">
+              <tr className="hover:bg-muted/20">
+                <td className="p-3 font-sans font-medium text-foreground">E-Commerce DTC (Small Parcel)</td>
+                <td className="p-3 text-amber-400">120 – 160</td>
+                <td className="p-3 text-blue-400">35 – 55</td>
+                <td className="p-3 text-foreground">1.2 – 2.0</td>
+                <td className="p-3 text-foreground">$0.45 – $0.75</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-3 font-sans font-medium text-foreground">3PL Multi-Client Bulk Storage</td>
+                <td className="p-3 text-amber-400">70 – 95</td>
+                <td className="p-3 text-blue-400">20 – 30</td>
+                <td className="p-3 text-foreground">2.5 – 4.0</td>
+                <td className="p-3 text-foreground">$0.85 – $1.30</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-3 font-sans font-medium text-foreground">Retail Cross-Docking Hub</td>
+                <td className="p-3 text-amber-400">180 – 250</td>
+                <td className="p-3 text-blue-400">60 – 90</td>
+                <td className="p-3 text-foreground">1.0 – 1.5</td>
+                <td className="p-3 text-foreground">$0.25 – $0.45</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-3 font-sans font-medium text-foreground">Cold Chain &amp; Pharmaceutical</td>
+                <td className="p-3 text-amber-400">60 – 85</td>
+                <td className="p-3 text-blue-400">15 – 25</td>
+                <td className="p-3 text-foreground">1.5 – 2.5</td>
+                <td className="p-3 text-foreground">$1.10 – $1.80</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          Measure both rates over the same shift window. If pick rate is on target while pack rate lags, the bottleneck
+          sits at pack stations, cartonization, or label printing rather than in the aisles.
+        </p>
+      </section>
+
+      {/* 5c. UPH to Labor Cost per Order */}
+      <section className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <DollarSign className="w-5 h-5 text-emerald-400" />
+          <span>How UPH Connects to Labor Cost per Order</span>
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Units per hour is the bridge between throughput and unit economics. Once you know UPH and the average units per
+          order, labor cost per order follows directly:{" "}
+          <strong>Labor Cost per Order = (Loaded Hourly Rate × Units per Order) ÷ UPH</strong>.
+        </p>
+        <div className="p-4 rounded-xl bg-card/50 border border-border/50 font-mono text-xs text-emerald-400">
+          Labor Cost per Order = ($24.00 loaded hourly rate × 1.8 units per order) ÷ 120 UPH = $0.36 per order
+        </div>
+        <p className="text-sm text-muted-foreground">
+          Lift the same operation to 160 UPH and picking labor drops to $0.27 per order, a 25% reduction without touching
+          wages. That is why a 10-point UPH gain is worth more than a small wage negotiation, and why warehouse teams
+          reconcile UPH against the loaded hourly rate from the{" "}
+          <Link href="/calculator/time-card-with-lunch" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            Time Card Calculator with Lunch
+          </Link>{" "}
+          before quoting a 3PL contract. For the broader output-per-labor-hour ratio, compare your facility in the{" "}
+          <Link href="/calculator/labor" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            Labor Productivity Calculator
+          </Link>
+          .
+        </p>
+      </section>
+
       {/* 6. Authoritative PAA FAQs */}
       <section className="space-y-4">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-amber-500" />
           <span>Frequently Asked Questions: Logistics &amp; Warehouse Productivity</span>
         </h2>
-        <div className="divide-y divide-border/60 rounded-xl border border-border/60 bg-card/30">
-          <div className="p-4 space-y-1">
-            <h3 className="text-sm font-semibold text-foreground">What is a good warehouse picking UPH benchmark?</h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              In standard ecommerce small-parcel fulfillment, a competitive target pick velocity ranges between 120 and 150 units per hour (UPH) for manual cart piece-picking, and 200+ UPH for goods-to-person automated shuttle systems. For heavy pallet and case-picking in 3PL industrial warehouses, benchmarks typically range from 60 to 90 UPH due to forklift transit and safety protocols.
-            </p>
-          </div>
-
-          <div className="p-4 space-y-1">
-            <h3 className="text-sm font-semibold text-foreground">How do you calculate warehouse logistics productivity?</h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Warehouse logistics productivity is calculated by dividing total output volume (units picked, orders packed, or cartons loaded) by total direct labor hours consumed during the shift. You can further evaluate economic productivity by calculating the unit labor cost: dividing total loaded warehouse payroll by the number of completed shipments.
-            </p>
-          </div>
-
-          <div className="p-4 space-y-1">
-            <h3 className="text-sm font-semibold text-foreground">What is the difference between warehouse productivity and fulfillment efficiency?</h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Warehouse productivity measures operational output rate per resource unit (e.g., units per man-hour UPH or parcels per driver shift). Fulfillment efficiency is a broader measure that includes process quality, order accuracy percentage (e.g., 99.8% perfect order rate), dock-to-stock latency, and SLA compliance within customer delivery promises.
-            </p>
-          </div>
-
-          <div className="p-4 space-y-1">
-            <h3 className="text-sm font-semibold text-foreground">How does dock-to-stock time affect overall order cycle time?</h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Dock-to-stock latency measures the time elapsed from when an inbound shipment arrives at the receiving dock to when goods are scanned and available in inventory bins for picking. If dock-to-stock exceeds 4 hours, inventory replenishment bottlenecks cause stockouts on active pick lines, forcing pickers to wait and drastically reducing overall order cycle velocity.
-            </p>
-          </div>
-
-          <div className="p-4 space-y-1">
-            <h3 className="text-sm font-semibold text-foreground">What is the standard cost per order (CPO) in 3PL fulfillment?</h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Standard warehouse handling cost per order (excluding carrier postage) ranges between $2.50 and $4.80 for standard B2C parcels containing 1 to 3 items. Operations with advanced cartonization, automated sortation, and high UPH rates can lower handling costs below $2.00 per order, while fragile, serialized, or cold-chain goods often exceed $6.00 per order.
-            </p>
-          </div>
-
-          <div className="p-4 space-y-1">
-            <h3 className="text-sm font-semibold text-foreground">How does wave picking improve warehouse units per hour?</h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Wave picking groups orders by common criteria—such as shipping carrier cutoff, delivery zone, or shared SKU location—into scheduled execution waves. Instead of individual pickers traversing the entire warehouse for isolated orders, associates pick high-density SKU batches along optimized routes, reducing travel time by up to 40% and elevating UPH.
-            </p>
-          </div>
+        <div className="space-y-3">
+          {logisticsFaqs.map((faq) => (
+            <details key={faq.question} className="group rounded-xl border border-border/60 bg-card/30 p-4 transition-all">
+              <summary className="flex cursor-pointer items-center justify-between font-medium text-foreground text-sm list-none">
+                <span>{faq.question}</span>
+                <span className="text-muted-foreground group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <p className="text-xs text-muted-foreground mt-3 pt-3 border-t border-border/40 leading-relaxed">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
         </div>
       </section>
 

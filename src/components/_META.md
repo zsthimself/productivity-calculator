@@ -13,7 +13,8 @@
 | `BillingUnitsCalculator.tsx` | 医疗与物理治疗 8 分钟计费单元计算器（分钟转单元、多 CPT 余数分拆、单元转工时折算） |
 | `BillingUnitsSeoContent.tsx` | 8 分钟规则计费单元深度指南、CMS vs AMA 规则表、Excel 公式与 FAQ |
 | `TimeCardWithLunchCalculator.tsx` | 周时间卡与单班次工时计算器，含未付午休扣减、加班拆分与周薪（BL-044 Wave 1） |
-| `TimeCardWithLunchSeoContent.tsx` | 时间卡与午休扣减深度指南，十进制小时表、各州用餐休息概览、Excel 公式与 FAQ |
+| `TimeCardWithLunchSeoContent.tsx` | 时间卡与午休扣减深度指南：实操步骤 H2、十进制小时表、各州用餐休息概览、Excel 公式与 details 可见 FAQ（BL-044 / BL-094） |
+| `LogisticsProductivitySeoContent.tsx` | 仓储物流权威深度语义指南：SVG 公式图、UPH 拣货/打包基准表、UPH 到单均人工成本 H2 与 details 可见 FAQ（与 FAQPage 1:1，BL-094） |
 | `OvertimePayCalculator.tsx` | 加班费三模式计算器：加班拆解 / 1.5x 与 2x 速查表 / 固定薪资非豁免（BL-044 Wave 1） |
 | `OvertimePaySeoContent.tsx` | 加班费与 time and a half 深度指南，时薪对照表、FLSA 与加州日加班对照与 FAQ |
 | `PtoAccrualCalculator.tsx` | PTO 三模式计算器：按薪资周期累积与余额 / 按工时累积 / 未休假折现（BL-044 Wave 1） |

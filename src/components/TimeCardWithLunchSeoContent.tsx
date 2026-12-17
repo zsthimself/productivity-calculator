@@ -1,7 +1,7 @@
 /**
  * [INPUT]: Next/Link, timeCardWithLunchFaqs from @/lib/schemas/faqs/timeCardWithLunch
  * [OUTPUT]: TimeCardWithLunchSeoContent component for /calculator/time-card-with-lunch
- * [POS]: 考勤打卡与午休扣减深度语义攻略：公式拆解、算例、分钟转十进制表、各州用餐休息概览、Excel 公式、FAQ 与内链闭环
+ * [POS]: 考勤打卡与午休扣减深度语义攻略：实操步骤 H2（Time Card Calculator with Lunch）、公式拆解、算例、分钟转十进制表、各州用餐休息概览、Excel 公式、details 可见 FAQ（与 FAQPage 1:1）与内链闭环（BL-094）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from "react";
@@ -41,7 +41,7 @@ export default function TimeCardWithLunchSeoContent() {
             {/* Section 1 */}
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-6">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-                    How the Time Card Calculator With Lunch Break Works
+                    How to Use a Time Card Calculator with Lunch Breaks for Weekly Payroll
                 </h2>
                 <p>
                     A <strong className="text-white">time card calculator with lunch</strong> turns raw punch data into
@@ -49,15 +49,21 @@ export default function TimeCardWithLunchSeoContent() {
                     day. The tool converts the elapsed interval into minutes, subtracts the meal period, and stores the
                     remainder as net paid time. Daily net minutes are summed across the workweek, split into regular and
                     overtime buckets, and multiplied by your hourly rate and overtime factor to produce gross wages.
-                </p>                <p>
+                </p>
+                <ol className="list-decimal list-inside space-y-2 text-sm md:text-base">
+                    <li>Enter the clock-in and clock-out time for each day; shifts that cross midnight are detected automatically.</li>
+                    <li>Add the unpaid meal minutes for that day, such as 30 for a standard half-hour lunch.</li>
+                    <li>Check each daily row in both HH:MM and decimal hours before moving to the next day.</li>
+                    <li>Review the weekly split into regular hours, overtime above your threshold, and gross pay.</li>
+                </ol>
+                <p>
                     Most payroll errors come from two places: forgetting to deduct the unpaid lunch, and entering hours
-                    as HH:MM when the payroll system expects decimal hours. A{" "}
-                    <strong className="text-white">time card calculator with lunch</strong> removes both failure modes by
+                    as HH:MM when the payroll system expects decimal hours. This calculator removes both failure modes by
                     showing the decimal figure, the HH:MM figure, and the money figure together.
                 </p>
                 <p>
-                    Use a <strong className="text-white">time card calculator with lunch</strong> for payroll, billing
-                    reconciliation, and shift audits, and keep a separate clinical tool for productivity percentages.
+                    Use the tool for payroll, billing reconciliation, and shift audits, and keep a separate clinical tool
+                    for productivity percentages.
                 </p>
 
                 <div className="my-6 rounded-xl overflow-hidden border border-white/10 bg-slate-950/70">
@@ -113,11 +119,10 @@ export default function TimeCardWithLunchSeoContent() {
                 <p>
                     Under the federal Fair Labor Standards Act, a bona fide meal period is unpaid and excluded from hours
                     worked when it lasts at least 30 minutes and the employee is completely relieved of duties. Short
-                    rest breaks of 5 to 20 minutes are paid and stay inside your net hours. That distinction is why a{" "}
-                    <strong className="text-white">time card calculator with lunch</strong> exposes a separate lunch
-                    field: a 15-minute coffee break and a 30-minute meal period have very different payroll
-                    consequences. A <strong className="text-white">time card calculator with lunch</strong> that lumps
-                    both into one break box will overpay or underpay someone every week.
+                    rest breaks of 5 to 20 minutes are paid and stay inside your net hours. That distinction is why the
+                    calculator exposes a separate lunch field: a 15-minute coffee break and a 30-minute meal period have
+                    very different payroll consequences. A payroll tool that lumps both into one break box will overpay
+                    or underpay someone every week.
                 </p>
             </div>
 
@@ -128,8 +133,8 @@ export default function TimeCardWithLunchSeoContent() {
                 </h2>
                 <p>
                     The default state of this page is a five-day week, 08:00 to 17:00, with a 30-minute unpaid lunch.
-                    That is the most common shift pattern in payroll, so it is worth walking through what a{" "}
-                    <strong className="text-white">time card calculator with lunch</strong> produces.
+                    That is the most common shift pattern in payroll, so it is worth walking through what this
+                    calculator produces.
                 </p>
 
                 <h3 className="font-display text-xl font-bold text-white">
@@ -140,9 +145,7 @@ export default function TimeCardWithLunchSeoContent() {
                     period leaves 510 minutes, which is 8.50 net hours per day. Over five days that is 42.50 net hours.
                     With a 40-hour threshold, the week splits into 40.00 regular hours and 2.50 overtime hours. At a
                     $24.00 base rate, regular pay is $960.00 and overtime is 2.50 x $36.00 = $90.00, so the weekly gross
-                    is $1,050.00. Those are the exact figures a{" "}
-                    <strong className="text-white">time card calculator with lunch</strong> should return on its
-                    defaults.
+                    is $1,050.00. Those are the exact figures the calculator should return on its defaults.
                 </p>
 
                 <h3 className="font-display text-xl font-bold text-white">
@@ -161,11 +164,9 @@ export default function TimeCardWithLunchSeoContent() {
                 <p>
                     A 22:00 to 06:00 punch spans 480 elapsed minutes once a full day is added for the midnight crossing.
                     With a 30-minute unpaid meal, net shift time is 450 minutes, or 7.50 decimal hours. Overnight logic
-                    is what separates a purpose-built{" "}
-                    <strong className="text-white">time card calculator with lunch</strong> from a spreadsheet that
-                    returns a negative number when clock-out is earlier than clock-in. The same{" "}
-                    <strong className="text-white">time card calculator with lunch</strong> handles a 12-hour night
-                    rotation without any manual correction.
+                    is what separates a purpose-built payroll time card tool from a spreadsheet that returns a negative
+                    number when clock-out is earlier than clock-in. The same tool handles a 12-hour night rotation
+                    without any manual correction.
                 </p>
             </div>
 
@@ -202,7 +203,7 @@ export default function TimeCardWithLunchSeoContent() {
                 <p>
                     A useful sanity check: 42.50 decimal hours equals 42 hours and 30 minutes, not 42 hours and 50
                     minutes. Mixing the two conventions is the most expensive rounding mistake in small-team payroll, so
-                    a <strong className="text-white">time card calculator with lunch</strong> always shows both formats.
+                    the calculator always shows both formats.
                 </p>
             </div>
 
@@ -238,10 +239,9 @@ export default function TimeCardWithLunchSeoContent() {
                     </table>
                 </div>
                 <p>
-                    Because these rules change, treat the output of this{" "}
-                    <strong className="text-white">time card calculator with lunch</strong> as a gross-pay estimate
-                    rather than a legal determination. If your state requires a premium for a missed meal period, add
-                    that premium manually after the gross figure is computed.
+                    Because these rules change, treat the output of this time card tool as a gross-pay estimate rather
+                    than a legal determination. If your state requires a premium for a missed meal period, add that
+                    premium manually after the gross figure is computed.
                 </p>
             </div>
 
@@ -251,9 +251,8 @@ export default function TimeCardWithLunchSeoContent() {
                     Excel and Google Sheets Formulas for a Weekly Time Card
                 </h2>
                 <p>
-                    If your team logs punches in a spreadsheet, these formulas reproduce the math of this{" "}
-                    <strong className="text-white">time card calculator with lunch</strong>. Store clock times as real
-                    time values rather than text so the subtraction works.
+                    If your team logs punches in a spreadsheet, these formulas reproduce the math of this calculator.
+                    Store clock times as real time values rather than text so the subtraction works.
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
                     {EXCEL_ROWS.map((r) => (
@@ -271,12 +270,14 @@ export default function TimeCardWithLunchSeoContent() {
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
                     Frequently Asked Questions
                 </h2>
-                <div className="space-y-4">
+                <div className="space-y-3">
                     {timeCardWithLunchFaqs.map((faq) => (
-                        <div key={faq.question} className="p-4 rounded-xl bg-slate-900/60 border border-white/10">
-                            <h3 className="font-display text-base font-bold text-white mb-1.5">{faq.question}</h3>
-                            <p className="text-sm text-[var(--text-secondary)]">{faq.answer}</p>
-                        </div>
+                        <details key={faq.question} className="group rounded-xl bg-slate-900/60 border border-white/10 p-4">
+                            <summary className="font-display text-base font-bold text-white cursor-pointer list-none">
+                                {faq.question}
+                            </summary>
+                            <p className="mt-2 text-sm text-[var(--text-secondary)]">{faq.answer}</p>
+                        </details>
                     ))}
                 </div>
             </div>

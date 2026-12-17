@@ -104,7 +104,7 @@ export function getIndustryMeta(
             return {
                 name: "Data Entry Productivity Calculator",
                 description:
-                    "Measure data entry speed in keystrokes and words per hour. Enter your totals and error count to see throughput, accuracy and the cost of every mistake.",
+                    "Data entry productivity calculator: convert KPH and WPM into accuracy-adjusted net speed and estimate batch completion time for any queue.",
             };
         case "marketing":
             return {
@@ -158,13 +158,13 @@ export function getIndustryMeta(
             return {
                 name: "Graphic Design Productivity Calculator",
                 description:
-                    "See what your design hours actually earn. Enter billable hours, project fees and revision time to get your effective hourly rate and revision cost.",
+                    "Graphic design productivity calculator: turn billable hours into your real hourly rate, billable ratio and effective income per project.",
             };
         case "writing":
             return {
                 name: "Writing Productivity Calculator",
                 description:
-                    "Turn your writing speed into real money. Enter words per hour and hours worked to get your effective hourly rate, daily output and where you lose time.",
+                    "Writing productivity calculator: turn words per hour, draft-to-publish velocity and editing hours into your effective hourly rate per article.",
             };
         case "general":
             return {
