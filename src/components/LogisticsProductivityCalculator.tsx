@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 react 的 useState, useMemo；依赖 lucide-react 图标；依赖 Tailwind CSS
+ * [INPUT]: 依赖 react 的 useState, useMemo；依赖 lucide-react 图标；依赖 Tailwind CSS；依赖 src/components/NumericInput
  * [OUTPUT]: 导出 LogisticsProductivityCalculator 组件
  * [POS]: src/components 的仓储与物流人效专属计算器，承接 /calculator/logistics 路由
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -8,6 +8,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import { NumericInput } from "@/components/NumericInput";
 import {
   Truck,
   Package,
@@ -379,12 +380,11 @@ export function LogisticsProductivityCalculator() {
                 <span>Total Units Picked / Packed</span>
                 <span className="font-mono text-amber-400">{unitsProcessed.toLocaleString()} units</span>
               </label>
-              <input
-                type="number"
-                min="10"
-                step="50"
+              <NumericInput
+                min={10}
+                step={50}
                 value={unitsProcessed}
-                onChange={(e) => setUnitsProcessed(Math.max(1, Number(e.target.value)))}
+                onValueChange={setUnitsProcessed}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-amber-500"
               />
               <span className="text-[11px] text-slate-500">Total volume handled in shift</span>
@@ -395,12 +395,11 @@ export function LogisticsProductivityCalculator() {
                 <span>Direct Labor Hours</span>
                 <span className="font-mono text-amber-400">{directLaborHours} hrs</span>
               </label>
-              <input
-                type="number"
-                min="0.5"
-                step="0.5"
+              <NumericInput
+                min={0.5}
+                step={0.5}
                 value={directLaborHours}
-                onChange={(e) => setDirectLaborHours(Math.max(0.1, Number(e.target.value)))}
+                onValueChange={setDirectLaborHours}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-amber-500"
               />
               <span className="text-[11px] text-slate-500">Cumulative picker/packer hours</span>
@@ -411,12 +410,11 @@ export function LogisticsProductivityCalculator() {
                 <span>Fully Loaded Hourly Wage ($/hr)</span>
                 <span className="font-mono text-amber-400">${hourlyWage.toFixed(2)}/hr</span>
               </label>
-              <input
-                type="number"
-                min="10"
-                step="0.5"
+              <NumericInput
+                min={10}
+                step={0.5}
                 value={hourlyWage}
-                onChange={(e) => setHourlyWage(Math.max(1, Number(e.target.value)))}
+                onValueChange={setHourlyWage}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-amber-500"
               />
               <span className="text-[11px] text-slate-500">Base wage + benefits + overtime</span>
@@ -427,12 +425,11 @@ export function LogisticsProductivityCalculator() {
                 <span>Facility Target UPH Benchmark</span>
                 <span className="font-mono text-amber-400">{benchmarkUph} UPH</span>
               </label>
-              <input
-                type="number"
-                min="20"
-                step="5"
+              <NumericInput
+                min={20}
+                step={5}
                 value={benchmarkUph}
-                onChange={(e) => setBenchmarkUph(Math.max(1, Number(e.target.value)))}
+                onValueChange={setBenchmarkUph}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-amber-500"
               />
               <span className="text-[11px] text-slate-500">WERC standard: 120-150 UPH</span>
@@ -494,12 +491,11 @@ export function LogisticsProductivityCalculator() {
                 <span>Orders Received Today</span>
                 <span className="font-mono text-amber-400">{ordersReceived.toLocaleString()} orders</span>
               </label>
-              <input
-                type="number"
-                min="10"
-                step="50"
+              <NumericInput
+                min={10}
+                step={50}
                 value={ordersReceived}
-                onChange={(e) => setOrdersReceived(Math.max(1, Number(e.target.value)))}
+                onValueChange={setOrdersReceived}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-amber-500"
               />
               <span className="text-[11px] text-slate-500">Customer orders batched for fulfillment</span>
@@ -510,12 +506,11 @@ export function LogisticsProductivityCalculator() {
                 <span>Orders Dispatched Within SLA</span>
                 <span className="font-mono text-amber-400">{ordersShippedSla.toLocaleString()} orders</span>
               </label>
-              <input
-                type="number"
-                min="0"
-                step="20"
+              <NumericInput
+                min={0}
+                step={20}
                 value={ordersShippedSla}
-                onChange={(e) => setOrdersShippedSla(Math.max(0, Number(e.target.value)))}
+                onValueChange={setOrdersShippedSla}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-amber-500"
               />
               <span className="text-[11px] text-slate-500">Manifested before carrier cutoff window</span>
@@ -526,12 +521,11 @@ export function LogisticsProductivityCalculator() {
                 <span>Dock-to-Stock Latency (Hours)</span>
                 <span className="font-mono text-amber-400">{dockToStockHours} hrs</span>
               </label>
-              <input
-                type="number"
-                min="0.1"
-                step="0.2"
+              <NumericInput
+                min={0.1}
+                step={0.2}
                 value={dockToStockHours}
-                onChange={(e) => setDockToStockHours(Math.max(0.1, Number(e.target.value)))}
+                onValueChange={setDockToStockHours}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-amber-500"
               />
               <span className="text-[11px] text-slate-500">Inbound trailer unseal to bin putaway</span>
@@ -542,12 +536,11 @@ export function LogisticsProductivityCalculator() {
                 <span>Average Order Cycle Time (Hours)</span>
                 <span className="font-mono text-amber-400">{orderCycleHours} hrs</span>
               </label>
-              <input
-                type="number"
-                min="0.1"
-                step="0.2"
+              <NumericInput
+                min={0.1}
+                step={0.2}
                 value={orderCycleHours}
-                onChange={(e) => setOrderCycleHours(Math.max(0.1, Number(e.target.value)))}
+                onValueChange={setOrderCycleHours}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-amber-500"
               />
               <span className="text-[11px] text-slate-500">Order drop to outbound carrier staging</span>
@@ -604,12 +597,11 @@ export function LogisticsProductivityCalculator() {
                 <span>Completed Deliveries / Stops</span>
                 <span className="font-mono text-amber-400">{deliveriesCompleted.toLocaleString()} stops</span>
               </label>
-              <input
-                type="number"
-                min="10"
-                step="25"
+              <NumericInput
+                min={10}
+                step={25}
                 value={deliveriesCompleted}
-                onChange={(e) => setDeliveriesCompleted(Math.max(1, Number(e.target.value)))}
+                onValueChange={setDeliveriesCompleted}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-amber-500"
               />
               <span className="text-[11px] text-slate-500">Parcels or freight drops manifested</span>
@@ -620,12 +612,11 @@ export function LogisticsProductivityCalculator() {
                 <span>Active Delivery Drivers</span>
                 <span className="font-mono text-amber-400">{activeDrivers} drivers</span>
               </label>
-              <input
-                type="number"
-                min="1"
-                step="1"
+              <NumericInput
+                min={1}
+                step={1}
                 value={activeDrivers}
-                onChange={(e) => setActiveDrivers(Math.max(1, Number(e.target.value)))}
+                onValueChange={setActiveDrivers}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-amber-500"
               />
               <span className="text-[11px] text-slate-500">Active fleet operators on road</span>
@@ -636,12 +627,11 @@ export function LogisticsProductivityCalculator() {
                 <span>Route Shift Duration (Hours)</span>
                 <span className="font-mono text-amber-400">{routeHoursPerDriver} hrs</span>
               </label>
-              <input
-                type="number"
-                min="2"
-                step="0.5"
+              <NumericInput
+                min={2}
+                step={0.5}
                 value={routeHoursPerDriver}
-                onChange={(e) => setRouteHoursPerDriver(Math.max(1, Number(e.target.value)))}
+                onValueChange={setRouteHoursPerDriver}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-amber-500"
               />
               <span className="text-[11px] text-slate-500">Daily on-duty route hours</span>
@@ -652,12 +642,11 @@ export function LogisticsProductivityCalculator() {
                 <span>Total Fleet Daily Cost ($)</span>
                 <span className="font-mono text-amber-400">${totalFleetDailyCost.toLocaleString()}</span>
               </label>
-              <input
-                type="number"
-                min="100"
-                step="50"
+              <NumericInput
+                min={100}
+                step={50}
                 value={totalFleetDailyCost}
-                onChange={(e) => setTotalFleetDailyCost(Math.max(1, Number(e.target.value)))}
+                onValueChange={setTotalFleetDailyCost}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-amber-500"
               />
               <span className="text-[11px] text-slate-500">Driver wages + fuel + vehicle lease</span>

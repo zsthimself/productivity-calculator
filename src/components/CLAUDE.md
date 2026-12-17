@@ -102,6 +102,7 @@ Header.tsx: 顶部导航栏，品牌标识与快速跳转
 HistoryPanel.tsx: 本地存储计算历史记录浮窗
 IndustryList.tsx: 36行业计算器描述性搜索词锚文本内链矩阵网格
 LanguageSwitcher.tsx: 国际化语言切换器下拉框
+NumericInput.tsx: 受控数字输入原子组件（聚焦态保留草稿/清空/小数中间态，失焦态按 min/max 夹紧，外部 Preset 同步）
 ui/: Radix UI 原生基础组件库 (button, card, input, label, toggle)
 
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md

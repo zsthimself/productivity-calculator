@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 react 的 useState, useMemo；依赖 lucide-react 图标；依赖 Tailwind CSS
+ * [INPUT]: 依赖 react 的 useState, useMemo；依赖 lucide-react 图标；依赖 Tailwind CSS；依赖 src/components/NumericInput
  * [OUTPUT]: 导出 CleaningServicesProductivityCalculator 组件
  * [POS]: src/components 的商业保洁与物业人效专属计算器，承接 /calculator/cleaning-services 路由
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -8,6 +8,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import { NumericInput } from "@/components/NumericInput";
 import {
   Sparkles,
   Clock,
@@ -362,12 +363,11 @@ export function CleaningServicesProductivityCalculator() {
                 <span>Facility Cleanable Area (Sq Ft)</span>
                 <span className="font-mono text-teal-400">{facilitySqFt.toLocaleString()} sq ft</span>
               </label>
-              <input
-                type="number"
-                min="500"
-                step="500"
+              <NumericInput
+                min={500}
+                step={500}
                 value={facilitySqFt}
-                onChange={(e) => setFacilitySqFt(Math.max(100, Number(e.target.value)))}
+                onValueChange={setFacilitySqFt}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
               <span className="text-[11px] text-slate-500">Gross cleanable square footage</span>
@@ -378,12 +378,11 @@ export function CleaningServicesProductivityCalculator() {
                 <span>Production Rate (Sq Ft / Hour)</span>
                 <span className="font-mono text-teal-400">{productionRate.toLocaleString()} sq ft/hr</span>
               </label>
-              <input
-                type="number"
-                min="500"
-                step="100"
+              <NumericInput
+                min={500}
+                step={100}
                 value={productionRate}
-                onChange={(e) => setProductionRate(Math.max(100, Number(e.target.value)))}
+                onValueChange={setProductionRate}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
               <span className="text-[11px] text-slate-500">ISSA standard: 2,500 - 3,500 sq ft/hr</span>
@@ -394,13 +393,12 @@ export function CleaningServicesProductivityCalculator() {
                 <span>Cleaning Frequency (Days / Week)</span>
                 <span className="font-mono text-teal-400">{cleaningsPerWeek} days/wk</span>
               </label>
-              <input
-                type="number"
-                min="1"
-                max="7"
-                step="1"
+              <NumericInput
+                min={1}
+                max={7}
+                step={1}
                 value={cleaningsPerWeek}
-                onChange={(e) => setCleaningsPerWeek(Math.max(1, Math.min(7, Number(e.target.value))))}
+                onValueChange={setCleaningsPerWeek}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
               <span className="text-[11px] text-slate-500">Scheduled service days per week</span>
@@ -411,12 +409,11 @@ export function CleaningServicesProductivityCalculator() {
                 <span>Fully Loaded Cleaner Wage ($/hr)</span>
                 <span className="font-mono text-teal-400">${hourlyLaborWage.toFixed(2)}/hr</span>
               </label>
-              <input
-                type="number"
-                min="10"
-                step="0.5"
+              <NumericInput
+                min={10}
+                step={0.5}
                 value={hourlyLaborWage}
-                onChange={(e) => setHourlyLaborWage(Math.max(1, Number(e.target.value)))}
+                onValueChange={setHourlyLaborWage}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
               <span className="text-[11px] text-slate-500">Base hourly rate + taxes &amp; insurance</span>
@@ -478,12 +475,11 @@ export function CleaningServicesProductivityCalculator() {
                 <span>Total Cleaned Area (Sq Ft)</span>
                 <span className="font-mono text-teal-400">{cleanedSqFt.toLocaleString()} sq ft</span>
               </label>
-              <input
-                type="number"
-                min="500"
-                step="500"
+              <NumericInput
+                min={500}
+                step={500}
                 value={cleanedSqFt}
-                onChange={(e) => setCleanedSqFt(Math.max(100, Number(e.target.value)))}
+                onValueChange={setCleanedSqFt}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
               <span className="text-[11px] text-slate-500">Square footage serviced during shift</span>
@@ -494,12 +490,11 @@ export function CleaningServicesProductivityCalculator() {
                 <span>Active Cleaners on Duty</span>
                 <span className="font-mono text-teal-400">{crewSize} cleaners</span>
               </label>
-              <input
-                type="number"
-                min="1"
-                step="1"
+              <NumericInput
+                min={1}
+                step={1}
                 value={crewSize}
-                onChange={(e) => setCrewSize(Math.max(1, Number(e.target.value)))}
+                onValueChange={setCrewSize}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
               <span className="text-[11px] text-slate-500">Janitorial crew staff count</span>
@@ -510,12 +505,11 @@ export function CleaningServicesProductivityCalculator() {
                 <span>Shift Working Hours</span>
                 <span className="font-mono text-teal-400">{shiftDurationHours} hrs</span>
               </label>
-              <input
-                type="number"
-                min="0.5"
-                step="0.5"
+              <NumericInput
+                min={0.5}
+                step={0.5}
                 value={shiftDurationHours}
-                onChange={(e) => setShiftDurationHours(Math.max(0.5, Number(e.target.value)))}
+                onValueChange={setShiftDurationHours}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
               <span className="text-[11px] text-slate-500">Working duration per associate</span>
@@ -526,12 +520,11 @@ export function CleaningServicesProductivityCalculator() {
                 <span>Facility Target Rate Benchmark</span>
                 <span className="font-mono text-teal-400">{facilityTargetRate.toLocaleString()} sq ft/hr</span>
               </label>
-              <input
-                type="number"
-                min="500"
-                step="100"
+              <NumericInput
+                min={500}
+                step={100}
                 value={facilityTargetRate}
-                onChange={(e) => setFacilityTargetRate(Math.max(100, Number(e.target.value)))}
+                onValueChange={setFacilityTargetRate}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
               <span className="text-[11px] text-slate-500">Expected production rate standard</span>
@@ -584,12 +577,11 @@ export function CleaningServicesProductivityCalculator() {
                 <span>Billable Area (Sq Ft)</span>
                 <span className="font-mono text-teal-400">{contractSqFt.toLocaleString()} sq ft</span>
               </label>
-              <input
-                type="number"
-                min="500"
-                step="500"
+              <NumericInput
+                min={500}
+                step={500}
                 value={contractSqFt}
-                onChange={(e) => setContractSqFt(Math.max(100, Number(e.target.value)))}
+                onValueChange={setContractSqFt}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
               <span className="text-[11px] text-slate-500">Contract scope square footage</span>
@@ -600,12 +592,11 @@ export function CleaningServicesProductivityCalculator() {
                 <span>Monthly Direct Labor Cost ($)</span>
                 <span className="font-mono text-teal-400">${monthlyLabor.toLocaleString()}</span>
               </label>
-              <input
-                type="number"
-                min="100"
-                step="100"
+              <NumericInput
+                min={100}
+                step={100}
                 value={monthlyLabor}
-                onChange={(e) => setMonthlyLabor(Math.max(1, Number(e.target.value)))}
+                onValueChange={setMonthlyLabor}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
               <span className="text-[11px] text-slate-500">Monthly cleaner payroll expense</span>
@@ -616,13 +607,12 @@ export function CleaningServicesProductivityCalculator() {
                 <span>Supplies &amp; Chemicals Overhead (%)</span>
                 <span className="font-mono text-teal-400">{suppliesPct}%</span>
               </label>
-              <input
-                type="number"
-                min="1"
-                max="25"
-                step="1"
+              <NumericInput
+                min={1}
+                max={25}
+                step={1}
                 value={suppliesPct}
-                onChange={(e) => setSuppliesPct(Math.max(1, Math.min(25, Number(e.target.value))))}
+                onValueChange={setSuppliesPct}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
               <span className="text-[11px] text-slate-500">Liners, chemicals, towels (typically 6-10%)</span>
@@ -633,13 +623,12 @@ export function CleaningServicesProductivityCalculator() {
                 <span>Target Operating Profit Margin (%)</span>
                 <span className="font-mono text-teal-400">{targetProfitMargin}%</span>
               </label>
-              <input
-                type="number"
-                min="5"
-                max="50"
-                step="1"
+              <NumericInput
+                min={5}
+                max={50}
+                step={1}
                 value={targetProfitMargin}
-                onChange={(e) => setTargetProfitMargin(Math.max(5, Math.min(50, Number(e.target.value))))}
+                onValueChange={setTargetProfitMargin}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
               <span className="text-[11px] text-slate-500">Commercial standard: 20% to 30%</span>

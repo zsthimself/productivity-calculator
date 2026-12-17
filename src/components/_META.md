@@ -80,4 +80,5 @@
 | `IndustryList.tsx` | 行业列表组件，使用 shadcn/ui Card |
 | `IndustrySuiteCalculatorClient.tsx` | 客户端懒加载边界：按 slug 用 next/dynamic 只加载本行业计算器 chunk 并挂载遥测包装 |
 | `LanguageSwitcher.tsx` | 多语言切换下拉组件 |
+| `NumericInput.tsx` | 受控数字输入原子组件：聚焦态保留草稿（允许清空/`"0."`/前缀小数字），失焦态执行 `min`/`max` 夹紧，非聚焦态同步外部 Preset |
 | `ui/` | shadcn/ui 基础组件库目录（Button, Card, Input, Label, Toggle 等） |

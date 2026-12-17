@@ -1,5 +1,5 @@
 /**
- * [INPUT]: React useState, lucide-react 图标
+ * [INPUT]: React useState, lucide-react 图标, src/components/NumericInput
  * [OUTPUT]: OvertimePayCalculator 加班费与 1.5 倍/2 倍工资三模式计算器（加班拆解 / 时间减半速查表 / 固定薪资非豁免）
  * [POS]: src/components/OvertimePayCalculator.tsx 为 /calculator/overtime-pay 提供 SSR 可交互的加班薪资计算
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -8,6 +8,7 @@
 
 import React, { useState } from "react";
 import { Banknote, Calculator as CalcIcon } from "lucide-react";
+import { NumericInput } from "@/components/NumericInput";
 
 type Mode = "breakdown" | "table" | "salaried";
 
@@ -116,13 +117,12 @@ export default function OvertimePayCalculator() {
                             <label htmlFor="otRate" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Hourly Wage ($)
                             </label>
-                            <input
+                            <NumericInput
                                 id="otRate"
-                                type="number"
                                 min={0}
                                 step={0.25}
                                 value={hourlyRate}
-                                onChange={(e) => setHourlyRate(Math.max(0, Number(e.target.value) || 0))}
+                                onValueChange={setHourlyRate}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
@@ -130,14 +130,13 @@ export default function OvertimePayCalculator() {
                             <label htmlFor="otReg" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Regular Hours
                             </label>
-                            <input
+                            <NumericInput
                                 id="otReg"
-                                type="number"
                                 min={0}
                                 max={168}
                                 step={0.5}
                                 value={regularHours}
-                                onChange={(e) => setRegularHours(Math.max(0, Number(e.target.value) || 0))}
+                                onValueChange={setRegularHours}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
@@ -145,14 +144,13 @@ export default function OvertimePayCalculator() {
                             <label htmlFor="otHours" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Overtime Hours
                             </label>
-                            <input
+                            <NumericInput
                                 id="otHours"
-                                type="number"
                                 min={0}
                                 max={100}
                                 step={0.5}
                                 value={overtimeHours}
-                                onChange={(e) => setOvertimeHours(Math.max(0, Number(e.target.value) || 0))}
+                                onValueChange={setOvertimeHours}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
@@ -175,14 +173,13 @@ export default function OvertimePayCalculator() {
                             <label htmlFor="otDouble" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Double-Time Hours (2.0×)
                             </label>
-                            <input
+                            <NumericInput
                                 id="otDouble"
-                                type="number"
                                 min={0}
                                 max={100}
                                 step={0.5}
                                 value={doubleHours}
-                                onChange={(e) => setDoubleHours(Math.max(0, Number(e.target.value) || 0))}
+                                onValueChange={setDoubleHours}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
@@ -235,13 +232,12 @@ export default function OvertimePayCalculator() {
                         <label htmlFor="tableWage" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                             Hourly Wage ($)
                         </label>
-                        <input
+                        <NumericInput
                             id="tableWage"
-                            type="number"
                             min={0}
                             step={0.25}
                             value={tableWage}
-                            onChange={(e) => setTableWage(Math.max(0, Number(e.target.value) || 0))}
+                            onValueChange={setTableWage}
                             className="input-neon w-full px-4 py-3 rounded-xl text-white font-mono text-lg font-bold"
                         />
                     </div>
@@ -293,13 +289,12 @@ export default function OvertimePayCalculator() {
                             <label htmlFor="salaryAmount" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Salary Amount ($)
                             </label>
-                            <input
+                            <NumericInput
                                 id="salaryAmount"
-                                type="number"
                                 min={0}
                                 step={50}
                                 value={weeklySalary}
-                                onChange={(e) => setWeeklySalary(Math.max(0, Number(e.target.value) || 0))}
+                                onValueChange={setWeeklySalary}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
@@ -321,13 +316,13 @@ export default function OvertimePayCalculator() {
                             <label htmlFor="workweek" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Regular Workweek Hours
                             </label>
-                            <input
+                            <NumericInput
                                 id="workweek"
-                                type="number"
                                 min={1}
                                 max={168}
+                                emptyFallback={40}
                                 value={workweekHours}
-                                onChange={(e) => setWorkweekHours(Math.max(1, Number(e.target.value) || 40))}
+                                onValueChange={setWorkweekHours}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
@@ -335,14 +330,13 @@ export default function OvertimePayCalculator() {
                             <label htmlFor="salaryOt" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Overtime Hours
                             </label>
-                            <input
+                            <NumericInput
                                 id="salaryOt"
-                                type="number"
                                 min={0}
                                 max={100}
                                 step={0.5}
                                 value={salaryOtHours}
-                                onChange={(e) => setSalaryOtHours(Math.max(0, Number(e.target.value) || 0))}
+                                onValueChange={setSalaryOtHours}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>

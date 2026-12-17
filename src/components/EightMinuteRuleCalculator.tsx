@@ -1,5 +1,5 @@
 /**
- * [INPUT]: React useState
+ * [INPUT]: React useState, src/components/NumericInput
  * [OUTPUT]: EightMinuteRuleCalculator 交互式 Medicare 8 分钟计费法则计算器组件
  * [POS]: src/components/EightMinuteRuleCalculator.tsx 为 /calculator/8-minute-rule 提供单项目与多 CPT 混合余数分配计算
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -7,6 +7,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { NumericInput } from "@/components/NumericInput";
 
 type Mode = "single" | "multi";
 
@@ -85,9 +86,8 @@ export default function EightMinuteRuleCalculator() {
   const multiResult = allocateMultiCptUnits(rows);
   const totalWithUntimed = multiResult.totalAllowable + Math.max(0, untimedEvalCount);
 
-  const updateRowMinutes = (id: string, val: string) => {
-    const parsed = Math.max(0, Math.min(240, Number(val) || 0));
-    setRows((prev) => prev.map((r) => (r.id === id ? { ...r, minutes: parsed } : r)));
+  const updateRowMinutes = (id: string, minutes: number) => {
+    setRows((prev) => prev.map((r) => (r.id === id ? { ...r, minutes } : r)));
   };
 
   const addCptRow = () => {
@@ -138,13 +138,12 @@ export default function EightMinuteRuleCalculator() {
               Direct Timed Treatment Minutes
             </label>
             <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-              <input
+              <NumericInput
                 id="singleMinInput"
-                type="number"
                 min={0}
                 max={300}
                 value={singleMinutes}
-                onChange={(e) => setSingleMinutes(Math.max(0, Math.min(300, Number(e.target.value) || 0)))}
+                onValueChange={setSingleMinutes}
                 className="w-full sm:w-48 px-4 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-white font-mono text-lg font-bold focus:outline-none focus:border-[var(--neon-cyan)]"
               />
               <div className="flex flex-wrap gap-1.5">
@@ -227,13 +226,12 @@ export default function EightMinuteRuleCalculator() {
                   />
                 </div>
                 <div className="col-span-3 sm:col-span-3 flex items-center gap-1.5">
-                  <input
-                    type="number"
+                  <NumericInput
                     min={0}
                     max={240}
                     aria-label="Minutes"
                     value={row.minutes}
-                    onChange={(e) => updateRowMinutes(row.id, e.target.value)}
+                    onValueChange={(val) => updateRowMinutes(row.id, val)}
                     className="w-full px-2.5 py-1.5 rounded bg-slate-900 border border-white/15 text-xs font-mono text-white font-bold"
                   />
                   <span className="text-[11px] font-mono text-slate-400">m</span>
@@ -262,12 +260,11 @@ export default function EightMinuteRuleCalculator() {
             </button>
             <label className="flex items-center gap-2 text-xs text-slate-300 font-mono">
               <span>Untimed Codes (e.g., 97161 Eval):</span>
-              <input
-                type="number"
+              <NumericInput
                 min={0}
                 max={5}
                 value={untimedEvalCount}
-                onChange={(e) => setUntimedEvalCount(Math.max(0, Math.min(5, Number(e.target.value) || 0)))}
+                onValueChange={setUntimedEvalCount}
                 className="w-16 px-2.5 py-1.5 rounded bg-slate-950 border border-white/15 text-xs font-mono text-white font-bold"
               />
             </label>

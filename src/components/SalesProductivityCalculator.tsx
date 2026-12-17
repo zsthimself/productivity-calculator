@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 react (useState, useMemo)；依赖 lucide-react 图标
+ * [INPUT]: 依赖 react (useState, useMemo)；依赖 lucide-react 图标；依赖 src/components/NumericInput
  * [OUTPUT]: 导出 SalesProductivityCalculator 交互组件及默认导出
  * [POS]: src/components 的销售人效、管道流速与每小时产值计算引擎，承接 /calculator/sales 路由
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -8,6 +8,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import { NumericInput } from "@/components/NumericInput";
 import {
   TrendingUp,
   Clock,
@@ -465,23 +466,21 @@ export function SalesProductivityCalculator() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl bg-black/20 border border-[var(--card-border)] space-y-2">
                   <label className="text-xs text-[var(--text-muted)] font-medium">Sales Reps Evaluated</label>
-                  <input
-                    type="number"
-                    min="1"
-                    max="50"
+                  <NumericInput
+                    min={1}
+                    max={50}
                     value={repsForHours}
-                    onChange={(e) => setRepsForHours(Math.max(1, Number(e.target.value)))}
+                    onValueChange={setRepsForHours}
                     className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white font-mono text-sm"
                   />
                 </div>
                 <div className="p-4 rounded-xl bg-black/20 border border-[var(--card-border)] space-y-2">
                   <label className="text-xs text-[var(--text-muted)] font-medium">Period Length (Weeks)</label>
-                  <input
-                    type="number"
-                    min="1"
-                    max="52"
+                  <NumericInput
+                    min={1}
+                    max={52}
                     value={weeksEvaluated}
-                    onChange={(e) => setWeeksEvaluated(Math.max(1, Number(e.target.value)))}
+                    onValueChange={setWeeksEvaluated}
                     className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white font-mono text-sm"
                   />
                 </div>
