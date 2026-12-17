@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/hoursTracker 纯计算模块（跨午夜班次 / 休息夹紧 / 汇总 / CSV / 摘要文本）
+ * @INPUT: src/lib/hoursTracker 纯计算模块（跨午夜班次 / 休息夹紧 / 汇总 / CSV / 摘要文本）；src/components/NumericInput 受控数字输入组件
  * @OUTPUT: HoursTrackerCalculator —— 首屏即用的每日工时日志行，localStorage 持久化，CSV 导出与复制汇总
  * @POS: src/components 的 /calculator/hours-tracker 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
@@ -9,6 +9,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Clock, Copy, Download, Plus, RotateCcw, Sparkles, Trash2 } from "lucide-react";
+import { NumericInput } from "@/components/NumericInput";
 import {
     HOURS_TRACKER_CSV_FILENAME,
     buildHoursCsv,
@@ -214,18 +215,16 @@ export default function HoursTrackerCalculator() {
                                             />
                                         </td>
                                         <td className="py-2 px-3">
-                                            <input
-                                                type="number"
+                                            <NumericInput
                                                 min={0}
                                                 max={1440}
                                                 step={5}
+                                                emptyFallback={0}
+                                                inputMode="numeric"
                                                 value={entry.breakMinutes}
-                                                onChange={(event) => {
-                                                    const raw = Number.parseInt(event.target.value, 10);
-                                                    updateEntry(entry.id, {
-                                                        breakMinutes: Number.isFinite(raw) ? Math.min(1440, Math.max(0, raw)) : 0,
-                                                    });
-                                                }}
+                                                onValueChange={(val) =>
+                                                    updateEntry(entry.id, { breakMinutes: Math.trunc(val) })
+                                                }
                                                 aria-label={`Break minutes for row ${index + 1}`}
                                                 className="input-neon w-20 px-2 py-1.5 rounded-lg text-white text-xs"
                                             />
@@ -240,18 +239,13 @@ export default function HoursTrackerCalculator() {
                                             />
                                         </td>
                                         <td className="py-2 px-3">
-                                            <input
-                                                type="number"
+                                            <NumericInput
                                                 min={0}
                                                 max={10000}
                                                 step={1}
+                                                emptyFallback={0}
                                                 value={entry.hourlyRate}
-                                                onChange={(event) => {
-                                                    const raw = Number.parseFloat(event.target.value);
-                                                    updateEntry(entry.id, {
-                                                        hourlyRate: Number.isFinite(raw) ? Math.min(10000, Math.max(0, raw)) : 0,
-                                                    });
-                                                }}
+                                                onValueChange={(val) => updateEntry(entry.id, { hourlyRate: val })}
                                                 aria-label={`Hourly rate for row ${index + 1}`}
                                                 className="input-neon w-20 px-2 py-1.5 rounded-lg text-white text-xs"
                                             />

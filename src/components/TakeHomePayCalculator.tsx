@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/takeHomePay 纯计算模块（2026 联邦税表 / FICA / 51 州模型 / 50 州对比表 / CSV / 分享参数）
+ * @INPUT: src/lib/takeHomePay 纯计算模块（2026 联邦税表 / FICA / 51 州模型 / 50 州对比表 / CSV / 分享参数）；src/components/NumericInput 受控数字输入组件
  * @OUTPUT: TakeHomePayCalculator —— 首屏输入区 + 年/月/双周/周实得四卡 + 联邦/FICA/州税拆解 + 可搜索排序的 50 州+DC 对比表 + CSV 导出 + 可分享链接（BL-131 去连字符主词）
  * @POS: src/components 的 /calculator/take-home-pay 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
@@ -10,6 +10,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Copy, Download, Search } from "lucide-react";
+import { NumericInput } from "@/components/NumericInput";
 import {
     STATE_INCOME_TAXES,
     TAKE_HOME_CSV_FILENAME,
@@ -193,15 +194,12 @@ export default function TakeHomePayCalculator() {
                     {mode === "annual" ? (
                         <label className="block space-y-2">
                             <span className="text-xs uppercase font-mono text-slate-400">Gross annual salary (USD)</span>
-                            <input
-                                type="number"
+                            <NumericInput
                                 min={0}
                                 step={1000}
+                                emptyFallback={0}
                                 value={annualSalary}
-                                onChange={(event) => {
-                                    const raw = Number.parseFloat(event.target.value);
-                                    setAnnualSalary(Number.isFinite(raw) && raw > 0 ? raw : 0);
-                                }}
+                                onValueChange={setAnnualSalary}
                                 aria-label="Gross annual salary in US dollars"
                                 className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                             />
@@ -210,31 +208,25 @@ export default function TakeHomePayCalculator() {
                         <>
                             <label className="block space-y-2">
                                 <span className="text-xs uppercase font-mono text-slate-400">Hourly rate (USD)</span>
-                                <input
-                                    type="number"
+                                <NumericInput
                                     min={0}
                                     step={0.5}
+                                    emptyFallback={0}
                                     value={hourlyRate}
-                                    onChange={(event) => {
-                                        const raw = Number.parseFloat(event.target.value);
-                                        setHourlyRate(Number.isFinite(raw) && raw > 0 ? raw : 0);
-                                    }}
+                                    onValueChange={setHourlyRate}
                                     aria-label="Hourly rate in US dollars"
                                     className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                                 />
                             </label>
                             <label className="block space-y-2">
                                 <span className="text-xs uppercase font-mono text-slate-400">Hours per week</span>
-                                <input
-                                    type="number"
+                                <NumericInput
                                     min={1}
                                     max={168}
                                     step={1}
+                                    emptyFallback={40}
                                     value={hoursPerWeek}
-                                    onChange={(event) => {
-                                        const raw = Number.parseFloat(event.target.value);
-                                        setHoursPerWeek(Number.isFinite(raw) && raw > 0 ? Math.min(raw, 168) : 40);
-                                    }}
+                                    onValueChange={setHoursPerWeek}
                                     aria-label="Hours worked per week"
                                     className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                                 />
@@ -275,30 +267,24 @@ export default function TakeHomePayCalculator() {
                 <div className="grid gap-4 md:grid-cols-2">
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Pre-tax 401(k) (annual USD)</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             step={500}
+                            emptyFallback={0}
                             value={preTax401k}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setPreTax401k(Number.isFinite(raw) && raw > 0 ? raw : 0);
-                            }}
+                            onValueChange={setPreTax401k}
                             aria-label="Annual pre-tax 401(k) deferral"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Pre-tax HSA (annual USD)</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             step={500}
+                            emptyFallback={0}
                             value={preTaxHsa}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setPreTaxHsa(Number.isFinite(raw) && raw > 0 ? raw : 0);
-                            }}
+                            onValueChange={setPreTaxHsa}
                             aria-label="Annual pre-tax HSA contribution"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />

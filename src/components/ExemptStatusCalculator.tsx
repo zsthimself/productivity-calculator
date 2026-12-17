@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/exemptStatus 纯计算模块（三步 FLSA 判定 / 联邦与州薪资门槛 / 六大类别职责清单 / 加班敞口 / CSV / 分享参数）
+ * @INPUT: src/lib/exemptStatus 纯计算模块（三步 FLSA 判定 / 联邦与州薪资门槛 / 六大类别职责清单 / 加班敞口 / CSV / 分享参数）；src/components/NumericInput 受控数字输入组件
  * @OUTPUT: ExemptStatusCalculator —— 首屏判定卡片（三行结论）+ 三关通过灯 + 薪资门槛对比条 + 职责核对清单 + 州门槛速查表 + CSV 导出 + 可分享链接
  * @POS: src/components 的 /calculator/exempt-vs-non-exempt 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
@@ -10,6 +10,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, CheckCircle2, Copy, Download, XCircle } from "lucide-react";
+import { NumericInput } from "@/components/NumericInput";
 import {
     CATEGORY_LABELS,
     DUTY_CHECKLISTS,
@@ -202,15 +203,12 @@ export default function ExemptStatusCalculator() {
                     {payBasis === "salary" ? (
                         <label className="block space-y-2">
                             <span className="text-xs uppercase font-mono text-slate-400">Annual salary (USD)</span>
-                            <input
-                                type="number"
+                            <NumericInput
                                 min={0}
                                 step={1000}
+                                emptyFallback={0}
                                 value={annualSalary}
-                                onChange={(event) => {
-                                    const raw = Number.parseFloat(event.target.value);
-                                    setAnnualSalary(Number.isFinite(raw) && raw > 0 ? raw : 0);
-                                }}
+                                onValueChange={setAnnualSalary}
                                 aria-label="Annual salary in US dollars"
                                 className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                             />
@@ -219,31 +217,25 @@ export default function ExemptStatusCalculator() {
                         <>
                             <label className="block space-y-2">
                                 <span className="text-xs uppercase font-mono text-slate-400">Hourly rate (USD)</span>
-                                <input
-                                    type="number"
+                                <NumericInput
                                     min={0}
                                     step={0.5}
+                                    emptyFallback={0}
                                     value={hourlyRate}
-                                    onChange={(event) => {
-                                        const raw = Number.parseFloat(event.target.value);
-                                        setHourlyRate(Number.isFinite(raw) && raw > 0 ? raw : 0);
-                                    }}
+                                    onValueChange={setHourlyRate}
                                     aria-label="Hourly rate in US dollars"
                                     className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                                 />
                             </label>
                             <label className="block space-y-2">
                                 <span className="text-xs uppercase font-mono text-slate-400">Scheduled hours per week</span>
-                                <input
-                                    type="number"
+                                <NumericInput
                                     min={1}
                                     max={168}
                                     step={1}
+                                    emptyFallback={40}
                                     value={hoursPerWeek}
-                                    onChange={(event) => {
-                                        const raw = Number.parseFloat(event.target.value);
-                                        setHoursPerWeek(Number.isFinite(raw) && raw > 0 ? Math.min(raw, 168) : 40);
-                                    }}
+                                    onValueChange={setHoursPerWeek}
                                     aria-label="Scheduled hours per week"
                                     className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                                 />
@@ -252,16 +244,13 @@ export default function ExemptStatusCalculator() {
                     )}
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Actual hours worked per week</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={1}
                             max={168}
                             step={1}
+                            emptyFallback={STANDARD_WORK_WEEK}
                             value={hoursWorkedPerWeek}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setHoursWorkedPerWeek(Number.isFinite(raw) && raw > 0 ? Math.min(raw, 168) : STANDARD_WORK_WEEK);
-                            }}
+                            onValueChange={setHoursWorkedPerWeek}
                             aria-label="Actual hours worked per week"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
