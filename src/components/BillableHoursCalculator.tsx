@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/billableHours 纯计算模块（利用率 / 变现率 / 有效时薪 / 6 分钟与 15 分钟增量取整对比 / 年化营收 / CSV / 分享参数）
+ * @INPUT: src/lib/billableHours 纯计算模块（利用率 / 变现率 / 有效时薪 / 6 分钟与 15 分钟增量取整对比 / 年化营收 / CSV / 分享参数）；src/components/NumericInput 受控数字输入组件
  * @OUTPUT: BillableHoursCalculator —— 总工时 / 可计费工时 / 开票工时 / 费率 / 增量规则输入区 + 利用率 / 变现率 / 有效时薪 / 年化营收四卡 + 增量取整对比表 + CSV 导出 + 分享链接
  * @POS: src/components 的 /calculator/billable-hours 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
@@ -9,6 +9,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Download } from "lucide-react";
+import { NumericInput } from "@/components/NumericInput";
 import {
     BILLABLE_HOURS_CSV_FILENAME,
     BILLING_INCREMENTS,
@@ -96,48 +97,39 @@ export default function BillableHoursCalculator() {
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Total hours worked</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             max={168}
                             step={0.5}
+                            emptyFallback={0}
                             value={totalHours}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setTotalHours(Number.isFinite(raw) && raw > 0 ? Math.min(raw, 168) : 0);
-                            }}
+                            onValueChange={setTotalHours}
                             aria-label="Total hours worked in the period"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Billable hours</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             max={168}
                             step={0.25}
+                            emptyFallback={0}
                             value={billableHours}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setBillableHours(Number.isFinite(raw) && raw > 0 ? Math.min(raw, 168) : 0);
-                            }}
+                            onValueChange={setBillableHours}
                             aria-label="Billable hours in the period"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Invoiced / collected hours</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             max={168}
                             step={0.05}
+                            emptyFallback={0}
                             value={invoicedHours}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setInvoicedHours(Number.isFinite(raw) && raw > 0 ? Math.min(raw, 168) : 0);
-                            }}
+                            onValueChange={setInvoicedHours}
                             aria-label="Hours actually invoiced or collected"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
@@ -146,15 +138,12 @@ export default function BillableHoursCalculator() {
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Hourly rate (USD)</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             step={5}
+                            emptyFallback={0}
                             value={hourlyRate}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setHourlyRate(Number.isFinite(raw) && raw > 0 ? raw : 0);
-                            }}
+                            onValueChange={setHourlyRate}
                             aria-label="Hourly billing rate in US dollars"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
@@ -176,16 +165,13 @@ export default function BillableHoursCalculator() {
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Weeks per year</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={1}
                             max={52}
                             step={1}
+                            emptyFallback={DEFAULT_WEEKS_PER_YEAR}
                             value={weeksPerYear}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setWeeksPerYear(Number.isFinite(raw) && raw > 0 ? Math.min(raw, 52) : DEFAULT_WEEKS_PER_YEAR);
-                            }}
+                            onValueChange={setWeeksPerYear}
                             aria-label="Billable weeks per year for annualized revenue"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />

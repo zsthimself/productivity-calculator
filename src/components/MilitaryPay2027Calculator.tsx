@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/militaryPay2027 纯计算模块（2026 DFAS 基准表 / 涨幅换算 / 税费粗估 / CSV）
+ * @INPUT: src/lib/militaryPay2027 纯计算模块（2026 DFAS 基准表 / 涨幅换算 / 税费粗估 / CSV）；src/components/NumericInput 受控数字输入组件
  * @OUTPUT: MilitaryPay2027Calculator —— 顶部口径条 + 首屏完整基准表 + 2026 vs 2027 对照表 + 互动计算器 + CSV 导出
  * @POS: src/components 的 /calculator/military-pay-2027 客户端套件，按 slug 懒加载，SSR 直出首屏表格
  *
@@ -9,6 +9,7 @@
 
 import React, { useMemo, useState } from "react";
 import { Calculator as CalcIcon, Download } from "lucide-react";
+import { NumericInput } from "@/components/NumericInput";
 import {
     DATA_SOURCE,
     GRADE_GROUPS,
@@ -35,7 +36,7 @@ function money(value: number, digits = 0): string {
 
 export default function MilitaryPay2027Calculator() {
     const [raisePercent, setRaisePercent] = useState<number>(4.0);
-    const [customRaise, setCustomRaise] = useState<string>("4.0");
+    const [customRaise, setCustomRaise] = useState<number>(4.0);
     const [useCustomRaise, setUseCustomRaise] = useState<boolean>(false);
     const [groupFilter, setGroupFilter] = useState<GradeGroup | "All">("All");
     const [grade, setGrade] = useState<string>("E-5");
@@ -44,9 +45,7 @@ export default function MilitaryPay2027Calculator() {
     const [bahMonthly, setBahMonthly] = useState<number>(0);
     const [filingStatus, setFilingStatus] = useState<FilingStatus>("single");
 
-    const activeRaise = useCustomRaise
-        ? Math.min(25, Math.max(0, Number.parseFloat(customRaise) || 0))
-        : raisePercent;
+    const activeRaise = useCustomRaise ? Math.min(25, Math.max(0, customRaise)) : raisePercent;
 
     const visibleRows = useMemo(
         () => (groupFilter === "All" ? GRADE_ROWS : GRADE_ROWS.filter((row) => row.group === groupFilter)),
@@ -135,14 +134,14 @@ export default function MilitaryPay2027Calculator() {
                         Custom %
                     </button>
                     {useCustomRaise && (
-                        <input
+                        <NumericInput
                             id="mpCustomRaise"
-                            type="number"
                             min={0}
                             max={25}
                             step={0.1}
+                            emptyFallback={0}
                             value={customRaise}
-                            onChange={(event) => setCustomRaise(event.target.value)}
+                            onValueChange={setCustomRaise}
                             aria-label="Custom 2027 raise percentage"
                             className="input-neon w-28 px-3 py-2 rounded-xl text-white font-mono text-sm font-bold"
                         />
@@ -298,17 +297,14 @@ export default function MilitaryPay2027Calculator() {
                         <label htmlFor="mpYears" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                             Years of service
                         </label>
-                        <input
+                        <NumericInput
                             id="mpYears"
-                            type="number"
                             min={0}
                             max={40}
                             step={0.5}
+                            emptyFallback={0}
                             value={years}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setYears(Number.isFinite(raw) ? Math.min(40, Math.max(0, raw)) : 0);
-                            }}
+                            onValueChange={setYears}
                             className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                         />
                     </div>
@@ -342,18 +338,16 @@ export default function MilitaryPay2027Calculator() {
                         <label htmlFor="mpBah" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                             Your local monthly BAH (USD)
                         </label>
-                        <input
+                        <NumericInput
                             id="mpBah"
-                            type="number"
                             min={0}
                             max={20000}
                             step={50}
+                            emptyFallback={0}
                             value={bahMonthly}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                const clamped = Number.isFinite(raw) ? Math.min(20000, Math.max(0, raw)) : 0;
-                                setBahMonthly(clamped);
-                                if (clamped > 0 && !withDependents) {
+                            onValueChange={(val) => {
+                                setBahMonthly(val);
+                                if (val !== bahMonthly && val > 0 && !withDependents) {
                                     setWithDependents(true);
                                 }
                             }}

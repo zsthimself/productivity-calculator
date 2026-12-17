@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/percentToGoal 纯计算模块（达成率 / 剩余缺口 / 期望进度 / 期末预测 / 追平节奏 / 多目标批量 / CSV / 分享参数）
+ * @INPUT: src/lib/percentToGoal 纯计算模块（达成率 / 剩余缺口 / 期望进度 / 期末预测 / 追平节奏 / 多目标批量 / CSV / 分享参数）；src/components/NumericInput 受控数字输入组件
  * @OUTPUT: PercentToGoalCalculator —— 目标与进度输入区 + 达成率 / 缺口 / 预测达成 / 每日加速四卡 + 进度对照条 + 多目标批量进度表 + CSV 导出 + 分享链接
  * @POS: src/components 的 /calculator/percent-to-goal 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
@@ -9,6 +9,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Download, Plus, Target, Trash2 } from "lucide-react";
+import { NumericInput } from "@/components/NumericInput";
 import {
     PERCENT_TO_GOAL_CSV_FILENAME,
     buildGoalBatchCsv,
@@ -110,62 +111,50 @@ export default function PercentToGoalCalculator() {
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Target value</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             step={1}
+                            emptyFallback={0}
                             value={target}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setTarget(Number.isFinite(raw) && raw > 0 ? raw : 0);
-                            }}
+                            onValueChange={setTarget}
                             aria-label="Target value for the period"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Completed so far</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             step={1}
+                            emptyFallback={0}
                             value={completed}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setCompleted(Number.isFinite(raw) && raw > 0 ? raw : 0);
-                            }}
+                            onValueChange={setCompleted}
                             aria-label="Value completed so far"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Days in period</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={1}
                             max={3660}
                             step={1}
+                            emptyFallback={1}
                             value={totalDays}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setTotalDays(Number.isFinite(raw) && raw > 0 ? Math.min(raw, 3660) : 1);
-                            }}
+                            onValueChange={setTotalDays}
                             aria-label="Total days in the goal period"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Days elapsed</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             max={3660}
                             step={1}
+                            emptyFallback={0}
                             value={daysElapsed}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setDaysElapsed(Number.isFinite(raw) && raw >= 0 ? Math.min(raw, 3660) : 0);
-                            }}
+                            onValueChange={setDaysElapsed}
                             aria-label="Days elapsed in the goal period"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
@@ -325,49 +314,41 @@ export default function PercentToGoalCalculator() {
                                         />
                                     </td>
                                     <td className="p-2">
-                                        <input
-                                            type="number"
+                                        <NumericInput
                                             min={0}
+                                            emptyFallback={0}
                                             value={goals[index].target}
-                                            onChange={(event) =>
-                                                updateGoal(index, { target: Math.max(0, Number(event.target.value) || 0) })
-                                            }
+                                            onValueChange={(val) => updateGoal(index, { target: val })}
                                             aria-label={`Goal ${index + 1} target`}
                                             className="w-24 px-2 py-1 rounded-lg bg-background border border-border text-xs text-white font-mono"
                                         />
                                     </td>
                                     <td className="p-2">
-                                        <input
-                                            type="number"
+                                        <NumericInput
                                             min={0}
+                                            emptyFallback={0}
                                             value={goals[index].completed}
-                                            onChange={(event) =>
-                                                updateGoal(index, { completed: Math.max(0, Number(event.target.value) || 0) })
-                                            }
+                                            onValueChange={(val) => updateGoal(index, { completed: val })}
                                             aria-label={`Goal ${index + 1} completed`}
                                             className="w-24 px-2 py-1 rounded-lg bg-background border border-border text-xs text-white font-mono"
                                         />
                                     </td>
                                     <td className="p-2">
-                                        <input
-                                            type="number"
+                                        <NumericInput
                                             min={1}
+                                            emptyFallback={1}
                                             value={goals[index].totalDays}
-                                            onChange={(event) =>
-                                                updateGoal(index, { totalDays: Math.max(1, Number(event.target.value) || 1) })
-                                            }
+                                            onValueChange={(val) => updateGoal(index, { totalDays: val })}
                                             aria-label={`Goal ${index + 1} total days`}
                                             className="w-16 px-2 py-1 rounded-lg bg-background border border-border text-xs text-white font-mono"
                                         />
                                     </td>
                                     <td className="p-2">
-                                        <input
-                                            type="number"
+                                        <NumericInput
                                             min={0}
+                                            emptyFallback={0}
                                             value={goals[index].daysElapsed}
-                                            onChange={(event) =>
-                                                updateGoal(index, { daysElapsed: Math.max(0, Number(event.target.value) || 0) })
-                                            }
+                                            onValueChange={(val) => updateGoal(index, { daysElapsed: val })}
                                             aria-label={`Goal ${index + 1} days elapsed`}
                                             className="w-16 px-2 py-1 rounded-lg bg-background border border-border text-xs text-white font-mono"
                                         />

@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 Node 内置 assert/child_process/fs/os/path/process；通过子进程调用 scripts/arch-guard.mjs
- * [OUTPUT]: 离线测试套件（覆盖干净放行、假阳性免疫、A01-A07 全规则单测、A07 全部子项与 A01-A03 +1 棘轮阻断）；
+ * [OUTPUT]: 离线测试套件（覆盖干净放行、假阳性免疫、A01-A07 全规则单测、A07 全部子项、A01-A03 +1 棘轮阻断与 A02 零豁免严格阻断）；
  *          全部通过退出码 0，任一断言失败抛错并以非零码退出，tmp 目录在 finally 中强制清理
  * [POS]: scripts/ 的 arch-guard 自证与回归守卫（npm run test:guard 核心执行体），零外部依赖
  * [PROTOCOL]: 新增或调整 scripts/arch-guard.mjs 规则或子项时同步增补对应断言用例
@@ -49,6 +49,19 @@ function seedCleanFixture(root) {
   writeRel(root, "out/_next/static/chunks/app.js", Buffer.alloc(230400, 97));
   writeRel(root, "out/calculator/graphic-design.html", '<input type="text" inputmode="decimal" />');
   writeRel(root, "out/calculator/time-card-with-lunch.html", '<input type="text" inputMode="decimal" />');
+  for (const slug of [
+    "take-home-pay",
+    "billable-hours",
+    "contractor-vs-employee-cost",
+    "employee-burden-rate",
+    "exempt-vs-non-exempt",
+    "hours-tracker",
+    "military-pay-2027",
+    "percent-to-goal",
+  ]) {
+    writeRel(root, `out/calculator/${slug}.html`, '<input type="text" inputmode="decimal" />');
+  }
+  writeRel(root, "out/calculator/hours-tracker.html", '<input type="text" inputmode="numeric" />');
 }
 
 function runCli(root, checkHtml = true) {
@@ -81,10 +94,9 @@ const CASES = [
     assertReport: (r) => assert.equal(r.errors, 0),
   },
   {
-    name: "Legacy exact-ceiling pass (A01=1, A02=1, A03=802)",
+    name: "Legacy exact-ceiling pass (A01=1, A03=802)",
     setup: (tmp) => {
       writeRel(tmp, "src/components/LotteryTaxCalculator.tsx", 'export const A = () => <input type="number" />;');
-      writeRel(tmp, "src/components/TakeHomePayCalculator.tsx", "export const B = () => <div onChange={(e) => Math.min(1, Number(e))} />;");
       writeRel(tmp, "src/components/CallCenterProductivityCalculator.tsx", Array(802).fill("export const c = 1;").join("\n"));
     },
     expectedStatus: 0,
@@ -168,7 +180,7 @@ const CASES = [
     expectedRule: "A07",
   },
   {
-    name: "A07c fails when target calculator HTML lacks inputMode=decimal or contains type=number",
+    name: "A07c fails when target calculator HTML lacks inputMode=(decimal|numeric) or contains type=number",
     setup: (tmp) => {
       writeRel(tmp, "out/calculator/graphic-design.html", '<input type="number" inputmode="decimal" />');
       writeRel(tmp, "out/calculator/time-card-with-lunch.html", '<input type="text" />');
@@ -179,6 +191,41 @@ const CASES = [
       const a07Files = new Set(r.findings.filter((x) => x.rule === "A07").map((x) => x.file));
       assert.ok(a07Files.has("out/calculator/graphic-design.html"));
       assert.ok(a07Files.has("out/calculator/time-card-with-lunch.html"));
+      assert.ok(!a07Files.has("out/calculator/hours-tracker.html"));
+    },
+  },
+  {
+    name: "A07c2 fails when any BL-141 migrated target HTML is missing",
+    setup: (tmp) => {
+      for (const slug of [
+        "take-home-pay",
+        "billable-hours",
+        "contractor-vs-employee-cost",
+        "employee-burden-rate",
+        "exempt-vs-non-exempt",
+        "hours-tracker",
+        "military-pay-2027",
+        "percent-to-goal",
+      ]) {
+        fs.rmSync(path.join(tmp, `out/calculator/${slug}.html`));
+      }
+    },
+    expectedStatus: 1,
+    expectedRule: "A07",
+    assertReport: (r) => {
+      const a07Files = new Set(r.findings.filter((x) => x.rule === "A07").map((x) => x.file));
+      for (const slug of [
+        "take-home-pay",
+        "billable-hours",
+        "contractor-vs-employee-cost",
+        "employee-burden-rate",
+        "exempt-vs-non-exempt",
+        "hours-tracker",
+        "military-pay-2027",
+        "percent-to-goal",
+      ]) {
+        assert.ok(a07Files.has(`out/calculator/${slug}.html`), `expected missing target finding for ${slug}`);
+      }
     },
   },
   {
@@ -195,15 +242,34 @@ const CASES = [
     expectedRule: "A01",
   },
   {
-    name: "Ratchet A02 +1 regression fails (TakeHomePayCalculator 1 -> 2)",
+    name: "Strict A02 zero-tolerance fails on TakeHomePayCalculator with 1 onChange Math.min (legacy exemption removed)",
     setup: (tmp) =>
       writeRel(
         tmp,
         "src/components/TakeHomePayCalculator.tsx",
-        "export const B = () => <><div onChange={(e) => Math.min(1, Number(e))} /><div onChange={(e) => Math.max(0, Number(e))} /></>;",
+        "export const B = () => <div onChange={(e) => Math.min(1, Number(e))} />;",
       ),
     expectedStatus: 1,
     expectedRule: "A02",
+    assertReport: (r) => {
+      const f = r.findings.find((x) => x.rule === "A02");
+      assert.ok(f && f.file === "src/components/TakeHomePayCalculator.tsx");
+      assert.ok(f.message.includes("Found 1 onChange handler(s) calling Math.max/Math.min"));
+      assert.ok(!f.message.includes("Legacy"));
+    },
+  },
+  {
+    name: "Strict A01 zero-tolerance fails on BillableHoursCalculator with 1 raw <input type=number> (legacy exemption removed)",
+    setup: (tmp) =>
+      writeRel(tmp, "src/components/BillableHoursCalculator.tsx", 'export const A = () => <input type="number" />;'),
+    expectedStatus: 1,
+    expectedRule: "A01",
+    assertReport: (r) => {
+      const f = r.findings.find((x) => x.rule === "A01");
+      assert.ok(f && f.file === "src/components/BillableHoursCalculator.tsx");
+      assert.ok(f.message.includes('Found 1 raw <input type="number"> tag(s)'));
+      assert.ok(!f.message.includes("Legacy"));
+    },
   },
   {
     name: "Ratchet A03 +1 regression fails (CallCenterProductivityCalculator 802 -> 803)",

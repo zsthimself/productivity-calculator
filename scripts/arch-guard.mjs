@@ -3,7 +3,7 @@
  *          支持 CLI 参数 --root <dir>、--check-html、--json
  * [OUTPUT]: 导出 ALLOW_SPONSORED_AFFILIATE 常量与 runArchGuard()；CLI 退出码 0 = 0 违规，1 = 存在违规或缺失产物；
  *          --json 输出 { root, errors, findings: [{ rule, file, message }] }
- * [POS]: scripts/ 的确定性静态架构与构建门禁（A01-A07），将历史故障固化为 <1s 机械护栏，接替散文约束
+ * [POS]: scripts/ 的确定性静态架构与构建门禁（A01-A07；A02 全仓 0 豁免、A01 存量 42 文件/315 标签只减不增、A07 校验 10 条迁移路由 SSR inputMode），将历史故障固化为 <1s 机械护栏，接替散文约束
  * [PROTOCOL]: 新增或清理存量棘轮条目、修改规则阈值 A01-A07 时同步更新本文件头部与 scripts/test-arch-guard.mjs
  */
 
@@ -26,42 +26,37 @@ const FROZEN_VERIFY_SCRIPTS = new Set([
 
 const compMap = (entries) => Object.fromEntries(entries.map(([name, limit]) => [`src/components/${name}`, limit]));
 
-// A01 存量冻结基线：DEC-060 仅迁移 13 套，其余 50 文件严禁新增（只减不增）
+// A01 存量冻结基线：DEC-060 迁移 13 套 + BL-141 迁移 8 套，其余 42 文件严禁新增（只减不增）
 const LEGACY_A01_INPUT_NUMBER = compMap([
-  ["AgricultureProductivityCalculator.tsx", 10], ["BillableHoursCalculator.tsx", 5],
+  ["AgricultureProductivityCalculator.tsx", 10],
   ["BillingUnitsCalculator.tsx", 5], ["Calculator.tsx", 5],
   ["CallCenterProductivityCalculator.tsx", 12], ["CommercialCleaningPricingCalculator.tsx", 2],
-  ["ConstructionProductivityCalculator.tsx", 12], ["ContractorVsEmployeeCalculator.tsx", 8],
+  ["ConstructionProductivityCalculator.tsx", 12],
   ["CustomerSupportProductivityCalculator.tsx", 3], ["DataEntryProductivityCalculator.tsx", 3],
   ["DimensionalWeightCalculator.tsx", 3], ["EducationProductivityCalculator.tsx", 6],
-  ["EmployeeBurdenRateCalculator.tsx", 8], ["EmployeeProductivityCalculator.tsx", 10],
-  ["EmployeeUtilizationCalculator.tsx", 7], ["ExemptStatusCalculator.tsx", 4],
+  ["EmployeeProductivityCalculator.tsx", 10],
+  ["EmployeeUtilizationCalculator.tsx", 7],
   ["HandymanPricingCalculator.tsx", 10], ["HealthcareProductivityCalculator.tsx", 6],
-  ["HoursTrackerCalculator.tsx", 2], ["HouseCleaningPriceCalculator.tsx", 1],
+  ["HouseCleaningPriceCalculator.tsx", 1],
   ["LaborProductivityCalculator.tsx", 17], ["LawnMowingCostCalculator.tsx", 7],
   ["LotteryTaxCalculator.tsx", 1], ["MachineProductivityCalculator.tsx", 15],
   ["ManufacturingCalculator.tsx", 14], ["MarketingProductivityCalculator.tsx", 8],
-  ["MilitaryPay2027Calculator.tsx", 3], ["NetPrimaryProductivityCalculator.tsx", 6],
+  ["NetPrimaryProductivityCalculator.tsx", 6],
   ["NoTaxOnOvertimeCalculator.tsx", 1], ["NoTaxOnTipsCalculator.tsx", 1],
-  ["PaidSickLeaveCalculator.tsx", 2], ["PercentToGoalCalculator.tsx", 8],
+  ["PaidSickLeaveCalculator.tsx", 2],
   ["PhysicalTherapyCalculator.tsx", 5], ["PressureWashingPricingCalculator.tsx", 1],
   ["ProductivityIndexCalculator.tsx", 10], ["ProductivityLunchBreakCalculator.tsx", 9],
   ["ProductivityPercentageCalculator.tsx", 9], ["RealEstateProductivityCalculator.tsx", 6],
   ["RehabProductivityCalculator.tsx", 6], ["RestaurantProductivityCalculator.tsx", 12],
   ["RetailProductivityCalculator.tsx", 6], ["SnfProductivityCalculator.tsx", 12],
-  ["SoftwareDevelopmentProductivityCalculator.tsx", 7], ["TakeHomePayCalculator.tsx", 5],
+  ["SoftwareDevelopmentProductivityCalculator.tsx", 7],
   ["TechnicianProductivityCalculator.tsx", 9], ["TimeEfficiencyCalculator.tsx", 13],
   ["TotalFactorProductivityCalculator.tsx", 17], ["VideoProductionCalculator.tsx", 11],
   ["WeldingProductivityCalculator.tsx", 5], ["WorkEfficiencyCalculator.tsx", 10],
 ]);
 
-// A02 存量冻结基线：8 个未迁文件仍含 onChange Math.max/Math.min 夹紧（只减不增）
-const LEGACY_A02_ONCHANGE_CLAMP = compMap([
-  ["BillableHoursCalculator.tsx", 4], ["ContractorVsEmployeeCalculator.tsx", 4],
-  ["EmployeeBurdenRateCalculator.tsx", 4], ["ExemptStatusCalculator.tsx", 2],
-  ["HoursTrackerCalculator.tsx", 2], ["MilitaryPay2027Calculator.tsx", 2],
-  ["PercentToGoalCalculator.tsx", 6], ["TakeHomePayCalculator.tsx", 1],
-]);
+// A02 存量冻结基线：已清零（BL-141 将最后 8 个遗留文件全部迁移至 <NumericInput />，全仓严格 0 豁免）
+const LEGACY_A02_ONCHANGE_CLAMP = {};
 
 // A03 存量冻结基线：3 个历史组件已超 800 行（严禁再涨 1 行）
 const LEGACY_A03_LINE_CEILINGS = compMap([
@@ -70,7 +65,18 @@ const LEGACY_A03_LINE_CEILINGS = compMap([
   ["VideoProductionCalculator.tsx", 833],
 ]);
 
-const A07_TARGET_HTML = ["out/calculator/graphic-design.html", "out/calculator/time-card-with-lunch.html"];
+const A07_TARGET_HTML = [
+  "out/calculator/graphic-design.html",
+  "out/calculator/time-card-with-lunch.html",
+  "out/calculator/take-home-pay.html",
+  "out/calculator/billable-hours.html",
+  "out/calculator/contractor-vs-employee-cost.html",
+  "out/calculator/employee-burden-rate.html",
+  "out/calculator/exempt-vs-non-exempt.html",
+  "out/calculator/hours-tracker.html",
+  "out/calculator/military-pay-2027.html",
+  "out/calculator/percent-to-goal.html",
+];
 const SPONSORED_JSX_RE = /\brel\s*=\s*(?:"[^"]*\bsponsored\b[^"]*"|'[^']*\bsponsored\b[^']*'|\{\s*(?:"[^"]*\bsponsored\b[^"]*"|'[^']*\bsponsored\b[^']*')\s*\})/i;
 const SPONSORED_HTML_RE = /\brel\s*=\s*(?:"[^"]*\bsponsored\b[^"]*"|'[^']*\bsponsored\b[^']*')/i;
 
@@ -271,7 +277,7 @@ function checkOutArtifacts(root, findings) {
     const abs = path.join(root, rel);
     if (!fs.existsSync(abs)) { findings.push({ rule: "A07", file: rel, message: `Missing built HTML artifact ${rel}.` }); continue; }
     const html = fs.readFileSync(abs, "utf8");
-    if (!/\binputmode\s*=\s*["']decimal["']/i.test(html)) findings.push({ rule: "A07", file: rel, message: `${rel} is missing inputMode="decimal".` });
+    if (!/\binputmode\s*=\s*["'](?:decimal|numeric)["']/i.test(html)) findings.push({ rule: "A07", file: rel, message: `${rel} is missing inputMode="decimal" or inputMode="numeric".` });
     if (/\btype\s*=\s*["']number["']/i.test(html)) findings.push({ rule: "A07", file: rel, message: `${rel} contains forbidden type="number".` });
   }
   if (!ALLOW_SPONSORED_AFFILIATE) {

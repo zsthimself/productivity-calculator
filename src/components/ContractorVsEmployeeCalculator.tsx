@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/contractorVsEmployee 纯计算模块（2026 雇主 FICA 7.65% + $176,100 社保上限 / FUTA / SUTA / 医保 / 401(k) / PTO / 设备 vs 1099 报价 / 盈亏平衡倍数 / CSV / 分享参数）
+ * @INPUT: src/lib/contractorVsEmployee 纯计算模块（2026 雇主 FICA 7.65% + $176,100 社保上限 / FUTA / SUTA / 医保 / 401(k) / PTO / 设备 vs 1099 报价 / 盈亏平衡倍数 / CSV / 分享参数）；src/components/NumericInput 受控数字输入组件
  * @OUTPUT: ContractorVsEmployeeCalculator —— W-2 成本项与 1099 报价输入区 + 真总雇佣成本 / 真实时薪 / 1099 年成本 / 盈亏平衡时薪四卡 + 成本拆解表 + 对比结论 + CSV 导出 + 分享链接
  * @POS: src/components 的 /calculator/contractor-vs-employee-cost 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
@@ -9,6 +9,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Download } from "lucide-react";
+import { NumericInput } from "@/components/NumericInput";
 import {
     CONTRACTOR_VS_EMPLOYEE_CSV_FILENAME,
     DEFAULT_SUTA_RATE_PCT,
@@ -140,62 +141,50 @@ export default function ContractorVsEmployeeCalculator() {
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">W-2 base salary (USD)</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             step={1000}
+                            emptyFallback={0}
                             value={w2Salary}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setW2Salary(Number.isFinite(raw) && raw > 0 ? raw : 0);
-                            }}
+                            onValueChange={setW2Salary}
                             aria-label="W-2 base annual salary in US dollars"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Health insurance (USD/yr)</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             step={100}
+                            emptyFallback={0}
                             value={healthInsurance}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setHealthInsurance(Number.isFinite(raw) && raw > 0 ? raw : 0);
-                            }}
+                            onValueChange={setHealthInsurance}
                             aria-label="Annual employer health insurance cost"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">401(k) match (%)</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             max={25}
                             step={0.5}
+                            emptyFallback={0}
                             value={retirementMatchPct}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setRetirementMatchPct(Number.isFinite(raw) && raw >= 0 ? Math.min(raw, 25) : 0);
-                            }}
+                            onValueChange={setRetirementMatchPct}
                             aria-label="Employer 401(k) match percentage"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">PTO days</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             max={60}
                             step={1}
+                            emptyFallback={0}
                             value={ptoDays}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setPtoDays(Number.isFinite(raw) && raw >= 0 ? Math.min(raw, 60) : 0);
-                            }}
+                            onValueChange={setPtoDays}
                             aria-label="Paid time off days per year"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
@@ -204,62 +193,50 @@ export default function ContractorVsEmployeeCalculator() {
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Equipment & software (USD/yr)</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             step={100}
+                            emptyFallback={0}
                             value={equipmentSoftware}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setEquipmentSoftware(Number.isFinite(raw) && raw > 0 ? raw : 0);
-                            }}
+                            onValueChange={setEquipmentSoftware}
                             aria-label="Annual equipment and software cost"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">SUTA rate (%)</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             max={20}
                             step={0.1}
+                            emptyFallback={0}
                             value={sutaRatePct}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setSutaRatePct(Number.isFinite(raw) && raw >= 0 ? Math.min(raw, 20) : 0);
-                            }}
+                            onValueChange={setSutaRatePct}
                             aria-label="State unemployment tax rate percentage"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">1099 hourly rate (USD)</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             step={1}
+                            emptyFallback={0}
                             value={contractorHourlyRate}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setContractorHourlyRate(Number.isFinite(raw) && raw > 0 ? raw : 0);
-                            }}
+                            onValueChange={setContractorHourlyRate}
                             aria-label="1099 contractor hourly rate in US dollars"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">1099 hours per year</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             max={3660}
                             step={10}
+                            emptyFallback={0}
                             value={contractorHoursPerYear}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setContractorHoursPerYear(Number.isFinite(raw) && raw >= 0 ? Math.min(raw, 3660) : 0);
-                            }}
+                            onValueChange={setContractorHoursPerYear}
                             aria-label="1099 contractor hours per year"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />

@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/employeeBurdenRate 纯计算模块（间接负担明细 / Burden Rate % / Fully Loaded 年度成本 / Multiplier / Fully Loaded 时薪 / 行业基准对比 / CSV / 分享参数）
+ * @INPUT: src/lib/employeeBurdenRate 纯计算模块（间接负担明细 / Burden Rate % / Fully Loaded 年度成本 / Multiplier / Fully Loaded 时薪 / 行业基准对比 / CSV / 分享参数）；src/components/NumericInput 受控数字输入组件
  * @OUTPUT: EmployeeBurdenRateCalculator —— 直接年薪与负担项输入区 + Burden Rate / Fully Loaded 成本 / Multiplier / Fully Loaded 时薪四卡 + 成本拆解表 + 行业基准对比表 + CSV 导出 + 分享链接
  * @POS: src/components 的 /calculator/employee-burden-rate 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
@@ -9,6 +9,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Download } from "lucide-react";
+import { NumericInput } from "@/components/NumericInput";
 import {
     DEFAULT_PAYROLL_TAX_PCT,
     DEFAULT_WORKERS_COMP_PCT,
@@ -119,62 +120,50 @@ export default function EmployeeBurdenRateCalculator() {
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Direct annual salary (USD)</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             step={1000}
+                            emptyFallback={0}
                             value={annualSalary}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setAnnualSalary(Number.isFinite(raw) && raw > 0 ? raw : 0);
-                            }}
+                            onValueChange={setAnnualSalary}
                             aria-label="Direct annual salary in US dollars"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Payroll taxes (%)</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             max={40}
                             step={0.05}
+                            emptyFallback={0}
                             value={payrollTaxPct}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setPayrollTaxPct(Number.isFinite(raw) && raw >= 0 ? Math.min(raw, 40) : 0);
-                            }}
+                            onValueChange={setPayrollTaxPct}
                             aria-label="Employer payroll tax percentage"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Workers comp (%)</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             max={40}
                             step={0.1}
+                            emptyFallback={0}
                             value={workersCompPct}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setWorkersCompPct(Number.isFinite(raw) && raw >= 0 ? Math.min(raw, 40) : 0);
-                            }}
+                            onValueChange={setWorkersCompPct}
                             aria-label="Workers compensation insurance percentage"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Health insurance (USD/yr)</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             step={100}
+                            emptyFallback={0}
                             value={healthInsurance}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setHealthInsurance(Number.isFinite(raw) && raw > 0 ? raw : 0);
-                            }}
+                            onValueChange={setHealthInsurance}
                             aria-label="Annual employer health insurance cost"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
@@ -183,62 +172,50 @@ export default function EmployeeBurdenRateCalculator() {
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Other benefits (USD/yr)</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             step={100}
+                            emptyFallback={0}
                             value={otherBenefits}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setOtherBenefits(Number.isFinite(raw) && raw > 0 ? raw : 0);
-                            }}
+                            onValueChange={setOtherBenefits}
                             aria-label="Annual other benefits cost"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Paid leave days</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             max={60}
                             step={1}
+                            emptyFallback={0}
                             value={ptoDays}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setPtoDays(Number.isFinite(raw) && raw >= 0 ? Math.min(raw, 60) : 0);
-                            }}
+                            onValueChange={setPtoDays}
                             aria-label="Paid leave days per year"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Training & tools (USD/yr)</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={0}
                             step={100}
+                            emptyFallback={0}
                             value={trainingTools}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setTrainingTools(Number.isFinite(raw) && raw > 0 ? raw : 0);
-                            }}
+                            onValueChange={setTrainingTools}
                             aria-label="Annual training and tools cost"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
                     </label>
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Hours per week</span>
-                        <input
-                            type="number"
+                        <NumericInput
                             min={1}
                             max={168}
                             step={1}
+                            emptyFallback={40}
                             value={hoursPerWeek}
-                            onChange={(event) => {
-                                const raw = Number.parseFloat(event.target.value);
-                                setHoursPerWeek(Number.isFinite(raw) && raw > 0 ? Math.min(raw, 168) : 40);
-                            }}
+                            onValueChange={setHoursPerWeek}
                             aria-label="Scheduled hours per week"
                             className="input-neon w-full px-3 py-2 rounded-xl text-white font-mono text-sm"
                         />
