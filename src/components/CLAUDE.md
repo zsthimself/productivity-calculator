@@ -18,7 +18,7 @@ VideoProductionSeoContent.tsx: 影视工业化生产力深度指南，SVG架构�
 CallCenterProductivityCalculator.tsx: 呼叫中心人效计算器，占用率/CPH/AHT/Shrinkage排班，470行
 CallCenterProductivitySeoContent.tsx: 呼叫中心深度权威指南，SVG图表/Erlang与WFM公式/FAQ，330行
 LogisticsProductivityCalculator.tsx: 仓储物流生产力计算器，UPH分拣率/循环周期/单件履约成本，465行
-LogisticsProductivitySeoContent.tsx: 仓储物流权威深度语义指南，SVG图表/公式/基准表格/FAQ，300行
+LogisticsProductivitySeoContent.tsx: 仓储物流权威深度语义指南，SVG图表/UPH公式/拣货打包基准表/UPH到单均人工成本/FAQ（BL-094）
 CleaningServicesProductivityCalculator.tsx: 商业清洁保洁生产力计算器，ISSA 612工时/团队流速/保洁合同报价，475行
 CleaningServicesProductivitySeoContent.tsx: 商业清洁保洁权威深度语义指南，SVG架构图/ISSA基准表/成本案例/FAQ，295行
 HealthcareProductivityCalculator.tsx: 医疗卫生与临床运营生产力计算器，wRVU医生考核/住院护士HPPD/门诊负荷，465行
@@ -70,7 +70,7 @@ ProductivityPercentageSeoContent.tsx: 生产力百分比深度语义指南，800
 ProductivityLunchBreakCalculator.tsx: 含午休扣减生产力三模式计算器，打卡起止与30/45/60m午休扣减%/目标下班倒推/五日周汇总
 ProductivityLunchBreakSeoContent.tsx: 含午休扣减生产力深度语义指南，800x400公式SVG/午休矩阵表/DOL 29 CFR § 785.19参照与Excel公式
 TimeCardWithLunchCalculator.tsx: 时间卡与午休扣减双模式计算器，7日打卡表/未付午休扣减/加班拆分/周薪与复制摘要
-TimeCardWithLunchSeoContent.tsx: 时间卡与午休扣减深度语义指南，800x400公式SVG/十进制小时表/各州用餐休息概览/Excel公式与FAQ
+TimeCardWithLunchSeoContent.tsx: 时间卡与午休扣减深度语义指南，实操步骤H2/800x400公式SVG/十进制小时表/各州用餐休息概览/Excel公式/details可见FAQ（BL-094）
 OvertimePayCalculator.tsx: 加班费三模式计算器，加班拆解/1.5x与2x速查矩阵/固定薪资非豁免隐含时薪
 OvertimePaySeoContent.tsx: 加班费与time and a half深度语义指南，800x400公式SVG/时薪对照表/FLSA与加州日加班对照与FAQ
 PtoAccrualCalculator.tsx: PTO三模式计算器，按薪资周期累积与余额/按工时比率累积/未休假折现
