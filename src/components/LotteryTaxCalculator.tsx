@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/lotteryTax 纯计算模块（一次性 vs 30 年年金 / 24% 预扣 / 州税 / 梯度表 / CSV / 分享参数）
+ * @INPUT: src/lib/lotteryTax 纯计算模块（一次性 vs 30 年年金 / 24% 预扣 / 州税 / 梯度表 / CSV / 分享参数）；src/lib/numericInput（parseQueryNumber）
  * @OUTPUT: LotteryTaxCalculator —— 首屏输入区 + 24% 预扣警示条 + 一次性 vs 年金双栏对比 + 金额梯度表 + 可搜索 50 州表 + 两张 CSV + 可分享链接
  * @POS: src/components 的 /calculator/lottery-tax 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
@@ -10,6 +10,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, Copy, Download, Search } from "lucide-react";
+import { parseQueryNumber } from "@/lib/numericInput";
 import {
     DEFAULT_CASH_RATIO,
     LOTTERY_ANNUITY_CSV_FILENAME,
@@ -47,17 +48,18 @@ export default function LotteryTaxCalculator() {
     const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
     useEffect(() => {
+        if (!window.location.search) return;
         const timer = window.setTimeout(() => {
             const params = new URLSearchParams(window.location.search);
-            const amount = Number(params.get("amount"));
-            if (Number.isFinite(amount) && amount > 0) setJackpot(amount);
+            const amount = parseQueryNumber(params, "amount");
+            if (amount !== null && amount > 0) setJackpot(amount);
             const state = params.get("state");
             if (state && STATE_LOTTERY_TAXES.some((item) => item.code === state.toUpperCase())) {
                 setStateCode(state.toUpperCase());
             }
             if (params.get("status") === "married") setFilingStatus("married");
-            const cash = Number(params.get("cash"));
-            if (Number.isFinite(cash) && cash > 0 && cash <= 1) setCashRatio(cash);
+            const cash = parseQueryNumber(params, "cash");
+            if (cash !== null && cash > 0 && cash <= 1) setCashRatio(cash);
         }, 0);
         return () => window.clearTimeout(timer);
     }, []);

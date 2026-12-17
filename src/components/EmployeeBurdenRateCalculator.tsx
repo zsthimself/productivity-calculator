@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/employeeBurdenRate 纯计算模块（间接负担明细 / Burden Rate % / Fully Loaded 年度成本 / Multiplier / Fully Loaded 时薪 / 行业基准对比 / CSV / 分享参数）；src/components/NumericInput 受控数字输入组件
+ * @INPUT: src/lib/employeeBurdenRate 纯计算模块（间接负担明细 / Burden Rate % / Fully Loaded 年度成本 / Multiplier / Fully Loaded 时薪 / 行业基准对比 / CSV / 分享参数）；src/lib/numericInput（parseQueryNumber）；src/components/NumericInput 受控数字输入组件
  * @OUTPUT: EmployeeBurdenRateCalculator —— 直接年薪与负担项输入区 + Burden Rate / Fully Loaded 成本 / Multiplier / Fully Loaded 时薪四卡 + 成本拆解表 + 行业基准对比表 + CSV 导出 + 分享链接
  * @POS: src/components 的 /calculator/employee-burden-rate 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
@@ -10,6 +10,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Download } from "lucide-react";
 import { NumericInput } from "@/components/NumericInput";
+import { parseQueryNumber } from "@/lib/numericInput";
 import {
     DEFAULT_PAYROLL_TAX_PCT,
     DEFAULT_WORKERS_COMP_PCT,
@@ -44,24 +45,25 @@ export default function EmployeeBurdenRateCalculator() {
     const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
     useEffect(() => {
+        if (!window.location.search) return;
         const timer = window.setTimeout(() => {
             const params = new URLSearchParams(window.location.search);
-            const salary = Number(params.get("salary"));
-            if (Number.isFinite(salary) && salary >= 0) setAnnualSalary(salary);
-            const tax = Number(params.get("tax"));
-            if (Number.isFinite(tax) && tax >= 0 && tax <= 40) setPayrollTaxPct(tax);
-            const wc = Number(params.get("wc"));
-            if (Number.isFinite(wc) && wc >= 0 && wc <= 40) setWorkersCompPct(wc);
-            const health = Number(params.get("health"));
-            if (Number.isFinite(health) && health >= 0) setHealthInsurance(health);
-            const benefits = Number(params.get("benefits"));
-            if (Number.isFinite(benefits) && benefits >= 0) setOtherBenefits(benefits);
-            const pto = Number(params.get("pto"));
-            if (Number.isFinite(pto) && pto >= 0 && pto <= 60) setPtoDays(pto);
-            const training = Number(params.get("training"));
-            if (Number.isFinite(training) && training >= 0) setTrainingTools(training);
-            const hours = Number(params.get("hours"));
-            if (Number.isFinite(hours) && hours > 0 && hours <= 168) setHoursPerWeek(hours);
+            const salary = parseQueryNumber(params, "salary");
+            if (salary !== null && salary >= 0) setAnnualSalary(salary);
+            const tax = parseQueryNumber(params, "tax");
+            if (tax !== null && tax >= 0 && tax <= 40) setPayrollTaxPct(tax);
+            const wc = parseQueryNumber(params, "wc");
+            if (wc !== null && wc >= 0 && wc <= 40) setWorkersCompPct(wc);
+            const health = parseQueryNumber(params, "health");
+            if (health !== null && health >= 0) setHealthInsurance(health);
+            const benefits = parseQueryNumber(params, "benefits");
+            if (benefits !== null && benefits >= 0) setOtherBenefits(benefits);
+            const pto = parseQueryNumber(params, "pto");
+            if (pto !== null && pto >= 0 && pto <= 60) setPtoDays(pto);
+            const training = parseQueryNumber(params, "training");
+            if (training !== null && training >= 0) setTrainingTools(training);
+            const hours = parseQueryNumber(params, "hours");
+            if (hours !== null && hours > 0 && hours <= 168) setHoursPerWeek(hours);
         }, 0);
         return () => window.clearTimeout(timer);
     }, []);

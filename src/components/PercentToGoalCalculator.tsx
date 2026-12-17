@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/percentToGoal 纯计算模块（达成率 / 剩余缺口 / 期望进度 / 期末预测 / 追平节奏 / 多目标批量 / CSV / 分享参数）；src/components/NumericInput 受控数字输入组件
+ * @INPUT: src/lib/percentToGoal 纯计算模块（达成率 / 剩余缺口 / 期望进度 / 期末预测 / 追平节奏 / 多目标批量 / CSV / 分享参数）；src/lib/numericInput（parseQueryNumber）；src/components/NumericInput 受控数字输入组件
  * @OUTPUT: PercentToGoalCalculator —— 目标与进度输入区 + 达成率 / 缺口 / 预测达成 / 每日加速四卡 + 进度对照条 + 多目标批量进度表 + CSV 导出 + 分享链接
  * @POS: src/components 的 /calculator/percent-to-goal 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
@@ -10,6 +10,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Download, Plus, Target, Trash2 } from "lucide-react";
 import { NumericInput } from "@/components/NumericInput";
+import { parseQueryNumber } from "@/lib/numericInput";
 import {
     PERCENT_TO_GOAL_CSV_FILENAME,
     buildGoalBatchCsv,
@@ -44,16 +45,17 @@ export default function PercentToGoalCalculator() {
     const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
     useEffect(() => {
+        if (!window.location.search) return;
         const timer = window.setTimeout(() => {
             const params = new URLSearchParams(window.location.search);
-            const t = Number(params.get("target"));
-            if (Number.isFinite(t) && t >= 0) setTarget(t);
-            const c = Number(params.get("completed"));
-            if (Number.isFinite(c) && c >= 0) setCompleted(c);
-            const d = Number(params.get("days"));
-            if (Number.isFinite(d) && d > 0) setTotalDays(d);
-            const e = Number(params.get("elapsed"));
-            if (Number.isFinite(e) && e >= 0) setDaysElapsed(e);
+            const t = parseQueryNumber(params, "target");
+            if (t !== null && t >= 0) setTarget(t);
+            const c = parseQueryNumber(params, "completed");
+            if (c !== null && c >= 0) setCompleted(c);
+            const d = parseQueryNumber(params, "days");
+            if (d !== null && d > 0) setTotalDays(d);
+            const e = parseQueryNumber(params, "elapsed");
+            if (e !== null && e >= 0) setDaysElapsed(e);
             const u = params.get("unit");
             if (u && u.trim()) setUnit(u.trim().slice(0, 24));
         }, 0);

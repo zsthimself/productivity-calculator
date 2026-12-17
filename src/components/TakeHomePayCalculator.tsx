@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/takeHomePay 纯计算模块（2026 联邦税表 / FICA / 51 州模型 / 50 州对比表 / CSV / 分享参数）；src/components/NumericInput 受控数字输入组件
+ * @INPUT: src/lib/takeHomePay 纯计算模块（2026 联邦税表 / FICA / 51 州模型 / 50 州对比表 / CSV / 分享参数）；src/lib/numericInput（parseQueryNumber）；src/components/NumericInput 受控数字输入组件
  * @OUTPUT: TakeHomePayCalculator —— 首屏输入区 + 年/月/双周/周实得四卡 + 联邦/FICA/州税拆解 + 可搜索排序的 50 州+DC 对比表 + CSV 导出 + 可分享链接（BL-131 去连字符主词）
  * @POS: src/components 的 /calculator/take-home-pay 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
@@ -11,6 +11,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Copy, Download, Search } from "lucide-react";
 import { NumericInput } from "@/components/NumericInput";
+import { parseQueryNumber } from "@/lib/numericInput";
 import {
     STATE_INCOME_TAXES,
     TAKE_HOME_CSV_FILENAME,
@@ -60,25 +61,26 @@ export default function TakeHomePayCalculator() {
     const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
     useEffect(() => {
+        if (!window.location.search) return;
         const timer = window.setTimeout(() => {
             const params = new URLSearchParams(window.location.search);
             if (params.get("mode") === "hourly") setMode("hourly");
-            const salary = Number(params.get("salary"));
-            if (Number.isFinite(salary) && salary >= 0) setAnnualSalary(salary);
-            const rate = Number(params.get("rate"));
-            if (Number.isFinite(rate) && rate >= 0) setHourlyRate(rate);
-            const hours = Number(params.get("hours"));
-            if (Number.isFinite(hours) && hours > 0 && hours <= 168) setHoursPerWeek(hours);
+            const salary = parseQueryNumber(params, "salary");
+            if (salary !== null && salary >= 0) setAnnualSalary(salary);
+            const rate = parseQueryNumber(params, "rate");
+            if (rate !== null && rate >= 0) setHourlyRate(rate);
+            const hours = parseQueryNumber(params, "hours");
+            if (hours !== null && hours > 0 && hours <= 168) setHoursPerWeek(hours);
             const status = params.get("status");
             if (status === "married" || status === "hoh" || status === "single") setFilingStatus(status);
             const state = params.get("state");
             if (state && STATE_INCOME_TAXES.some((item) => item.code === state.toUpperCase())) {
                 setStateCode(state.toUpperCase());
             }
-            const k401 = Number(params.get("k401"));
-            if (Number.isFinite(k401) && k401 >= 0) setPreTax401k(k401);
-            const hsa = Number(params.get("hsa"));
-            if (Number.isFinite(hsa) && hsa >= 0) setPreTaxHsa(hsa);
+            const k401 = parseQueryNumber(params, "k401");
+            if (k401 !== null && k401 >= 0) setPreTax401k(k401);
+            const hsa = parseQueryNumber(params, "hsa");
+            if (hsa !== null && hsa >= 0) setPreTaxHsa(hsa);
             const freq = params.get("freq");
             if (freq === "annual" || freq === "monthly" || freq === "biweekly" || freq === "weekly") {
                 setPayFrequency(freq);

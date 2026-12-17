@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/workEfficiency 纯计算模块（标准 vs 实际工时 / 返工与停机损耗 / 总效率 / 一次通过净效率 / 隐性人力成本 / 批次对比 / CSV / 分享参数）
+ * @INPUT: src/lib/workEfficiency 纯计算模块（标准 vs 实际工时 / 返工与停机损耗 / 总效率 / 一次通过净效率 / 隐性人力成本 / 批次对比 / CSV / 分享参数）；src/lib/numericInput（parseQueryNumber）
  * @OUTPUT: WorkEfficiencyCalculator —— 标准定额工时 / 实际投入工时 / 返工 / 停机 / 小时人力成本 / 月批次数输入区 + 总效率 / 一次通过净效率 / 浪费工时 / 隐性成本四卡
  *         + 成本拆解 + 可增删的多任务批次效率对比表 + CSV 导出 + 分享链接
  * @POS: src/components 的 /calculator/work-efficiency 客户端套件，按 slug 懒加载，SSR 直出首屏表单
@@ -10,6 +10,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Download, Plus, Trash2 } from "lucide-react";
+import { parseQueryNumber } from "@/lib/numericInput";
 import {
     DEFAULT_BATCHES_PER_MONTH,
     DEFAULT_HOURLY_LABOR_COST,
@@ -63,20 +64,21 @@ export default function WorkEfficiencyCalculator() {
     const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
     useEffect(() => {
+        if (!window.location.search) return;
         const timer = window.setTimeout(() => {
             const params = new URLSearchParams(window.location.search);
-            const std = Number(params.get("std"));
-            if (Number.isFinite(std) && std >= 0) setStandardHours(std);
-            const actual = Number(params.get("actual"));
-            if (Number.isFinite(actual) && actual >= 0) setActualHours(actual);
-            const rework = Number(params.get("rework"));
-            if (Number.isFinite(rework) && rework >= 0) setReworkHours(rework);
-            const downtime = Number(params.get("downtime"));
-            if (Number.isFinite(downtime) && downtime >= 0) setDowntimeHours(downtime);
-            const cost = Number(params.get("cost"));
-            if (Number.isFinite(cost) && cost >= 0) setHourlyCost(cost);
-            const batchCount = Number(params.get("batches"));
-            if (Number.isFinite(batchCount) && batchCount >= 0) setBatchesPerMonth(Math.min(batchCount, 1000));
+            const std = parseQueryNumber(params, "std");
+            if (std !== null && std >= 0) setStandardHours(std);
+            const actual = parseQueryNumber(params, "actual");
+            if (actual !== null && actual >= 0) setActualHours(actual);
+            const rework = parseQueryNumber(params, "rework");
+            if (rework !== null && rework >= 0) setReworkHours(rework);
+            const downtime = parseQueryNumber(params, "downtime");
+            if (downtime !== null && downtime >= 0) setDowntimeHours(downtime);
+            const cost = parseQueryNumber(params, "cost");
+            if (cost !== null && cost >= 0) setHourlyCost(cost);
+            const batchCount = parseQueryNumber(params, "batches");
+            if (batchCount !== null && batchCount >= 0) setBatchesPerMonth(Math.min(batchCount, 1000));
         }, 0);
         return () => window.clearTimeout(timer);
     }, []);

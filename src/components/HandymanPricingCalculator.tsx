@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/handymanPricing 纯计算模块（目标时薪 / 最低起步费 / 工时 / 帮工 / 材料加价 / 里程 / 运营摊销 / 一口价报价 / 净利 / 10 类工种参考 / CSV / 分享参数）
+ * @INPUT: src/lib/handymanPricing 纯计算模块（目标时薪 / 最低起步费 / 工时 / 帮工 / 材料加价 / 里程 / 运营摊销 / 一口价报价 / 净利 / 10 类工种参考 / CSV / 分享参数）；src/lib/numericInput（parseQueryNumber）
  * @OUTPUT: HandymanPricingCalculator —— 目标时薪 / 最低起步费 / 预计工时 / 帮工 / 材料与加价 / 里程与油费 / 运营摊销输入区（BL-131 结果区说明含 handyman pricing calculator 主词）
  *         + 一口价报价 / 单小时有效净利 / 有效计费时薪 / 毛利率四卡 + 报价拆解表 + 最低起步费保底提示 + 10 类维修工种参考工时表 + CSV 导出 + 分享链接
  * @POS: src/components 的 /calculator/handyman-pricing 客户端套件，按 slug 懒加载，SSR 直出首屏表单
@@ -10,6 +10,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Download } from "lucide-react";
+import { parseQueryNumber } from "@/lib/numericInput";
 import {
     DEFAULT_HELPER_HOURLY_RATE,
     DEFAULT_MATERIAL_MARKUP_PCT,
@@ -50,28 +51,29 @@ export default function HandymanPricingCalculator() {
     const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
     useEffect(() => {
+        if (!window.location.search) return;
         const timer = window.setTimeout(() => {
             const params = new URLSearchParams(window.location.search);
-            const rate = Number(params.get("rate"));
-            if (Number.isFinite(rate) && rate >= 0) setTargetRate(rate);
-            const min = Number(params.get("min"));
-            if (Number.isFinite(min) && min >= 0) setMinimumFee(min);
-            const hours = Number(params.get("hours"));
-            if (Number.isFinite(hours) && hours >= 0) setEstimatedHours(Math.min(hours, 500));
-            const helperCount = Number(params.get("helpers"));
-            if (Number.isFinite(helperCount) && helperCount >= 0) setHelpers(Math.min(helperCount, 20));
-            const helper = Number(params.get("helper"));
-            if (Number.isFinite(helper) && helper >= 0) setHelperRate(helper);
-            const materials = Number(params.get("materials"));
-            if (Number.isFinite(materials) && materials >= 0) setMaterialsCost(materials);
-            const markup = Number(params.get("markup"));
-            if (Number.isFinite(markup) && markup >= 0) setMaterialMarkup(markup);
-            const miles = Number(params.get("miles"));
-            if (Number.isFinite(miles) && miles >= 0) setRoundTripMiles(miles);
-            const mileage = Number(params.get("mileage"));
-            if (Number.isFinite(mileage) && mileage >= 0) setMileageRate(mileage);
-            const overhead = Number(params.get("overhead"));
-            if (Number.isFinite(overhead) && overhead >= 0) setOverheadPct(overhead);
+            const rate = parseQueryNumber(params, "rate");
+            if (rate !== null && rate >= 0) setTargetRate(rate);
+            const min = parseQueryNumber(params, "min");
+            if (min !== null && min >= 0) setMinimumFee(min);
+            const hours = parseQueryNumber(params, "hours");
+            if (hours !== null && hours >= 0) setEstimatedHours(Math.min(hours, 500));
+            const helperCount = parseQueryNumber(params, "helpers");
+            if (helperCount !== null && helperCount >= 0) setHelpers(Math.min(helperCount, 20));
+            const helper = parseQueryNumber(params, "helper");
+            if (helper !== null && helper >= 0) setHelperRate(helper);
+            const materials = parseQueryNumber(params, "materials");
+            if (materials !== null && materials >= 0) setMaterialsCost(materials);
+            const markup = parseQueryNumber(params, "markup");
+            if (markup !== null && markup >= 0) setMaterialMarkup(markup);
+            const miles = parseQueryNumber(params, "miles");
+            if (miles !== null && miles >= 0) setRoundTripMiles(miles);
+            const mileage = parseQueryNumber(params, "mileage");
+            if (mileage !== null && mileage >= 0) setMileageRate(mileage);
+            const overhead = parseQueryNumber(params, "overhead");
+            if (overhead !== null && overhead >= 0) setOverheadPct(overhead);
         }, 0);
         return () => window.clearTimeout(timer);
     }, []);

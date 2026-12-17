@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/billableHours 纯计算模块（利用率 / 变现率 / 有效时薪 / 6 分钟与 15 分钟增量取整对比 / 年化营收 / CSV / 分享参数）；src/components/NumericInput 受控数字输入组件
+ * @INPUT: src/lib/billableHours 纯计算模块（利用率 / 变现率 / 有效时薪 / 6 分钟与 15 分钟增量取整对比 / 年化营收 / CSV / 分享参数）；src/lib/numericInput（parseQueryNumber）；src/components/NumericInput 受控数字输入组件
  * @OUTPUT: BillableHoursCalculator —— 总工时 / 可计费工时 / 开票工时 / 费率 / 增量规则输入区 + 利用率 / 变现率 / 有效时薪 / 年化营收四卡 + 增量取整对比表 + CSV 导出 + 分享链接
  * @POS: src/components 的 /calculator/billable-hours 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
@@ -10,6 +10,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Download } from "lucide-react";
 import { NumericInput } from "@/components/NumericInput";
+import { parseQueryNumber } from "@/lib/numericInput";
 import {
     BILLABLE_HOURS_CSV_FILENAME,
     BILLING_INCREMENTS,
@@ -43,20 +44,21 @@ export default function BillableHoursCalculator() {
     const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
     useEffect(() => {
+        if (!window.location.search) return;
         const timer = window.setTimeout(() => {
             const params = new URLSearchParams(window.location.search);
-            const total = Number(params.get("total"));
-            if (Number.isFinite(total) && total > 0) setTotalHours(Math.min(total, 168));
-            const billable = Number(params.get("billable"));
-            if (Number.isFinite(billable) && billable >= 0) setBillableHours(billable);
-            const invoiced = Number(params.get("invoiced"));
-            if (Number.isFinite(invoiced) && invoiced >= 0) setInvoicedHours(invoiced);
-            const rate = Number(params.get("rate"));
-            if (Number.isFinite(rate) && rate >= 0) setHourlyRate(rate);
+            const total = parseQueryNumber(params, "total");
+            if (total !== null && total > 0) setTotalHours(Math.min(total, 168));
+            const billable = parseQueryNumber(params, "billable");
+            if (billable !== null && billable >= 0) setBillableHours(billable);
+            const invoiced = parseQueryNumber(params, "invoiced");
+            if (invoiced !== null && invoiced >= 0) setInvoicedHours(invoiced);
+            const rate = parseQueryNumber(params, "rate");
+            if (rate !== null && rate >= 0) setHourlyRate(rate);
             const inc = params.get("inc");
             if (inc === "none" || inc === "6min" || inc === "15min") setIncrement(inc);
-            const weeks = Number(params.get("weeks"));
-            if (Number.isFinite(weeks) && weeks >= 1 && weeks <= 52) setWeeksPerYear(weeks);
+            const weeks = parseQueryNumber(params, "weeks");
+            if (weeks !== null && weeks >= 1 && weeks <= 52) setWeeksPerYear(weeks);
         }, 0);
         return () => window.clearTimeout(timer);
     }, []);

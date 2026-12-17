@@ -1,5 +1,5 @@
 /**
- * @INPUT: src/lib/contractorVsEmployee 纯计算模块（2026 雇主 FICA 7.65% + $176,100 社保上限 / FUTA / SUTA / 医保 / 401(k) / PTO / 设备 vs 1099 报价 / 盈亏平衡倍数 / CSV / 分享参数）；src/components/NumericInput 受控数字输入组件
+ * @INPUT: src/lib/contractorVsEmployee 纯计算模块（2026 雇主 FICA 7.65% + $176,100 社保上限 / FUTA / SUTA / 医保 / 401(k) / PTO / 设备 vs 1099 报价 / 盈亏平衡倍数 / CSV / 分享参数）；src/lib/numericInput（parseQueryNumber）；src/components/NumericInput 受控数字输入组件
  * @OUTPUT: ContractorVsEmployeeCalculator —— W-2 成本项与 1099 报价输入区 + 真总雇佣成本 / 真实时薪 / 1099 年成本 / 盈亏平衡时薪四卡 + 成本拆解表 + 对比结论 + CSV 导出 + 分享链接
  * @POS: src/components 的 /calculator/contractor-vs-employee-cost 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
@@ -10,6 +10,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Download } from "lucide-react";
 import { NumericInput } from "@/components/NumericInput";
+import { parseQueryNumber } from "@/lib/numericInput";
 import {
     CONTRACTOR_VS_EMPLOYEE_CSV_FILENAME,
     DEFAULT_SUTA_RATE_PCT,
@@ -43,24 +44,25 @@ export default function ContractorVsEmployeeCalculator() {
     const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
     useEffect(() => {
+        if (!window.location.search) return;
         const timer = window.setTimeout(() => {
             const params = new URLSearchParams(window.location.search);
-            const salary = Number(params.get("salary"));
-            if (Number.isFinite(salary) && salary >= 0) setW2Salary(salary);
-            const health = Number(params.get("health"));
-            if (Number.isFinite(health) && health >= 0) setHealthInsurance(health);
-            const match = Number(params.get("match"));
-            if (Number.isFinite(match) && match >= 0 && match <= 25) setRetirementMatchPct(match);
-            const pto = Number(params.get("pto"));
-            if (Number.isFinite(pto) && pto >= 0 && pto <= 60) setPtoDays(pto);
-            const equip = Number(params.get("equip"));
-            if (Number.isFinite(equip) && equip >= 0) setEquipmentSoftware(equip);
-            const suta = Number(params.get("suta"));
-            if (Number.isFinite(suta) && suta >= 0 && suta <= 20) setSutaRatePct(suta);
-            const rate = Number(params.get("rate"));
-            if (Number.isFinite(rate) && rate >= 0) setContractorHourlyRate(rate);
-            const hours = Number(params.get("hours"));
-            if (Number.isFinite(hours) && hours > 0 && hours <= 3660) setContractorHoursPerYear(hours);
+            const salary = parseQueryNumber(params, "salary");
+            if (salary !== null && salary >= 0) setW2Salary(salary);
+            const health = parseQueryNumber(params, "health");
+            if (health !== null && health >= 0) setHealthInsurance(health);
+            const match = parseQueryNumber(params, "match");
+            if (match !== null && match >= 0 && match <= 25) setRetirementMatchPct(match);
+            const pto = parseQueryNumber(params, "pto");
+            if (pto !== null && pto >= 0 && pto <= 60) setPtoDays(pto);
+            const equip = parseQueryNumber(params, "equip");
+            if (equip !== null && equip >= 0) setEquipmentSoftware(equip);
+            const suta = parseQueryNumber(params, "suta");
+            if (suta !== null && suta >= 0 && suta <= 20) setSutaRatePct(suta);
+            const rate = parseQueryNumber(params, "rate");
+            if (rate !== null && rate >= 0) setContractorHourlyRate(rate);
+            const hours = parseQueryNumber(params, "hours");
+            if (hours !== null && hours > 0 && hours <= 3660) setContractorHoursPerYear(hours);
         }, 0);
         return () => window.clearTimeout(timer);
     }, []);
