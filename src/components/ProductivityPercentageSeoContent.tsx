@@ -1,12 +1,13 @@
 /**
- * [INPUT]: Next/Link, productivityPercentageFaqs from @/lib/schemas/faqs/productivityPercentage
+ * [INPUT]: Next/Link, productivityPercentageFaqs from @/lib/schemas/faqs/productivityPercentage, ProductivityClusterLinks
  * [OUTPUT]: ProductivityPercentageSeoContent component for /calculator/productivity-percentage
- * [POS]: 生产力百分比计算器深度语义攻略内容：公式拆解、午休扣除指南、行业基准表、Excel/Sheets 公式、FAQ 与高权重内链闭环
- * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ * [POS]: 生产力百分比计算器深度语义攻略内容：公式拆解、午休扣除指南、多场景计算例题、行业基准表、Excel/Sheets 公式、1:1 FAQ 与高权重内链闭环
+ * [PROTOCOL]: 变更时更新此头部，并同步更新 src/components/_META.md
  */
 import React from "react";
 import Link from "next/link";
 import { productivityPercentageFaqs } from "@/lib/schemas/faqs/productivityPercentage";
+import ProductivityClusterLinks from "@/components/ProductivityClusterLinks";
 
 export default function ProductivityPercentageSeoContent() {
     return (
@@ -210,42 +211,117 @@ export default function ProductivityPercentageSeoContent() {
                 </div>
             </div>
 
-            {/* Section 5: FAQ */}
+            {/* Section 4B: Worked Productivity Percentage Scenarios */}
+            <div className="glass-card rounded-2xl p-6 md:p-8 space-y-5">
+                <h2 className="font-display text-2xl font-bold text-white">
+                    Worked Productivity Percentage Calculation Examples
+                </h2>
+                <p>
+                    Use the three real-world examples below to verify how unpaid breaks, target quotas, and reverse
+                    clock-out schedules behave before reporting daily numbers:
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs md:text-sm">
+                    <div className="p-4 rounded-xl bg-slate-900/70 border border-white/10 space-y-2">
+                        <div className="font-display font-bold text-[var(--neon-cyan)]">
+                            Example 1: 8.5h Shift + 30m Lunch
+                        </div>
+                        <p>
+                            A therapist clocks in at 8:00 AM and out at 4:30 PM (510 gross mins) with a 30-minute
+                            unpaid lunch, leaving <strong className="text-white">480 net paid minutes</strong>.
+                            Completing 408 billable minutes yields{" "}
+                            <code className="text-white font-mono">408 ÷ 480 = 85.0%</code>.
+                        </p>
+                    </div>
+                    <div className="p-4 rounded-xl bg-slate-900/70 border border-white/10 space-y-2">
+                        <div className="font-display font-bold text-emerald-400">
+                            Example 2: Warehouse Quota %
+                        </div>
+                        <p>
+                            A fulfillment associate is assigned a daily quota of 120 picks per hour and finishes at{" "}
+                            <strong className="text-white">138 units per hour</strong>. Quota productivity percentage is{" "}
+                            <code className="text-white font-mono">(138 ÷ 120) × 100 = 115.0%</code>.
+                        </p>
+                    </div>
+                    <div className="p-4 rounded-xl bg-slate-900/70 border border-white/10 space-y-2">
+                        <div className="font-display font-bold text-amber-300">
+                            Example 3: 10-Hour Shift Reverse Clock-Out
+                        </div>
+                        <p>
+                            On a 10-hour paid shift (600 net mins) with a 30-minute unpaid lunch, hitting an 85% target
+                            requires <code className="text-white font-mono">600 × 0.85 = 510</code> billable minutes
+                            across a 630-minute clock window.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            {/* Section 5: FAQ (1:1 synced with productivityPercentageFaqs JSON-LD) */}
             <div className="glass-card rounded-2xl p-6 md:p-8 space-y-6">
                 <h2 className="font-display text-2xl font-bold text-white">
                     Frequently Asked Questions
                 </h2>
                 <div className="space-y-4">
                     {productivityPercentageFaqs.map((faq) => (
-                        <div key={faq.question} className="p-4 rounded-xl bg-slate-900/60 border border-white/10">
-                            <h3 className="font-display text-base font-bold text-white mb-1.5">{faq.question}</h3>
-                            <p className="text-sm text-[var(--text-secondary)]">{faq.answer}</p>
-                        </div>
+                        <details key={faq.question} className="group p-4 rounded-xl bg-slate-900/60 border border-white/10">
+                            <summary className="font-display text-base font-bold text-white cursor-pointer list-none flex justify-between items-center gap-3">
+                                <span>{faq.question}</span>
+                                <span className="text-[var(--neon-cyan)] text-xs font-mono group-open:rotate-45 transition-transform">+</span>
+                            </summary>
+                            <p className="text-sm text-[var(--text-secondary)] mt-2.5">{faq.answer}</p>
+                        </details>
                     ))}
                 </div>
             </div>
 
-            {/* Section 6: Related Efficiency Tools */}
-            <div className="glass-card rounded-2xl p-6 md:p-8 space-y-3">
-                <h2 className="font-display text-xl font-bold text-white">
-                    Related Efficiency Tools
-                </h2>
-                <p className="text-sm text-[var(--text-secondary)]">
-                    To track a shift percentage over time, use the{" "}
-                    <Link href="/calculator/productivity-index" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                        Productivity Index Calculator
-                    </Link>
-                    . For raw output per worked hour across teams, use the{" "}
-                    <Link href="/calculator/general" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                        General Productivity Calculator
-                    </Link>
-                    , and read the{" "}
-                    <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                        How to Calculate Productivity Guide
-                    </Link>{" "}
-                    for the underlying formula.
-                </p>
-            </div>
+            {/* Section 6: Related Efficiency & Industry Benchmark Tools */}
+            <ProductivityClusterLinks
+                currentSlug="productivity-percentage"
+                heading="Related Productivity Percentage &amp; Shift Calculators"
+                intro="Connect shift productivity percentage to lunch break clock-out solvers, Medicare billing units, warehouse UPH quotas, and ISSA cleaning rates:"
+                variant="glass"
+                links={[
+                    {
+                        href: "/guides/how-to-calculate-productivity",
+                        anchor: "Productivity Formula: How to Calculate Productivity Guide",
+                        note: "Master the universal output ÷ input formula, worked examples, and Excel templates.",
+                    },
+                    {
+                        href: "/calculator/productivity-with-lunch-break",
+                        anchor: "Productivity Calculator With Lunch Break",
+                        note: "Dedicated 30, 45, and 60-minute unpaid meal deduction and clock-out time planner.",
+                    },
+                    {
+                        href: "/calculator/billing-units",
+                        anchor: "8 Minute Rule Billing Units Calculator",
+                        note: "Convert direct patient treatment minutes into Medicare Part B CPT billing units.",
+                    },
+                    {
+                        href: "/calculator/time-efficiency",
+                        anchor: "Time Efficiency Calculator (Standard vs. Actual Time)",
+                        note: "Compare actual task duration against engineered standards and shift overhead.",
+                    },
+                    {
+                        href: "/calculator/logistics",
+                        anchor: "Logistics UPH Calculator (Units Per Hour)",
+                        note: "Measure warehouse pick/pack quota attainment and container unloading throughput.",
+                    },
+                    {
+                        href: "/calculator/cleaning-services",
+                        anchor: "Cleaning Services Productivity Calculator (ISSA 612 Cleaning Times)",
+                        note: "Calculate commercial cleaning sq ft per hour and crew hours per 1,000 sq ft.",
+                    },
+                    {
+                        href: "/calculator/productivity-index",
+                        anchor: "Productivity Index Calculator (Base-100)",
+                        note: "Compare current shift output-to-input ratios against a prior base period.",
+                    },
+                    {
+                        href: "/calculator/general",
+                        anchor: "General Productivity Calculator (Output ÷ Input)",
+                        note: "Quick single-screen output per worked hour calculator for any team.",
+                    },
+                ]}
+            />
         </section>
     );
 }

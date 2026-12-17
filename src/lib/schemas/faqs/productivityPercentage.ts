@@ -32,4 +32,12 @@ export const productivityPercentageFaqs: FAQItem[] = [
         question: "What is the Excel formula for productivity percentage?",
         answer: "If cell A2 holds productive minutes, B2 holds total shift minutes, and C2 holds unpaid lunch minutes, enter =A2/(B2-C2) and format the cell as a Percentage. For quota tracking, use =Actual_Output/Target_Quota formatted as Percentage.",
     },
+    {
+        question: "What is 85% productivity on an 8-hour shift in minutes and hours?",
+        answer: "An 8-hour net paid shift equals 480 minutes, so 85% productivity requires 480 × 0.85 = 408 productive minutes (6.80 billable hours), leaving 72 minutes for documentation, handoffs, and transitions. If the employee also takes a 30-minute unpaid lunch, the clock-in to clock-out span is 510 minutes.",
+    },
+    {
+        question: "How do you calculate productivity percentage for a 10-hour shift with a 30-minute lunch?",
+        answer: "Subtract the 30-minute unpaid meal break from the 630-minute on-site shift span (or 600 net paid minutes for a 10-hour paid shift). If a worker completes 510 billable minutes across 600 net paid minutes, shift productivity is (510 ÷ 600) × 100 = 85.0%.",
+    },
 ];

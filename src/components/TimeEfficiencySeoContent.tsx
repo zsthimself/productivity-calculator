@@ -1,11 +1,13 @@
 /**
- * [INPUT]: Next/Image, Next/Link
+ * [INPUT]: Next/Image, Next/Link, timeEfficiencyFaqs from @/lib/schemas/faqs/timeEfficiency, ProductivityClusterLinks
  * [OUTPUT]: TimeEfficiencySeoContent component for /calculator/time-efficiency
- * [POS]: 时间效率计算器权威语义内容、公式体系、Excel模板、行业标杆表及 FAQ 展示区
- * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ * [POS]: 时间效率计算器权威语义内容、公式体系、Excel模板、行业标杆表、多场景算例、词群互链与 1:1 FAQ 展示区
+ * [PROTOCOL]: 变更时更新此头部，并同步更新 src/components/_META.md
  */
 import Image from "next/image";
 import Link from "next/link";
+import { timeEfficiencyFaqs } from "@/lib/schemas/faqs/timeEfficiency";
+import ProductivityClusterLinks from "@/components/ProductivityClusterLinks";
 
 const BENCHMARKS = [
   {
@@ -271,56 +273,95 @@ export default function TimeEfficiencySeoContent() {
             </Link>.
           </p>
         </div>
+
+        <div className="p-6 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)] space-y-3">
+          <h3 className="font-display text-lg font-bold text-white">
+            Worked Example 2: Shift Time Utilization With Paid Breaks &amp; Admin Overhead
+          </h3>
+          <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+            An 8-hour scheduled shift equals 480 paid minutes. If an analyst spends 45 minutes in paid rest and
+            transition time plus 35 minutes on internal status meetings and admin overhead, net productive time is{" "}
+            <code className="text-white font-mono">480 − (45 + 35) = 400 minutes</code> (6.67 hours).
+          </p>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm text-[var(--text-secondary)] list-disc pl-5">
+            <li><strong className="text-white">Shift Utilization %:</strong> (400 ÷ 480) × 100 = 83.3%</li>
+            <li><strong className="text-white">Non-Productive Overhead:</strong> 80 minutes (16.7% of paid shift)</li>
+            <li><strong className="text-white">Weekly Productive Yield:</strong> 6.67 × 5 = 33.35 hrs / 40h week</li>
+            <li><strong className="text-white">Capacity Cost (@ $48/hr):</strong> $64.00/day in unbilled overhead</li>
+          </ul>
+          <p className="text-xs text-[var(--text-muted)] pt-1">
+            Need to exclude an unpaid 30- or 60-minute meal period instead? Use our{" "}
+            <Link href="/calculator/productivity-with-lunch-break" className="text-[var(--neon-cyan)] hover:underline">
+              lunch break productivity calculator
+            </Link>{" "}
+            or{" "}
+            <Link href="/calculator/productivity-percentage" className="text-[var(--neon-cyan)] hover:underline">
+              shift productivity percentage calculator
+            </Link>.
+          </p>
+        </div>
       </div>
 
-      {/* Section 4: Visible FAQ Accordion Cards matching JSON-LD */}
+      {/* Section 4: Visible FAQ Accordion Cards (1:1 synced with timeEfficiencyFaqs JSON-LD) */}
       <div className="card-neon rounded-2xl p-8 md:p-12 space-y-6">
         <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
           Frequently Asked Questions About Time Efficiency
         </h2>
         <div className="space-y-4">
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white text-base mb-1.5">
-              How do I calculate time efficiency percentage?
-            </h3>
-            <p className="text-sm text-[var(--text-secondary)]">
-              Divide the standard (expected or budgeted) duration by the actual time spent, then multiply by 100:
-              Time Efficiency (%) = (Standard Time ÷ Actual Time) × 100. For example, completing a 60-minute task in
-              48 minutes yields (60 ÷ 48) × 100 = 125% time efficiency.
-            </p>
-          </div>
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white text-base mb-1.5">
-              What is a good time efficiency rate for employees and teams?
-            </h3>
-            <p className="text-sm text-[var(--text-secondary)]">
-              For standard-vs-actual task execution, 95% to 105% indicates accurate planning and consistent speed.
-              For shift time utilization (productive hours divided by paid hours), 80% to 88% is considered strong
-              across office, healthcare, and industrial teams because mandatory breaks and coordination exist.
-            </p>
-          </div>
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white text-base mb-1.5">
-              How do you calculate efficiency in hours vs. minutes?
-            </h3>
-            <p className="text-sm text-[var(--text-secondary)]">
-              Always keep numerator and denominator in the same unit before dividing. Convert hours and minutes to
-              decimal hours (e.g., 1h 15m = 1.25 hours) or convert both values into total minutes. The unit toggle in
-              this time efficiency calculator supports both minutes and hours automatically.
-            </p>
-          </div>
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white text-base mb-1.5">
-              What is the difference between cycle time efficiency and shift utilization?
-            </h3>
-            <p className="text-sm text-[var(--text-secondary)]">
-              Cycle time efficiency measures speed on a unit of work (Standard Time ÷ Actual Time) and can exceed
-              100%. Shift utilization measures how much of your scheduled paid workday goes toward value-adding work
-              (Productive Hours ÷ Paid Hours) and always stays at or below 100%.
-            </p>
-          </div>
+          {timeEfficiencyFaqs.map((faq) => (
+            <details
+              key={faq.question}
+              className="group p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]"
+            >
+              <summary className="font-bold text-white text-base cursor-pointer list-none flex justify-between items-center gap-3">
+                <span>{faq.question}</span>
+                <span className="text-[var(--neon-cyan)] text-xs font-mono group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p className="text-sm text-[var(--text-secondary)] mt-2.5 leading-relaxed">{faq.answer}</p>
+            </details>
+          ))}
         </div>
       </div>
+
+      {/* Section 5: Cross-Industry Productivity Cluster Links */}
+      <ProductivityClusterLinks
+        currentSlug="time-efficiency"
+        heading="Related Time, Shift &amp; Industry Efficiency Calculators"
+        intro="Compare standard-vs-actual cycle time efficiency against shift percentage, warehouse pick rates, ISSA cleaning times, and core output ÷ input formulas:"
+        variant="neon"
+        links={[
+          {
+            href: "/guides/how-to-calculate-productivity",
+            anchor: "Productivity Formula: How to Calculate Productivity",
+            note: "Universal output ÷ input equation, multifactor TFP, and step-by-step worked examples.",
+          },
+          {
+            href: "/calculator/productivity-percentage",
+            anchor: "Productivity Percentage Calculator (Shift &amp; Quota %)",
+            note: "Turn billable minutes and lunch breaks into a daily percentage score.",
+          },
+          {
+            href: "/calculator/productivity-with-lunch-break",
+            anchor: "Productivity Calculator With Lunch Break",
+            note: "Deduct 30, 45, or 60-minute unpaid meal breaks and solve clock-out times.",
+          },
+          {
+            href: "/calculator/billing-units",
+            anchor: "8 Minute Rule Billing Units Calculator",
+            note: "Convert direct timed therapy minutes into Medicare 15-minute CPT billing units.",
+          },
+          {
+            href: "/calculator/cleaning-services",
+            anchor: "Cleaning Services Productivity Calculator (ISSA 612 Cleaning Times)",
+            note: "Benchmark commercial cleaning sq ft per hour and crew labor hours per 1,000 sq ft.",
+          },
+          {
+            href: "/calculator/logistics",
+            anchor: "Logistics UPH Calculator (Warehouse &amp; Container Pick Rate)",
+            note: "Convert pick/pack cycle time into warehouse units per hour (UPH) and cost per order.",
+          },
+        ]}
+      />
     </section>
   );
 }

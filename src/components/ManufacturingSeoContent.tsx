@@ -1,11 +1,13 @@
 /**
- * [INPUT]: None (Static semantic industrial manufacturing content, SVG diagram, and benchmark tables)
+ * [INPUT]: manufacturingFaqs from @/lib/schemas/faqs/manufacturing, Next/Image, Next/Link, ProductivityClusterLinks
  * [OUTPUT]: ManufacturingSeoContent component for /calculator/manufacturing
- * [POS]: High-density manufacturing reference, OEE benchmark matrix, word problem solutions, and FAQ section
- * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ * [POS]: High-density manufacturing reference, OEE & takt time pacing, word problem solutions, cluster cross-links, and 1:1 FAQ section
+ * [PROTOCOL]: 变更时更新此头部，并同步更新 src/components/_META.md
  */
 import Image from "next/image";
 import Link from "next/link";
+import { manufacturingFaqs } from "@/lib/schemas/faqs/manufacturing";
+import ProductivityClusterLinks from "@/components/ProductivityClusterLinks";
 
 export default function ManufacturingSeoContent() {
   return (
@@ -346,6 +348,41 @@ export default function ManufacturingSeoContent() {
         </p>
       </div>
 
+      <div className="card-neon rounded-2xl p-8 md:p-12 space-y-5">
+        <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+          Factory Takt Time, Shift Pacing &amp; Line Balancing
+        </h2>
+        <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
+          Beyond hourly output and Overall Equipment Effectiveness (OEE), production supervisors balance assembly
+          stations around customer demand using <strong className="text-white">takt time</strong>—the maximum cycle
+          time allowed per finished unit to hit a shift quota without overtime.
+        </p>
+        <div className="neon-border rounded-xl p-5 text-center">
+          <code className="font-display text-base md:text-lg text-[var(--neon-cyan)]">
+            Takt Time = Net Available Shift Time ÷ Customer Demand Units
+          </code>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm text-[var(--text-secondary)] font-body">
+          <div className="p-4 rounded-xl bg-[var(--bg-elevated)]/60 border border-white/10 space-y-1.5">
+            <div className="font-display font-bold text-white">Worked Shift Takt Example</div>
+            <p className="leading-relaxed">
+              An 8-hour shift with 30 minutes of scheduled safety huddles and planned breaks leaves{" "}
+              <strong className="text-white">450 net available minutes</strong> (27,000 seconds). If the plant needs{" "}
+              <strong className="text-white">225 units</strong> per shift, takt time is{" "}
+              <code className="text-[var(--neon-cyan)]">27,000 ÷ 225 = 120 seconds/unit</code> (30 units/hour).
+            </p>
+          </div>
+          <div className="p-4 rounded-xl bg-[var(--bg-elevated)]/60 border border-white/10 space-y-1.5">
+            <div className="font-display font-bold text-white">Cycle Time vs. Bottleneck Diagnosis</div>
+            <p className="leading-relaxed">
+              If Station A runs at 95 seconds and Station B (curing) runs at 138 seconds against a 120-second takt
+              time, Station B caps line output at 26 units/hour and forces shift overtime—even when machine speed
+              looks acceptable in isolation.
+            </p>
+          </div>
+        </div>
+      </div>
+
       <div className="card-neon rounded-2xl p-8 md:p-12 space-y-4">
         <h2 className="font-display text-2xl md:text-3xl font-bold text-white">Related Industrial Calculators</h2>
         <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
@@ -375,7 +412,7 @@ export default function ManufacturingSeoContent() {
             <Link href="/calculator/logistics" className="text-[var(--neon-cyan)] hover:underline font-semibold">
               UPH Calculator (Units Per Hour)
             </Link>{" "}
-            — warehouse pick rate, dock-to-stock speed, and fulfillment labor cost per order.
+            — warehouse pick rate, container unloading speed, and fulfillment labor cost per order.
           </li>
           <li>
             <Link href="/calculator/labor" className="text-[var(--neon-cyan)] hover:underline font-semibold">
@@ -386,66 +423,66 @@ export default function ManufacturingSeoContent() {
         </ul>
       </div>
 
-      {/* Frequently Asked Questions */}
+      <ProductivityClusterLinks
+        currentSlug="manufacturing"
+        heading="Explore Related Productivity &amp; Operations Tools"
+        intro="Connect factory line productivity to cycle time audits, warehouse dispatch velocity, facility upkeep standards, and core formulas:"
+        variant="neon"
+        links={[
+          {
+            href: "/guides/how-to-calculate-productivity",
+            anchor: "Productivity Formula: How to Calculate Output ÷ Input",
+            note: "Complete step-by-step guide covering single-factor labor and multifactor TFP equations.",
+          },
+          {
+            href: "/calculator/time-efficiency",
+            anchor: "Time Efficiency Calculator (Standard vs. Actual Cycle)",
+            note: "Audit setup cycle speedups, bottleneck minutes saved, and shift calendar utilization.",
+          },
+          {
+            href: "/calculator/productivity-percentage",
+            anchor: "Productivity Percentage Calculator (Shift Quota %)",
+            note: "Measure actual plant units against shift quota or billable shift time after meal breaks.",
+          },
+          {
+            href: "/calculator/cleaning-services",
+            anchor: "Cleaning Services Productivity Calculator (ISSA 612 Cleaning Times)",
+            note: "Benchmark plant facility maintenance crews using square feet per hour and ISSA 612 standards.",
+          },
+          {
+            href: "/calculator/logistics",
+            anchor: "Logistics UPH Calculator (Pick, Pack &amp; Container Speed)",
+            note: "Track downstream warehouse units per hour after finished goods leave the factory floor.",
+          },
+          {
+            href: "/calculator/billing-units",
+            anchor: "8 Minute Rule Billing Units Calculator",
+            note: "Convert timed service minutes into standardized 15-minute billing increments.",
+          },
+        ]}
+      />
+
+      {/* Frequently Asked Questions (1:1 synced with manufacturingFaqs JSON-LD) */}
       <div className="card-neon rounded-2xl p-8 md:p-12 space-y-8">
         <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
           Frequently Asked Questions About Manufacturing Productivity
         </h2>
 
-        <div className="space-y-6">
-          <div className="space-y-2 border-b border-white/10 pb-5">
-            <h3 className="font-display text-base md:text-lg font-bold text-[var(--neon-cyan)]">
-              How is manufacturing productivity calculated?
-            </h3>
-            <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
-              Manufacturing productivity is calculated by dividing total usable output by the input resources consumed: <code>Productivity = Finished Good Units ÷ Direct Labor Hours</code> (or machine hours). For whole-line equipment efficiency, factories use Overall Equipment Effectiveness: <code>OEE = Availability × Performance × Quality</code>.
-            </p>
-          </div>
-
-          <div className="space-y-2 border-b border-white/10 pb-5">
-            <h3 className="font-display text-base md:text-lg font-bold text-[var(--neon-cyan)]">
-              What is considered a good manufacturing productivity rate?
-            </h3>
-            <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
-              In discrete manufacturing, an OEE score of 85% is internationally recognized as World-Class. Typical manufacturing operations operate between 60% and 75% OEE. For direct labor efficiency, maintaining a 95%+ target achievement rate with less than 2% scrap is considered top quartile performance.
-            </p>
-          </div>
-
-          <div className="space-y-2 border-b border-white/10 pb-5">
-            <h3 className="font-display text-base md:text-lg font-bold text-[var(--neon-cyan)]">
-              How does scrap and defect rate affect manufacturing productivity?
-            </h3>
-            <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
-              Scrap directly penalizes both the Quality factor in OEE and the Net Production Rate. Because labor, machine cycle time, and utility power are consumed producing unusable scrap, high scrap rates artificially inflate the cost per unit while reducing overall plant capacity.
-            </p>
-          </div>
-
-          <div className="space-y-2 border-b border-white/10 pb-5">
-            <h3 className="font-display text-base md:text-lg font-bold text-[var(--neon-cyan)]">
-              What is the difference between production volume and productivity?
-            </h3>
-            <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
-              Production volume is the raw quantity of goods manufactured over a timeframe (e.g., 50,000 units this month). Productivity is the ratio of that volume to the inputs invested (e.g., units per labor hour or units per dollar). Producing high volume by adding excessive overtime can actually decrease productivity.
-            </p>
-          </div>
-
-          <div className="space-y-2 border-b border-white/10 pb-5">
-            <h3 className="font-display text-base md:text-lg font-bold text-[var(--neon-cyan)]">
-              Can this manufacturing calculator handle multiple shifts and assembly lines?
-            </h3>
-            <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
-              Yes. Use the &quot;Factory Capacity&quot; tab to set shift lengths (e.g., 8, 10, or 12 hours), the number of shifts per day (1, 2, or 3), parallel production lines, and working days per week to automatically project daily, weekly, monthly, and annual factory capacity.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <h3 className="font-display text-base md:text-lg font-bold text-[var(--neon-cyan)]">
-              How do you calculate labor hours in manufacturing?
-            </h3>
-            <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
-              Direct labor hours are calculated by multiplying the number of operators on the line by the shift duration: <code>Direct Labor Hours = Number of Workers × Shift Hours Worked</code>. For example, a 6-person assembly line operating for an 8-hour shift logs 48 direct labor hours.
-            </p>
-          </div>
+        <div className="space-y-4">
+          {manufacturingFaqs.map((faq) => (
+            <details
+              key={faq.question}
+              className="group rounded-xl bg-[var(--bg-elevated)] border border-white/10 p-5"
+            >
+              <summary className="font-display text-base md:text-lg font-bold text-[var(--neon-cyan)] cursor-pointer list-none flex justify-between items-center gap-3">
+                <span>{faq.question}</span>
+                <span className="text-xs font-mono text-[var(--text-muted)] group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p className="mt-3 text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
         </div>
       </div>
     </section>

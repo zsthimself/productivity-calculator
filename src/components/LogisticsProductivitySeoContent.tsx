@@ -1,13 +1,14 @@
 /**
- * [INPUT]: 依赖 react；依赖 lucide-react 图标；依赖 logisticsFaqs（与 FAQPage JSON-LD 同源）
+ * [INPUT]: 依赖 react；依赖 lucide-react 图标；依赖 logisticsFaqs（与 FAQPage JSON-LD 同源）与 ProductivityClusterLinks
  * [OUTPUT]: 导出 LogisticsProductivitySeoContent 组件
- * [POS]: src/components 的仓储物流与供应链深度权威 SEO 内容与基准矩阵，承接 /calculator/logistics 路由；含 UPH Calculator 拣货/打包基准表、UPH 到单均人工成本 H2 与 details 可见 FAQ（BL-094）
- * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ * [POS]: src/components 的仓储物流与供应链深度权威 SEO 内容与基准矩阵，承接 /calculator/logistics 路由；含 UPH Calculator 拣货/打包基准表、集装箱卸货 UPH 例题、UPH 到单均人工成本 H2、词群互链与 6 条 details 可见 FAQ
+ * [PROTOCOL]: 变更时更新此头部，并同步更新 src/components/_META.md
  */
 
 import React from "react";
 import Link from "next/link";
 import { logisticsFaqs } from "@/lib/schemas/faqs/logistics";
+import ProductivityClusterLinks from "@/components/ProductivityClusterLinks";
 import {
   Truck,
   Package,
@@ -330,12 +331,23 @@ export default function LogisticsProductivitySeoContent() {
           <Link href="/calculator/time-card-with-lunch" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             Time Card Calculator with Lunch
           </Link>{" "}
-          before quoting a 3PL contract. For the broader output-per-labor-hour ratio, compare your facility in the{" "}
+          for the broader output-per-labor-hour ratio, compare your facility in the{" "}
           <Link href="/calculator/labor" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             Labor Productivity Calculator
           </Link>
           .
         </p>
+        <div className="p-4 rounded-xl bg-card/40 border border-border/50 space-y-1.5 text-xs text-muted-foreground">
+          <div className="font-semibold text-foreground">
+            Receiving Dock Example: UPH for 6 Freight Containers
+          </div>
+          <p className="leading-relaxed">
+            If an inbound dock crew unloads <strong className="text-foreground">6 containers</strong> averaging 720
+            cartons each (4,320 total units) across 36 direct labor hours (6 associates × 6 hours), receiving{" "}
+            <strong className="text-amber-400">UPH = 4,320 ÷ 36 = 120 units per hour</strong>—or 0.167 containers per
+            labor hour before pallet putaway.
+          </p>
+        </div>
       </section>
 
       {/* 6. Authoritative PAA FAQs */}
@@ -361,16 +373,13 @@ export default function LogisticsProductivitySeoContent() {
 
       <section className="space-y-3">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display">
-          Productivity Formula Reference
+          Productivity Formula &amp; Freight Reference
         </h2>
         <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
-          Units per hour and cost per order are warehouse expressions of output ÷ input. Read{" "}
+          Units per hour and cost per order are warehouse expressions of the core{" "}
           <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-            How to Calculate Productivity: Formula &amp; Examples Guide
-          </Link>{" "}
-          for the general equation and worked examples.
-        </p>
-        <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
+            productivity formula (How to Calculate Productivity Step-by-Step)
+          </Link>.{" "}
           If the question is how a carton is billed rather than how fast it is picked, the{" "}
           <Link href="/calculator/dimensional-weight" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             Dimensional Weight Calculator
@@ -378,6 +387,45 @@ export default function LogisticsProductivitySeoContent() {
           turns package dimensions and scale weight into the billable weight carriers charge for.
         </p>
       </section>
+
+      <ProductivityClusterLinks
+        currentSlug="logistics"
+        heading="Related Warehouse, Shift &amp; Facility Calculators"
+        intro="Connect warehouse UPH with upstream plant throughput, shift meal-break rules, cycle time audits, and facility maintenance rates:"
+        variant="card"
+        links={[
+          {
+            href: "/guides/how-to-calculate-productivity",
+            anchor: "Productivity Formula Guide (Output ÷ Input)",
+            note: "Universal labor and multifactor productivity formulas with worked operations examples.",
+          },
+          {
+            href: "/calculator/manufacturing",
+            anchor: "Manufacturing Productivity &amp; OEE Calculator",
+            note: "Balance factory production line output and OEE ahead of warehouse staging.",
+          },
+          {
+            href: "/calculator/time-efficiency",
+            anchor: "Time Efficiency Calculator (Pick-Path Cycle Speed)",
+            note: "Compare engineered warehouse standard minutes against actual fulfillment duration.",
+          },
+          {
+            href: "/calculator/productivity-with-lunch-break",
+            anchor: "Productivity Calculator With Lunch Break",
+            note: "Deduct 30- or 60-minute unpaid meal breaks from 8- and 10-hour fulfillment shifts.",
+          },
+          {
+            href: "/calculator/cleaning-services",
+            anchor: "Cleaning Services Productivity Calculator (ISSA 612 Cleaning Times)",
+            note: "Schedule warehouse floor scrubbing and dock janitorial hours using ISSA 612 sq ft rates.",
+          },
+          {
+            href: "/calculator/billing-units",
+            anchor: "8 Minute Rule Billing Units Calculator",
+            note: "Standardized 15-minute unit rounding reference for timed service operations.",
+          },
+        ]}
+      />
     </article>
   );
 }

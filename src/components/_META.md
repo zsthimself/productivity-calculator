@@ -70,7 +70,10 @@
 | `DataEntryMetricsAnswerCard.tsx` | /calculator/data-entry 首屏 KPH / WPM / error rate 三行表直答卡（SSR 直出） |
 | `GraphicDesignRateAnswerCard.tsx` | /calculator/graphic-design 首屏实际时薪公式直答卡（SSR 直出） |
 | `CleaningIssaAnswerCard.tsx` | /calculator/cleaning-services 首屏 ISSA 612 直答卡 + 每任务耗时参考表（SSR 直出） |
-| `IndustryCalculatorCrossLinks.tsx` | 页面底部「按行业选计算器」统一互链模块，供 writing / data-entry / graphic-design 复用 |
+| `TimeEfficiencyAnswerCard.tsx` | /calculator/time-efficiency 首屏直答卡 + 标准/实际工时三公式表（SSR 直出，BL-135 Phase 2） |
+| `ProductivityPercentageAnswerCard.tsx` | /calculator/productivity-percentage 首屏直答卡 + 午休/配额/反推三公式表（SSR 直出，BL-135 Phase 2） |
+| `ProductivityClusterLinks.tsx` | 跨页词群互链 SSR 组件，按业务页定制锚文本并过滤自链（BL-135 Phase 2） |
+| `IndustryCalculatorCrossLinks.tsx` | 页面底部「按行业选计算器」统一互链模块，供 graphic-design 等页面复用 |
 | `Footer.tsx` | 全局页脚组件，满足 AdSense 审核合规链接、隐私声明与热门行业计算器导流 |
 | `Header.tsx` | 顶部导航栏，包含 Logo 与多语言切换器 |
 | `HistoryPanel.tsx` | 计算历史记录抽屉面板 |

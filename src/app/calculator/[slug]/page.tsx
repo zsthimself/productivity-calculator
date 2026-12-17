@@ -25,6 +25,8 @@ import WritingFormulaAnswerCard from "@/components/WritingFormulaAnswerCard";
 import DataEntryMetricsAnswerCard from "@/components/DataEntryMetricsAnswerCard";
 import GraphicDesignRateAnswerCard from "@/components/GraphicDesignRateAnswerCard";
 import CleaningIssaAnswerCard from "@/components/CleaningIssaAnswerCard";
+import TimeEfficiencyAnswerCard from "@/components/TimeEfficiencyAnswerCard";
+import ProductivityPercentageAnswerCard from "@/components/ProductivityPercentageAnswerCard";
 
 const industryData = industries as IndustryData[];
 const BASE_URL = "https://productivitycalculator.work";
@@ -249,6 +251,8 @@ export default async function IndustryCalculatorPage({ params }: PageProps) {
                     {slug === "data-entry" ? <DataEntryMetricsAnswerCard /> : null}
                     {slug === "graphic-design" ? <GraphicDesignRateAnswerCard /> : null}
                     {slug === "cleaning-services" ? <CleaningIssaAnswerCard /> : null}
+                    {slug === "time-efficiency" ? <TimeEfficiencyAnswerCard /> : null}
+                    {slug === "productivity-percentage" ? <ProductivityPercentageAnswerCard /> : null}
 
                     {/* Calculator Component */}
                     {suite ? <IndustrySuiteCalculatorClient slug={slug} /> : <Calculator industry={industry} />}

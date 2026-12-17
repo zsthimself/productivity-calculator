@@ -1,12 +1,14 @@
 /**
- * [INPUT]: 依赖 react；依赖 lucide-react 图标
+ * [INPUT]: 依赖 react、next/link、lucide-react、dataEntryFaqs 与 ProductivityClusterLinks
  * [OUTPUT]: 导出 DataEntryProductivitySeoContent 组件及默认导出
- * [POS]: src/components 的数据录入效率、KPH/WPM 转换与每千条记录成本权威 SEO 内容与基准矩阵，承接 /calculator/data-entry 路由
- * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ * [POS]: src/components 的数据录入效率、keystrokes per hour (KPH)、records per hour 与 error-adjusted net entry rate SEO 内容（与 FAQPage 1:1）
+ * [PROTOCOL]: 变更时更新此头部，并同步更新 src/components/_META.md
  */
 
 import React from "react";
-import IndustryCalculatorCrossLinks from "@/components/IndustryCalculatorCrossLinks";
+import Link from "next/link";
+import { dataEntryFaqs } from "@/lib/schemas/faqs/dataEntry";
+import ProductivityClusterLinks from "@/components/ProductivityClusterLinks";
 import {
   Keyboard,
   Clock,
@@ -39,16 +41,16 @@ export default function DataEntryProductivitySeoContent() {
       <section className="space-y-4">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
           <Keyboard className="w-5 h-5 text-cyan-400" />
-          <span>Data Entry Productivity Calculator Architecture &amp; BPO Operations Theory</span>
+          <span>Keystrokes Per Hour (KPH), Records Per Hour &amp; Error-Adjusted Net Entry Rate</span>
         </h2>
         <p className="text-sm text-muted-foreground">
-          Using this enterprise <strong>data entry productivity calculator</strong>, shared services directors, BPO operations managers, medical billing supervisors, and back-office leads can rigorously quantify alphanumeric and numeric keystrokes per hour (KPH), evaluate net accuracy with error deduction penalties, project batch completion velocity, and calculate fully loaded unit costs per 1,000 records. Built upon operational data processing guidelines from the National Association of Professional Background Screeners (PBSA), Healthcare Financial Management Association (HFMA), and global BPO service-level agreements (SLAs), this calculator eliminates subjective throughput estimates and pinpoint bottlenecks in manual data ingestion workflows.
+          Built for shared services directors, BPO operations managers, medical billing supervisors, and back-office leads, this <strong>data entry productivity calculator</strong> converts raw alphanumeric and 10-key <strong>keystrokes per hour (KPH)</strong> into <strong>records per hour</strong> and an <strong>error-adjusted net entry rate</strong>. Grounded in operational guidelines from the PBSA, HFMA, and global BPO service-level agreements (SLAs), it isolates speed vs. rework penalties across high-volume queues.
         </p>
 
         <div className="rounded-xl overflow-hidden border border-border/60 bg-card/40 p-2 my-6 shadow-lg">
           <img
             src="/images/data-entry-productivity-formula.svg"
-            alt="Data entry productivity calculator formula, net KPH error penalty equation, records per hour velocity, and unit cost per 1,000 records BPO architecture diagram"
+            alt="Keystrokes per hour KPH, records per hour velocity, error-adjusted net entry rate, and unit cost per 1,000 records diagram"
             width="800"
             height="400"
             className="w-full h-auto rounded-lg"
@@ -62,10 +64,10 @@ export default function DataEntryProductivitySeoContent() {
       <section className="space-y-6">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
           <Sliders className="w-5 h-5 text-cyan-400" />
-          <span>The Core Mathematics: 3 Essential Data Entry Productivity Formulas</span>
+          <span>3 Core Formulas: Keystrokes Per Hour (KPH), Records Per Hour &amp; Net Entry Rate</span>
         </h2>
         <p className="text-sm text-muted-foreground">
-          In high-volume transaction processing, speed without precision represents negative labor value. An operator keying 14,000 gross KPH with a 4% error rate costs an organization significantly more than an operator keying 10,000 KPH with 99.8% precision. By leveraging our specialized <strong>data entry productivity calculator</strong>, operations teams can calculate the three mathematical pillars of back-office transaction performance:
+          In high-volume transaction processing, speed without precision destroys unit economics. An operator keying 14,000 gross KPH with a 4% error rate delivers a lower error-adjusted net entry rate than an operator keying 10,000 KPH at 99.8% accuracy. Measure queue velocity across three equations:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -111,7 +113,7 @@ export default function DataEntryProductivitySeoContent() {
       <section className="space-y-6">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
           <Layers className="w-5 h-5 text-cyan-400" />
-          <span>Industry Benchmarks: Standard Data Entry Speeds &amp; Accuracy SLAs</span>
+          <span>Keystrokes Per Hour (KPH) &amp; Error-Adjusted Accuracy SLAs by Vertical</span>
         </h2>
         <p className="text-sm text-muted-foreground">
           Expected keystroke velocity and acceptable quality thresholds vary widely across business verticals depending on whether operators utilize alphanumeric qwerty typing, 10-key numeric keypads, or structured form navigation:
@@ -180,7 +182,7 @@ export default function DataEntryProductivitySeoContent() {
             Operational Optimization Diagnostic
           </div>
           <p className="text-sm text-muted-foreground">
-            A Chicago-based healthcare business process outsourcing provider managing 38 remote and onshore data entry clerks processed approximately 140,000 insurance claim forms and patient encounter logs per month. Initial baseline audits using this <strong>data entry productivity calculator</strong> exposed critical performance drag:
+            A Chicago-based healthcare business process outsourcing provider managing 38 remote and onshore data entry clerks processed approximately 140,000 insurance claim forms and patient encounter logs per month. Initial baseline audits of KPH, records per hour, and error-adjusted net entry rate exposed critical performance drag:
           </p>
           <ul className="text-xs text-muted-foreground list-disc list-inside space-y-1">
             <li><strong>Baseline Metrics:</strong> Average gross speed of 8,400 KPH with an hourly error rate of 3.8% (319 errors per shift hour). Due to downstream claim rejections and manual supervisor audit rework, the net billable KPH was degraded to 6,805 Net KPH.</li>
@@ -188,6 +190,19 @@ export default function DataEntryProductivitySeoContent() {
             <li><strong>Intervention:</strong> The operations director introduced three lean interventions: 1) Standardized low-travel mechanical 10-key peripherals and vertical ergonomic mice; 2) Deployed automated regex formatting masks that reject invalid zip codes, CPT modifiers, and NPI numbers in real-time; 3) Configured OCR pre-population for standard vendor templates, converting operators from manual typists into exception validators.</li>
             <li><strong>Results:</strong> Within 90 days, gross operator speed rose to 12,200 KPH, keystroke errors dropped by 78% to 0.8%, and net throughput reached 68 records per hour. Loaded unit cost fell from $265.40 to <strong>$142.10 per 1,000 records</strong>—delivering over <strong>$172,000 in direct annualized bottom-line savings</strong> while accelerating claim reimbursement cycles by 4.2 days.</li>
           </ul>
+        </div>
+
+        <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/5 p-5 space-y-2 text-xs text-muted-foreground">
+          <div className="font-display font-bold text-sm text-white">
+            Worked Example: Converting 12,000 KPH into Records Per Hour &amp; Error-Adjusted Net Entry Rate
+          </div>
+          <p className="leading-relaxed">
+            Suppose a billing clerk keys <strong className="text-foreground">12,000 gross keystrokes per hour (KPH)</strong>{" "}
+            on a 240-keystroke invoice form, yielding <strong className="text-foreground">50 gross records per hour</strong>.
+            With a 0.5% error rate (60 errors/hour) and an 8x rework audit penalty, the error-adjusted net entry rate
+            drops to <code className="text-cyan-300 font-mono">12,000 − (60 × 8) = 11,520 Net KPH</code>, or{" "}
+            <strong className="text-cyan-300">48 net records per hour</strong>.
+          </p>
         </div>
       </section>
 
@@ -228,69 +243,80 @@ export default function DataEntryProductivitySeoContent() {
         </div>
       </section>
 
-      {/* 6. FAQ Section */}
+      {/* 6. FAQ Section (1:1 synced with dataEntryFaqs JSON-LD) */}
       <section className="space-y-6">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-cyan-400" />
-          <span>Frequently Asked Questions About Data Entry Productivity</span>
+          <span>Frequently Asked Questions: Keystrokes Per Hour (KPH) &amp; Net Entry Rate</span>
         </h2>
         <div className="space-y-4">
-          <div className="p-4 rounded-xl bg-card/40 border border-border/50">
-            <h3 className="text-sm font-semibold text-foreground mb-1">
-              What is the industry standard keystrokes per hour (KPH) for data entry?
-            </h3>
-            <p className="text-xs text-muted-foreground leading-normal">
-              Standard alphanumeric data entry benchmarks require between 8,000 and 10,000 keystrokes per hour (KPH) with a minimum 98% accuracy threshold. For dedicated numeric 10-key data entry (such as accounting ledgers, medical billing, and inventory invoicing), professional speed standards range from 10,000 to 14,000 KPH. Elite BPO data processing operators frequently exceed 15,000 KPH on standardized repetitive formats.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/40 border border-border/50">
-            <h3 className="text-sm font-semibold text-foreground mb-1">
-              How do you calculate Net KPH with error deductions?
-            </h3>
-            <p className="text-xs text-muted-foreground leading-normal">
-              Net KPH reflects true billable productivity by penalizing erroneous keystrokes that necessitate manual QA correction: Net KPH = Gross KPH - (Total Errors × Error Penalty Multiplier). In standard BPO quality guidelines, each undetected keystroke error carries a 5x to 10x penalty multiplier to account for downstream audit, rework, and customer verification labor.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/40 border border-border/50">
-            <h3 className="text-sm font-semibold text-foreground mb-1">
-              What is the difference between KPH and Words Per Minute (WPM)?
-            </h3>
-            <p className="text-xs text-muted-foreground leading-normal">
-              Words Per Minute (WPM) measures prose typing velocity where a standardized &apos;word&apos; equals five keystrokes including spaces. Keystrokes Per Hour (KPH) measures raw keyboard or numpad entries over a 60-minute duration. The mathematical relationship is: KPH = WPM × 5 keystrokes × 60 minutes (or KPH = WPM × 300). For example, a typing speed of 40 WPM equates to 12,000 gross KPH.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/40 border border-border/50">
-            <h3 className="text-sm font-semibold text-foreground mb-1">
-              How is data entry productivity measured per 1,000 records?
-            </h3>
-            <p className="text-xs text-muted-foreground leading-normal">
-              Enterprise data processing centers quantify unit economics using Cost per 1,000 Records: Unit Cost per 1k = (Total Fully Loaded Labor Cost ÷ Total Records Completed) × 1,000. Measuring batch velocity (records processed per shift hour) alongside unit cost prevents speed gains from masking high error rectification overhead in complex CMS-1500 healthcare or invoice ingestion pipelines.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/40 border border-border/50">
-            <h3 className="text-sm font-semibold text-foreground mb-1">
-              What is the acceptable error rate for professional BPO data entry operations?
-            </h3>
-            <p className="text-xs text-muted-foreground leading-normal">
-              World-class business process outsourcing (BPO) and document management operations enforce a 99.5% to 99.9% accuracy rate (0.1% to 0.5% error rate). In mission-critical workflows like medical coding, patient chart indexing, and mortgage deed registration, organizations deploy dual-key verification (blind double-entry) to drive net accuracy above 99.98%.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-card/40 border border-border/50">
-            <h3 className="text-sm font-semibold text-foreground mb-1">
-              How do data processing centers improve data entry velocity without sacrificing accuracy?
-            </h3>
-            <p className="text-xs text-muted-foreground leading-normal">
-              Leading data processing operations enhance productivity by: 1) Deploying OCR/ICR pre-fill models with human-in-the-loop exception handling; 2) Enforcing dual-monitor ergonomic workstations and mechanical 10-key peripherals; 3) Standardizing keyboard shortcut macros to eliminate mouse dependency; and 4) Implementing automated field-level regex validation masks that prevent formatting errors at the keystroke level.
-            </p>
-          </div>
+          {dataEntryFaqs.map((faq) => (
+            <details key={faq.question} className="group p-4 rounded-xl bg-card/40 border border-border/50">
+              <summary className="text-sm font-semibold text-foreground cursor-pointer list-none flex justify-between items-center gap-3">
+                <span>{faq.question}</span>
+                <span className="text-cyan-400 text-xs font-mono group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <p className="text-xs text-muted-foreground leading-normal mt-2.5 pt-2.5 border-t border-border/40">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
         </div>
       </section>
-      <IndustryCalculatorCrossLinks currentSlug="data-entry" />
+
+      {/* 7. Clerical Keystroke Queue vs Original Writing Differentiation + Cluster Links */}
+      <section className="rounded-xl border border-cyan-500/25 bg-card/40 p-5 space-y-2 text-xs text-muted-foreground">
+        <div className="font-display font-bold text-sm text-white">
+          Fixed-Schema Keystroke Processing vs. Editorial Writing Output
+        </div>
+        <p className="leading-relaxed">
+          This page benchmarks high-volume clerical queues in keystrokes per hour (KPH), records per hour, and
+          error-adjusted net entry rate. If you are pricing original articles by words per hour (WPH) and tracking
+          drafting vs editing ratio, switch to our dedicated{" "}
+          <Link href="/calculator/writing" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            Freelance Writing Words Per Hour (WPH) &amp; Output Tool
+          </Link>.
+        </p>
+      </section>
+
+      <ProductivityClusterLinks
+        currentSlug="data-entry"
+        heading="Related BPO, Billing &amp; Operations Queue Tools"
+        intro="Connect error-adjusted KPH and records per hour to CMS medical billing queues, warehouse freight BOL throughput, and cycle time efficiency:"
+        variant="card"
+        links={[
+          {
+            href: "/guides/how-to-calculate-productivity",
+            anchor: "Productivity Formula: How to Calculate Output ÷ Input",
+            note: "Complete reference for single-factor output formulas, denominators, and Excel sheets.",
+          },
+          {
+            href: "/calculator/billing-units",
+            anchor: "8 Minute Rule Billing Units Calculator (CMS-1500 Coding)",
+            note: "Verify Medicare timed CPT unit rounding alongside healthcare claims data entry.",
+          },
+          {
+            href: "/calculator/logistics",
+            anchor: "Logistics UPH Calculator (BOL &amp; Warehouse Queue Rate)",
+            note: "Compare freight Bill of Lading clerical entry speed with floor units per hour (UPH).",
+          },
+          {
+            href: "/calculator/time-efficiency",
+            anchor: "Time Efficiency &amp; SLA Handle Time Calculator",
+            note: "Measure standard vs. actual ticket duration and annual FTE capacity saved.",
+          },
+          {
+            href: "/calculator/customer-support",
+            anchor: "Customer Support Tickets Per Hour &amp; AHT",
+            note: "Track agent handle time, FCR, and SLA staffing in shared service centers.",
+          },
+          {
+            href: "/calculator/productivity-percentage",
+            anchor: "Shift Productivity Percentage Calculator",
+            note: "Convert completed queue records against shift quota targets into a utilization %.",
+          },
+        ]}
+      />
     </article>
   );
 }

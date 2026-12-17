@@ -1,12 +1,14 @@
 /**
- * [INPUT]: 依赖 react；依赖 lucide-react 图标
+ * [INPUT]: 依赖 react、next/link、lucide-react、writingFaqs 与 ProductivityClusterLinks
  * [OUTPUT]: 导出 WritingProductivitySeoContent 组件及默认导出
- * [POS]: src/components 的内容创作人效、千字费率、纯写作时钟 WPH 与稿酬净回报权威 SEO 内容与基准矩阵，承接 /calculator/writing 路由
- * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ * [POS]: src/components 的内容创作人效、words per hour (WPH)、freelance writing output 与 drafting vs editing ratio SEO 内容（与 FAQPage 1:1）
+ * [PROTOCOL]: 变更时更新此头部，并同步更新 src/components/_META.md
  */
 
 import React from "react";
-import IndustryCalculatorCrossLinks from "@/components/IndustryCalculatorCrossLinks";
+import Link from "next/link";
+import { writingFaqs } from "@/lib/schemas/faqs/writing";
+import ProductivityClusterLinks from "@/components/ProductivityClusterLinks";
 import {
   PenTool,
   TrendingUp,
@@ -40,16 +42,16 @@ export default function WritingProductivitySeoContent() {
       <section className="space-y-4">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
           <PenTool className="w-5 h-5 text-sky-400" />
-          <span>Writing Productivity Calculator Architecture &amp; Editorial Delivery Metrics</span>
+          <span>Words Per Hour (WPH) &amp; Freelance Writing Output Architecture</span>
         </h2>
         <p className="text-sm text-muted-foreground">
-          Using this <strong>writing productivity calculator</strong>, freelance writers, copywriters, content strategists and ghostwriters can calculate drafting speed in words per hour (WPH), analyze non-drafting overhead drag, and convert per-word rates into true effective hourly earnings against EFA and ASJA rate baselines.
+          Using this <strong>writing productivity calculator</strong>, freelance writers, copywriters, content strategists and ghostwriters measure <strong>words per hour (WPH)</strong>, track <strong>freelance writing output</strong> across assignments, audit the <strong>drafting vs editing ratio</strong>, and convert per-word rates into true effective hourly earnings against EFA and ASJA rate baselines.
         </p>
 
         <div className="rounded-xl overflow-hidden border border-border/60 bg-card/40 p-2 my-6 shadow-lg">
           <img
             src="/images/writing-productivity-formula.svg"
-            alt="Writing productivity calculator architecture diagram showing drafting velocity words per hour WPH, editorial overhead drag, and effective hourly rate EHR yields"
+            alt="Writing words per hour WPH, drafting vs editing ratio, and freelance writing output to effective hourly rate EHR diagram"
             width={800}
             height={400}
             className="w-full h-auto rounded-lg"
@@ -63,10 +65,10 @@ export default function WritingProductivitySeoContent() {
       <section className="space-y-6">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
           <TrendingUp className="w-5 h-5 text-sky-400" />
-          <span>The Editorial Mathematics: 3 Foundational Formulas in Writing Productivity</span>
+          <span>Drafting vs Editing Ratio: 3 Core Freelance Writing Output Formulas</span>
         </h2>
         <p className="text-sm text-muted-foreground">
-          Professional writing capacity is more than typing speed. Enter word counts, project hours and contract pay into our <strong>writing productivity calculator</strong> to evaluate three foundational pillars:
+          Sustainable <strong>freelance writing output</strong> depends on separating keyboard flow from research and revision cycles. Enter word counts, drafting vs editing hours, and contract pay above to evaluate three foundational metrics:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -121,7 +123,7 @@ export default function WritingProductivitySeoContent() {
       <section className="space-y-4">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
           <BarChart3 className="w-5 h-5 text-sky-400" />
-          <span>EFA &amp; ASJA Writing Productivity &amp; Rate Benchmarks</span>
+          <span>EFA &amp; ASJA Words Per Hour &amp; Freelance Writing Output Benchmarks</span>
         </h2>
         <p className="text-sm text-muted-foreground">
           How does your writing throughput, research ratio, and hourly earnings compare against North American professional standards? Review verified empirical baselines compiled from leading editorial guild surveys:
@@ -196,7 +198,7 @@ export default function WritingProductivitySeoContent() {
             <strong className="text-foreground">The Operational Crisis:</strong> Elena Torres, an Austin freelance writer covering cloud infrastructure and cybersecurity, billed $800 per 2,000-word article ($0.40/word). On paper the rate looked healthy, yet she worked 55-hour weeks. An audit showed 3.5 hours drafting, 5.5 hours ad-hoc research, 3.0 hours mid-draft editing and 3.5 hours of piecemeal revisions — 15.5 hours per piece, compressing her realized effective hourly rate to $51.60/hour.
           </p>
           <p>
-            <strong className="text-foreground">The Productivity Intervention:</strong> Utilizing our <strong>writing productivity calculator</strong> to systematically diagnose her overhead drag, Elena implemented three operational changes:
+            <strong className="text-foreground">The Productivity Intervention:</strong> By auditing her words per hour (WPH) and drafting vs editing ratio across every deliverable, Elena implemented three operational changes:
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-foreground/90 font-sans">
             <li>
@@ -211,6 +213,19 @@ export default function WritingProductivitySeoContent() {
           </ul>
           <p>
             <strong className="text-foreground">Measurable Financial Outcomes:</strong> Project duration per 2,000-word assignment fell from 15.5 to 7.0 hours. Elena raised her fee to $950 ($0.475/word) and her realized effective hourly rate surged 163% to $135.70/hour, cutting her week to 35 hours while adding $3,200 in monthly net income.
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-sky-500/30 bg-sky-500/5 p-5 space-y-2 text-xs leading-relaxed text-muted-foreground">
+          <div className="font-display font-bold text-sm text-white">
+            Worked Example: Words Per Hour &amp; Drafting vs Editing Ratio on a 2,400-Word Guide
+          </div>
+          <p>
+            Suppose a freelance writer completes a 2,400-word B2B SaaS guide for $720 ($0.30/word) in 7.0 total hours:
+            3.0 hours of pure drafting (<strong>800 words per hour</strong>), 2.5 hours of source research, and 1.5 hours of
+            self-editing and client revisions. That produces a <strong>43% drafting vs 57% research &amp; editing ratio</strong>,
+            an all-in freelance writing output of <strong>343 WPH</strong>, and an effective hourly rate of{" "}
+            <strong className="text-sky-300">$102.86/hour</strong>.
           </p>
         </div>
       </section>
@@ -274,72 +289,24 @@ export default function WritingProductivitySeoContent() {
         </div>
       </section>
 
-      {/* 6. PAA Frequently Asked Questions Accordion */}
+      {/* 6. PAA Frequently Asked Questions Accordion (1:1 synced with writingFaqs JSON-LD) */}
       <section className="space-y-4">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-sky-400" />
-          <span>Frequently Asked Questions About Writing Productivity</span>
+          <span>Frequently Asked Questions: Words Per Hour &amp; Freelance Writing Output</span>
         </h2>
         <div className="space-y-3">
-          <details className="group rounded-xl border border-border/60 bg-card/40 p-4 transition-all">
-            <summary className="cursor-pointer font-medium text-sm text-foreground group-open:text-sky-400 list-none flex justify-between items-center">
-              <span>What is the formula for calculating writing productivity?</span>
-              <span className="text-muted-foreground group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p className="text-xs text-muted-foreground mt-3 pt-3 border-t border-border/40 leading-relaxed">
-              Writing productivity is measured across three core editorial formulas: 1) Drafting Velocity = Words Per Hour (WPH) = Total Clean Words Written ÷ Clock Hours of Pure Drafting; 2) Non-Drafting Overhead Drag (%) = ((Hours in Research, Outlining, Editing &amp; Proofing) ÷ Total Project Hours) × 100; and 3) Financial Realization = Effective Hourly Rate (EHR) = Net Project Payment ($) ÷ Actual Total Hours Worked across all phases. High-performing commercial writers track true clock hours to prevent research and revision drag from eroding hourly compensation.
-            </p>
-          </details>
-
-          <details className="group rounded-xl border border-border/60 bg-card/40 p-4 transition-all">
-            <summary className="cursor-pointer font-medium text-sm text-foreground group-open:text-sky-400 list-none flex justify-between items-center">
-              <span>How many words per hour (WPH) should a professional writer produce?</span>
-              <span className="text-muted-foreground group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p className="text-xs text-muted-foreground mt-3 pt-3 border-t border-border/40 leading-relaxed">
-              According to editorial benchmarks compiled by the Editorial Freelancers Association (EFA) and the American Society of Journalists and Authors (ASJA), drafting speed varies significantly by genre and complexity: long-form SEO blog articles and commercial web content average 500 to 900 words per drafting hour; creative fiction and memoirs average 700 to 1,200 words per hour; while complex technical whitepapers, investigative journalism, and academic treatises average 200 to 450 words per hour due to continuous citation and fact-verification requirements.
-            </p>
-          </details>
-
-          <details className="group rounded-xl border border-border/60 bg-card/40 p-4 transition-all">
-            <summary className="cursor-pointer font-medium text-sm text-foreground group-open:text-sky-400 list-none flex justify-between items-center">
-              <span>How do you convert a per-word rate into an effective hourly wage?</span>
-              <span className="text-muted-foreground group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p className="text-xs text-muted-foreground mt-3 pt-3 border-t border-border/40 leading-relaxed">
-              To convert a per-word contract rate into an Effective Hourly Rate (EHR), multiply the per-word rate by the total word count, then divide by the total hours spent across research, drafting, self-editing, and client revisions: EHR = (Word Count × Rate Per Word) ÷ Total Project Hours. For example, a 2,000-word article at $0.35/word yields $700. If the project requires 8 total hours (2 hrs research + 3 hrs drafting + 1.5 hrs editing + 1.5 hrs revisions), your realized hourly rate is $87.50/hour. If revisions swell project time to 14 hours, EHR falls to $50.00/hour.
-            </p>
-          </details>
-
-          <details className="group rounded-xl border border-border/60 bg-card/40 p-4 transition-all">
-            <summary className="cursor-pointer font-medium text-sm text-foreground group-open:text-sky-400 list-none flex justify-between items-center">
-              <span>What percentage of writing time should be spent on research and editing?</span>
-              <span className="text-muted-foreground group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p className="text-xs text-muted-foreground mt-3 pt-3 border-t border-border/40 leading-relaxed">
-              In professional commercial and technical writing, pure drafting accounts for only 40% to 55% of total project time. The remaining 45% to 60% is standard editorial overhead: 20% to 30% for audience research, interview transcription, and outlining; 15% to 20% for line editing, structure re-ordering, and proofreading; and 10% to 15% for client review cycles and formatting. Attempting to draft without dedicated research typically results in disjointed arguments and heavy revision penalties.
-            </p>
-          </details>
-
-          <details className="group rounded-xl border border-border/60 bg-card/40 p-4 transition-all">
-            <summary className="cursor-pointer font-medium text-sm text-foreground group-open:text-sky-400 list-none flex justify-between items-center">
-              <span>How many words does a full-time freelance writer write per day?</span>
-              <span className="text-muted-foreground group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p className="text-xs text-muted-foreground mt-3 pt-3 border-t border-border/40 leading-relaxed">
-              Sustainable daily writing output for professional full-time writers ranges between 2,000 and 3,500 finished words per working day (equivalent to 10,000 to 17,500 words per 5-day week). While writers can sprint 5,000+ words in a single day, sustaining that pace leads to cognitive fatigue, repetitive phrasing, and factual oversights. Seasoned writers balance 3 to 4 hours of intense drafting with 3 to 4 hours of research, client communication, pitching, and editing.
-            </p>
-          </details>
-
-          <details className="group rounded-xl border border-border/60 bg-card/40 p-4 transition-all">
-            <summary className="cursor-pointer font-medium text-sm text-foreground group-open:text-sky-400 list-none flex justify-between items-center">
-              <span>How can writers increase their writing productivity without degrading quality?</span>
-              <span className="text-muted-foreground group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p className="text-xs text-muted-foreground mt-3 pt-3 border-t border-border/40 leading-relaxed">
-              Professional authors boost output through five disciplines: 1) separating drafting from editing; 2) building detailed outlines first; 3) protected 90-minute deep-work blocks; 4) centralized research files; and 5) a two-round revision cap in every statement of work.
-            </p>
-          </details>
+          {writingFaqs.map((faq) => (
+            <details key={faq.question} className="group rounded-xl border border-border/60 bg-card/40 p-4 transition-all">
+              <summary className="cursor-pointer font-medium text-sm text-foreground group-open:text-sky-400 list-none flex justify-between items-center gap-3">
+                <span>{faq.question}</span>
+                <span className="text-muted-foreground group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <p className="text-xs text-muted-foreground mt-3 pt-3 border-t border-border/40 leading-relaxed">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
         </div>
       </section>
 
@@ -388,7 +355,59 @@ export default function WritingProductivitySeoContent() {
           </li>
         </ul>
       </section>
-      <IndustryCalculatorCrossLinks currentSlug="writing" />
+      {/* 8. Editorial vs Clerical Differentiation + Related Cluster Links */}
+      <section className="rounded-xl border border-sky-500/25 bg-card/40 p-5 space-y-2 text-xs text-muted-foreground">
+        <div className="font-display font-bold text-sm text-white">
+          Original Writing Output vs. Fixed-Form Keystroke Entry
+        </div>
+        <p className="leading-relaxed">
+          This page models original editorial prose—words per hour (WPH), drafting vs editing ratio, and freelance
+          writing output per project. If you instead track fixed-schema form entry in keystrokes per hour (KPH),
+          records per hour, and error-adjusted net entry rate, use our dedicated{" "}
+          <Link href="/calculator/data-entry" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            Data Entry KPH, Records Per Hour &amp; Net Entry Rate Calculator
+          </Link>.
+        </p>
+      </section>
+
+      <ProductivityClusterLinks
+        currentSlug="writing"
+        heading="Related Freelance, Editorial &amp; Studio Tools"
+        intro="Pair words-per-hour tracking with script production turnaround, billable hourly realization, and core output ÷ input formulas:"
+        variant="card"
+        links={[
+          {
+            href: "/guides/how-to-calculate-productivity",
+            anchor: "Productivity Formula: How to Calculate Output ÷ Input",
+            note: "Complete step-by-step formula guide with worked knowledge-worker examples.",
+          },
+          {
+            href: "/calculator/video-production",
+            anchor: "Video Production Cost &amp; Script Turnaround Estimator",
+            note: "Convert script minutes, shooting ratios, and editing hours into cost per finished minute.",
+          },
+          {
+            href: "/calculator/graphic-design",
+            anchor: "Graphic Design Real Hourly Rate &amp; Revision Drag",
+            note: "Track design turnaround hours and unbilled revision overhead for creative retainers.",
+          },
+          {
+            href: "/calculator/time-efficiency",
+            anchor: "Time Efficiency &amp; Cycle Speedup Calculator",
+            note: "Compare standard draft budgets against actual deep-work hours spent.",
+          },
+          {
+            href: "/calculator/billable-hours",
+            anchor: "Billable Hours &amp; Effective Hourly Rate Tool",
+            note: "Convert retainer hours and 6-minute or 15-minute increments into annualized income.",
+          },
+          {
+            href: "/calculator/productivity-percentage",
+            anchor: "Shift &amp; Quota Utilization Percentage",
+            note: "Measure billable editorial hours against scheduled paid workdays.",
+          },
+        ]}
+      />
     </article>
   );
 }
