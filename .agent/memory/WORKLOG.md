@@ -786,3 +786,10 @@
 ## 2026-12-17 (晚间 · 工程硬化): 落地 04 站确定性静态架构硬门禁 A01–A07 (`TASK-092` / `DEC-061`, Commit `588898a`)
 - **执行概要**: 按 `DEC-20261217-323` 派 `gemini-4-hydrogen-xhigh`（`ctx_2143e293a403`）在隔离分支 `feat/arch-guard` 交付 `scripts/arch-guard.mjs`（328 行）、`scripts/test-arch-guard.mjs`（231 行）与 `package.json` 统一 `check` 脚本（`16d6411`）；Neon CTO 独立选注 6 项对抗变异全部 `6/6 KILLED` 0 残留，实跑 `npm run check` 与 `npm run guard:all` 全绿后 `--no-ff` 合入 `master`（`588898a`，回滚基线 `16be8bf`）并删净临时分支。
 - **门禁首扫战果**: 立即揪出 8 个近期新上线计算器仍残存 25 处 `onChange Math.max/min` 夹紧（已以棘轮基线锁死只减不增并登记后续优先迁移）、50 个组件 358 处裸 `type="number"` 与 3 个历史超 800 行组件，并冻结 9 份旧 `verify-*.mjs` 阻止一次性脚本继续膨胀。
+
+
+## 2026-12-17 (晚间 `D1` · `BL-141`): 清零全站最后 8 套 `A02` 计算器并归零 `arch-guard` `A02` 棘轮上线 (`TASK-093` / `DEC-062`, Commit `2d2e28b`)
+- **执行概要**: 承接老板拍板 `D1`（`BL-141`），按 `DEC-20261217-323` 派 0 积分 `dsh (wb-proxy/deepseek-v4.1-flash, effort=max, ctx_d26db647f048)` 在隔离分支 `feat/bl141-a02-zero` 交付 `7f1bb35`（10 文件，+249/-293 行净减 44 行）→ Neon CTO 逐文件盲审并独立跑 4 项对抗变异（`CTO-B1..B4` **`4/4 KILLED`** 0 残留），顺手补齐 1 行 `MilitaryPay2027Calculator.tsx` `val !== bahMonthly` 失焦防误触守卫（`f89d9bf`）→ 复跑全套门禁与构建全绿后 `--no-ff` 合入 `master`（`2d2e28b`，回滚基线 `1d4c8f6`），删除临时分支并推送 `origin/master` 触发 Cloudflare Pages 自动部署。
+- **关键量化实证**:
+  - **门禁棘轮真实下降**：`LEGACY_A02_ONCHANGE_CLAMP` **`8 → 0`**（全仓 0 豁免，25 处 `onChange` 夹紧彻底清零）；`LEGACY_A01_INPUT_NUMBER` **`50 → 42`** 文件（`358 → 315` 标签）；`A07_TARGET_HTML` 扩至 10 条静态 HTML 路由均 `inputMode="decimal"/"numeric"` 且 `type="number"=0`。
+  - **全套门禁与构建**：`npm run check`（`tsc 0` / `eslint 0 errors` / `arch-guard PASS 0` / `test-arch-guard 18/18`）、`npm run build`（**328/328 静态页 `2.5s`**，最大 JS chunk **`219.3 KB`** `224,520 B`）、`npm run guard:all`（`PASS 0`）全绿，`rel="sponsored"=0`，`/es noindex` 完好，0 新增 `verify-*.mjs`，0 改动任何 TDK/H1/URL/FAQ/Schema/`src/lib`。
