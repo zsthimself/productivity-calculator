@@ -246,8 +246,8 @@ const UNARY_PREFIX_KEYWORDS = new Set([
   "return", "throw", "yield", "await", "case", "default", "else",
   "typeof", "void", "delete", "in", "of", "instanceof",
 ]);
-const GET_CALL_RE = /(?:\?\.)?\.\s*get\s*\(/;
-const UNARY_GET_TAIL_RE = /^\s*(?:\(\s*)*[A-Za-z_$][\w$]*(?:\s*(?:\?\.)?\.\s*[A-Za-z_$][\w$]*|\s*\[[^\]\n;]*\])*\s*(?:\?\.)?\.\s*get\s*\(/;
+const GET_CALL_RE = /\??\.\s*get\s*\(/;
+const UNARY_GET_TAIL_RE = /^\s*(?:\(\s*)*[A-Za-z_$][\w$]*(?:\s*\??\.\s*[A-Za-z_$][\w$]*|\s*\[[^\]\n;]*\])*\s*\??\.\s*get\s*\(/;
 
 function isUnaryPosition(code, plusIdx) {
   let j = plusIdx - 1;

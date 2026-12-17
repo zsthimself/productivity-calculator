@@ -350,6 +350,24 @@ const CASES = [
     },
   },
   {
+    name: 'A08 fails on optional-chaining Number(params?.get("salary")) and +params?.get("amount")',
+    setup: (tmp) =>
+      writeRel(
+        tmp,
+        "src/components/BadOptionalQuery.tsx",
+        [
+          'export const a = (params?: URLSearchParams) => Number(params?.get("salary"));',
+          'export const b = (params?: URLSearchParams) => +params?.get("amount");',
+        ].join("\n"),
+      ),
+    expectedStatus: 1,
+    expectedRule: "A08",
+    assertReport: (r) => {
+      const f = r.findings.find((x) => x.rule === "A08");
+      assert.ok(f?.message.includes("Found 2 "), `expected 2 optional-chaining findings, got ${JSON.stringify(f)}`);
+    },
+  },
+  {
     name: 'A08 passes on parseQueryNumber(params, "salary"), comments, string literals, and binary +',
     setup: (tmp) =>
       writeRel(
