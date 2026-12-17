@@ -687,3 +687,9 @@
 ## DEC-059 (2026-12-17): `BL-135` Phase 2 八页纯增量词群互链、首屏直答卡与主词分工 (`TASK-090`, Commit `eee8747`)
 - **决策依据**: 严守 `free500_20261217.md` §5 结论（8~30 名曝光页卡点为排名位次而非 CTR，禁止改动 9 页 Title/Description/URL），由 `gemini-4-hydrogen-xhigh`（双擎首战）隔离交付 `a8ce93b`：落地 `ProductivityClusterLinks` 8 页词群互链、`time-efficiency` 与 `productivity-percentage` 首屏直答卡、首页与 `/calculator/manufacturing` 纯正文导流分工、`writing` 与 `data-entry` 专属指标分工，并修复 4 页可见 FAQ 与 JSON-LD `FAQPage` 漂移至全 9 页 1:1 一致。
 - **验证凭证**: 总管独立复跑 `scripts/verify-bl135-phase2.mjs --mutation` **`392/392` + `8/8 KILLED`** 0 残留、`tsc 0`、`eslint 0`、`next build 328/328 (2.7s)`、最大 JS chunk `219.3 KB`、`rel="sponsored"=0`、`/es noindex` 完好，`--no-ff` 合入 `master`（`eee8747`，回滚基线 `0da7a25`）并推送 `origin/master`（`growth.db #323–#326`）。
+
+
+## DEC-060 (2026-12-17): `D3` 统一 `NumericInput` 根治全站 13 套计算器 `Math.max` 无法删空/输入怒点 Bug (`TASK-091`)
+- **决策依据**: `2026-12-17` `GFW-03` Clarity 录屏抓出英国 Bing 访客 `rexn5b` 在 `/calculator/graphic-design` 停留 12m24s 狂点 255 次并触发 Rage Click，源码实证全站 13 套计算器存在 `onChange={(e)=>setX(Math.max(min, Number(e.target.value)))}` 受控数字输入缺陷（清空变 `min`、输小数前缀立刻弹回）。
+- **核心落地**: 按 `DEC-20261217-323` 派 `antigravity (gemini-4-hydrogen-xhigh)` 在隔离分支 `zsthimself/d3-numeric-input`（`96e85fe`）抽离纯状态机 `src/lib/numericInput.ts`（109 行）与可复用 `<NumericInput />`（83 行），迁移全部 13 套计算器（0 改动任何 Title/Desc/H1/URL/FAQ/Schema，0 `eslint-disable`，0 `rel="sponsored"`）；同步排查确认 `RehabProductivityCalculator.tsx` 与 `PhysicalTherapyCalculator.tsx` 已采用字符串态无此缺陷。
+- **验证凭证**: 总管盲审独立复跑 `scripts/verify-numeric-input.mjs --mutation` **`269/269 PASS` + `8/8 KILLED`** 0 残留、`tsc 0`、`npm run lint 0 errors`、`next build 328/328`、最大 JS chunk **`219.3 KB`**，`--no-ff` 合入 `master`（回滚基线 `0ced5a7`）并推送 `origin/master` 触发 Cloudflare Pages 自动上线。

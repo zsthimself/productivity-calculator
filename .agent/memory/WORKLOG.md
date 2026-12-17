@@ -777,3 +777,7 @@
 
 ## 2026-12-17 (Wave I): `BL-075 + BL-094` 五页零风险摘要与聚焦精修上线 (`TASK-088` / `DEC-057`, Commit `e3f1747`)
 - **执行概要**: 派发 0 积分 `dsh (wb-proxy/deepseek-v4.1-flash)` 隔离分支 `feat/bl075-094-polish` 11 分钟交付 `c239a5f` → 总管盲审合入 `e3f1747`、安全解链清理 `.wt-bl075-094` 与分支，独立复跑 `tsc 0` / `npm run lint` `0 errors` / `next build 328/328` / `verify-bl075-094.mjs --mutation` `127/127` + `6/6 KILLED` 0 残留，推送 `origin/master` 触发 Cloudflare Pages 自动上线。
+
+
+## 2026-12-17 (晚间 `D3`): `NumericInput` 统一迁移 13 套计算器根治 Clarity 255 击怒点 Bug (`TASK-091` / `DEC-060`)
+- **执行概要**: 依 `GFW-03` Clarity 实证（英国访客 `rexn5b` 255 击怒点），按 `DEC-20261217-323` 派 `gemini-4-hydrogen-xhigh`（`ctx_784c28dc0f83`）在隔离工作树 `d3-numeric-input` 交付 `96e85fe` → 总管盲审并独立复跑 `scripts/verify-numeric-input.mjs --mutation`（`269/269 PASS`、`8/8 KILLED` 0 残留）→ `--no-ff` 合入 `master`（回滚基线 `0ced5a7`），复跑 `tsc 0`、`eslint 0 errors`、`next build 328/328`（最大 chunk **`219.3 KB`**、`rel="sponsored"=0`、`/es noindex` 完好）全绿，推送 `origin/master` 触发 Cloudflare Pages 自动部署并清理临时工作树与分支。
