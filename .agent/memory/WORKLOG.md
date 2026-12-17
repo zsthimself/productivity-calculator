@@ -793,3 +793,10 @@
 - **关键量化实证**:
   - **门禁棘轮真实下降**：`LEGACY_A02_ONCHANGE_CLAMP` **`8 → 0`**（全仓 0 豁免，25 处 `onChange` 夹紧彻底清零）；`LEGACY_A01_INPUT_NUMBER` **`50 → 42`** 文件（`358 → 315` 标签）；`A07_TARGET_HTML` 扩至 10 条静态 HTML 路由均 `inputMode="decimal"/"numeric"` 且 `type="number"=0`。
   - **全套门禁与构建**：`npm run check`（`tsc 0` / `eslint 0 errors` / `arch-guard PASS 0` / `test-arch-guard 18/18`）、`npm run build`（**328/328 静态页 `2.5s`**，最大 JS chunk **`219.3 KB`** `224,520 B`）、`npm run guard:all`（`PASS 0`）全绿，`rel="sponsored"=0`，`/es noindex` 完好，0 新增 `verify-*.mjs`，0 改动任何 TDK/H1/URL/FAQ/Schema/`src/lib`。
+
+
+## 2026-12-17 (晚间 `D1` · `BL-142`): 根治 12 套计算器首屏水合清零 P0 并上线全仓零豁免门禁 `A08` (`TASK-094` / `DEC-063`, Commit `c670002`)
+- **执行概要**: 承接 `TASK-093` 实机复验捕获的 `Number(params.get(...)) === 0` 首屏水合清零 P0，按 `DEC-20261217-323` 双擎轮换派 `antigravity (gemini-4-hydrogen-xhigh, ctx_fc48801a512f)` 在隔离分支 `feat/bl142-query-param-guard` 交付 `20a5ee1`（15 文件，含 `A08` 首扫新抓出的第 12 套 `NoTaxOnOvertimeCalculator.tsx` `p.get("mult")`）→ Neon CTO 逐文件盲审抓出并修补 `A08` 可选链 `params?.get()` 正则漏判（`b869558`），独立跑 4 项对抗变异（`CTO-Q1b..Q4` **`4/4 KILLED`** 0 残留）→ 复跑全套门禁与构建全绿后 `--no-ff` 合入 `master`（`c670002`，回滚基线 `7314c20`），删净临时分支并推送 `origin/master` 触发 Cloudflare Pages 自动部署。
+- **关键量化实证**:
+  - **门禁扩强**：`scripts/arch-guard.mjs` 升至 `A01–A08`（`A02`/`A08` 全仓 0 豁免），`scripts/test-arch-guard.mjs` 扩至 **25/25 夹具 + 14 条 `parseQueryNumber` 运行时单测**。
+  - **全套门禁与构建**：`npm run check`（`tsc 0` / `eslint 0 errors` / `arch-guard PASS 0` / `test-arch-guard 25/25 + 14`）、`npm run build`（**328/328 静态页 `2.4s`**，最大 JS chunk **`219.3 KB`** `224,520 B`）、`npm run guard:all`（`PASS 0`）全绿，`rel="sponsored"=0`，`/es noindex` 完好，0 新增 `verify-*.mjs`，0 改动任何 TDK/H1/URL/FAQ/Schema/公式。
