@@ -1,13 +1,14 @@
 /**
- * [INPUT]: productivityLunchBreakFaqs from @/lib/schemas/faqs/productivityLunchBreak, Next/Link
- * [OUTPUT]: 导出 ProductivityLunchBreakSeoContent 组件（涵盖公式、0-CLS 图解、午休矩阵、班次扣减章节、可见 FAQ 与内链）
+ * [INPUT]: productivityLunchBreakFaqs from @/lib/schemas/faqs/productivityLunchBreak, Next/Link, ProductivityClusterLinks
+ * [OUTPUT]: 导出 ProductivityLunchBreakSeoContent 组件（涵盖公式、0-CLS 图解、午休矩阵、班次扣减章节、1:1 可见 FAQ 与词群内链）
  * [POS]: src/components/ProductivityLunchBreakSeoContent.tsx 为 /calculator/productivity-with-lunch-break 提供深度 SEO 内容
- * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ * [PROTOCOL]: 变更时更新此头部，并同步更新 src/components/_META.md
  */
 
 import React from "react";
 import Link from "next/link";
 import { productivityLunchBreakFaqs } from "@/lib/schemas/faqs/productivityLunchBreak";
+import ProductivityClusterLinks from "@/components/ProductivityClusterLinks";
 
 export default function ProductivityLunchBreakSeoContent() {
     return (
@@ -211,9 +212,9 @@ export default function ProductivityLunchBreakSeoContent() {
                     Related Shift &amp; Utilization Calculators
                 </h2>
                 <p className="text-sm mb-3">
-                    Pair this <strong>lunch break calculator</strong> with the payroll tools below.
+                    Pair this <strong>lunch break calculator</strong> with the payroll, clinical billing, and shift tools below.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm not-prose">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm not-prose">
                     <Link href="/calculator/productivity-percentage" className="block p-3.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-[var(--neon-cyan)] transition">
                         <div className="font-semibold text-white">Productivity Percentage</div>
                         <div className="text-xs text-slate-400 mt-1">Output vs. quota &amp; daily % tracker</div>
@@ -232,6 +233,40 @@ export default function ProductivityLunchBreakSeoContent() {
                     </Link>
                 </div>
             </section>
+
+            <ProductivityClusterLinks
+                currentSlug="productivity-with-lunch-break"
+                heading="Cross-Industry Productivity Benchmarks &amp; Formulas"
+                intro="Compare lunch-adjusted net shift percentages against Medicare 8-minute billing units, task cycle speed, warehouse UPH, and ISSA 612 cleaning standards:"
+                variant="slate"
+                links={[
+                    {
+                        href: "/guides/how-to-calculate-productivity",
+                        anchor: "Productivity Formula Guide (Output ÷ Input)",
+                        note: "Step-by-step denominator rules for gross vs. net paid minutes.",
+                    },
+                    {
+                        href: "/calculator/billing-units",
+                        anchor: "8 Minute Rule Billing Units Calculator",
+                        note: "Convert direct patient treatment minutes into Medicare Part B CPT billing units.",
+                    },
+                    {
+                        href: "/calculator/time-efficiency",
+                        anchor: "Time Efficiency Calculator",
+                        note: "Compare standard vs. actual task duration and paid break overhead.",
+                    },
+                    {
+                        href: "/calculator/logistics",
+                        anchor: "Logistics UPH Calculator (Units Per Hour)",
+                        note: "Benchmark warehouse picking and container unloading velocity per paid labor hour.",
+                    },
+                    {
+                        href: "/calculator/cleaning-services",
+                        anchor: "Cleaning Services Productivity Calculator (ISSA 612 Cleaning Times)",
+                        note: "Translate shift crew hours into square feet per hour and janitorial bid margins.",
+                    },
+                ]}
+            />
         </article>
     );
 }

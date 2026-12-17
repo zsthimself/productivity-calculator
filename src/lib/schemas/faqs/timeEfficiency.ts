@@ -32,4 +32,12 @@ export const timeEfficiencyFaqs: FAQItem[] = [
         question: "How do I convert saved minutes into annual FTE capacity?",
         answer: "Multiply minutes saved per task by daily task volume and team headcount, divide by 60 to get daily hours saved, multiply by annual workdays (typically 250), and divide by 2,000 hours to estimate Full-Time Equivalent (FTE) capacity unlocked.",
     },
+    {
+        question: "How do you calculate time efficiency in hours vs. minutes?",
+        answer: "Always convert numerator and denominator to the same unit before dividing. Convert hours and minutes into decimal hours (such as 1h 15m = 1.25 hours) or convert both values into total minutes. The unit toggle in this time efficiency calculator handles minutes and hours automatically.",
+    },
+    {
+        question: "What is the difference between cycle time efficiency and shift utilization?",
+        answer: "Cycle time efficiency measures speed on a specific deliverable (Standard Time ÷ Actual Time) and can exceed 100%. Shift utilization measures how much of a scheduled paid workday goes toward productive output (Productive Hours ÷ Paid Shift Hours) and caps at 100%.",
+    },
 ];

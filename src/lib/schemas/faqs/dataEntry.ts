@@ -32,4 +32,12 @@ export const dataEntryFaqs: FAQItem[] = [
         question: "How do data processing centers improve data entry velocity without sacrificing accuracy?",
         answer: "Leading data processing operations enhance productivity by: 1) Deploying OCR/ICR pre-fill models with human-in-the-loop exception handling; 2) Enforcing dual-monitor ergonomic workstations and mechanical 10-key peripherals; 3) Standardizing keyboard shortcut macros to eliminate mouse dependency; and 4) Implementing automated field-level regex validation masks that prevent formatting errors at the keystroke level.",
     },
+    {
+        question: "How do you convert keystrokes per hour (KPH) into records per hour?",
+        answer: "Divide gross or net keystrokes per hour (KPH) by the average keystrokes required per form or record: Records Per Hour = KPH ÷ Keystrokes Per Record. For example, at 12,000 KPH on a 240-keystroke invoice template, gross queue throughput is 12,000 ÷ 240 = 50 records per hour.",
+    },
+    {
+        question: "What is an error-adjusted net entry rate and why does it matter in BPO?",
+        answer: "An error-adjusted net entry rate deducts rework penalties from raw throughput: Net KPH = Gross KPH − (Errors × Penalty Multiplier), and Net Records Per Hour = Net KPH ÷ Keystrokes Per Record. Because auditing and correcting a bad record takes 5x to 10x longer than keying it once, a 99.6% accurate clerk at 11,000 KPH beats a 96% clerk at 14,000 KPH.",
+    },
 ];

@@ -1,11 +1,13 @@
 /**
- * [INPUT]: 依赖 react；依赖 lucide-react 图标
+ * [INPUT]: 依赖 react、lucide-react、videoProductionFaqs 与 ProductivityClusterLinks
  * [OUTPUT]: 导出 VideoProductionSeoContent 组件
- * [POS]: src/components 的视频制作深度权威 SEO 内容与基准矩阵，承接 /calculator/video-production 路由
- * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ * [POS]: src/components 的视频制作深度权威 SEO 内容、词群互链与 1:1 FAQ 矩阵，承接 /calculator/video-production 路由
+ * [PROTOCOL]: 变更时更新此头部，并同步更新 src/components/_META.md
  */
 
 import React from "react";
+import { videoProductionFaqs } from "@/lib/schemas/faqs/videoProduction";
+import ProductivityClusterLinks from "@/components/ProductivityClusterLinks";
 import {
   Film,
   Clock,
@@ -253,7 +255,7 @@ export default function VideoProductionSeoContent() {
         </div>
       </section>
 
-      {/* 6. Frequently Asked Questions (PAA & Schema) */}
+      {/* 6. Frequently Asked Questions (1:1 synced with videoProductionFaqs JSON-LD) */}
       <section className="space-y-6 pt-4 border-t border-border/40">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-cyan-400" />
@@ -261,61 +263,58 @@ export default function VideoProductionSeoContent() {
         </h2>
 
         <div className="space-y-4">
-          <div className="p-5 rounded-xl bg-card/40 border border-border/40 space-y-2">
-            <h3 className="text-sm font-semibold text-foreground">
-              How do you calculate productivity in video production?
-            </h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Video production productivity is calculated by dividing the delivered finished output (either finished video minutes or completed deliverable assets) by the total workforce input (labor hours or total budget). Key performance indicators include editing hours per finished minute, shooting ratio (raw footage captured versus delivered runtime), and cost per finished video minute.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-card/40 border border-border/40 space-y-2">
-            <h3 className="text-sm font-semibold text-foreground">
-              What is a normal cost per minute for video production?
-            </h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              For professional corporate and marketing videos, average costs range from $1,500 to $3,500 per finished minute. Premium commercial broadcast advertisements typically cost $10,000 to $40,000+ per minute due to union crew day rates, high-end cinema camera packages, sound stages, and specialized visual effects. Conversely, high-velocity digital creator and social media content averages $150 to $450 per finished minute.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-card/40 border border-border/40 space-y-2">
-            <h3 className="text-sm font-semibold text-foreground">
-              What is an ideal shooting ratio for commercial video?
-            </h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              A shooting ratio between 15:1 and 25:1 is considered ideal for commercial corporate video. This means 15 to 25 minutes of raw camera footage are captured for every 1 minute that appears in the final cut. Ratios below 10:1 risk missing vital B-roll coverage, while ratios above 40:1 severely encumber editors during footage ingestion, synchronization, and logging.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-card/40 border border-border/40 space-y-2">
-            <h3 className="text-sm font-semibold text-foreground">
-              How many hours does it take to edit a 5-minute video?
-            </h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Editing a polished 5-minute corporate video typically takes between 25 and 40 post-production hours. This includes roughly 6 hours for footage ingestion, syncing, and assembly; 12 hours for pacing, narrative trimming, and b-roll placement; 8 hours for motion graphics, color grading, and sound mixing; and 6 hours dedicated to client feedback adjustments.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-card/40 border border-border/40 space-y-2">
-            <h3 className="text-sm font-semibold text-foreground">
-              How does crew size affect production turnaround time?
-            </h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Larger production crews shorten shoot days on set by delegating lighting, sound recording, and camera assistant duties, but do not necessarily speed up editing. In post-production, adding multiple editors introduces timeline reconciliation and project management overhead. For short projects under 10 minutes, a single dedicated lead editor backed by a dedicated motion graphics artist yields the highest throughput.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-card/40 border border-border/40 space-y-2">
-            <h3 className="text-sm font-semibold text-foreground">
-              Why do TikTok, Reels, and Shorts require a different productivity model?
-            </h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Short-form social videos rely on batch production workflows. Rather than calculating cost per finished minute, studios measure cost per video asset and daily throughput. A solo creator or agile two-person crew can batch-shoot 15 to 20 vertical videos in a single half-day session, utilizing standardized captioning presets and audio templates to achieve turnaround times under 48 hours.
-            </p>
-          </div>
+          {videoProductionFaqs.map((faq) => (
+            <details key={faq.question} className="group p-5 rounded-xl bg-card/40 border border-border/40">
+              <summary className="text-sm font-semibold text-foreground cursor-pointer list-none flex justify-between items-center gap-3">
+                <span>{faq.question}</span>
+                <span className="text-cyan-400 text-xs font-mono group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <p className="text-xs text-muted-foreground leading-relaxed mt-2.5 pt-2.5 border-t border-border/40">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
         </div>
       </section>
+
+      <ProductivityClusterLinks
+        currentSlug="video-production"
+        heading="Related Creative, Studio &amp; Production Efficiency Tools"
+        intro="Connect video production budgets and editing turnaround with scriptwriting pace, studio billable realization, and core output ÷ input formulas:"
+        variant="card"
+        links={[
+          {
+            href: "/guides/how-to-calculate-productivity",
+            anchor: "Productivity Formula: How to Calculate Output ÷ Input",
+            note: "Complete guide to output-over-input productivity equations and service utilization examples.",
+          },
+          {
+            href: "/calculator/writing",
+            anchor: "Writing Words Per Hour (WPH) &amp; Script Output",
+            note: "Estimate script drafting hours, editing drag, and effective per-word hourly rates.",
+          },
+          {
+            href: "/calculator/graphic-design",
+            anchor: "Graphic Design Real Hourly Rate &amp; Revision Drag",
+            note: "Measure motion graphics and title card revision overhead against studio billing targets.",
+          },
+          {
+            href: "/calculator/time-efficiency",
+            anchor: "Time Efficiency Calculator (Standard vs. Actual Editing)",
+            note: "Benchmark post-production edit hours against quoted project timelines.",
+          },
+          {
+            href: "/calculator/billable-hours",
+            anchor: "Studio Billable Hours &amp; Realization Calculator",
+            note: "Turn agency shoot and edit hours into realization rate and annualized studio revenue.",
+          },
+          {
+            href: "/calculator/productivity-percentage",
+            anchor: "Productivity Percentage Calculator (Team Utilization %)",
+            note: "Track editor billable utilization across daily and weekly studio shifts.",
+          },
+        ]}
+      />
 
       {/* 7. Bottom Quality Assurance & Disclaimer */}
       <footer className="pt-6 border-t border-border/40 flex items-center justify-between text-xs text-muted-foreground">

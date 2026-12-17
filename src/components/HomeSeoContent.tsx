@@ -20,7 +20,7 @@ const HOME_FAQS = [
   {
     question: "What is a good productivity rate?",
     answer:
-      "A good productivity rate varies by industry. For example, in writing, 500-800 words per hour is average while 1200+ is excellent. In manufacturing, it depends on the product complexity. Use industry-specific calculators to compare your rate against benchmarks.",
+      "A good productivity rate varies by industry. For example, in writing, 500-800 words per hour is average while 1200+ is excellent. In warehouse fulfillment, 120-160 units picked per hour is typical. Use industry-specific calculators to compare your rate against sector benchmarks.",
   },
   {
     question: "Can I use this calculator for team productivity?",
@@ -35,7 +35,7 @@ const HOME_FAQS = [
   {
     question: "How often should I measure productivity?",
     answer:
-      "It depends on your goals. For personal productivity, weekly tracking helps identify patterns. For teams, monthly reviews work well. For manufacturing or sales, daily or shift-based tracking may be necessary. The key is consistency—choose a frequency you can maintain.",
+      "It depends on your goals. For personal productivity, weekly tracking helps identify patterns. For teams, monthly reviews work well. For high-volume shift operations or sales pipelines, daily or shift-based tracking may be necessary. The key is consistency—choose a frequency you can maintain.",
   },
 ];
 
@@ -124,7 +124,15 @@ export default function HomeSeoContent() {
                 className="text-[var(--neon-cyan)] hover:underline font-semibold"
               >
                 Same calculation, explained step by step →
-              </Link>
+              </Link>{" "}
+              For factory assembly lines, OEE, scrap rates, and multi-shift plant capacity, switch to our dedicated{" "}
+              <Link
+                href="/calculator/manufacturing"
+                className="text-[var(--neon-cyan)] hover:underline font-semibold"
+              >
+                Manufacturing Productivity Calculator
+              </Link>{" "}
+              instead of this general output ÷ input baseline.
             </p>
 
             <h3 className="font-display text-xl font-semibold text-white mt-10 mb-4">
@@ -155,10 +163,10 @@ export default function HomeSeoContent() {
                     <td className="p-3">Patient cancellations &amp; SOAP notes</td>
                   </tr>
                   <tr>
-                    <td className="p-3 font-semibold text-white">Manufacturing &amp; Assembly</td>
-                    <td className="p-3">Overall Equipment Effectiveness</td>
-                    <td className="p-3 font-mono text-[var(--neon-cyan)]">75% – 85% OEE</td>
-                    <td className="p-3">Unplanned changeovers &amp; scrap</td>
+                    <td className="p-3 font-semibold text-white">Warehouse &amp; Fulfillment</td>
+                    <td className="p-3">Units Picked / Hour (UPH)</td>
+                    <td className="p-3 font-mono text-[var(--neon-cyan)]">120 – 160 UPH</td>
+                    <td className="p-3">Long travel paths &amp; stockouts</td>
                   </tr>
                   <tr>
                     <td className="p-3 font-semibold text-white">Customer Support Centers</td>

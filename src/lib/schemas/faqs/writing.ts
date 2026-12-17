@@ -30,6 +30,14 @@ export const writingFaqs: FAQItem[] = [
     },
     {
         question: "How can writers increase their writing productivity without degrading quality?",
-        answer: "Professional authors and copywriters boost productivity through five disciplined operational techniques: 1) Strict separation of drafting and editing phases (the 'Fast Draft' rule, never fixing prose during the first pass); 2) Building modular, detailed bulleted outlines before writing to eliminate writer's block; 3) Establishing dedicated, uninterrupted 90-minute deep work timeblocks free from email or social media; 4) Creating centralized research files and interview quote repositories; and 5) Contracting a strict two-round revision cap in client statements of work (SOW) to prevent scope creep.",
+        answer: "Professional authors and copywriters boost freelance writing output through five operational habits: 1) keeping a clean drafting vs editing ratio by never editing during the first pass; 2) building modular bulleted outlines before writing; 3) blocking uninterrupted 90-minute deep work sprints; 4) organizing research quotes in a central repository; and 5) enforcing a two-round revision cap in client contracts.",
+    },
+    {
+        question: "What is a healthy drafting vs editing ratio for freelance writing output?",
+        answer: "For commercial articles and B2B guides, a healthy drafting vs editing ratio splits total hours roughly 45% to 55% on pure drafting and 45% to 55% combined across research, outlining, self-editing, and client revisions. When editing and revisions exceed 60% of project hours, effective hourly pay drops sharply even if words per hour (WPH) look fast.",
+    },
+    {
+        question: "How do you benchmark freelance writing output per week across articles?",
+        answer: "Track finished words divided by total all-in project hours across a full 5-day week rather than peak single-day sprints. A sustainable freelance writing output of 10,000 to 15,000 finished words per week at 400 to 500 all-in words per hour (including research and editing) requires roughly 25 to 30 billable editorial hours.",
     },
 ];
