@@ -347,7 +347,7 @@ export default function MilitaryPay2027Calculator() {
                             value={bahMonthly}
                             onValueChange={(val) => {
                                 setBahMonthly(val);
-                                if (val > 0 && !withDependents) {
+                                if (val !== bahMonthly && val > 0 && !withDependents) {
                                     setWithDependents(true);
                                 }
                             }}
