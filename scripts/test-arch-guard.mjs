@@ -1,0 +1,231 @@
+/**
+ * [INPUT]: 依赖 Node 内置 assert/child_process/fs/os/path/process；通过子进程调用 scripts/arch-guard.mjs
+ * [OUTPUT]: 离线测试套件（覆盖干净放行、假阳性免疫、A01-A07 全规则单测、A07 全部子项与 A01-A03 +1 棘轮阻断）；
+ *          全部通过退出码 0，任一断言失败抛错并以非零码退出，tmp 目录在 finally 中强制清理
+ * [POS]: scripts/ 的 arch-guard 自证与回归守卫（npm run test:guard 核心执行体），零外部依赖
+ * [PROTOCOL]: 新增或调整 scripts/arch-guard.mjs 规则或子项时同步增补对应断言用例
+ */
+
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import process from "node:process";
+import { fileURLToPath } from "node:url";
+
+const GUARD_PATH = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "arch-guard.mjs");
+
+function writeRel(root, rel, content) {
+  const abs = path.join(root, rel);
+  fs.mkdirSync(path.dirname(abs), { recursive: true });
+  fs.writeFileSync(abs, content, "utf8");
+}
+
+function seedCleanFixture(root) {
+  writeRel(
+    root,
+    "src/components/CleanCalc.tsx",
+    [
+      'import { NumericInput } from "@/components/NumericInput";',
+      "// Math.max(0, x) and <input type=\"number\" /> inside comment must be ignored",
+      "/* onChange={(e) => Math.min(10, Number(e.target.value))} */",
+      "function computeSafe(v: number) { return Math.max(0, Math.min(100, v)); }",
+      "export function CleanCalc({ val, onSet }: { val: number; onSet: (n: number) => void }) {",
+      "  const x = computeSafe(val);",
+      "  return (",
+      "    <div>",
+      "      <p>Don't panic: see https://productivitycalculator.work</p>",
+      "      {/* <input type=\"number\" /> */}",
+      '      <NumericInput value={x} onValueChange={(n) => { /* Math.max(0, n) */ onSet(n); }} />',
+      "    </div>",
+      "  );",
+      "}",
+    ].join("\n"),
+  );
+  writeRel(root, "src/lib/exact800.ts", Array(800).fill("export const ok = 1;").join("\n"));
+  writeRel(root, "scripts/verify-numeric-input.mjs", "console.log('frozen legacy');\n");
+  writeRel(root, "out/es.html", '<!doctype html><html><head><meta content="noindex, follow" name="robots"/></head></html>');
+  writeRel(root, "out/_next/static/chunks/app.js", Buffer.alloc(230400, 97));
+  writeRel(root, "out/calculator/graphic-design.html", '<input type="text" inputmode="decimal" />');
+  writeRel(root, "out/calculator/time-card-with-lunch.html", '<input type="text" inputMode="decimal" />');
+}
+
+function runCli(root, checkHtml = true) {
+  const args = [GUARD_PATH, "--root", root, "--json"];
+  if (checkHtml) args.push("--check-html");
+  try {
+    const stdout = execFileSync(process.execPath, args, { encoding: "utf8" });
+    return { status: 0, report: JSON.parse(stdout) };
+  } catch (err) {
+    const stdout = err.stdout ? String(err.stdout) : "";
+    return { status: err.status ?? 1, report: JSON.parse(stdout) };
+  }
+}
+
+function withFixture(setupFn, fn) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "arch-guard-test-"));
+  try {
+    seedCleanFixture(tmp);
+    if (setupFn) setupFn(tmp);
+    return fn(tmp);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+const CASES = [
+  {
+    name: "Clean fixture + comment/pure-function false-positive immunity + 225KB & 800-line boundary",
+    expectedStatus: 0,
+    assertReport: (r) => assert.equal(r.errors, 0),
+  },
+  {
+    name: "Legacy exact-ceiling pass (A01=1, A02=1, A03=802)",
+    setup: (tmp) => {
+      writeRel(tmp, "src/components/LotteryTaxCalculator.tsx", 'export const A = () => <input type="number" />;');
+      writeRel(tmp, "src/components/TakeHomePayCalculator.tsx", "export const B = () => <div onChange={(e) => Math.min(1, Number(e))} />;");
+      writeRel(tmp, "src/components/CallCenterProductivityCalculator.tsx", Array(802).fill("export const c = 1;").join("\n"));
+    },
+    expectedStatus: 0,
+    assertReport: (r) => assert.equal(r.errors, 0),
+  },
+  {
+    name: "A01 fails on raw <input type=number>, {'number'}, {\"number\"} and multiline arrow prop",
+    setup: (tmp) => {
+      writeRel(
+        tmp,
+        "src/components/BadInput.tsx",
+        [
+          "export const Bad = () => (",
+          '  <><input type="number" /><input type={\'number\'} /><input type={"number"} />',
+          '  <input onChange={(e) => console.log(e)} type="number" /></>',
+          ");",
+        ].join("\n"),
+      );
+    },
+    expectedStatus: 1,
+    expectedRule: "A01",
+    assertReport: (r) => {
+      const f = r.findings.find((x) => x.rule === "A01");
+      assert.ok(f?.message.includes("Found 4 "));
+      assert.ok(f?.message.includes("<NumericInput />"));
+      assert.ok(f?.message.includes("@/components/NumericInput"));
+    },
+  },
+  {
+    name: "A02 fails on onChange clamping with Math.max / Math.min",
+    setup: (tmp) => {
+      writeRel(
+        tmp,
+        "src/components/BadClamp.tsx",
+        'export const Bad = () => <input type="text" onChange={(e) => setX(Math.max(0, Number(e.target.value)))} />;',
+      );
+    },
+    expectedStatus: 1,
+    expectedRule: "A02",
+  },
+  {
+    name: "A03 fails on file > 800 lines",
+    setup: (tmp) => writeRel(tmp, "src/lib/TooBig.ts", Array(801).fill("export const x = 1;").join("\n")),
+    expectedStatus: 1,
+    expectedRule: "A03",
+  },
+  {
+    name: "A04 fails on eslint-disable comment in src/",
+    setup: (tmp) => writeRel(tmp, "src/lib/SkipLint.ts", "// eslint-disable-next-line no-console\nexport const x = 1;"),
+    expectedStatus: 1,
+    expectedRule: "A04",
+  },
+  {
+    name: "A05 fails on new scripts/verify-*.mjs outside frozen 9-file set",
+    setup: (tmp) => writeRel(tmp, "scripts/verify-new-ticket.mjs", "console.log('sprawl');\n"),
+    expectedStatus: 1,
+    expectedRule: "A05",
+  },
+  {
+    name: "A06 fails on rel=sponsored in src/",
+    setup: (tmp) => writeRel(tmp, "src/components/Aff.tsx", 'export const Aff = () => <a rel="sponsored" href="/">ad</a>;'),
+    expectedStatus: 1,
+    expectedRule: "A06",
+  },
+  {
+    name: "A06 fails on rel='sponsored' in out/ HTML",
+    setup: (tmp) => writeRel(tmp, "out/index.html", "<a rel='sponsored' href='/'>ad</a>"),
+    expectedStatus: 1,
+    expectedRule: "A06",
+  },
+  {
+    name: "A07a fails when out/es.html lacks noindex",
+    setup: (tmp) => writeRel(tmp, "out/es.html", '<html><head><meta name="robots" content="index, follow"/></head></html>'),
+    expectedStatus: 1,
+    expectedRule: "A07",
+  },
+  {
+    name: "A07b fails when chunk exceeds 225 KB (230,401 bytes)",
+    setup: (tmp) => writeRel(tmp, "out/_next/static/chunks/app.js", Buffer.alloc(230401, 97)),
+    expectedStatus: 1,
+    expectedRule: "A07",
+  },
+  {
+    name: "A07c fails when target calculator HTML lacks inputMode=decimal or contains type=number",
+    setup: (tmp) => {
+      writeRel(tmp, "out/calculator/graphic-design.html", '<input type="number" inputmode="decimal" />');
+      writeRel(tmp, "out/calculator/time-card-with-lunch.html", '<input type="text" />');
+    },
+    expectedStatus: 1,
+    expectedRule: "A07",
+    assertReport: (r) => {
+      const a07Files = new Set(r.findings.filter((x) => x.rule === "A07").map((x) => x.file));
+      assert.ok(a07Files.has("out/calculator/graphic-design.html"));
+      assert.ok(a07Files.has("out/calculator/time-card-with-lunch.html"));
+    },
+  },
+  {
+    name: "A07d fails clearly when --check-html is passed and out/ is missing",
+    setup: (tmp) => fs.rmSync(path.join(tmp, "out"), { recursive: true, force: true }),
+    expectedStatus: 1,
+    expectedRule: "A07",
+  },
+  {
+    name: "Ratchet A01 +1 regression fails (LotteryTaxCalculator 1 -> 2)",
+    setup: (tmp) =>
+      writeRel(tmp, "src/components/LotteryTaxCalculator.tsx", 'export const A = () => <><input type="number" /><input type="number" /></>;'),
+    expectedStatus: 1,
+    expectedRule: "A01",
+  },
+  {
+    name: "Ratchet A02 +1 regression fails (TakeHomePayCalculator 1 -> 2)",
+    setup: (tmp) =>
+      writeRel(
+        tmp,
+        "src/components/TakeHomePayCalculator.tsx",
+        "export const B = () => <><div onChange={(e) => Math.min(1, Number(e))} /><div onChange={(e) => Math.max(0, Number(e))} /></>;",
+      ),
+    expectedStatus: 1,
+    expectedRule: "A02",
+  },
+  {
+    name: "Ratchet A03 +1 regression fails (CallCenterProductivityCalculator 802 -> 803)",
+    setup: (tmp) =>
+      writeRel(tmp, "src/components/CallCenterProductivityCalculator.tsx", Array(803).fill("export const c = 1;").join("\n")),
+    expectedStatus: 1,
+    expectedRule: "A03",
+  },
+];
+
+for (const tc of CASES) {
+  withFixture(tc.setup, (tmp) => {
+    const { status, report } = runCli(tmp, true);
+    assert.equal(status, tc.expectedStatus, `${tc.name}: expected exit ${tc.expectedStatus}, got ${status}`);
+    if (tc.expectedRule) {
+      assert.ok(
+        report.findings.some((f) => f.rule === tc.expectedRule),
+        `${tc.name}: expected rule ${tc.expectedRule}, got ${JSON.stringify(report.findings)}`,
+      );
+    }
+    if (tc.assertReport) tc.assertReport(report);
+  });
+}
+
+console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites green.`);
