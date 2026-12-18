@@ -125,6 +125,17 @@ const GUIDE = {
     links: ["/calculator/billing-units", "/calculator/cleaning-services", "/calculator/logistics"],
 };
 
+// BL-155：首页 HTML 体积 / 三页压词数 / 餐饮 FAQ 1:1 / 挂卡 5 页集群互链与直答 / guides 问句式 H2
+const BL155 = {
+    wordLimit: 1800, wordPages: ["take-home-pay", "billing-units", "restaurant"], homeMaxBytes: 172000, homeHeadingMin: 0.8,
+    cluster: ["time-card-with-lunch", "overtime-pay", "pto-accrual", "cost-of-an-employee", "shift-differential"], adjacent: ["take-home-pay", "exempt-vs-non-exempt"],
+    tdk: {
+        "time-card-with-lunch": ["Time Card Calculator with Lunch Break: Weekly Hours & Pay", "Time Card Calculator with Lunch"], "overtime-pay": ["Overtime Pay & Time and a Half Calculator (1.5x & 2x Rate)", "Overtime Pay & Time and a Half Calculator"],
+        "pto-accrual": ["PTO Accrual Calculator: Paid Time Off Per Pay Period & Hr", "PTO Accrual Calculator"], "cost-of-an-employee": ["Cost of an Employee Calculator | True Loaded Cost", "Cost of an Employee Calculator"],
+        "shift-differential": ["Shift Differential Calculator | Night & Weekend Pay", "Shift Differential Calculator"],
+    },
+};
+
 const BILLING_FAQ_TARGETS = [
     { label: "units is 55 minutes reimbursement", test: (q) => /55 minutes/i.test(q) && /reimbursement/i.test(q) },
     { label: "units is 55 minutes medicare billing", test: (q) => /55 minutes/i.test(q) && /medicare billing/i.test(q) },
@@ -143,6 +154,10 @@ const MODIFIED_SOURCES = [
     "src/components/DimensionalWeightSeoContent.tsx", "src/components/MilitaryPay2027SeoContent.tsx",
     "src/components/CleaningServicesProductivitySeoContent.tsx", "src/components/TimeCardWithLunchSeoContent.tsx",
     "src/app/guides/how-to-calculate-productivity/page.tsx", "src/data/industries.json",
+    "src/app/page.tsx", "src/app/globals.css", "src/components/HomeSeoContent.tsx", "src/components/IndustryList.tsx",
+    "src/components/PayrollClusterLinks.tsx", "src/components/RestaurantProductivitySeoContent.tsx", "src/components/OvertimePaySeoContent.tsx",
+    "src/components/PtoAccrualSeoContent.tsx", "src/components/CostOfAnEmployeeSeoContent.tsx", "src/components/ShiftDifferentialSeoContent.tsx",
+    "src/lib/takeHomePay.ts", "src/lib/schemas/faqs/restaurant.ts", "public/images/handyman-pricing-formula.svg",
 ];
 
 const MUTATION_SOURCES = [...MODIFIED_SOURCES.filter((rel) => !rel.startsWith("src/lib/")), "src/lib/calculatorMetaExtra.ts", "src/lib/calculatorMetaCore.ts", "src/lib/calculatorMetaExtended.ts", "src/lib/schemas/faqs/billingUnits.ts"];
@@ -159,6 +174,13 @@ const MUTATIONS = [
     { id: "M7", label: "welding H1 退回宽词 Welding & Fabrication Productivity Calculator", file: "src/lib/calculatorMetaCore.ts", from: 'titlePrefix: "Welding",', to: 'titlePrefix: "Welding & Fabrication",' },
     { id: "M8", label: "billing-units H1 改回问句 How Many Units Is 55 Minutes?", file: "src/lib/calculatorMetaExtended.ts", from: 'titlePrefix: "8 Minute Rule Billing Units Calculator",', to: 'titlePrefix: "How Many Units Is 55 Minutes?",' },
     { id: "M9", label: "out/calculator/logistics.html 注入 rel=sponsored（全局护栏回归）", file: "out/calculator/logistics.html", from: '<article class="w-full max-w-4xl mx-auto my-12 space-y-12 text-foreground/90 leading-relaxed">', to: '<a rel="sponsored" href="https://example.com">sponsored</a><article class="w-full max-w-4xl mx-auto my-12 space-y-12 text-foreground/90 leading-relaxed">' },
+    { id: "M10", label: "take-home-pay 正文回涨 60 词突破 1800 词红线", edits: [{ file: "out/calculator/take-home-pay.html", from: "Frequently Asked Questions</h2>", to: "Frequently Asked Questions</h2><p>" + "word ".repeat(60) + "</p>" }] },
+    { id: "M11", label: "首页 61 张 industry-chip 回填 300 字符长类串撑破体积预算", edits: [{ file: "out/index.html", from: 'class="industry-chip"', to: 'class="industry-chip ' + "x".repeat(300) + '"', all: true }] },
+    { id: "M12", label: "首页 3 个 H2 去掉 Productivity/Calculator 词族跌破 80% 覆盖", edits: [{ file: "out/index.html", from: "Popular Industry Productivity Calculators", to: "Popular Industry Tools", all: true }, { file: "out/index.html", from: "Tax-Season, Analytical &amp; Rehab Calculators", to: "Tax-Season, Analytical &amp; Rehab Tools", all: true }, { file: "out/index.html", from: "What Is Productivity? Formula Behind This Productivity Calculator", to: "What Is Output? Formula Behind This Tool", all: true }] },
+    { id: "M13", label: "restaurant 可见 FAQ 文案与 FAQPage JSON-LD 失配", edits: [{ file: "out/calculator/restaurant.html", from: "<span>What is the difference between RevPASH and RevPAR?</span>", to: "<span>How does RevPASH differ from RevPAR?</span>" }] },
+    { id: "M14", label: "shift-differential 断掉 cost-of-an-employee cluster 互链", edits: [{ file: "out/calculator/shift-differential.html", from: 'href="/calculator/cost-of-an-employee"', to: 'href="/calculator/holiday-pay"', all: true }] },
+    { id: "M15", label: "handyman-pricing 公式图 alt 去掉 handyman pricing calculator", edits: [{ file: "out/calculator/handyman-pricing.html", from: 'alt="Handyman pricing calculator formula diagram', to: 'alt="Pricing formula diagram' }] },
+    { id: "M16", label: "guides 问句式 H2 回退成旧标题", edits: [{ file: "out/guides/how-to-calculate-productivity.html", from: "What Is the Productivity Formula? Output ÷ Input Explained", to: "The Universal Productivity Formula (Output ÷ Input)", all: true }, { file: "out/guides/how-to-calculate-productivity.html", from: "How to Calculate Productivity: 4 Worked Examples (Labor, Shift %, Multifactor, Team)", to: "4 Worked Examples: Labor, Shift Percentage, Multifactor, and Team Output", all: true }] },
 ];
 
 const sha256 = (text) => crypto.createHash("sha256").update(text, "utf8").digest("hex");
@@ -174,13 +196,14 @@ function copyDir(source, destination) {
 }
 
 function copyHtmlTree(sourceOut, destOut) {
-    const chunksPrefix = path.join("_next", "static", "chunks") + path.sep;
+    const chunksDirRel = path.join("_next", "static", "chunks");
+    const chunksPrefix = chunksDirRel + path.sep;
     const walk = (current) => {
         for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
             const from = path.join(current, entry.name);
             const rel = path.relative(sourceOut, from);
             if (entry.isDirectory()) {
-                if (rel.startsWith(chunksPrefix)) copyDir(from, path.join(destOut, rel));
+                if (rel === chunksDirRel || rel.startsWith(chunksPrefix) || entry.name === "images") copyDir(from, path.join(destOut, rel));
                 else walk(from);
                 continue;
             }
@@ -213,19 +236,27 @@ function runMutationAudit() {
             fs.copyFileSync(path.join(root, rel), path.join(tempRoot, rel));
         }
         copyHtmlTree(htmlDir, path.join(tempRoot, "out"));
+        execFileSync(process.execPath, [scriptPath, "--root", tempRoot], { cwd: root, stdio: "pipe" });
 
         for (const mutation of MUTATIONS) {
-            const targetPath = path.join(tempRoot, mutation.file);
-            const original = fs.readFileSync(targetPath, "utf8");
-            const occurrences = original.split(mutation.from).length - 1;
+            const edits = mutation.edits ?? [{ file: mutation.file, from: mutation.from, to: mutation.to, all: mutation.all }];
+            const originals = new Map();
             let status = "SURVIVED";
             let detail = "suite still passed with the bug injected";
             try {
-                if (occurrences < 1 || (!mutation.all && occurrences !== 1)) {
+                let invalid = "";
+                for (const edit of edits) {
+                    const targetPath = path.join(tempRoot, edit.file);
+                    if (!originals.has(targetPath)) originals.set(targetPath, fs.readFileSync(targetPath, "utf8"));
+                    const current = fs.readFileSync(targetPath, "utf8");
+                    const occurrences = current.split(edit.from).length - 1;
+                    if (occurrences < 1 || (!edit.all && occurrences !== 1)) { invalid = `pattern matched ${occurrences} times in ${edit.file}`; break; }
+                    fs.writeFileSync(targetPath, edit.all ? current.split(edit.from).join(edit.to) : current.replace(edit.from, edit.to), "utf8");
+                }
+                if (invalid) {
                     status = "INVALID";
-                    detail = `pattern matched ${occurrences} times in ${mutation.file}`;
+                    detail = invalid;
                 } else {
-                    fs.writeFileSync(targetPath, mutation.all ? original.split(mutation.from).join(mutation.to) : original.replace(mutation.from, mutation.to), "utf8");
                     try {
                         execFileSync(process.execPath, [scriptPath, "--root", tempRoot], { cwd: root, stdio: "pipe" });
                     } catch (error) {
@@ -236,7 +267,7 @@ function runMutationAudit() {
                     }
                 }
             } finally {
-                fs.writeFileSync(targetPath, original, "utf8");
+                for (const [targetPath, original] of originals.entries()) fs.writeFileSync(targetPath, original, "utf8");
             }
             if (status === "KILLED") killed += 1;
             rows.push({ id: mutation.id, label: mutation.label, status, detail });
@@ -610,6 +641,70 @@ function checkGuide() {
     for (const link of GUIDE.links) truthy([[`html guides: internal link ${link}`, html.includes(`href="${link}"`)]]);
 }
 
+function checkBl155() {
+    const wordsOf = (html) => stripText(html).split(/\s+/).filter(Boolean).length;
+    for (const slug of BL155.wordPages) {
+        const filePath = path.join(htmlDir, "calculator", `${slug}.html`);
+        if (!fs.existsSync(filePath)) { failures.push(`bl155: missing ${filePath}`); continue; }
+        const wc = wordsOf(readText(filePath));
+        truthy([[`bl155 ${slug}: rendered words ${wc} <= ${BL155.wordLimit}`, wc <= BL155.wordLimit]]);
+    }
+    const homePath = path.join(htmlDir, "index.html");
+    if (!fs.existsSync(homePath)) failures.push(`bl155: missing ${homePath}`);
+    else {
+        const html = readText(homePath);
+        const bytes = Buffer.byteLength(html, "utf8");
+        const heads = [...extractHeadings(html, "h2"), ...extractHeadings(html, "h3")];
+        const hits = heads.filter((h) => /productivity|calculator/i.test(h)).length;
+        truthy([[`bl155 home: out/index.html ${bytes} bytes <= ${BL155.homeMaxBytes}`, bytes <= BL155.homeMaxBytes], [`bl155 home: H2/H3 keyword coverage ${hits}/${heads.length} >= 80%`, heads.length > 0 && hits / heads.length >= BL155.homeHeadingMin],
+            ["bl155 home: HOME_TITLE unchanged", extractTitle(html) === "Productivity Calculator: 48 Free Tools, No Signup"], ["bl155 home: H1 unchanged", extractH1(html) === "Productivity Calculator"]]);
+    }
+    const restPath = path.join(htmlDir, "calculator", "restaurant.html");
+    if (!fs.existsSync(restPath)) failures.push(`bl155: missing ${restPath}`);
+    else {
+        const html = readText(restPath);
+        const text = stripText(html);
+        const faq = extractJsonLdBlocks(html).find((block) => block["@type"] === "FAQPage");
+        const schema = (faq && Array.isArray(faq.mainEntity) ? faq.mainEntity : []).map((q) => [decodeEntities(q.name), decodeEntities(q.acceptedAnswer.text)]);
+        const visible = [...html.matchAll(/<details[^>]*>[\s\S]*?<span>([\s\S]*?)<\/span>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>[\s\S]*?<\/details>/gi)].map((m) => [stripText(m[1]), stripText(m[2])]);
+        truthy([[`bl155 restaurant: visible FAQ ${visible.length} === FAQPage ${schema.length} 1:1`, schema.length > 0 && schema.length === visible.length && schema.every(([q, a], i) => visible[i] && visible[i][0] === q && visible[i][1] === a)],
+            ["bl155 restaurant: RevPASH formula kept", text.includes("RevPASH = Total Revenue ÷ (Available Seats × Operating Hours)")], ["bl155 restaurant: RevPASH vs RevPAR table kept", text.includes("RevPASH vs. RevPAR") && text.includes("Revenue per available room night")]]);
+    }
+    const billingPath = path.join(htmlDir, "calculator", "billing-units.html");
+    if (fs.existsSync(billingPath)) {
+        const h2s = extractHeadings(readText(billingPath), "h2").map((h) => h.toLowerCase());
+        truthy([["bl155 billing-units: an H2 covers billing units calculator", h2s.some((h) => h.includes("billing units calculator"))], ["bl155 billing-units: an H2 covers minute rule billing units", h2s.some((h) => h.includes("minute rule billing units"))]]);
+    }
+    const handymanPath = path.join(htmlDir, "calculator", "handyman-pricing.html");
+    if (fs.existsSync(handymanPath)) {
+        const html = readText(handymanPath);
+        const img = html.match(/<img[^>]*handyman-pricing-formula\.svg[^>]*>/i);
+        truthy([["bl155 handyman: formula SVG image rendered", Boolean(img)], ["bl155 handyman: image alt covers handyman pricing calculator", Boolean(img) && /alt="[^"]*handyman pricing calculator/i.test(img[0])],
+            ["bl155 handyman: image width/height set", Boolean(img) && /\bwidth="800"/.test(img[0]) && /\bheight="400"/.test(img[0])], ["bl155 handyman: SVG exported to out/images", fs.existsSync(path.join(htmlDir, "images", "handyman-pricing-formula.svg"))]]);
+    }
+    for (const slug of BL155.cluster) {
+        const filePath = path.join(htmlDir, "calculator", `${slug}.html`);
+        if (!fs.existsSync(filePath)) { failures.push(`bl155: missing ${filePath}`); continue; }
+        const html = readText(filePath);
+        const text = stripText(html);
+        const missing = [...BL155.cluster.filter((s) => s !== slug), ...BL155.adjacent].filter((s) => !html.includes(`href="/calculator/${s}"`));
+        const faq = extractJsonLdBlocks(html).find((block) => block["@type"] === "FAQPage");
+        const pairs = (faq && Array.isArray(faq.mainEntity) ? faq.mainEntity : []).map((q) => [decodeEntities(q.name), decodeEntities(q.acceptedAnswer.text)]);
+        truthy([[`bl155 ${slug}: cluster links complete (missing=${missing.join(",") || "none"})`, missing.length === 0], [`bl155 ${slug}: Quick Answer formula summary present`, html.includes("Quick Answer")],
+            [`bl155 ${slug}: visible FAQ mirrors FAQPage JSON-LD (${pairs.length} Q/A)`, pairs.length > 0 && pairs.every(([q, a]) => text.includes(q) && text.includes(a))],
+            [`bl155 ${slug}: Title unchanged`, extractTitle(html) === BL155.tdk[slug][0]], [`bl155 ${slug}: H1 unchanged`, extractH1(html) === BL155.tdk[slug][1]], [`bl155 ${slug}: no rel=sponsored`, !html.includes('rel="sponsored"')]]);
+    }
+    const guidePath = path.join(htmlDir, "guides", "how-to-calculate-productivity.html");
+    if (fs.existsSync(guidePath)) {
+        const html = readText(guidePath);
+        const h2s = extractHeadings(html, "h2");
+        const heads = [...h2s, ...extractHeadings(html, "h3")];
+        const hits = heads.filter((h) => /productivity|formula|calculat/i.test(h)).length;
+        truthy([["bl155 guides: H2 asks What Is the Productivity Formula?", h2s.some((h) => /^what is the productivity formula\?/i.test(h))], ["bl155 guides: H2 carries How to Calculate Productivity", h2s.some((h) => /how to calculate productivity/i.test(h))],
+            [`bl155 guides: H2/H3 keyword coverage ${hits}/${heads.length} >= 90%`, heads.length > 0 && hits / heads.length >= 0.9], ["bl155 guides: Title unchanged", extractTitle(html) === GUIDE.expectedTitle], ["bl155 guides: H1 unchanged", extractH1(html) === "Productivity Formula: How to Calculate Productivity Step-by-Step"]]);
+    }
+}
+
 function checkGlobalGuards() {
     const esPath = path.join(htmlDir, "es.html");
     if (!fs.existsSync(esPath)) {
@@ -681,6 +776,7 @@ function checkBuildArtifacts() {
     checkBillingUnits();
     checkTimeCard();
     checkGuide();
+    checkBl155();
     checkGlobalGuards();
 }
 

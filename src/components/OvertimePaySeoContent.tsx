@@ -1,12 +1,13 @@
 /**
- * [INPUT]: Next/Link, overtimePayFaqs from @/lib/schemas/faqs/overtimePay
+ * [INPUT]: Next/Link, overtimePayFaqs from @/lib/schemas/faqs/overtimePay, PayrollClusterLinks
  * [OUTPUT]: OvertimePaySeoContent component for /calculator/overtime-pay
- * [POS]: 加班费与 1.5 倍工资深度语义攻略：公式拆解、三模式说明、时薪对照表、FLSA 与加州日加班对照、Excel 公式、FAQ 与内链闭环
+ * [POS]: 加班费与 1.5 倍工资深度语义攻略：Quick Answer 直答公式摘要、公式拆解、三模式说明、时薪对照表、FLSA 与加州日加班对照、Excel 公式、FAQ 与 Payroll & Labor Cost Cluster 互链闭环（BL-155）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from "react";
 import Link from "next/link";
 import { overtimePayFaqs } from "@/lib/schemas/faqs/overtimePay";
+import PayrollClusterLinks from "@/components/PayrollClusterLinks";
 
 const WAGE_ROWS = [
     { wage: "$15.00", half: "$22.50", double: "$30.00", eightHours: "$180.00" },
@@ -57,6 +58,15 @@ export default function OvertimePaySeoContent() {
                     <strong className="text-white">overtime pay calculator</strong> like this one is safe to use on a
                     shared workstation.
                 </p>
+                <div className="rounded-xl border border-[var(--neon-cyan)]/40 bg-slate-950/85 p-5 space-y-2">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[var(--neon-cyan)]">Quick Answer</div>
+                    <p className="text-sm md:text-base font-mono text-white">
+                        Gross Pay = Regular Hours × Rate + Overtime Hours × Rate × 1.5 (+ Double-Time Hours × Rate × 2.0)
+                    </p>
+                    <p className="text-xs text-slate-400">
+                        FLSA overtime starts after 40 hours in a workweek; California adds daily overtime after 8 hours.
+                    </p>
+                </div>
                 <p>
                     This page doubles as a <strong className="text-white">time and a half calculator</strong>. The second
                     tab converts any hourly wage into a 1.5x rate and a 2.0x rate, then shows the exact dollar value of
@@ -334,6 +344,7 @@ export default function OvertimePaySeoContent() {
                     for the output-per-hour side of the same paycheck.
                 </p>
             </div>
+            <PayrollClusterLinks current="overtime-pay" />
         </section>
     );
 }

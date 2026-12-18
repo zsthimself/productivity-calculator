@@ -1,10 +1,11 @@
 /**
- * @INPUT: Next/Link, handymanPricingFaqs from @/lib/schemas/faqs/handymanPricing
+ * @INPUT: Next/Link, Next/Image, handymanPricingFaqs from @/lib/schemas/faqs/handymanPricing, HANDYMAN_TRADE_REFERENCES
  * @OUTPUT: HandymanPricingSeoContent component for /calculator/handyman-pricing
- * @POS: 维修工报价深度指南：时薪与一口价、最低起步费保底、材料加价与运营摊销、10 类工种参考工时表与 8 条可见 FAQ（BL-131 主词 handyman pricing calculator 落地）
+ * @POS: 维修工报价深度指南：时薪与一口价、最低起步费保底、材料加价与运营摊销、800x400 公式 SVG（alt/width/height 规范，BL-155 媒体补齐）、10 类工种参考工时表与 8 条可见 FAQ（BL-131 主词 handyman pricing calculator 落地）
  * @PROTOCOL: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { handymanPricingFaqs } from "@/lib/schemas/faqs/handymanPricing";
 import { HANDYMAN_TRADE_REFERENCES } from "@/lib/handymanPricing";
@@ -45,6 +46,16 @@ export default function HandymanPricingSeoContent() {
                     <code className="font-mono text-sm md:text-base text-[var(--neon-cyan)]">
                         Flat Rate = max(Minimum Service Call Fee, Labor + Overhead + Materials × (1 + Markup) + Mileage)
                     </code>
+                </div>
+                <div className="my-2 flex justify-center">
+                    <Image
+                        src="/images/handyman-pricing-formula.svg"
+                        alt="Handyman pricing calculator formula diagram showing labor plus overhead plus marked-up materials plus mileage, floored by the minimum service call fee, to produce the flat-rate quote"
+                        width={800}
+                        height={400}
+                        className="rounded-xl border border-white/10 w-full max-w-2xl h-auto shadow-2xl"
+                        loading="lazy"
+                    />
                 </div>
             </div>
 

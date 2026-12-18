@@ -1,6 +1,6 @@
 /**
  * [INPUT]: next/link（仅服务端渲染，无客户端 bundle）
- * [OUTPUT]: HomeSeoContent - 首页正文 SEO 长文块 + FAQ 区块 + FAQPage JSON-LD
+ * [OUTPUT]: HomeSeoContent - 首页正文 SEO 长文块 + FAQ 区块 + FAQPage JSON-LD（全部 H2/H3 命中 Productivity/Calculator 词族）
  * [POS]: src/components/HomeSeoContent.tsx 被 src/app/page.tsx 引用，拆出以保证 page.tsx <= 800 行
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -46,7 +46,7 @@ export default function HomeSeoContent() {
       <section className="mt-12 max-w-3xl mx-auto">
         <div className="card-neon rounded-2xl p-8 md:p-12 text-center">
           <h2 className="font-display text-2xl md:text-3xl font-bold text-gradient mb-8">
-            What is Productivity?
+            What Is Productivity? Formula Behind This Productivity Calculator
           </h2>
 
           <div className="space-y-6 text-[var(--text-secondary)] font-body leading-relaxed text-left mx-auto max-w-2xl">
@@ -62,7 +62,7 @@ export default function HomeSeoContent() {
             </div>
 
             <h3 className="font-display text-xl font-semibold text-white mt-10 mb-4">
-              How to Use This Calculator
+              How to Use This Productivity Calculator
             </h3>
             <ol className="list-decimal list-inside space-y-3 text-[var(--text-secondary)]">
               <li>Enter your <span className="text-[var(--neon-cyan)]">Total Output</span> (units produced, revenue earned, tasks completed)</li>
@@ -71,7 +71,7 @@ export default function HomeSeoContent() {
             </ol>
 
             <h3 className="font-display text-xl font-semibold text-white mt-10 mb-4">
-              Why Measure Productivity?
+              Why Measure Productivity With a Calculator?
             </h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
@@ -136,14 +136,14 @@ export default function HomeSeoContent() {
             </p>
 
             <h3 className="font-display text-xl font-semibold text-white mt-10 mb-4">
-              Input Scope Traps: Gross Paid Hours vs. Net Productive Time
+              Input Scope Traps in a Productivity Calculator: Gross Paid Hours vs. Net Productive Time
             </h3>
             <p>
               Consistent input definitions matter more than spreadsheet complexity. When entering Total Input into this productivity calculator, decide upfront whether your denominator reflects gross scheduled payroll hours (including paid rest breaks, training, and team huddles) or net direct production hours. Mixing the two across quarters creates phantom efficiency spikes. For client-billing fields such as physical therapy, legal consulting, or field maintenance, always track unbillable documentation time separately from billable treatment or wrench time so capacity models remain honest.
             </p>
 
             <h3 className="font-display text-xl font-semibold text-white mt-10 mb-4">
-              Cross-Industry Productivity Benchmark Reference
+              Cross-Industry Productivity Calculator Benchmark Reference
             </h3>
             <div className="overflow-x-auto rounded-xl border border-white/10 bg-black/25">
               <table className="w-full text-xs sm:text-sm text-left border-collapse">
@@ -185,12 +185,12 @@ export default function HomeSeoContent() {
             </div>
 
             <h3 className="font-display text-xl font-semibold text-white mt-10 mb-4">
-              Worked Calculation Examples
+              Worked Productivity Calculator Examples
             </h3>
             <div className="space-y-4">
               <div className="rounded-xl border border-white/10 bg-white/5 p-5">
                 <h4 className="font-display text-sm font-bold text-[var(--neon-cyan)] mb-2">
-                  Example 1: Small Operations Team Output &amp; Overtime Check
+                  Example 1: Productivity Calculator Overtime Check for a Small Operations Team
                 </h4>
                 <p className="text-xs sm:text-sm leading-relaxed">
                   Suppose a 4-person fulfillment crew processes <strong>2,240 packaged orders</strong> during a 40-hour workweek (160 total paid hours). Dividing output by input yields <strong>14.0 orders per labor hour</strong>. If order volume rises to 2,800 packages the following week and the crew logs 20 overtime hours (180 total hours), output climbs 25% while hourly productivity increases to <strong>15.56 orders per hour (+11.1%)</strong>—confirming genuine process improvement rather than simple overtime padding.
@@ -198,7 +198,7 @@ export default function HomeSeoContent() {
               </div>
               <div className="rounded-xl border border-white/10 bg-white/5 p-5">
                 <h4 className="font-display text-sm font-bold text-[var(--neon-pink)] mb-2">
-                  Example 2: Service Agency Utilization &amp; Effective Hourly Yield
+                  Example 2: Productivity Calculator Utilization Check for a Service Agency
                 </h4>
                 <p className="text-xs sm:text-sm leading-relaxed">
                   A design consultancy bills $6,000 for a web sprint requiring 40 direct production hours, 8 client review calls, and 4 hours of rework (52 total hours). Looking only at billable scope suggests $150/hour, whereas true total-input productivity is <strong>$115.38 per hour</strong> ($6,000 &divide; 52). Tracking total hours exposes the 23% margin drag from unbilled revision cycles.
@@ -217,7 +217,7 @@ export default function HomeSeoContent() {
       <section className="mt-12 max-w-3xl mx-auto">
         <div className="card-neon rounded-2xl p-8 md:p-12">
           <h2 className="font-display text-2xl md:text-3xl font-bold text-gradient mb-8 text-center">
-            Frequently Asked Questions
+            Productivity Calculator FAQ: Frequently Asked Questions
           </h2>
 
           <div className="space-y-4">

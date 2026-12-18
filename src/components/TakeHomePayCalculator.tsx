@@ -1,6 +1,6 @@
 /**
- * @INPUT: src/lib/takeHomePay 纯计算模块（2026 联邦税表 / FICA / 51 州模型 / 50 州对比表 / CSV / 分享参数）；src/lib/numericInput（parseQueryNumber）；src/components/NumericInput 受控数字输入组件
- * @OUTPUT: TakeHomePayCalculator —— 首屏输入区 + 年/月/双周/周实得四卡 + 联邦/FICA/州税拆解 + 可搜索排序的 50 州+DC 对比表 + CSV 导出 + 可分享链接（BL-131 去连字符主词）
+ * @INPUT: src/lib/takeHomePay 纯计算模块（2026 联邦税表 / FICA / 51 州模型 / 50 州对比表 / selectComparisonRows / CSV / 分享参数）；src/lib/numericInput（parseQueryNumber）；src/components/NumericInput 受控数字输入组件
+ * @OUTPUT: TakeHomePayCalculator —— 首屏输入区 + 年/月/双周/周实得四卡 + 联邦/FICA/州税拆解 + 可搜索排序的 50 州+DC 对比表（SSR 默认 6 个代表州摘要，按钮展开完整 51 行）+ CSV 导出 + 可分享链接（BL-131 去连字符主词 / BL-155 压词数）
  * @POS: src/components 的 /calculator/take-home-pay 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新所属文件夹的 _META.md。
@@ -20,6 +20,7 @@ import {
     buildStateComparison,
     buildStateComparisonCsv,
     computeTakeHome,
+    selectComparisonRows,
     type FilingStatus,
     type PayFrequency,
     type PayInputMode,
@@ -58,6 +59,7 @@ export default function TakeHomePayCalculator() {
     const [payFrequency, setPayFrequency] = useState<PayFrequency>("annual");
     const [stateFilter, setStateFilter] = useState("");
     const [sortKey, setSortKey] = useState<SortKey>("net-desc");
+    const [showAllStates, setShowAllStates] = useState(false);
     const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
     useEffect(() => {
@@ -108,11 +110,7 @@ export default function TakeHomePayCalculator() {
     const comparison = useMemo(() => buildStateComparison(input), [input]);
 
     const visibleRows = useMemo<StateComparisonRow[]>(() => {
-        const needle = stateFilter.trim().toLowerCase();
-        const rows = comparison.filter((row) => {
-            if (!needle) return true;
-            return row.name.toLowerCase().includes(needle) || row.code.toLowerCase().includes(needle);
-        });
+        const rows = selectComparisonRows(comparison, { showAll: showAllStates, filter: stateFilter });
         const sorted = [...rows];
         if (sortKey === "name") {
             sorted.sort((a, b) => a.name.localeCompare(b.name));
@@ -122,7 +120,7 @@ export default function TakeHomePayCalculator() {
             sorted.sort((a, b) => b.netAnnual - a.netAnnual || a.name.localeCompare(b.name));
         }
         return sorted;
-    }, [comparison, stateFilter, sortKey]);
+    }, [comparison, stateFilter, sortKey, showAllStates]);
 
     const download = useCallback((filename: string, content: string) => {
         const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
@@ -245,7 +243,7 @@ export default function TakeHomePayCalculator() {
                         >
                             {STATE_INCOME_TAXES.map((item) => (
                                 <option key={item.code} value={item.code} className="bg-slate-950 text-white">
-                                    {item.name} ({item.code}) — {item.type === "none" ? "no wage tax" : percent(item.effectiveRate)}
+                                    {item.name} ({item.code}) {item.type === "none" ? "0%" : percent(item.effectiveRate)}
                                 </option>
                             ))}
                         </select>
@@ -294,9 +292,8 @@ export default function TakeHomePayCalculator() {
                 </div>
 
                 <p className="text-xs text-slate-400">
-                    {TAX_YEAR_LABEL} · Informational estimate only, not tax advice. This take home pay calculator
-                    applies 401(k) deferrals to income tax but not FICA wages; payroll HSA contributions lower both.
-                    Deductions are capped at gross pay.
+                    {TAX_YEAR_LABEL} · Informational estimate only, not tax advice. 401(k) deferrals cut income tax but
+                    not FICA; payroll HSA cuts both. Deductions are capped at gross pay.
                 </p>
             </div>
 
@@ -304,22 +301,19 @@ export default function TakeHomePayCalculator() {
                 <div className="result-glow rounded-2xl border border-[var(--neon-cyan)]/60 p-4 space-y-1 tabular-nums">
                     <p className="text-xs uppercase font-mono text-slate-400">Net annual</p>
                     <p className="font-display text-2xl font-bold text-emerald-300">{money(result.netAnnual)}</p>
-                    <p className="text-xs text-slate-400">from {money(result.grossAnnual)} gross</p>
+                    <p className="text-xs text-slate-400">on {money(result.grossAnnual)} gross</p>
                 </div>
                 <div className="result-glow rounded-2xl border border-white/10 p-4 space-y-1 tabular-nums">
                     <p className="text-xs uppercase font-mono text-slate-400">Net monthly</p>
                     <p className="font-display text-2xl font-bold text-white">{money2(result.netMonthly)}</p>
-                    <p className="text-xs text-slate-400">gross {money2(result.grossMonthly)}</p>
                 </div>
                 <div className="result-glow rounded-2xl border border-white/10 p-4 space-y-1 tabular-nums">
                     <p className="text-xs uppercase font-mono text-slate-400">Net biweekly</p>
                     <p className="font-display text-2xl font-bold text-white">{money2(result.netBiweekly)}</p>
-                    <p className="text-xs text-slate-400">26 paychecks per year</p>
                 </div>
                 <div className="result-glow rounded-2xl border border-white/10 p-4 space-y-1 tabular-nums">
                     <p className="text-xs uppercase font-mono text-slate-400">Net weekly</p>
                     <p className="font-display text-2xl font-bold text-white">{money2(result.netWeekly)}</p>
-                    <p className="text-xs text-slate-400">52 paychecks per year</p>
                 </div>
             </div>
 
@@ -369,12 +363,12 @@ export default function TakeHomePayCalculator() {
                         </div>
                     </dl>
                     <p className="text-xs text-slate-400">
-                        Total tax {money(result.totalTax)} · effective tax rate {percent(result.effectiveTaxRate)} ·
-                        you keep {percent(result.takeHomeRatio)} of gross. Federal marginal rate{" "}
+                        Total tax {money(result.totalTax)} · effective rate {percent(result.effectiveTaxRate)} · you
+                        keep {percent(result.takeHomeRatio)} of gross · federal marginal{" "}
                         {percent(result.marginalFederalRate, 0)}
                         {result.stateType === "none"
                             ? " · no state wage tax"
-                            : ` · state top marginal ${percent(result.marginalStateRate, 0)}`}
+                            : ` · state top ${percent(result.marginalStateRate, 0)}`}
                         .
                     </p>
                 </div>
@@ -408,9 +402,8 @@ export default function TakeHomePayCalculator() {
                         </div>
                     </dl>
                     <p className="text-xs text-slate-400">
-                        Federal tax is computed on gross pay minus pre-tax deductions minus the standard deduction, then
-                        run through the 2026 bracket table. FICA wages exclude HSA contributions but include 401(k)
-                        deferrals.
+                        Federal tax runs on gross minus pre-tax deductions and the standard deduction; FICA wages
+                        exclude HSA but include 401(k).
                     </p>
                 </div>
             </div>
@@ -463,6 +456,15 @@ export default function TakeHomePayCalculator() {
                                 <option value="name" className="bg-slate-950 text-white">State name (A–Z)</option>
                             </select>
                         </label>
+                        <button
+                            type="button"
+                            onClick={() => setShowAllStates((value) => !value)}
+                            aria-expanded={showAllStates}
+                            aria-controls="state-comparison-rows"
+                            className="px-3 py-1.5 rounded-xl border border-[var(--neon-cyan)]/40 text-[var(--neon-cyan)] font-display text-xs font-semibold hover:bg-[var(--neon-cyan)]/10"
+                        >
+                            {showAllStates ? "Show summary (6 states)" : "Show all 51 states + DC"}
+                        </button>
                     </div>
                 </div>
                 <div className="overflow-x-auto rounded-xl border border-white/10 max-h-[28rem]">
@@ -480,7 +482,7 @@ export default function TakeHomePayCalculator() {
                                 <th className="px-3 py-2.5">vs selected</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-white/10">
+                        <tbody id="state-comparison-rows" className="divide-y divide-white/10">
                             {visibleRows.map((row) => (
                                 <tr
                                     key={row.code}
@@ -514,50 +516,16 @@ export default function TakeHomePayCalculator() {
                     </table>
                 </div>
                 <p className="text-xs text-slate-400">
-                    Showing {visibleRows.length} of {STATE_INCOME_TAXES.length} jurisdictions. State figures are 2026
-                    planning estimates: no-tax states are modeled at zero, flat states at their published rate, and
-                    progressive states with a two-tier estimate (typical effective rate up to $150,000 of taxable wages,
-                    top marginal rate above it). Local and city taxes are not included.
+                    Showing {visibleRows.length} of {STATE_INCOME_TAXES.length} jurisdictions. 2026 planning estimates:
+                    no-tax states at zero, flat states at published rates, progressive states two-tier; local taxes
+                    excluded.
                 </p>
             </div>
 
-            <div className="card-neon rounded-2xl p-5 md:p-6 space-y-3">
-                <h2 className="font-display text-xl font-bold text-white">What to check next</h2>
-                <ul className="space-y-2 text-sm">
-                    <li>
-                        <a href="#state-comparison-table" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                            Compare all 50 states + DC
-                        </a>{" "}
-                        — nine states have no wage income tax, and the gap to a high-tax state is often thousands a year.
-                    </li>
-                    <li>
-                        <Link href="/calculator/employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                            Employee Productivity Calculator
-                        </Link>{" "}
-                        turns the same salary into revenue per employee and net profit per FTE.
-                    </li>
-                    <li>
-                        <Link href="/calculator/cost-of-an-employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                            Cost of an Employee Calculator
-                        </Link>{" "}
-                        adds the employer side of payroll — FICA match, FUTA, SUTA, benefits and overhead.
-                    </li>
-                    <li>
-                        <Link href="/calculator/exempt-vs-non-exempt" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                            Exempt vs Non-Exempt Calculator
-                        </Link>{" "}
-                        checks whether a salaried role is actually exempt under the FLSA before you assume the salary
-                        covers every hour worked.
-                    </li>
-                </ul>
-            </div>
-
             <p className="text-xs text-slate-500">
-                2026 tax year baseline · Informational estimate only, not tax advice. Federal figures use a simplified
-                2026 bracket table and the 2026 FICA wage base; state figures use published 2026 planning rates. Real
-                withholding follows IRS Publication 15-T tables and your W-4 elections, and state rules change. Confirm
-                current federal and state rules with the IRS, your state department of revenue, and a qualified tax
-                professional before making a financial decision.
+                2026 tax year baseline · Informational estimate only, not tax advice. Real withholding follows IRS
+                Publication 15-T and your W-4; confirm with the IRS, your state revenue department or a tax
+                professional.
             </p>
         </div>
     );

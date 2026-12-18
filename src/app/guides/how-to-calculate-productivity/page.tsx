@@ -1,7 +1,7 @@
 /**
  * [INPUT]: Header, Footer, Next/Image, Next/Link
- * [OUTPUT]: 支柱内容指南页 /guides/how-to-calculate-productivity（合并覆盖 how to calculate productivity & productivity formula）
- * [POS]: src/app/guides/how-to-calculate-productivity/page.tsx 为 36 个行业计算器提供权威信息入口与内链权重漏斗
+ * [OUTPUT]: 支柱内容指南页 /guides/how-to-calculate-productivity（合并覆盖 how to calculate productivity & productivity formula；H2/H3 全部命中问句式主词）
+ * [POS]: src/app/guides/how-to-calculate-productivity/page.tsx 为 36 个行业计算器提供权威信息入口与内链权重漏斗（BL-155 H2 问句式补词）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import { Metadata } from "next";
@@ -157,7 +157,7 @@ export default function HowToCalculateProductivityGuide() {
         {/* First-screen Quick Formula & Worked Example card */}
         <section className="card-neon rounded-2xl p-6 md:p-8 space-y-4">
           <h2 className="font-display text-xl md:text-2xl font-bold text-white">
-            Quick Formula &amp; Worked Example
+            How to Calculate Productivity: Quick Formula &amp; Worked Example
           </h2>
           <div className="neon-border rounded-xl p-5 text-center bg-[var(--bg-elevated)]/70">
             <code className="font-display text-lg md:text-2xl text-[var(--neon-cyan)] block">
@@ -188,7 +188,7 @@ export default function HowToCalculateProductivityGuide() {
         {/* Section 1: Universal Formula */}
         <section className="card-neon rounded-2xl p-8 md:p-10 space-y-5">
           <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-            The Universal Productivity Formula (Output ÷ Input)
+            What Is the Productivity Formula? Output ÷ Input Explained
           </h2>
           <div className="neon-border rounded-xl p-6 text-center bg-[var(--bg-elevated)]/70">
             <div className="text-xs uppercase font-mono tracking-widest text-[var(--text-muted)] mb-2">
@@ -223,7 +223,7 @@ export default function HowToCalculateProductivityGuide() {
         {/* Section 2: Worked Examples */}
         <section className="card-neon rounded-2xl p-8 md:p-10 space-y-5">
           <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-            4 Worked Examples: Labor, Shift Percentage, Multifactor, and Team Output
+            How to Calculate Productivity: 4 Worked Examples (Labor, Shift %, Multifactor, Team)
           </h2>
           <div className="space-y-4 text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
             <div className="p-5 rounded-xl bg-slate-950/70 border border-white/10 space-y-2">
@@ -235,7 +235,7 @@ export default function HowToCalculateProductivityGuide() {
             </div>
 
             <div className="p-5 rounded-xl bg-slate-950/70 border border-white/10 space-y-2">
-              <h3 className="font-display text-lg font-bold text-white">Example 2: Healthcare &amp; Service Utilization (%)</h3>
+              <h3 className="font-display text-lg font-bold text-white">Example 2: Healthcare &amp; Service Utilization Productivity (%)</h3>
               <p>
                 A therapist works an 8.5-hour shift (510 minutes) with a 30-minute unpaid lunch break, leaving <strong>480 net paid minutes</strong>. Logging <strong>390 billable treatment minutes</strong> gives <code className="text-white font-mono">(390 ÷ 480) × 100 = 81.25%</code>. Calculate clinical targets with our{" "}
                 <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] hover:underline font-semibold">Physical Therapy Productivity Calculator</Link>{" "}
@@ -252,7 +252,7 @@ export default function HowToCalculateProductivityGuide() {
             </div>
 
             <div className="p-5 rounded-xl bg-slate-950/70 border border-white/10 space-y-2">
-              <h3 className="font-display text-lg font-bold text-white">Example 4: B2B Team &amp; Knowledge Output per FTE</h3>
+              <h3 className="font-display text-lg font-bold text-white">Example 4: B2B Team Productivity — Knowledge Output per FTE</h3>
               <p>
                 A B2B customer success team of <strong>6.5 FTE</strong> (five full-time specialists plus three half-time contractors) works a 40-hour week. After subtracting meetings, internal administration, and training, each FTE averages <strong>26 effective delivery hours</strong> per week, so the team delivers <code className="text-white font-mono">6.5 × 26 = 169 effective hours</code>. If the team closes <strong>338 client requests</strong> in the month, output per effective hour is <code className="text-white font-mono">338 ÷ 169 = 2.0 completed requests per effective hour</code>. Converting to a per-person view, revenue of <strong>$78,000</strong> against 6.5 FTE equals <code className="text-white font-mono">$12,000 per FTE per month</code>. Model both ratios in the{" "}
                 <Link href="/calculator/employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">Employee Productivity Calculator</Link>{" "}
@@ -335,7 +335,7 @@ export default function HowToCalculateProductivityGuide() {
         {/* Section 2C: Common Mistakes */}
         <section className="card-neon rounded-2xl p-8 md:p-10 space-y-5">
           <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-            5 Common Productivity Calculation Mistakes to Avoid
+            5 Common Productivity Formula Mistakes to Avoid
           </h2>
           <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
             Most productivity reports that trigger bad decisions fail on the denominator, not the numerator. Audit your measurement process against these five recurring errors before trusting a trend line.
@@ -443,13 +443,13 @@ export default function HowToCalculateProductivityGuide() {
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl bg-slate-950/70 border border-white/10 space-y-1.5">
-              <h3 className="font-display text-base font-bold text-white">Shift Percentage</h3>
+              <h3 className="font-display text-base font-bold text-white">Shift Percentage Productivity</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
                 Divide billable treatment minutes by net worked minutes, then multiply by 100. Documentation, cancellations, and team huddles sit in the denominator, which is why an 85% target rarely leaves room for same-day reschedules.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-slate-950/70 border border-white/10 space-y-1.5">
-              <h3 className="font-display text-base font-bold text-white">8-Minute Rule Units</h3>
+              <h3 className="font-display text-base font-bold text-white">8-Minute Rule Units &amp; Productivity</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
                 52 timed minutes in one session bill as 3 units (38–52 minute band). Splitting the same minutes across two CPT codes can change the unit count, so always total the timed minutes before allocating.
               </p>
@@ -470,7 +470,7 @@ export default function HowToCalculateProductivityGuide() {
         {/* Section 5: FAQs */}
         <section className="card-neon rounded-2xl p-8 md:p-10 space-y-5">
           <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-            Frequently Asked Questions
+            How to Calculate Productivity: Frequently Asked Questions
           </h2>
           <div className="space-y-4">
             {GUIDE_FAQS.map((faq) => (

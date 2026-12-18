@@ -1,12 +1,13 @@
 /**
- * [INPUT]: Next/Link, ptoAccrualFaqs from @/lib/schemas/faqs/ptoAccrual
+ * [INPUT]: Next/Link, ptoAccrualFaqs from @/lib/schemas/faqs/ptoAccrual, PayrollClusterLinks
  * [OUTPUT]: PtoAccrualSeoContent component for /calculator/pto-accrual
- * [POS]: 带薪休假累积深度语义攻略：公式拆解、累积速率对照表、BLS 任期基准、Excel 公式、FAQ 与内链闭环
+ * [POS]: 带薪休假累积深度语义攻略：Quick Answer 直答公式摘要、公式拆解、累积速率对照表、BLS 任期基准、Excel 公式、FAQ 与 Payroll & Labor Cost Cluster 互链闭环（BL-155）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from "react";
 import Link from "next/link";
 import { ptoAccrualFaqs } from "@/lib/schemas/faqs/ptoAccrual";
+import PayrollClusterLinks from "@/components/PayrollClusterLinks";
 
 const RATE_ROWS = [
     { days: "10 days", hours: "80 h", weekly: "1.538 h", biweekly: "3.077 h", semi: "3.333 h", monthly: "6.667 h", perHour: "0.0385 h" },
@@ -48,6 +49,16 @@ export default function PtoAccrualSeoContent() {
                     reports the available balance in both hours and days. An optional rollover cap shows what happens to
                     unused time at year end.
                 </p>
+                <div className="rounded-xl border border-[var(--neon-cyan)]/40 bg-slate-950/85 p-5 space-y-2">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[var(--neon-cyan)]">Quick Answer</div>
+                    <p className="text-sm md:text-base font-mono text-white">
+                        Accrual per Pay Period = Annual PTO Hours ÷ Pay Periods; Balance = Earned YTD + Carryover − Used
+                    </p>
+                    <p className="text-xs text-slate-400">
+                        120 annual hours ÷ 26 biweekly periods = 4.615 hours per paycheck; use 52, 26, 24 or 12 periods
+                        for weekly, biweekly, semi-monthly or monthly pay.
+                    </p>
+                </div>
                 <p>
                     Two other modes cover the situations HR teams hit most. The hours-worked mode handles variable
                     schedules, where leave is earned as a ratio such as one hour of PTO for every thirty hours worked.
@@ -307,6 +318,7 @@ export default function PtoAccrualSeoContent() {
                     . A <strong className="text-white">pto accrual calculator</strong> pairs best with all four.
                 </p>
             </div>
+            <PayrollClusterLinks current="pto-accrual" />
         </section>
     );
 }
