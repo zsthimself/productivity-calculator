@@ -1,7 +1,7 @@
 /**
  * @INPUT: 无外部依赖；接收年薪或时薪×每周工时、申报身份（single / married / hoh）、州代码、税前 401(k)/HSA 扣除与发薪频率
  * @OUTPUT: 导出 2026 联邦累进税表与标准扣除、FICA（社保 6.2% 封顶 $176,100 + 医保 1.45% + 附加医保 0.9%）、51 个州级所得税模型、
- *          税后年/月/双周/周实得、50 州+DC 对比表、CSV 与分享参数等纯函数
+ *          税后年/月/双周/周实得、50 州+DC 对比表（含 SUMMARY_STATE_CODES / selectComparisonRows 折叠摘要筛选）、CSV 与分享参数等纯函数
  * @POS: src/lib 的纯计算层，供 TakeHomePayCalculator 客户端组件与 scripts/verify-bl093-bl054.mjs 离线回归共用，零 React 依赖
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新所属文件夹的 CLAUDE.md。
@@ -407,6 +407,30 @@ export function buildStateComparison(input: TakeHomeInput): StateComparisonRow[]
             selected: state.code === base.stateCode,
         };
     });
+}
+
+/** 首页摘要表默认展示的高搜索代表州（SSR 只渲染这几行；完整 51 行由客户端展开或搜索）。 */
+export const SUMMARY_STATE_CODES: string[] = ["CA", "TX", "NY", "FL", "WA", "IL"];
+
+/**
+ * 对比表折叠筛选：未展开且无搜索词时只返回代表州 + 当前选中州（保证 vs selected 列有基准），
+ * 展开或输入搜索词时返回完整 51 行（搜索仍按州名/代码过滤）。
+ */
+export function selectComparisonRows(
+    rows: StateComparisonRow[],
+    options: { showAll: boolean; filter: string }
+): StateComparisonRow[] {
+    const needle = options.filter.trim().toLowerCase();
+    if (options.showAll || needle.length > 0) {
+        return rows.filter(
+            (row) =>
+                needle.length === 0 ||
+                row.name.toLowerCase().includes(needle) ||
+                row.code.toLowerCase().includes(needle)
+        );
+    }
+    const summary = new Set<string>(SUMMARY_STATE_CODES);
+    return rows.filter((row) => summary.has(row.code) || row.selected);
 }
 
 export function escapeCsvField(value: string | number | boolean | null | undefined): string {

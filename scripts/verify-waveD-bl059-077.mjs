@@ -3,7 +3,8 @@
  *         out/ 静态 HTML、public/sitemap.xml、public/llms.txt、src/data/industries.json 与注册表源码；支持 --src / --root / --html / --lib-only / --no-html / --mutation
  * @OUTPUT: 退出码 0 = 全部断言通过，非 0 = 至少一条断言失败；--mutation 在系统临时目录副本注入 6 个假 Bug，输出 KILLED/SURVIVED 表并核验原件 SHA-256 0 变化与 0 残留
  * @POS: scripts/ 的离线回归测试，不进入线上 bundle；覆盖第 55–58 套件纯计算（达成率 / 缺口 / 预测 / 6 分钟取整 / 雇主 FICA 7.65% 与 $176,100 上限 / 负担率乘数）、
- *        4 新页 + 3 精修页的 TITLE / H1 / canonical / JSON-LD / 可见 details = Schema Question 计数 / 0 sponsored / /es noindex、最大 JS chunk 红线与变异测试体检
+ *        4 新页 + 3 精修页的 TITLE / H1 / canonical / JSON-LD / 可见 details = Schema Question 计数 / 0 sponsored / /es noindex、最大 JS chunk 红线与变异测试体检；
+ *        BL-155 起 numeric input 断言改按 A02/A07 契约检查 inputMode=(decimal|numeric)（type="number" 已被 arch-guard A07 禁止）
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释。
  */
@@ -646,7 +647,7 @@ function checkBuildArtifacts() {
         ]);
         for (const word of page.forbiddenTitleWords) truthy([[`html ${page.slug}: title must not contain "${word}"`, !title.toLowerCase().includes(word)]]);
         for (const word of page.forbiddenH1Words) truthy([[`html ${page.slug}: h1 must not contain "${word}"`, !h1.toLowerCase().includes(word)]]);
-        for (const inputType of page.requiredInputTypes) truthy([[`html ${page.slug}: interactive ${inputType} input`, html.includes(`type="${inputType}"`)]]);
+        for (const inputType of page.requiredInputTypes) truthy([[`html ${page.slug}: interactive ${inputType} input`, inputType === "number" ? (/type="number"/.test(html) || /inputmode="(?:decimal|numeric)"/i.test(html)) : html.includes(`type="${inputType}"`)]]);
         for (const link of page.requiredLinks) truthy([[`html ${page.slug}: internal link ${link}`, html.includes(`href="${link}"`)]]);
         for (const phrase of page.requiredPhrases) truthy([[`html ${page.slug}: required phrase "${phrase}"`, html.includes(phrase)]]);
     }

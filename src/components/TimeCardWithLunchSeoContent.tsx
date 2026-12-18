@@ -1,12 +1,13 @@
 /**
- * [INPUT]: Next/Link, timeCardWithLunchFaqs from @/lib/schemas/faqs/timeCardWithLunch
+ * [INPUT]: Next/Link, timeCardWithLunchFaqs from @/lib/schemas/faqs/timeCardWithLunch, PayrollClusterLinks
  * [OUTPUT]: TimeCardWithLunchSeoContent component for /calculator/time-card-with-lunch
- * [POS]: 考勤打卡与午休扣减深度语义攻略：首段与 H2 落地 time card with lunch 词组、公式拆解、算例、分钟转十进制表、各州用餐休息概览、Excel 公式、details 可见 FAQ（与 FAQPage 1:1）与内链闭环（BL-094 / BL-131）
+ * [POS]: 考勤打卡与午休扣减深度语义攻略：首段与 H2 落地 time card with lunch 词组、Quick Answer 直答公式摘要、公式拆解、算例、分钟转十进制表、各州用餐休息概览、Excel 公式、details 可见 FAQ（与 FAQPage 1:1）与 Payroll & Labor Cost Cluster 互链闭环（BL-094 / BL-131 / BL-155）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from "react";
 import Link from "next/link";
 import { timeCardWithLunchFaqs } from "@/lib/schemas/faqs/timeCardWithLunch";
+import PayrollClusterLinks from "@/components/PayrollClusterLinks";
 
 const DECIMAL_ROWS = [
     { mins: "5 minutes", decimal: "0.08 h", use: "Rounding tail on a punch clock" },
@@ -51,6 +52,16 @@ export default function TimeCardWithLunchSeoContent() {
                     the remainder as net paid time. Daily net minutes are summed across the workweek, split into regular
                     and overtime buckets, and multiplied by your hourly rate and overtime factor to produce gross wages.
                 </p>
+                <div className="rounded-xl border border-[var(--neon-cyan)]/40 bg-slate-950/85 p-5 space-y-2">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[var(--neon-cyan)]">Quick Answer</div>
+                    <p className="text-sm md:text-base font-mono text-white">
+                        Net Hours = (Clock Out − Clock In) − Unpaid Lunch Minutes; Weekly Pay = Regular Hours × Rate + Overtime Hours × Rate × 1.5
+                    </p>
+                    <p className="text-xs text-slate-400">
+                        An 08:00–17:00 shift with a 30-minute unpaid lunch is 8.50 net hours; hours above 40 in the
+                        workweek bill at 1.5x.
+                    </p>
+                </div>
                 <ol className="list-decimal list-inside space-y-2 text-sm md:text-base">
                     <li>Enter the clock-in and clock-out time for each day; shifts that cross midnight are detected automatically.</li>
                     <li>Add the unpaid meal minutes for that day, such as 30 for a standard half-hour lunch.</li>
@@ -323,6 +334,7 @@ export default function TimeCardWithLunchSeoContent() {
                     .
                 </p>
             </div>
+            <PayrollClusterLinks current="time-card-with-lunch" />
         </section>
     );
 }

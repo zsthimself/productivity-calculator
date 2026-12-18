@@ -1,7 +1,7 @@
 /**
- * [INPUT]: Next/Image, Next/Link
+ * [INPUT]: Next/Image, Next/Link, billingUnitsFaqs from @/lib/schemas/faqs/billingUnits
  * [OUTPUT]: BillingUnitsSeoContent component for /calculator/billing-units
- * [POS]: 医疗与物理治疗 8 分钟计费规则深度指南：8 Minute Rule Billing Units Chart H2、Excel 公式表、CMS vs AMA 差异及 13 条 FAQ 语义正文（与 FAQPage 1:1，BL-131 / BL-135）
+ * [POS]: 医疗与物理治疗计费单位精简指南（BL-155 压词数 + 主词收敛到 billing units calculator / minute rule billing units）：公式、8 Minute Rule Billing Units Chart、CMS vs AMA 对照、Excel 公式与 13 条 FAQ（与 FAQPage 1:1）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import Image from "next/image";
@@ -9,26 +9,34 @@ import Link from "next/link";
 import { billingUnitsFaqs } from "@/lib/schemas/faqs/billingUnits";
 
 const EIGHT_MIN_CHART = [
-  { units: 1, range: "8 – 22 minutes", midpoint: "15 mins", hours: "0.25 hrs", note: "Minimum 8-minute threshold to bill 1 unit" },
-  { units: 2, range: "23 – 37 minutes", midpoint: "30 mins", hours: "0.50 hrs", note: "Standard half-hour timed therapy session" },
-  { units: 3, range: "38 – 52 minutes", midpoint: "45 mins", hours: "0.75 hrs", note: "Common 40–45 minute outpatient follow-up" },
-  { units: 4, range: "53 – 67 minutes", midpoint: "60 mins", hours: "1.00 hr", note: "Covers both 55 minutes and 60 minutes (4 units)" },
-  { units: 5, range: "68 – 82 minutes", midpoint: "75 mins", hours: "1.25 hrs", note: "Extended dual-modality rehab session" },
-  { units: 6, range: "83 – 97 minutes", midpoint: "90 mins", hours: "1.50 hrs", note: "90-minute intensive neurological or post-op visit" },
-  { units: 7, range: "98 – 112 minutes", midpoint: "105 mins", hours: "1.75 hrs", note: "Multi-disciplinary or work hardening session" },
-  { units: 8, range: "113 – 127 minutes", midpoint: "120 mins", hours: "2.00 hrs", note: "Full two-hour direct timed care episode" },
-  { units: 9, range: "128 – 142 minutes", midpoint: "135 mins", hours: "2.25 hrs", note: "Extended outpatient day-rehab block" },
-  { units: 10, range: "143 – 157 minutes", midpoint: "150 mins", hours: "2.50 hrs", note: "Upper threshold for extended timed rehab claims" },
+  { units: 1, range: "8 – 22 min", hours: "0.25 hrs", note: "8-minute floor" },
+  { units: 2, range: "23 – 37 min", hours: "0.50 hrs", note: "Half-hour session" },
+  { units: 3, range: "38 – 52 min", hours: "0.75 hrs", note: "45-minute follow-up" },
+  { units: 4, range: "53 – 67 min", hours: "1.00 hr", note: "55 and 60 minutes" },
+  { units: 5, range: "68 – 82 min", hours: "1.25 hrs", note: "Dual-modality visit" },
+  { units: 6, range: "83 – 97 min", hours: "1.50 hrs", note: "90-minute visit" },
+  { units: 7, range: "98 – 112 min", hours: "1.75 hrs", note: "Multi-disciplinary" },
+  { units: 8, range: "113 – 127 min", hours: "2.00 hrs", note: "Two-hour block" },
+  { units: 9, range: "128 – 142 min", hours: "2.25 hrs", note: "Extended block" },
+  { units: 10, range: "143 – 157 min", hours: "2.50 hrs", note: "Upper threshold" },
 ];
 
-const MINUTE_LOOKUP = [
-  { minutes: 8, units: 1, hours: "0.13 hrs", why: "Exactly the substantial-portion floor: the first minute that bills anything at all." },
-  { minutes: 15, units: 1, hours: "0.25 hrs", why: "One full 15-minute block, still inside the 8–22 minute single-unit bracket." },
-  { minutes: 23, units: 2, hours: "0.38 hrs", why: "First minute of the two-unit bracket, so the leftover 8 minutes become a second unit." },
-  { minutes: 30, units: 2, hours: "0.50 hrs", why: "A standard half-hour timed session; two 15-minute blocks, two units." },
-  { minutes: 45, units: 3, hours: "0.75 hrs", why: "Three 15-minute blocks, and still inside the 38–52 minute three-unit bracket." },
-  { minutes: 55, units: 4, hours: "0.92 hrs", why: "53–67 minute bracket, so the 10 minutes past 45 clear the 8-minute threshold for a fourth unit." },
-  { minutes: 60, units: 4, hours: "1.00 hrs", why: "Four exact 15-minute blocks; the fifth unit does not unlock until 68 minutes." },
+const AMA_ROWS = [
+  {
+    dimension: "Scope",
+    cms: "Pools all timed CPT minutes to set the visit ceiling.",
+    ama: "Evaluates each CPT code separately.",
+  },
+  {
+    dimension: "Remainders",
+    cms: "Two 5-minute codes combine into 1 unit.",
+    ama: "Codes under 8 minutes are unbillable.",
+  },
+  {
+    dimension: "55-min mixed",
+    cms: "20m + 18m + 17m = 55m → 4 units",
+    ama: "20m (1U) + 18m (1U) + 17m (1U) = 3 units",
+  },
 ];
 
 export default function BillingUnitsSeoContent() {
@@ -36,19 +44,20 @@ export default function BillingUnitsSeoContent() {
     <section className="mt-20 max-w-4xl mx-auto space-y-12 text-left">
       {/* Visual Formula Architecture */}
       <div className="card-neon rounded-2xl p-6 md:p-10">
-        <div className="text-center mb-8">
+        <div className="text-center mb-6">
           <span className="text-xs uppercase font-mono tracking-widest text-[var(--neon-cyan)] block mb-2">
-            Visual Reference &amp; Medicare 8-Minute Thresholds
+            Visual Reference &amp; Medicare Thresholds
           </span>
           <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
             How the 8 Minute Rule Billing Units Calculator Converts Minutes to Units
           </h2>
           <p className="text-sm md:text-base text-[var(--text-secondary)] font-body max-w-2xl mx-auto mt-2">
-            This 8 minute rule billing units calculator turns total direct one-on-one timed treatment minutes into compliant 15-minute CPT increments without risking audit underbilling or overbilling.
+            This billing units calculator turns direct timed minutes into compliant 15-minute CPT increments under the
+            minute rule billing units standard.
           </p>
         </div>
 
-        <div className="my-6 flex justify-center">
+        <div className="my-4 flex justify-center">
           <Image
             src="/images/billing-units-formula.svg"
             alt="8 minute rule billing units calculator formula architecture showing Medicare 8-minute rule brackets and multi-CPT allocation"
@@ -60,7 +69,7 @@ export default function BillingUnitsSeoContent() {
         </div>
       </div>
 
-      {/* Section 1: Core Mathematical Formula & Overview */}
+      {/* Section 1: Core formula + quick answers */}
       <div className="card-neon rounded-2xl p-8 md:p-12 space-y-6">
         <h2 className="font-display text-2xl md:text-3xl font-bold text-gradient">
           Medicare 8-Minute Rule Formula in a Billing Units Calculator
@@ -68,7 +77,9 @@ export default function BillingUnitsSeoContent() {
 
         <div className="space-y-4 text-[var(--text-secondary)] font-body text-sm md:text-base leading-relaxed">
           <p>
-            Whether you work in physical therapy (PT), occupational therapy (OT), speech-language pathology (SLP), behavioral health, or hospital revenue cycle management, accurately converting treatment time into claims starts with the Centers for Medicare &amp; Medicaid Services (CMS) 8-Minute Rule. If you are asking <strong className="text-white">how many units is 55 minutes</strong>, the answer is 4 billing units, and our <strong className="text-white">billing units calculator</strong> applies the official substantial portion rule behind it: any single unit requires at least 8 cumulative minutes of direct face-to-face clinical care.
+            <strong className="text-white">How many units is 55 minutes?</strong> 4 billing units. A billing units
+            calculator pools every direct timed minute: at least 8 minutes bill 1 unit, then each 15-minute midpoint
+            adds one more. Intervals of 1 to 7 minutes bill 0 units.
           </p>
 
           <div className="neon-border rounded-xl p-6 text-center my-6 bg-[var(--bg-elevated)]/70">
@@ -80,31 +91,17 @@ export default function BillingUnitsSeoContent() {
             </code>
           </div>
 
-          <p>
-            Time intervals of 1 to 7 minutes fall short of the substantial threshold and generate 0 billable timed units when standing alone. At exactly 8 minutes, adding 7 yields 15, which divides cleanly into 1 unit. Each subsequent unit begins precisely 15 minutes higher: 23 minutes unlocks 2 units, 38 minutes unlocks 3 units, and 53 minutes unlocks 4 units. Understanding this bracket structure also explains two of the most searched questions in clinic billing:
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-              <div className="text-xs font-mono text-[var(--neon-cyan)] font-bold uppercase mb-1">
-                Quick Answer: 55 Minutes
-              </div>
-              <h3 className="font-bold text-white text-base mb-2">
-                How Many Units Is 55 Minutes?
-              </h3>
+              <h3 className="font-bold text-white text-base mb-1">How Many Units Is 55 Minutes?</h3>
               <p className="text-xs md:text-sm text-[var(--text-secondary)]">
-                <strong>55 minutes equals 4 billing units.</strong> The 4-unit window spans 53 to 67 minutes. Even though 55 is only 10 minutes past 45 (3 units), those 10 remaining minutes exceed 8 minutes and qualify for a full fourth unit.
+                <strong>55 minutes equals 4 billing units.</strong> The 4-unit window spans 53 to 67 minutes.
               </p>
             </div>
             <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-              <div className="text-xs font-mono text-[var(--neon-pink)] font-bold uppercase mb-1">
-                Quick Answer: 60 Minutes
-              </div>
-              <h3 className="font-bold text-white text-base mb-2">
-                How Many Units Is 60 Minutes?
-              </h3>
+              <h3 className="font-bold text-white text-base mb-1">How Many Units Is 60 Minutes?</h3>
               <p className="text-xs md:text-sm text-[var(--text-secondary)]">
-                <strong>60 minutes also equals 4 billing units.</strong> A full 60-minute session divides evenly into four 15-minute blocks (4 × 15 = 60). You do not reach 5 units until direct timed treatment hits 68 total minutes.
+                <strong>60 minutes also equals 4 billing units.</strong> The fifth unit unlocks at 68 minutes.
               </p>
             </div>
           </div>
@@ -118,7 +115,7 @@ export default function BillingUnitsSeoContent() {
             8 Minute Rule Billing Units Chart (1 to 10 Units)
           </h2>
           <p className="text-sm text-[var(--text-secondary)] font-body mt-2">
-            Reference table verified against CMS Medicare Benefit Policy Manual (Pub. 100-02, Chapter 15) plus equivalent decimal hours for payroll and daily timecard audits.
+            Verified against the CMS Medicare Benefit Policy Manual (Pub. 100-02, Chapter 15).
           </p>
         </div>
 
@@ -128,7 +125,6 @@ export default function BillingUnitsSeoContent() {
               <tr className="border-b border-[var(--border)] text-[var(--text-muted)] font-display uppercase tracking-wider text-[11px]">
                 <th className="py-3 px-4">Billable Units</th>
                 <th className="py-3 px-4">CMS Minute Range</th>
-                <th className="py-3 px-4">15m Midpoint</th>
                 <th className="py-3 px-4">Units to Hours</th>
                 <th className="py-3 px-4">Clinical Billing Context</th>
               </tr>
@@ -140,7 +136,6 @@ export default function BillingUnitsSeoContent() {
                     {row.units} {row.units === 1 ? "Unit" : "Units"}
                   </td>
                   <td className="py-3 px-4 text-[var(--neon-cyan)]">{row.range}</td>
-                  <td className="py-3 px-4">{row.midpoint}</td>
                   <td className="py-3 px-4 text-[var(--neon-pink)]">{row.hours}</td>
                   <td className="py-3 px-4 font-body text-xs">{row.note}</td>
                 </tr>
@@ -150,92 +145,14 @@ export default function BillingUnitsSeoContent() {
         </div>
       </div>
 
-      {/* Section 3: CMS 8-Minute Rule vs AMA Rule & Remainder Splitting */}
-      {/* Section 2b: exact-minute quick lookup (complements the answer card above) */}
+      {/* Section 3: CMS 8-Minute Rule vs AMA Rule */}
       <div className="card-neon rounded-2xl p-8 md:p-12 space-y-6">
         <div className="border-b border-[var(--border)] pb-4">
           <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-            8 Minute Rule Billing Units: How Units Are Counted
+            Minute Rule Billing Units vs. AMA Substantial Portion Rule
           </h2>
           <p className="text-sm text-[var(--text-secondary)] font-body mt-2">
-            A minute-by-minute lookup for the seven durations clinics ask about most, using the same CMS pooling
-            formula the calculator applies.
-          </p>
-        </div>
-
-        <div className="space-y-4 text-[var(--text-secondary)] font-body text-sm md:text-base leading-relaxed">
-          <p>
-            The bracket chart above is organized by unit count. When you are standing at a workstation with a stopwatch,
-            the question is usually the reverse: given these exact minutes, how many units do I have? The table below
-            answers that directly. It is the same arithmetic —{" "}
-            <code className="text-white">FLOOR((minutes + 7) ÷ 15)</code> once minutes reach 8 — restated for the
-            durations that come up most often, and it is the fastest way to sanity-check{" "}
-            <strong className="text-white">8 minute rule billing units</strong> before a claim goes out.
-          </p>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs md:text-sm font-body border-collapse">
-            <caption className="pb-3 text-left text-xs text-[var(--text-muted)]">
-              Exact-minute lookup: timed treatment minutes, the billable unit count under the Medicare 8-minute rule,
-              the decimal-hour equivalent, and why that duration lands in its bracket.
-            </caption>
-            <thead>
-              <tr className="border-b border-[var(--border)] text-[var(--text-muted)] font-display uppercase tracking-wider text-[11px]">
-                <th className="py-3 px-4">Timed minutes</th>
-                <th className="py-3 px-4">Billing units</th>
-                <th className="py-3 px-4">Decimal hours</th>
-                <th className="py-3 px-4">Why it lands there</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--border)]/50 font-mono text-[var(--text-secondary)]">
-              {MINUTE_LOOKUP.map((row) => (
-                <tr key={row.minutes} className="hover:bg-white/5">
-                  <td className="py-3 px-4 font-bold text-white">{row.minutes} min</td>
-                  <td className="py-3 px-4 text-[var(--neon-cyan)] font-bold">{row.units}</td>
-                  <td className="py-3 px-4 text-[var(--neon-pink)]">{row.hours}</td>
-                  <td className="py-3 px-4 font-body text-xs">{row.why}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="space-y-4 text-[var(--text-secondary)] font-body text-sm md:text-base leading-relaxed">
-          <p>
-            Two rows deserve a second look. At 45 minutes you have three units even though the session is only 0.75
-            hours, because the bracket runs from 38 to 52 minutes. At 55 minutes you have four units even though the
-            session is under one hour, because the leftover 10 minutes after the third block clear the 8-minute
-            substantial-portion threshold. Both are the reason{" "}
-            <strong className="text-white">8 minute rule billing units</strong> cannot be estimated by dividing hours
-            by 0.25.
-          </p>
-          <p>
-            If a session is split across several timed CPT codes, the pooled total decides the unit ceiling first, and
-            only then are units distributed to individual codes — the dedicated{" "}
-            <Link href="/calculator/8-minute-rule" className="text-[var(--neon-cyan)] underline hover:text-white">
-              8 Minute Rule Calculator
-            </Link>{" "}
-            handles that remainder allocation, and the{" "}
-            <Link href="/calculator/snf-productivity" className="text-[var(--neon-cyan)] underline hover:text-white">
-              SNF Productivity Calculator
-            </Link>{" "}
-            tracks the same units against a full shift. For the productivity side of the same day, the{" "}
-            <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] underline hover:text-white">
-              PT Productivity Suite
-            </Link>{" "}
-            converts units into clinical productivity percentage.
-          </p>
-        </div>
-      </div>
-
-      <div className="card-neon rounded-2xl p-8 md:p-12 space-y-6">
-        <div className="border-b border-[var(--border)] pb-4">
-          <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-            Medicare 8-Minute Rule vs. AMA Substantial Portion Rule
-          </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-body mt-2">
-            Not every payer follows Medicare pooling rules. Using the wrong calculation mode on a commercial insurance claim is the leading cause of automated payer recoupments.
+            Check which rule applies before you submit a mixed-code claim.
           </p>
         </div>
 
@@ -249,44 +166,32 @@ export default function BillingUnitsSeoContent() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border)]/50 text-[var(--text-secondary)]">
-              <tr>
-                <td className="py-3 px-4 font-semibold text-white">Calculation Scope</td>
-                <td className="py-3 px-4">Pools all timed CPT minutes first to establish total visit unit ceiling.</td>
-                <td className="py-3 px-4">Evaluates each CPT code independently without pooling leftover minutes.</td>
-              </tr>
-              <tr>
-                <td className="py-3 px-4 font-semibold text-white">Handling Short Remainers</td>
-                <td className="py-3 px-4">Two 5-min codes combine (10m total) to justify 1 combined remainder unit.</td>
-                <td className="py-3 px-4">Codes under 8 minutes standing alone (e.g., 5m or 7m) are unbillable.</td>
-              </tr>
-              <tr>
-                <td className="py-3 px-4 font-semibold text-white">55-Min Mixed Session Example</td>
-                <td className="py-3 px-4 font-mono">20m + 18m + 17m = 55m → 4 Units</td>
-                <td className="py-3 px-4 font-mono">20m (1U) + 18m (1U) + 17m (1U) = 3 Units</td>
-              </tr>
-              <tr>
-                <td className="py-3 px-4 font-semibold text-white">Primary Payers</td>
-                <td className="py-3 px-4">Medicare Part A/B, Medicaid (most states), TRICARE, Workers’ Comp.</td>
-                <td className="py-3 px-4">BlueCross/Anthem, UnitedHealthcare, Aetna, Cigna commercial plans.</td>
-              </tr>
+              {AMA_ROWS.map((row) => (
+                <tr key={row.dimension}>
+                  <td className="py-3 px-4 font-semibold text-white">{row.dimension}</td>
+                  <td className="py-3 px-4">{row.cms}</td>
+                  <td className="py-3 px-4">{row.ama}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
 
-        <div className="p-6 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)] space-y-3">
-          <h3 className="font-display text-lg font-bold text-white">
-            Worked Multi-CPT Remainder Example (55 Minutes Pooled)
-          </h3>
-          <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-            Suppose a therapist performs <strong>20 minutes of 97110</strong> (Therapeutic Exercise), <strong>18 minutes of 97140</strong> (Manual Therapy), and <strong>17 minutes of 97530</strong> (Therapeutic Activities). Notice how the Multi-CPT Splitter tab inside our unit calculator resolves this claim under CMS guidelines:
-          </p>
-          <ol className="list-decimal pl-6 space-y-1.5 font-mono text-xs md:text-sm text-white/90">
-            <li>Pool total direct timed treatment: 20 + 18 + 17 = 55 total minutes.</li>
-            <li>Lookup 55 minutes on the CMS chart: falls inside 53–67 minutes = <strong>4 total allowed units</strong>.</li>
-            <li>Assign 1 full 15-minute block to each CPT code: 97110 gets 1U (5m left), 97140 gets 1U (3m left), 97530 gets 1U (2m left).</li>
-            <li>Allocate the fourth unit to the service with the largest remaining minutes: 97110 has 5m left, so final CMS billing = <strong>2 units 97110 + 1 unit 97140 + 1 unit 97530</strong>. Under strict AMA commercial rules without pooling, each code stays at 1 unit (3 total units).</li>
-          </ol>
-        </div>
+        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+          Split mixed codes with the{" "}
+          <Link href="/calculator/8-minute-rule" className="text-[var(--neon-cyan)] underline hover:text-white">
+            8 Minute Rule Calculator
+          </Link>
+          , track units per shift in the{" "}
+          <Link href="/calculator/snf-productivity" className="text-[var(--neon-cyan)] underline hover:text-white">
+            SNF Productivity Calculator
+          </Link>
+          , or convert units to productivity % with the{" "}
+          <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] underline hover:text-white">
+            PT Productivity Suite
+          </Link>
+          .
+        </p>
       </div>
 
       {/* Section 4: Excel & Spreadsheet Formulas */}
@@ -295,59 +200,31 @@ export default function BillingUnitsSeoContent() {
           <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
             Billing Units Calculator Excel &amp; Google Sheets Formulas
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-body mt-2">
-            Need a quick spreadsheet lookup in Excel or Google Sheets for clinic payroll, EHR exports, or daily productivity logs? Copy these tested workbook formulas directly into your sheet.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)] space-y-2">
             <span className="text-xs font-mono text-[var(--neon-cyan)] uppercase font-bold">
-              Formula 1: Minutes to Medicare Units
+              Minutes to Medicare Units
             </span>
             <code className="block p-3 rounded-lg bg-black/40 border border-white/10 font-mono text-xs md:text-sm text-emerald-300 select-all">
               =IF(A2&lt;8, 0, INT((A2+7)/15))
             </code>
             <p className="text-xs text-[var(--text-secondary)]">
-              Put total timed minutes in cell <code className="text-white">A2</code>. Returns exact integer CMS units (0 for 1–7m, 1 for 8–22m, 4 for 53–67m).
+              Total timed minutes in <code className="text-white">A2</code>: 7 returns 0, 8 returns 1, 55 returns 4.
             </p>
           </div>
 
           <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)] space-y-2">
             <span className="text-xs font-mono text-[var(--neon-pink)] uppercase font-bold">
-              Formula 2: Billing Units to Decimal Hours
+              Billing Units to Decimal Hours
             </span>
             <code className="block p-3 rounded-lg bg-black/40 border border-white/10 font-mono text-xs md:text-sm text-emerald-300 select-all">
               =ROUND(B2 * 0.25, 2)
             </code>
             <p className="text-xs text-[var(--text-secondary)]">
-              With calculated billing units in <code className="text-white">B2</code>, multiplies by 0.25 hours per unit for daily clinical productivity and revenue forecasting.
+              Multiplies calculated units in <code className="text-white">B2</code> by 0.25 hours per unit.
             </p>
-          </div>
-        </div>
-
-        <div className="p-5 rounded-xl bg-[var(--bg-elevated)]/80 border border-[var(--neon-cyan)]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="text-sm font-bold text-white">
-              Tracking Full-Shift Therapist Productivity Percentage?
-            </div>
-            <p className="text-xs text-[var(--text-secondary)]">
-              Combine your daily unit counts with unpaid lunch deductions and reverse clock-out times in our sibling clinical calculators.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2 shrink-0">
-            <Link
-              href="/calculator/physical-therapy"
-              className="px-3.5 py-2 rounded-lg bg-[var(--neon-cyan)] text-black font-display text-xs font-bold hover:opacity-90 transition-opacity"
-            >
-              PT Productivity Suite →
-            </Link>
-            <Link
-              href="/calculator/healthcare"
-              className="px-3.5 py-2 rounded-lg border border-[var(--border)] text-white font-display text-xs font-semibold hover:border-[var(--neon-cyan)] transition-colors"
-            >
-              Healthcare Suite →
-            </Link>
           </div>
         </div>
       </div>
@@ -358,9 +235,6 @@ export default function BillingUnitsSeoContent() {
           <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
             Frequently Asked Questions About This Billing Units Calculator
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] font-body mt-2">
-            Direct compliance answers for therapy clinics, medical billers, and outpatient rehab auditors.
-          </p>
         </div>
 
         <div className="space-y-4 text-sm font-body">

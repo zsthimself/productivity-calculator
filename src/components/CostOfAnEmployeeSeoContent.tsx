@@ -1,12 +1,13 @@
 /**
- * [INPUT]: Next/Link, costOfAnEmployeeFaqs from @/lib/schemas/faqs/costOfAnEmployee
+ * [INPUT]: Next/Link, costOfAnEmployeeFaqs from @/lib/schemas/faqs/costOfAnEmployee, PayrollClusterLinks
  * [OUTPUT]: CostOfAnEmployeeSeoContent component for /calculator/cost-of-an-employee
- * [POS]: 员工全成本深度语义攻略：公式直答、成本科目拆解表、实算案例、行业负担倍数基准、Excel 公式、FAQ 与内链闭环
+ * [POS]: 员工全成本深度语义攻略：公式直答、成本科目拆解表、实算案例、行业负担倍数基准、Excel 公式、FAQ 与 Payroll & Labor Cost Cluster 互链闭环（BL-155）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from "react";
 import Link from "next/link";
 import { costOfAnEmployeeFaqs } from "@/lib/schemas/faqs/costOfAnEmployee";
+import PayrollClusterLinks from "@/components/PayrollClusterLinks";
 
 const COST_ROWS = [
     { item: "Employer FICA", rate: "7.65% of taxable wages", detail: "6.2% Social Security up to the annual wage base plus 1.45% Medicare on all wages." },
@@ -300,6 +301,7 @@ export default function CostOfAnEmployeeSeoContent() {
                     . Together they turn a salary into a complete workforce economics model.
                 </p>
             </div>
+            <PayrollClusterLinks current="cost-of-an-employee" />
         </section>
     );
 }

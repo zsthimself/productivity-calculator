@@ -24,6 +24,7 @@
 | `CostOfAnEmployeeSeoContent.tsx` | 员工全成本深度指南，800x400 公式 SVG、成本科目拆解表、行业负担倍数基准、Excel 公式与 FAQ |
 | `ShiftDifferentialCalculator.tsx` | 班次津贴三模式计算器：百分比津贴 / 固定金额津贴 / 混合班次与 FLSA 加权加班（BL-047 Wave 2） |
 | `ShiftDifferentialSeoContent.tsx` | 班次津贴深度指南，800x400 公式 SVG、百分比与固定金额对比、FLSA 加权常规费率与 FAQ |
+| `PayrollClusterLinks.tsx` | Payroll & Labor Cost Cluster 干净互链组件：五页（time-card-with-lunch / overtime-pay / pto-accrual / cost-of-an-employee / shift-differential）互链其余四页并顺链 take-home-pay / exempt-vs-non-exempt（BL-155） |
 | `HolidayPayCalculator.tsx` | 假日薪酬三模式计算器：假日工作薪酬 / 带薪假日价值 / 含假日工时的 FLSA 周薪（BL-047 Wave 2） |
 | `HolidayPaySeoContent.tsx` | 假日薪酬深度指南，800x400 公式 SVG、假日与加班区分、11 个联邦假日表、Excel 公式与 FAQ |
 | `NoTaxOnOvertimeCalculator.tsx` | 加班税前扣除双标签计算器：工资单与年度节税 / Schedule 1-A 上限与 MAGI 递减表（BL-058） |

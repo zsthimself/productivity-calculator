@@ -6,14 +6,14 @@
  */
 
 const ROUNDING_ROWS: { units: number; minutes: string; rule: string }[] = [
-  { units: 1, minutes: "8 – 22 min", rule: "At least 8 timed minutes are required to bill 1 unit" },
-  { units: 2, minutes: "23 – 37 min", rule: "8 leftover minutes above 15 unlock a second unit" },
-  { units: 3, minutes: "38 – 52 min", rule: "8 leftover minutes above 30 unlock a third unit" },
-  { units: 4, minutes: "53 – 67 min", rule: "55 minutes lands here: 55 minutes = 4 billing units" },
-  { units: 5, minutes: "68 – 82 min", rule: "8 leftover minutes above 60 unlock a fifth unit" },
-  { units: 6, minutes: "83 – 97 min", rule: "90-minute sessions bill 6 units" },
-  { units: 7, minutes: "98 – 112 min", rule: "8 leftover minutes above 90 unlock a seventh unit" },
-  { units: 8, minutes: "113 – 127 min", rule: "Two-hour timed blocks bill 8 units" },
+  { units: 1, minutes: "8 – 22 min", rule: "8+ timed minutes = 1 unit" },
+  { units: 2, minutes: "23 – 37 min", rule: "8 minutes over 15 add a unit" },
+  { units: 3, minutes: "38 – 52 min", rule: "8 minutes over 30 add a unit" },
+  { units: 4, minutes: "53 – 67 min", rule: "55 minutes = 4 billing units" },
+  { units: 5, minutes: "68 – 82 min", rule: "8 minutes over 60 add a unit" },
+  { units: 6, minutes: "83 – 97 min", rule: "90-minute sessions = 6 units" },
+  { units: 7, minutes: "98 – 112 min", rule: "8 minutes over 90 add a unit" },
+  { units: 8, minutes: "113 – 127 min", rule: "Two-hour blocks = 8 units" },
 ];
 
 export default function BillingUnitsAnswerCard() {
@@ -29,10 +29,10 @@ export default function BillingUnitsAnswerCard() {
         How many units is 55 minutes?
       </h2>
       <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
-        <strong className="text-white">55 minutes = 4 billing units</strong> under the Medicare
-        8-Minute Rule. The 4-unit bracket runs from 53 to 67 timed minutes, so 55 minutes bills 4
-        units. Round any total with <code className="text-[var(--neon-cyan)]">Units = FLOOR((minutes + 7) ÷ 15)</code>{" "}
-        once the visit reaches 8 timed minutes — the rounding table below shows every bracket.
+        <strong className="text-white">55 minutes = 4 billing units</strong> under the Medicare 8-Minute Rule: the
+        4-unit bracket runs 53 to 67 timed minutes. Round any total with{" "}
+        <code className="text-[var(--neon-cyan)]">Units = FLOOR((minutes + 7) ÷ 15)</code> once the visit reaches 8
+        timed minutes.
       </p>
 
       <div className="mt-5 overflow-x-auto">

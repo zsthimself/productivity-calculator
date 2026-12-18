@@ -1,6 +1,6 @@
 /**
  * @INPUT: industries.json (静态数据) - 获取 "general" 通用行业配置
- * @OUTPUT: HomePage React 组件 - 生产力计算器首页
+ * @OUTPUT: HomePage React 组件 - 生产力计算器首页（首页快捷工具网格改为数据驱动 .home-tool-card 轻量锚点，压降 SSR HTML + 内联 RSC payload）
  * @POS: 路由入口 - 网站首页，展示通用版计算器和行业列表
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新 app/_META.md。
@@ -83,6 +83,71 @@ const appSchema = {
   ],
 };
 
+type ToolAccent = "emerald" | "amber" | "purple" | "teal" | "pink" | "violet" | "sky" | "indigo";
+
+interface HomeTool {
+  href: string;
+  icon?: string;
+  title: string;
+  desc: string;
+  accent?: ToolAccent;
+  badge?: string;
+}
+
+// 首页快捷工具网格：数据驱动 + .home-tool-card（globals.css）短类名，
+// 避免 22 张卡片各自携带 1.2 KB Tailwind 类串（SSR HTML 与内联 RSC payload 各复制一份）。
+const POPULAR_TOOLS: HomeTool[] = [
+  { href: "/calculator/physical-therapy", icon: "🩺", title: "PT Billable Utilization", desc: "Billable utilization & clock-out pacing" },
+  { href: "/calculator/labor", icon: "👷", title: "Labor Units per Hour", desc: "Units per labor hour & cost per unit" },
+  { href: "/calculator/employee", icon: "👔", title: "Revenue per Employee", desc: "Revenue per FTE & compensation ROI" },
+  { href: "/calculator/retail", icon: "🛒", title: "Retail SPLH", desc: "Sales per labor hour & space density", accent: "emerald" },
+  { href: "/calculator/logistics", icon: "📦", title: "Logistics UPH", desc: "Warehouse units per hour & dock pace", accent: "amber" },
+  { href: "/calculator/billing-units", icon: "🧾", title: "CMS 8-Minute Billing Units", desc: "CMS 8-min rule & multi-CPT split", accent: "emerald" },
+  { href: "/calculator/time-efficiency", icon: "⏱️", title: "Time Efficiency %", desc: "Standard vs. actual time & utilization" },
+  { href: "/calculator/total-factor-productivity", icon: "⚖️", title: "Total Factor Productivity", desc: "Cobb-Douglas TFP & KLEMS MFP index", accent: "purple" },
+  { href: "/calculator/snf-productivity", icon: "🏥", title: "SNF Rehab Productivity", desc: "SNF rehab % & PDPM 25% cap", accent: "teal" },
+  { href: "/calculator/video-production", icon: "🎬", title: "Video Production Cost", desc: "Editing hours vs delivered minutes", accent: "pink" },
+  { href: "/calculator/sales", icon: "💼", title: "Sales Quota Attainment", desc: "Quota attainment & revenue per hour", accent: "violet" },
+  { href: "/calculator/productivity-percentage", icon: "📊", title: "Shift Productivity %", desc: "Shift % with lunch & clock-out time", accent: "amber", badge: "NEW" },
+  { href: "/calculator/agriculture", icon: "🌾", title: "Agriculture Yield", desc: "Crop yield per acre & farm labor ROI", accent: "emerald" },
+  { href: "/calculator/data-entry", icon: "⌨️", title: "Data Entry KPH", desc: "Records/hr, KPH & error accuracy" },
+  { href: "/calculator/customer-support", icon: "💬", title: "Support Tickets per Hour", desc: "Tickets/hr, AHT & SLA attainment", accent: "sky" },
+  { href: "/calculator/education", icon: "🎓", title: "Education Ratios", desc: "Instructional hours & grading ratio", accent: "indigo" },
+];
+
+const TAX_SEASON_TOOLS: HomeTool[] = [
+  { href: "/calculator/no-tax-on-overtime", title: "No Tax on Overtime", desc: "Schedule 1-A 0.5x premium & caps" },
+  { href: "/calculator/no-tax-on-tips", title: "No Tax on Tips", desc: "$25,000 tip cap & tipped wages" },
+  { href: "/calculator/rehab-productivity", title: "Rehab Productivity", desc: "PT / OT / SLP shift percentage", accent: "emerald" },
+  { href: "/calculator/productivity-index", title: "Productivity Index", desc: "Base-100 period-over-period gains", accent: "emerald" },
+  { href: "/calculator/net-primary-productivity", title: "Net Primary Productivity", desc: "NPP = GPP − R biomass solver", accent: "emerald" },
+  { href: "/calculator/general", title: "General Output ÷ Input", desc: "Output per hour & shift efficiency", accent: "pink" },
+];
+
+function HomeToolCard({ tool }: { tool: HomeTool }) {
+  return (
+    <Link href={tool.href} className="home-tool-card" data-accent={tool.accent}>
+      <span className="flex items-center gap-2.5">
+        {tool.icon ? (
+          <span className="home-tool-icon" aria-hidden="true">
+            {tool.icon}
+          </span>
+        ) : null}
+        <span>
+          <span className="home-tool-title">
+            {tool.title}
+            {tool.badge ? <span className="home-tool-badge">{tool.badge}</span> : null}
+          </span>
+          <span className="home-tool-desc">{tool.desc}</span>
+        </span>
+      </span>
+      <span className="home-tool-arrow" aria-hidden="true">
+        →
+      </span>
+    </Link>
+  );
+}
+
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-gradient-radial bg-grid relative overflow-hidden">
@@ -137,7 +202,7 @@ export default function HomePage() {
                 <span className="p-2.5 rounded-xl bg-[var(--neon-cyan)]/10 text-[var(--neon-cyan)] text-xl">⚡</span>
                 <div>
                   <h2 className="font-display text-sm md:text-base font-bold text-white tracking-wide">
-                    Popular Industry Productivity Tools
+                    Popular Industry Productivity Calculators
                   </h2>
                   <p className="text-xs text-[var(--text-secondary)] font-body mt-0.5">
                     Focused ratios for daily clinical, production, and revenue workflows:
@@ -147,294 +212,9 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <Link
-                href="/calculator/physical-therapy"
-                className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-cyan)] bg-white/5 hover:bg-[var(--neon-cyan)]/10 transition-all flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xl">🩺</span>
-                  <div>
-                    <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
-                      PT Billable Utilization
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      Billable utilization &amp; clock-out pacing
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs text-[var(--neon-cyan)] group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-
-              <Link
-                href="/calculator/labor"
-                className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-cyan)] bg-white/5 hover:bg-[var(--neon-cyan)]/10 transition-all flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xl">👷</span>
-                  <div>
-                    <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
-                      Labor Units per Hour
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      Units per labor hour &amp; cost per unit
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs text-[var(--neon-cyan)] group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-
-              <Link
-                href="/calculator/employee"
-                className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-cyan)] bg-white/5 hover:bg-[var(--neon-cyan)]/10 transition-all flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xl">👔</span>
-                  <div>
-                    <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
-                      Revenue per Employee
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      Revenue per FTE &amp; compensation ROI
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs text-[var(--neon-cyan)] group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-
-              <Link
-                href="/calculator/retail"
-                className="group p-3.5 rounded-xl border border-white/10 hover:border-emerald-400 bg-white/5 hover:bg-emerald-500/10 transition-all flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xl">🛒</span>
-                  <div>
-                    <div className="text-xs font-bold text-white group-hover:text-emerald-400 transition-colors">
-                      Retail SPLH
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      Sales per labor hour &amp; space density
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs text-emerald-400 group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-
-              <Link
-                href="/calculator/logistics"
-                className="group p-3.5 rounded-xl border border-white/10 hover:border-amber-400 bg-white/5 hover:bg-amber-500/10 transition-all flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xl">📦</span>
-                  <div>
-                    <div className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">
-                      Logistics UPH
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      Warehouse units per hour &amp; dock pace
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs text-amber-300 group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-
-              <Link
-                href="/calculator/billing-units"
-                className="group p-3.5 rounded-xl border border-white/10 hover:border-emerald-400 bg-white/5 hover:bg-emerald-500/10 transition-all flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xl">🧾</span>
-                  <div>
-                    <div className="text-xs font-bold text-white group-hover:text-emerald-400 transition-colors">
-                      CMS 8-Minute Billing Units
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      CMS 8-min rule &amp; multi-CPT split
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs text-emerald-400 group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-
-              <Link
-                href="/calculator/time-efficiency"
-                className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-cyan)] bg-white/5 hover:bg-[var(--neon-cyan)]/10 transition-all flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xl">⏱️</span>
-                  <div>
-                    <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
-                      Time Efficiency %
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      Standard vs. actual time &amp; utilization
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs text-[var(--neon-cyan)] group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-
-              <Link
-                href="/calculator/total-factor-productivity"
-                className="group p-3.5 rounded-xl border border-white/10 hover:border-purple-400 bg-white/5 hover:bg-purple-500/10 transition-all flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xl">⚖️</span>
-                  <div>
-                    <div className="text-xs font-bold text-white group-hover:text-purple-300 transition-colors">
-                      Total Factor Productivity
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      Cobb-Douglas TFP &amp; KLEMS MFP index
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs text-purple-300 group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-
-              <Link
-                href="/calculator/snf-productivity"
-                className="group p-3.5 rounded-xl border border-white/10 hover:border-teal-400 bg-white/5 hover:bg-teal-500/10 transition-all flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xl">🏥</span>
-                  <div>
-                    <div className="text-xs font-bold text-white group-hover:text-teal-300 transition-colors">
-                      SNF Rehab Productivity
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      SNF rehab % &amp; PDPM 25% cap
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs text-teal-300 group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-
-              <Link
-                href="/calculator/video-production"
-                className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-pink)] bg-white/5 hover:bg-[var(--neon-pink)]/10 transition-all flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xl">🎬</span>
-                  <div>
-                    <div className="text-xs font-bold text-white group-hover:text-[var(--neon-pink)] transition-colors">
-                      Video Production Cost
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      Editing hours vs delivered minutes
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs text-[var(--neon-pink)] group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-
-              <Link
-                href="/calculator/sales"
-                className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-purple)] bg-white/5 hover:bg-[var(--neon-purple)]/10 transition-all flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xl">💼</span>
-                  <div>
-                    <div className="text-xs font-bold text-white group-hover:text-[var(--neon-purple)] transition-colors">
-                      Sales Quota Attainment
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      Quota attainment &amp; revenue per hour
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs text-[var(--neon-purple)] group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-
-              <Link
-                href="/calculator/productivity-percentage"
-                className="group p-3.5 rounded-xl border border-amber-400/30 hover:border-amber-400 bg-amber-500/5 hover:bg-amber-500/15 transition-all flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xl">📊</span>
-                  <div>
-                    <div className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors flex items-center gap-1.5">
-                      <span>Shift Productivity %</span>
-                      <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-mono uppercase">NEW</span>
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      Shift % with lunch &amp; clock-out time
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs text-amber-300 group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-
-              <Link
-                href="/calculator/agriculture"
-                className="group p-3.5 rounded-xl border border-white/10 hover:border-emerald-400 bg-white/5 hover:bg-emerald-500/10 transition-all flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xl">🌾</span>
-                  <div>
-                    <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
-                      Agriculture Yield
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      Crop yield per acre &amp; farm labor ROI
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs text-emerald-300 group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-
-              <Link
-                href="/calculator/data-entry"
-                className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-cyan)] bg-white/5 hover:bg-[var(--neon-cyan)]/10 transition-all flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xl">⌨️</span>
-                  <div>
-                    <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
-                      Data Entry KPH
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      Records/hr, KPH &amp; error accuracy
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs text-[var(--neon-cyan)] group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-
-              <Link
-                href="/calculator/customer-support"
-                className="group p-3.5 rounded-xl border border-white/10 hover:border-sky-400 bg-white/5 hover:bg-sky-500/10 transition-all flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xl">💬</span>
-                  <div>
-                    <div className="text-xs font-bold text-white group-hover:text-sky-300 transition-colors">
-                      Support Tickets per Hour
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      Tickets/hr, AHT &amp; SLA attainment
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs text-sky-300 group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-
-              <Link
-                href="/calculator/education"
-                className="group p-3.5 rounded-xl border border-white/10 hover:border-indigo-400 bg-white/5 hover:bg-indigo-500/10 transition-all flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xl">🎓</span>
-                  <div>
-                    <div className="text-xs font-bold text-white group-hover:text-indigo-300 transition-colors">
-                      Education Ratios
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      Instructional hours &amp; grading ratio
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs text-indigo-300 group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
+              {POPULAR_TOOLS.map((tool) => (
+                <HomeToolCard key={tool.href} tool={tool} />
+              ))}
             </div>
           </div>
 
@@ -455,79 +235,16 @@ export default function HomePage() {
           <div className="mt-10 mb-10 p-5 md:p-6 rounded-2xl neon-border bg-[var(--bg-card)]/80 backdrop-blur-md">
             <div className="mb-4">
               <h2 className="font-display text-sm md:text-base font-bold text-white tracking-wide">
-                Tax-Season, Analytical &amp; Rehab Tools
+                Tax-Season, Analytical &amp; Rehab Calculators
               </h2>
               <p className="text-xs text-[var(--text-secondary)] font-body mt-0.5">
                 Federal deduction suites, indexed efficiency tracking, and clinical rehab workloads:
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              <Link href="/calculator/no-tax-on-overtime" className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-cyan)] bg-white/5 hover:bg-[var(--neon-cyan)]/10 transition-all flex items-center justify-between">
-                <div>
-                  <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
-                    No Tax on Overtime
-                  </div>
-                  <div className="text-[11px] text-[var(--text-muted)]">
-                    Schedule 1-A 0.5x premium &amp; caps
-                  </div>
-                </div>
-                <span className="text-xs text-[var(--neon-cyan)] group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-              <Link href="/calculator/no-tax-on-tips" className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-cyan)] bg-white/5 hover:bg-[var(--neon-cyan)]/10 transition-all flex items-center justify-between">
-                <div>
-                  <div className="text-xs font-bold text-white group-hover:text-[var(--neon-cyan)] transition-colors">
-                    No Tax on Tips
-                  </div>
-                  <div className="text-[11px] text-[var(--text-muted)]">
-                    $25,000 tip cap &amp; tipped wages
-                  </div>
-                </div>
-                <span className="text-xs text-[var(--neon-cyan)] group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-              <Link href="/calculator/rehab-productivity" className="group p-3.5 rounded-xl border border-white/10 hover:border-emerald-400 bg-white/5 hover:bg-emerald-500/10 transition-all flex items-center justify-between">
-                <div>
-                  <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
-                    Rehab Productivity
-                  </div>
-                  <div className="text-[11px] text-[var(--text-muted)]">
-                    PT / OT / SLP shift percentage
-                  </div>
-                </div>
-                <span className="text-xs text-emerald-400 group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-              <Link href="/calculator/productivity-index" className="group p-3.5 rounded-xl border border-white/10 hover:border-emerald-400 bg-white/5 hover:bg-emerald-500/10 transition-all flex items-center justify-between">
-                <div>
-                  <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
-                    Productivity Index
-                  </div>
-                  <div className="text-[11px] text-[var(--text-muted)]">
-                    Base-100 period-over-period gains
-                  </div>
-                </div>
-                <span className="text-xs text-emerald-400 group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-              <Link href="/calculator/net-primary-productivity" className="group p-3.5 rounded-xl border border-white/10 hover:border-emerald-400 bg-white/5 hover:bg-emerald-500/10 transition-all flex items-center justify-between">
-                <div>
-                  <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
-                    Net Primary Productivity
-                  </div>
-                  <div className="text-[11px] text-[var(--text-muted)]">
-                    NPP = GPP − R biomass solver
-                  </div>
-                </div>
-                <span className="text-xs text-emerald-400 group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-              <Link href="/calculator/general" className="group p-3.5 rounded-xl border border-white/10 hover:border-[var(--neon-pink)] bg-white/5 hover:bg-[var(--neon-pink)]/10 transition-all flex items-center justify-between">
-                <div>
-                  <div className="text-xs font-bold text-white group-hover:text-[var(--neon-pink)] transition-colors">
-                    General Output ÷ Input
-                  </div>
-                  <div className="text-[11px] text-[var(--text-muted)]">
-                    Output per hour &amp; shift efficiency
-                  </div>
-                </div>
-                <span className="text-xs text-[var(--neon-pink)] group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
+              {TAX_SEASON_TOOLS.map((tool) => (
+                <HomeToolCard key={tool.href} tool={tool} />
+              ))}
             </div>
           </div>
 

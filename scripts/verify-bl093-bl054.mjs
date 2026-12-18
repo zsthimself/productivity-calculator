@@ -2,7 +2,8 @@
  * @INPUT: src/lib/takeHomePay.ts 与 src/lib/exemptStatus.ts（经 tsc 编译到系统临时目录后动态 import）；支持 --src <目录> / --lib-only / --mutation / --html <目录>
  * @OUTPUT: 退出码 0 = 全部断言通过，非 0 = 至少一条断言失败；--mutation 输出 16 个变异点的 KILLED/SURVIVED 表并核验 0 残留
  * @POS: scripts/ 的离线回归测试，不进入线上 bundle；覆盖 2026 联邦税表 / FICA 封顶 / 51 州模型 / 50 州对比 / 边界夹紧 /
- *        三步 FLSA 判定 / 州门槛 / HCE / 职责核对 / 加班敞口 / CSV 转义 / 构建产物 HTML 断言，并内置变异测试体检
+ *        三步 FLSA 判定 / 州门槛 / HCE / 职责核对 / 加班敞口 / CSV 转义 / 构建产物 HTML 断言，并内置变异测试体检；
+ *        BL-155 起 numeric input 断言改按 A02/A07 契约检查 inputMode=(decimal|numeric)（type="number" 已被 arch-guard A07 禁止）
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释。
  */
@@ -306,6 +307,20 @@ const unknownComparison = thp.buildStateComparison({ ...baseInput, stateCode: "Z
 check("comparison: unknown selected state selects nothing", unknownComparison.filter((row) => row.selected).length, 0);
 check("comparison: unknown selected state deltas are relative", unknownComparison.find((row) => row.code === "TX").deltaVsSelected, 0);
 
+/* ---------- takeHomePay: SSR summary filter (BL-155) ---------- */
+
+const summaryRows = thp.selectComparisonRows(comparison, { showAll: false, filter: "" });
+check("summary: default 6 representative rows", summaryRows.length, 6);
+check("summary: representative codes", summaryRows.map((row) => row.code).sort().join(","), "CA,FL,IL,NY,TX,WA");
+check("summary: selected TX stays visible", summaryRows.some((row) => row.selected), true);
+const ohioSummary = thp.selectComparisonRows(thp.buildStateComparison({ ...baseInput, stateCode: "OH" }), { showAll: false, filter: "" });
+check("summary: selected state outside summary is kept", ohioSummary.length, 7);
+check("summary: OH row selected", ohioSummary.find((row) => row.code === "OH").selected, true);
+check("summary: showAll returns all 51", thp.selectComparisonRows(comparison, { showAll: true, filter: "" }).length, 51);
+check("summary: filter searches all 51", thp.selectComparisonRows(comparison, { showAll: false, filter: "cal" }).map((row) => row.code).join(","), "CA");
+check("summary: filter no match returns empty", thp.selectComparisonRows(comparison, { showAll: false, filter: "zzz" }).length, 0);
+check("summary: SUMMARY_STATE_CODES length", thp.SUMMARY_STATE_CODES.length, 6);
+
 const stateCsv = thp.buildStateComparisonCsv(comparison).split("\r\n");
 check("csv: header", stateCsv[0], "State Code,State,Income Tax Type,Top Marginal Rate,Effective Rate Estimate,State Tax (USD),Net Annual (USD),Net Monthly (USD),Delta vs Selected State (USD)");
 check("csv: 51 data rows", stateCsv.length - 1, 51);
@@ -565,7 +580,10 @@ function checkBuildArtifacts() {
         check(`html ${page.slug}: exactly one h1`, countOccurrences(html, "<h1"), 1);
         checkTrue(`html ${page.slug}: canonical tag present`, html.includes(`rel="canonical" href="https://productivitycalculator.work/calculator/${page.slug}"`));
         for (const inputType of page.requiredInputTypes) {
-            checkTrue(`html ${page.slug}: interactive ${inputType} input rendered`, html.includes(`type="${inputType}"`));
+            const rendered = inputType === "number"
+                ? html.includes('type="number"') || /inputmode="(?:decimal|numeric)"/i.test(html)
+                : html.includes(`type="${inputType}"`);
+            checkTrue(`html ${page.slug}: interactive ${inputType} input rendered`, rendered);
         }
         checkTrue(`html ${page.slug}: interactive select rendered`, html.includes("<select"));
         checkTrue(`html ${page.slug}: FAQPage JSON-LD present`, html.includes('"@type":"FAQPage"'));

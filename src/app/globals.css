@@ -406,6 +406,116 @@ body {
 }
 
 /* ============================================
+   COMPACT INDUSTRY CHIPS (homepage only)
+   Short class names keep the homepage SSR HTML and inline RSC payload small:
+   a 61-card grid would otherwise repeat ~700 chars of utility classes per card.
+   ============================================ */
+.industry-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.industry-chip:hover {
+  border-color: rgba(0, 255, 242, 0.45);
+  background: rgba(0, 255, 242, 0.08);
+  transform: translateY(-2px);
+}
+
+.industry-chip-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.industry-chip-label {
+  font-size: 0.75rem;
+  line-height: 1.25;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.industry-chip:hover .industry-chip-label {
+  color: var(--neon-cyan);
+}
+
+/* ============================================
+   HOME TOOL CARDS (homepage shortcut grids)
+   Accent is set per card through data-accent so each card carries one short class.
+   ============================================ */
+.home-tool-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  --tool-accent: var(--neon-cyan);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.home-tool-card:hover {
+  border-color: var(--tool-accent);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.home-tool-card[data-accent="emerald"] { --tool-accent: #34d399; }
+.home-tool-card[data-accent="amber"] { --tool-accent: #fbbf24; }
+.home-tool-card[data-accent="purple"] { --tool-accent: #c084fc; }
+.home-tool-card[data-accent="teal"] { --tool-accent: #2dd4bf; }
+.home-tool-card[data-accent="pink"] { --tool-accent: var(--neon-pink); }
+.home-tool-card[data-accent="violet"] { --tool-accent: var(--neon-purple); }
+.home-tool-card[data-accent="sky"] { --tool-accent: #38bdf8; }
+.home-tool-card[data-accent="indigo"] { --tool-accent: #818cf8; }
+
+.home-tool-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.home-tool-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.home-tool-card:hover .home-tool-title {
+  color: var(--tool-accent);
+}
+
+.home-tool-desc {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.home-tool-arrow {
+  font-size: 0.75rem;
+  color: var(--tool-accent);
+}
+
+.home-tool-badge {
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  background: rgba(251, 191, 36, 0.2);
+  color: #fcd34d;
+  font-size: 9px;
+  font-family: var(--font-mono, monospace);
+  text-transform: uppercase;
+}
+
+/* ============================================
    TYPOGRAPHY
    ============================================ */
 .font-display {

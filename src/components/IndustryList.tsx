@@ -1,7 +1,7 @@
 /**
- * [INPUT]: industries.json (静态数据), locale (可选)
- * [OUTPUT]: IndustryList React 组件 - 展示行业卡片网格，提供内链
- * [POS]: 内链组件 - 用于页面底部，提升 SEO 和用户导航
+ * [INPUT]: industries.json (静态数据), locale (可选), compact (首页轻量网格开关)
+ * [OUTPUT]: IndustryList React 组件 - 展示行业卡片网格，提供内链（compact 模式输出 .industry-chip 轻量锚点，压降首页 SSR HTML 与内联 RSC payload）
+ * [POS]: 内链组件 - 用于页面底部，提升 SEO 和用户导航；首页用 compact 变体并挂 id="industries" 锚点
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import Link from "next/link";
@@ -31,13 +31,14 @@ export default function IndustryList({ locale = DEFAULT_LOCALE, compact = false 
     const industryData = industries as IndustryData[];
     const t = getTranslations(locale);
     const langPath = getLocalePath(locale);
+    const heading = compact ? "Explore Productivity Calculators by Industry" : t.nav.exploreIndustries;
 
     return (
-        <div className="w-full max-w-5xl mx-auto mt-16">
+        <div id="industries" className="w-full max-w-5xl mx-auto mt-16">
             {/* Section Header */}
             <div className="text-center mb-10">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-gradient tracking-wide">
-                    {t.nav.exploreIndustries}
+                    {heading}
                 </h2>
                 <p className="text-muted-foreground mt-3">
                     {locale === "zh"
@@ -60,9 +61,20 @@ export default function IndustryList({ locale = DEFAULT_LOCALE, compact = false 
                     .filter((ind) => ind.slug !== "general" && ind.slug !== "therapy")
                     .map((industry, index) => {
                         const industryT = getIndustryTranslation(locale, industry.slug);
-                        const anchorText = compact
-                            ? industry.name
-                            : locale === "en"
+                        if (compact) {
+                            return (
+                                <Link
+                                    key={industry.slug}
+                                    href={`${langPath}/calculator/${industry.slug}`}
+                                    className="industry-chip"
+                                >
+                                    <span className="industry-chip-icon" aria-hidden="true">{industry.icon}</span>
+                                    <span className="industry-chip-label">{industry.name}</span>
+                                </Link>
+                            );
+                        }
+                        const anchorText =
+                            locale === "en"
                                 ? EN_ANCHOR_OVERRIDES[industry.slug] || industryT?.title || industry.title
                                 : industryT?.name || industry.name;
                         return (

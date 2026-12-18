@@ -1,12 +1,13 @@
 /**
- * [INPUT]: Next/Link, shiftDifferentialFaqs from @/lib/schemas/faqs/shiftDifferential
+ * [INPUT]: Next/Link, shiftDifferentialFaqs from @/lib/schemas/faqs/shiftDifferential, PayrollClusterLinks
  * [OUTPUT]: ShiftDifferentialSeoContent component for /calculator/shift-differential
- * [POS]: 班次津贴深度语义攻略：公式直答、百分比与固定金额对比、FLSA 加权常规费率、行业津贴基准、Excel 公式、FAQ 与内链闭环
+ * [POS]: 班次津贴深度语义攻略：公式直答、百分比与固定金额对比、FLSA 加权常规费率、行业津贴基准、Excel 公式、FAQ 与 Payroll & Labor Cost Cluster 互链闭环（BL-155）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from "react";
 import Link from "next/link";
 import { shiftDifferentialFaqs } from "@/lib/schemas/faqs/shiftDifferential";
+import PayrollClusterLinks from "@/components/PayrollClusterLinks";
 
 const COMPARE_ROWS = [
     { aspect: "Formula", percent: "Base rate x differential percentage, added to the base rate.", flat: "A fixed dollar amount added to every qualifying hour." },
@@ -306,6 +307,7 @@ export default function ShiftDifferentialSeoContent() {
                     . Together the three tools cover the full premium-pay surface of a 24-hour operation.
                 </p>
             </div>
+            <PayrollClusterLinks current="shift-differential" />
         </section>
     );
 }
