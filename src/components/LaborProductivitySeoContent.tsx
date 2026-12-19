@@ -44,7 +44,11 @@ export default function LaborProductivitySeoContent() {
 
         <div className="space-y-4 text-[var(--text-secondary)] font-body text-sm md:text-base leading-relaxed">
           <p>
-            A dedicated <strong className="text-white">labor productivity calculator</strong> measures <strong className="text-white">units per labor hour</strong>, <strong className="text-white">output per hour</strong>, and <strong className="text-white">labor cost per unit</strong> produced for every hour of direct work. According to the Bureau of Labor Statistics (BLS) and organizational economists, operations leaders evaluate labor productivity across three primary hourly dimensions:
+            A dedicated <strong className="text-white">labor productivity calculator</strong> measures <strong className="text-white">units per labor hour</strong>, <strong className="text-white">output per hour</strong>, and <strong className="text-white">labor cost per unit</strong> produced for every hour of direct work. According to the Bureau of Labor Statistics (BLS) and organizational economists, operations leaders evaluate labor productivity across three primary hourly dimensions (see{" "}
+            <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+              how to calculate productivity
+            </Link>{" "}
+            for the universal output ÷ input framework):
           </p>
 
           {/* Formula 1: Physical Labor Productivity */}

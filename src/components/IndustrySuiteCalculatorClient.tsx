@@ -90,6 +90,7 @@ const CALCULATORS: Record<string, Calc> = {
     "work-efficiency": dynamic(() => import("@/components/WorkEfficiencyCalculator")),
     "lawn-mowing-cost": dynamic(() => import("@/components/LawnMowingCostCalculator")),
     "handyman-pricing": dynamic(() => import("@/components/HandymanPricingCalculator")),
+    "revenue-per-employee": dynamic(() => import("@/components/RevenuePerEmployeeCalculator")),
 };
 
 export default function IndustrySuiteCalculatorClient({ slug }: { slug: string }) {

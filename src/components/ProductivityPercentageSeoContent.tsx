@@ -23,7 +23,12 @@ export default function ProductivityPercentageSeoContent() {
                     Whether you are a physical therapist verifying daily clinic targets, an operations manager auditing
                     warehouse throughput, or a team lead tracking billable hours, the core ratio compares{" "}
                     <strong className="text-white">productive output</strong> against{" "}
-                    <strong className="text-white">available paid input</strong>.
+                    <strong className="text-white">available paid input</strong>. For the broader output ÷ input
+                    framework and Excel templates, see our{" "}
+                    <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        how to calculate productivity guide
+                    </Link>
+                    .
                 </p>
 
                 <div className="my-6 rounded-xl overflow-hidden border border-white/10 bg-slate-950/70">
@@ -125,7 +130,7 @@ export default function ProductivityPercentageSeoContent() {
                                 <td className="px-4 py-3">Billable treatment mins ÷ paid shift</td>
                                 <td className="px-4 py-3">
                                     <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] hover:underline">
-                                        PT Productivity →
+                                        Physical Therapy Productivity Calculator →
                                     </Link>
                                 </td>
                             </tr>
@@ -284,6 +289,11 @@ export default function ProductivityPercentageSeoContent() {
                         href: "/guides/how-to-calculate-productivity",
                         anchor: "Productivity Formula: How to Calculate Productivity Guide",
                         note: "Master the universal output ÷ input formula, worked examples, and Excel templates.",
+                    },
+                    {
+                        href: "/calculator/physical-therapy",
+                        anchor: "Physical Therapy Productivity Calculator",
+                        note: "Dedicated PT, OT, and SLP billable utilization, lunch deduction, and clock-out pacing.",
                     },
                     {
                         href: "/calculator/productivity-with-lunch-break",

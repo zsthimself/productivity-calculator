@@ -7,6 +7,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -256,7 +257,14 @@ Generated via productivitycalculator.work`;
                 </span>
               </CardTitle>
               <CardDescription className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1 font-body">
-                {activeTab === "revenue" && "Measure corporate operating leverage, revenue per head, and profit per FTE."}
+                {activeTab === "revenue" && (
+                  <>
+                    Measure corporate operating leverage, revenue per head, and profit per FTE. Need part-time FTE conversion &amp; CSV export?{" "}
+                    <Link href="/calculator/revenue-per-employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                      Open Revenue Per Employee Calculator →
+                    </Link>
+                  </>
+                )}
                 {activeTab === "roi" && "Calculate value generated per dollar of employee salary, benefits, and payroll overhead."}
                 {activeTab === "department" && "Model sales team quotas, ticket resolutions, and individual staff contribution rates."}
               </CardDescription>

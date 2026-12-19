@@ -132,7 +132,14 @@ export default function HomeSeoContent() {
               >
                 Manufacturing Productivity Calculator
               </Link>{" "}
-              instead of this general output ÷ input baseline.
+              instead of this general output ÷ input baseline, or open the{" "}
+              <Link
+                href="/calculator/employee"
+                className="text-[var(--neon-cyan)] hover:underline font-semibold"
+              >
+                Employee Productivity Calculator
+              </Link>{" "}
+              for department quotas and compensation ROI.
             </p>
 
             <h3 className="font-display text-xl font-semibold text-white mt-10 mb-4">

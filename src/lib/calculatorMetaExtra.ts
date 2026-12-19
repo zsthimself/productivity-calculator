@@ -288,3 +288,23 @@ export const HANDYMAN_PRICING_META: IndustrySuiteMeta = {
         "handyman profit calculator",
     ],
 };
+
+export const REVENUE_PER_EMPLOYEE_META: IndustrySuiteMeta = {
+    badgeText: "FTE Revenue & Operating Leverage Suite",
+    titlePrefix: "Revenue Per Employee",
+    titleSuffix: "Calculator",
+    subtitle:
+        "Calculate annual revenue per employee and profit per FTE with part-time FTE conversion, operating margin, 5 industry benchmarks, and 1-click CSV export.",
+    metaTitle: "Revenue Per Employee Calculator | FTE & Profit Benchmarks",
+    metaDescription:
+        "Free revenue per employee calculator with FTE conversion, profit per employee, operating margin, 5 industry benchmarks, and 1-click CSV export.",
+    keywords: [
+        "revenue per employee calculator",
+        "revenue per employee formula",
+        "profit per employee calculator",
+        "revenue per fte calculator",
+        "fte headcount calculator",
+        "revenue per employee benchmarks",
+        "operating leverage calculator",
+    ],
+};
