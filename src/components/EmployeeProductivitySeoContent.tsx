@@ -149,17 +149,23 @@ export default function EmployeeProductivitySeoContent() {
         </div>
       </div>
 
-      {/* Revenue per Employee (deep dive module) */}
-      <div className="card-neon rounded-2xl p-8 md:p-12 space-y-6">
+      {/* Revenue per Employee (summary pointing to dedicated suite) */}
+      <div className="card-neon rounded-2xl p-8 md:p-12 space-y-4">
         <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
           Revenue per Employee
         </h2>
         <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
-          Formula: <code className="text-white font-mono">Revenue per Employee = Total Revenue ÷ Full-Time Equivalent Employees</code>. Always normalise part-time staff and contractors into FTEs first, otherwise a company that shifts work to 20-hour contractors looks artificially productive. Benchmarks depend on the business model: a SaaS business with zero marginal distribution cost typically lands between $250,000 and $1,000,000+ of revenue per FTE, a multi-location retail or e-commerce operation usually runs $180,000 to $340,000 per FTE, and a people-heavy professional services firm is healthy at $150,000 to $250,000 per FTE. Worked example: a services firm books $4,200,000 in annual revenue with 18 full-time staff and 4 half-time contractors (2.0 FTE), so total headcount is 20.0 FTE and revenue per employee is $4,200,000 ÷ 20.0 = $210,000 per FTE, squarely inside the services band. Track the ratio quarterly against payroll growth: revenue per FTE that falls while headcount rises is the earliest signal that hiring is outrunning demand. When the denominator is loaded payroll rather than headcount, the{" "}
+          <code className="text-white font-mono">Revenue per Employee = Total Revenue ÷ Total FTE</code> measures
+          company-wide top-line leverage across full-time and part-time staff. For dedicated part-time FTE
+          conversion, operating margin, 5-sector benchmarks, and 1-click CSV export, open our{" "}
+          <Link href="/calculator/revenue-per-employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            Revenue Per Employee Calculator
+          </Link>
+          . Use the{" "}
           <Link href="/calculator/cost-of-an-employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             fully loaded cost of an employee
           </Link>{" "}
-          shows the true spend behind each FTE.
+          when benchmarking spend per FTE instead of top-line revenue.
         </p>
       </div>
 

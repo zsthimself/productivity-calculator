@@ -190,6 +190,10 @@ export default function BillingUnitsSeoContent() {
           <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] underline hover:text-white">
             PT Productivity Suite
           </Link>
+          . For the core output ÷ input equation behind timed clinical work, read{" "}
+          <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] underline hover:text-white">
+            how to calculate productivity (formula &amp; worked examples)
+          </Link>
           .
         </p>
       </div>

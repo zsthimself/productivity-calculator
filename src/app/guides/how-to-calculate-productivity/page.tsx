@@ -173,6 +173,41 @@ export default function HowToCalculateProductivityGuide() {
           </p>
         </section>
 
+        {/* 3 Direct Answer Blocks for Informational Long-Tail Capture */}
+        <section aria-label="Quick productivity formula answers" className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="card-neon rounded-2xl p-5 space-y-2">
+            <h2 className="font-display text-base font-bold text-white">Productivity Formula</h2>
+            <code className="block font-mono text-xs text-[var(--neon-cyan)]">Output ÷ Input</code>
+            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+              Divide measurable output (units, tasks, or revenue) by input (hours, headcount, or cost). Test your
+              numbers on the{" "}
+              <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                Productivity Calculator
+              </Link>.
+            </p>
+          </div>
+          <div className="card-neon rounded-2xl p-5 space-y-2">
+            <h2 className="font-display text-base font-bold text-white">Output Per Hour</h2>
+            <code className="block font-mono text-xs text-[var(--neon-cyan)]">Total Units ÷ Net Labor Hours</code>
+            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+              Example: 180 units in 6 net hours equals 30 units/hour. Compare shift payroll rates in the{" "}
+              <Link href="/calculator/labor" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                Labor Calculator
+              </Link>.
+            </p>
+          </div>
+          <div className="card-neon rounded-2xl p-5 space-y-2">
+            <h2 className="font-display text-base font-bold text-white">Productivity Percentage Increase</h2>
+            <code className="block font-mono text-xs text-[var(--neon-cyan)]">((New − Old) ÷ Old) × 100</code>
+            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+              Example: rising from 12 to 15 units/hour is ((15 − 12) ÷ 12) × 100 = +25%. Track trends with the{" "}
+              <Link href="/calculator/productivity-index" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                Productivity Index
+              </Link>.
+            </p>
+          </div>
+        </section>
+
         {/* 0-CLS Visual Diagram */}
         <div className="card-neon rounded-2xl p-6 md:p-8">
           <Image
@@ -412,7 +447,11 @@ export default function HowToCalculateProductivityGuide() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
             <Link href="/calculator/employee" className="p-4 rounded-xl bg-slate-950/70 border border-white/10 hover:border-[var(--neon-cyan)] transition">
               <div className="font-bold text-white">Employee Productivity Calculator</div>
-              <div className="text-xs text-slate-400 mt-1">Revenue per employee, utilization %, and team output ratios.</div>
+              <div className="text-xs text-slate-400 mt-1">Department quotas, team output ratios, and compensation ROI.</div>
+            </Link>
+            <Link href="/calculator/revenue-per-employee" className="p-4 rounded-xl bg-slate-950/70 border border-white/10 hover:border-[var(--neon-cyan)] transition">
+              <div className="font-bold text-white">Revenue Per Employee Calculator</div>
+              <div className="text-xs text-slate-400 mt-1">Annual revenue &amp; profit per FTE with part-time conversion and benchmarks.</div>
             </Link>
             <Link href="/calculator/time-efficiency" className="p-4 rounded-xl bg-slate-950/70 border border-white/10 hover:border-[var(--neon-cyan)] transition">
               <div className="font-bold text-white">Time Efficiency Calculator</div>

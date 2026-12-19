@@ -183,7 +183,11 @@ export default function TimeEfficiencySeoContent() {
             Combining both perspectives prevents silent operational failures. A department might boost raw hourly
             volume by working unscheduled overtime while time efficiency drops below 80% due to rework. Using a
             dedicated <strong className="text-white">time efficiency calculator</strong> alongside shift utilization
-            tracks whether each process step is genuinely becoming leaner or merely consuming more payroll.
+            tracks whether each process step is genuinely becoming leaner or merely consuming more payroll. For the
+            full output ÷ input breakdown, review{" "}
+            <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+              how to calculate productivity step by step
+            </Link>.
           </p>
         </div>
 

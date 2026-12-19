@@ -1697,5 +1697,33 @@
       "good": 85,
       "excellent": 110
     }
+  },
+  {
+    "slug": "revenue-per-employee",
+    "name": "Revenue per Employee",
+    "title": "Revenue Per Employee Calculator",
+    "description": "Free revenue per employee calculator with FTE conversion, profit per employee, operating margin, 5 industry benchmarks, and 1-click CSV export.",
+    "inputs": [
+      {
+        "label": "Annual Revenue",
+        "unit": "USD",
+        "key": "output",
+        "placeholder": "e.g., 9500000"
+      },
+      {
+        "label": "Total FTE Headcount",
+        "unit": "FTE",
+        "key": "input",
+        "placeholder": "e.g., 25"
+      }
+    ],
+    "resultLabel": "Revenue per Employee",
+    "resultUnit": "USD/FTE",
+    "icon": "💼",
+    "benchmark": {
+      "average": 260000,
+      "good": 380000,
+      "excellent": 500000
+    }
   }
 ]

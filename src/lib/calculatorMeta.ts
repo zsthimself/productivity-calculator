@@ -21,6 +21,7 @@ import {
     WORK_EFFICIENCY_META,
     LAWN_MOWING_COST_META,
     HANDYMAN_PRICING_META,
+    REVENUE_PER_EMPLOYEE_META,
 } from "./calculatorMetaExtra";
 import { INDUSTRY_SUITE_META_CORE } from "./calculatorMetaCore";
 import { INDUSTRY_SUITE_META_EXTENDED } from "./calculatorMetaExtended";
@@ -52,6 +53,7 @@ export const INDUSTRY_SUITE_META: Record<string, IndustrySuiteMeta> = {
     "work-efficiency": WORK_EFFICIENCY_META,
     "lawn-mowing-cost": LAWN_MOWING_COST_META,
     "handyman-pricing": HANDYMAN_PRICING_META,
+    "revenue-per-employee": REVENUE_PER_EMPLOYEE_META,
 };
 
 export function getIndustrySuiteMeta(slug: string): IndustrySuiteMeta | undefined {

@@ -344,7 +344,15 @@ export default function ManufacturingSeoContent() {
         </ul>
         <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
           Track both numbers. Units per labor hour tells you how hard the line runs; units per employee tells you
-          whether the headcount is justified.
+          whether the headcount is justified. For company-level revenue per FTE, use the{" "}
+          <Link href="/calculator/revenue-per-employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            Revenue Per Employee Calculator
+          </Link>
+          , or review the core formula in{" "}
+          <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            how to calculate productivity
+          </Link>
+          .
         </p>
       </div>
 

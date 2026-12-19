@@ -388,6 +388,12 @@ export function getIndustryMeta(
                 description:
                     "Free handyman pricing calculator. Turn hourly rate, hours, helpers, material markup, mileage and overhead into a flat-rate quote with a minimum service fee.",
             };
+        case "revenue-per-employee":
+            return {
+                name: "Revenue Per Employee Calculator",
+                description:
+                    "Free revenue per employee calculator with FTE conversion, profit per employee, operating margin, 5 industry benchmarks, and 1-click CSV export.",
+            };
         default:
             return {
                 name: fallbackTitle,

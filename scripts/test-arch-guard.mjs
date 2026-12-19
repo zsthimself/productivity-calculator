@@ -406,9 +406,9 @@ for (const tc of CASES) {
   });
 }
 
-function loadNumericInputModule() {
+function loadTsLibModule(filename) {
   const tsc = path.join(REPO_ROOT, "node_modules", "typescript", "bin", "tsc");
-  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "arch-guard-ni-"));
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "arch-guard-ts-"));
   try {
     execFileSync(
       process.execPath,
@@ -420,20 +420,20 @@ function loadNumericInputModule() {
         "--strict",
         "--skipLibCheck",
         "--outDir", outDir,
-        path.join(TARGET_ROOT, "src", "lib", "numericInput.ts"),
+        path.join(TARGET_ROOT, "src", "lib", filename),
       ],
       { stdio: "pipe" },
     );
     fs.writeFileSync(path.join(outDir, "package.json"), JSON.stringify({ type: "commonjs" }));
     const require = createRequire(import.meta.url);
-    return require(path.join(outDir, "numericInput.js"));
+    return require(path.join(outDir, filename.replace(/\.ts$/, ".js")));
   } finally {
     fs.rmSync(outDir, { recursive: true, force: true });
   }
 }
 
 function runParseQueryNumberUnitTests() {
-  const { parseQueryNumber } = loadNumericInputModule();
+  const { parseQueryNumber } = loadTsLibModule("numericInput.ts");
   const cases = [
     ["missing key (empty query)", new URLSearchParams(""), "salary", null],
     ["missing key (other params)", new URLSearchParams("state=CA"), "salary", null],
@@ -462,5 +462,143 @@ function runParseQueryNumberUnitTests() {
   return cases.length + 2;
 }
 
+function runRevenuePerEmployeeUnitTests() {
+  const { parseQueryNumber } = loadTsLibModule("numericInput.ts");
+  const rpe = loadTsLibModule("revenuePerEmployee.ts");
+  let assertions = 0;
+  const eq = (label, actual, expected) => {
+    assert.ok(Object.is(actual, expected), `revenuePerEmployee [${label}]: expected ${String(expected)}, got ${String(actual)}`);
+    assertions += 1;
+  };
+
+  // FTE conversion cases
+  const fteMixed = rpe.computeFteEquivalent(24, 2, 20, 40);
+  eq("mixed partTimeFte", fteMixed.partTimeFte, 1);
+  eq("mixed totalFte", fteMixed.totalFte, 25);
+
+  const fteFrac = rpe.computeFteEquivalent(10, 3, 15, 40);
+  eq("fractional partTimeFte", fteFrac.partTimeFte, 1.13);
+  eq("fractional totalFte", fteFrac.totalFte, 11.13);
+
+  const fteZeroStd = rpe.computeFteEquivalent(4, 2, 20, 0);
+  eq("zero stdHours fallback", fteZeroStd.standardHours, 40);
+  eq("zero stdHours totalFte", fteZeroStd.totalFte, 5);
+
+  const fteNeg = rpe.computeFteEquivalent(-5, -3, -10, -40);
+  eq("negative FT clamped", fteNeg.fullTimeCount, 0);
+  eq("negative PT clamped", fteNeg.partTimeCount, 0);
+  eq("negative totalFte clamped", fteNeg.totalFte, 0);
+
+  // Base SaaS calculation
+  const base = rpe.computeRevenuePerEmployee({
+    annualRevenue: 9_500_000,
+    operatingProfit: 1_900_000,
+    fullTimeCount: 24,
+    partTimeCount: 2,
+    avgPartTimeHoursPerWeek: 20,
+    standardFullTimeHoursPerWeek: 40,
+  });
+  eq("base hasValidFte", base.hasValidFte, true);
+  eq("base totalFte", base.totalFte, 25);
+  eq("base revenuePerEmployee", base.revenuePerEmployee, 380000);
+  eq("base monthlyRevenuePerEmployee", base.monthlyRevenuePerEmployee, 31666.67);
+  eq("base profitPerEmployee", base.profitPerEmployee, 76000);
+  eq("base operatingMarginPct", base.operatingMarginPct, 20);
+  eq("base tier", base.tier, "High Leverage");
+  eq("base benchmark count", base.benchmarkRows.length, 5);
+  eq("base SaaS status", base.benchmarkRows.find((r) => r.sector.startsWith("SaaS"))?.status, "within");
+  eq("base Services status", base.benchmarkRows.find((r) => r.sector === "Professional Services")?.status, "above");
+
+  // Zero FTE boundary
+  const zeroFte = rpe.computeRevenuePerEmployee({
+    annualRevenue: 1_000_000,
+    operatingProfit: 200_000,
+    fullTimeCount: 0,
+    partTimeCount: 0,
+    avgPartTimeHoursPerWeek: 20,
+    standardFullTimeHoursPerWeek: 40,
+  });
+  eq("zeroFte hasValidFte", zeroFte.hasValidFte, false);
+  eq("zeroFte revenuePerEmployee", zeroFte.revenuePerEmployee, 0);
+  eq("zeroFte monthlyRevenuePerEmployee", zeroFte.monthlyRevenuePerEmployee, 0);
+  eq("zeroFte profitPerEmployee", zeroFte.profitPerEmployee, 0);
+  eq("zeroFte operatingMarginPct", zeroFte.operatingMarginPct, 20);
+  eq("zeroFte tier", zeroFte.tier, "No FTE");
+  eq("zeroFte all benchmarks n/a", zeroFte.benchmarkRows.every((r) => r.status === "n/a"), true);
+
+  // Negative profit & negative revenue/headcount clamping
+  const loss = rpe.computeRevenuePerEmployee({
+    annualRevenue: 1_000_000,
+    operatingProfit: -500_000,
+    fullTimeCount: 10,
+    partTimeCount: 0,
+    avgPartTimeHoursPerWeek: 0,
+    standardFullTimeHoursPerWeek: 40,
+  });
+  eq("loss profitPerEmployee", loss.profitPerEmployee, -50000);
+  eq("loss operatingMarginPct", loss.operatingMarginPct, -50);
+  eq("loss tier", loss.tier, "Below Benchmark");
+
+  const negInputs = rpe.computeRevenuePerEmployee({
+    annualRevenue: -100,
+    operatingProfit: Number.NaN,
+    fullTimeCount: Number.POSITIVE_INFINITY,
+    partTimeCount: -2,
+    avgPartTimeHoursPerWeek: -0,
+    standardFullTimeHoursPerWeek: Number.NaN,
+  });
+  eq("neg revenue clamped", negInputs.annualRevenue, 0);
+  eq("NaN profit fallback", negInputs.operatingProfit, 0);
+  eq("Infinity FT fallback", negInputs.fullTimeCount, 0);
+  eq("negZero normalized", negInputs.avgPartTimeHoursPerWeek, 0);
+  eq("negInputs no valid FTE", negInputs.hasValidFte, false);
+
+  // Exact tier & benchmark boundary flips
+  const elite = rpe.computeRevenuePerEmployee({ annualRevenue: 1_000_000, operatingProfit: 0, fullTimeCount: 2, partTimeCount: 0, avgPartTimeHoursPerWeek: 0, standardFullTimeHoursPerWeek: 40 });
+  eq("elite tier exact 500k", elite.tier, "Elite Leverage");
+  const healthy = rpe.computeRevenuePerEmployee({ annualRevenue: 300_000, operatingProfit: 0, fullTimeCount: 2, partTimeCount: 0, avgPartTimeHoursPerWeek: 0, standardFullTimeHoursPerWeek: 40 });
+  eq("healthy tier exact 150k", healthy.tier, "Healthy Range");
+  const justBelowHealthy = rpe.computeRevenuePerEmployee({ annualRevenue: 299_998, operatingProfit: 0, fullTimeCount: 2, partTimeCount: 0, avgPartTimeHoursPerWeek: 0, standardFullTimeHoursPerWeek: 40 });
+  eq("below tier 149999", justBelowHealthy.tier, "Below Benchmark");
+  const saasExactLow = rpe.computeRevenuePerEmployee({ annualRevenue: 250_000, operatingProfit: 0, fullTimeCount: 1, partTimeCount: 0, avgPartTimeHoursPerWeek: 0, standardFullTimeHoursPerWeek: 40 });
+  eq("SaaS boundary exact low", saasExactLow.benchmarkRows[0].status, "within");
+  const saasBelowLow = rpe.computeRevenuePerEmployee({ annualRevenue: 249_999, operatingProfit: 0, fullTimeCount: 1, partTimeCount: 0, avgPartTimeHoursPerWeek: 0, standardFullTimeHoursPerWeek: 40 });
+  eq("SaaS boundary below low", saasBelowLow.benchmarkRows[0].status, "below");
+  const saasExactHigh = rpe.computeRevenuePerEmployee({ annualRevenue: 750_000, operatingProfit: 0, fullTimeCount: 1, partTimeCount: 0, avgPartTimeHoursPerWeek: 0, standardFullTimeHoursPerWeek: 40 });
+  eq("SaaS boundary exact high", saasExactHigh.benchmarkRows[0].status, "within");
+  const saasAboveHigh = rpe.computeRevenuePerEmployee({ annualRevenue: 750_001, operatingProfit: 0, fullTimeCount: 1, partTimeCount: 0, avgPartTimeHoursPerWeek: 0, standardFullTimeHoursPerWeek: 40 });
+  eq("SaaS boundary above high", saasAboveHigh.benchmarkRows[0].status, "above");
+
+  // Zero revenue margin guard
+  const zeroRev = rpe.computeRevenuePerEmployee({ annualRevenue: 0, operatingProfit: 1000, fullTimeCount: 5, partTimeCount: 0, avgPartTimeHoursPerWeek: 0, standardFullTimeHoursPerWeek: 40 });
+  eq("zero revenue margin 0", zeroRev.operatingMarginPct, 0);
+
+  // CSV escaping & content
+  eq("csv escape plain", rpe.escapeCsvField("SaaS"), "SaaS");
+  eq("csv escape comma+quote", rpe.escapeCsvField('A, "B"'), '"A, ""B"""');
+  const csvLines = rpe.buildRevenuePerEmployeeCsv(base).split("\r\n");
+  eq("csv header", csvLines[0], "Field,Value");
+  eq("csv line count", csvLines.length, 19);
+  eq("csv contains revPerEmployee", csvLines.some((l) => l === "Revenue per Employee (USD/FTE/yr),380000"), true);
+  eq("csv contains profitPerEmployee", csvLines.some((l) => l === "Profit per Employee (USD/FTE/yr),76000"), true);
+
+  // Share query round-trip with parseQueryNumber
+  const query = rpe.buildRevenuePerEmployeeShareQuery({
+    annualRevenue: 5_000_000,
+    operatingProfit: -250_000,
+    fullTimeCount: 12,
+    partTimeCount: 4,
+    avgPartTimeHoursPerWeek: 15,
+    standardFullTimeHoursPerWeek: 0,
+  });
+  const params = new URLSearchParams(query);
+  eq("share rev", parseQueryNumber(params, "rev"), 5_000_000);
+  eq("share profit negative", parseQueryNumber(params, "profit"), -250_000);
+  eq("share std fallback 40", parseQueryNumber(params, "std"), 40);
+
+  return assertions;
+}
+
 const unitCount = runParseQueryNumberUnitTests();
-console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber assertions green.`);
+const rpeCount = runRevenuePerEmployeeUnitTests();
+console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee assertions green.`);

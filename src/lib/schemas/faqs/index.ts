@@ -68,6 +68,7 @@ import { employeeUtilizationFaqs } from "./employeeUtilization";
 import { workEfficiencyFaqs } from "./workEfficiency";
 import { lawnMowingCostFaqs } from "./lawnMowingCost";
 import { handymanPricingFaqs } from "./handymanPricing";
+import { revenuePerEmployeeFaqs } from "./revenuePerEmployee";
 
 export function getIndustryFaqs(slug: string): FAQItem[] {
     switch (slug) {
@@ -195,6 +196,8 @@ export function getIndustryFaqs(slug: string): FAQItem[] {
             return lawnMowingCostFaqs;
         case "handyman-pricing":
             return handymanPricingFaqs;
+        case "revenue-per-employee":
+            return revenuePerEmployeeFaqs;
         default:
             return [];
     }
