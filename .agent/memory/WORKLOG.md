@@ -1,5 +1,9 @@
 # WORKLOG.md - Site 04 Engineering Activity Log
 
+## 2026-12-20: `BL-203 + BL-189` 第 64–65 套件双周工时/薪资计算器 + `physical-therapy`/`sales` 纯增量直答 (`TASK-097` / `DEC-066`, Commit `6fbf148`)
+- **执行概要**: 由双擎主力 B `antigravity (gemini-helium high)` 在隔离 worktree 交付 `5faa65e` → 总管 Neon 独立盲审与 2 项对抗变异验证 `--no-ff` 合入 `master`（`6fbf148`，回滚基线 `0e1cd21`）并推送 Cloudflare Pages 上线：新增 `/calculator/biweekly-time-card`（FLSA 按周独立 40h 加班/跨午夜/午休夹紧/CSV/8 FAQ 1:1）与 `/calculator/biweekly-payroll`（2026 年薪 26/27 期与时薪双模/401k 与医保 FICA 分口径/雇主成本/CSV/8 FAQ 1:1），并零改 Title/Desc/H1/URL 为 `/calculator/physical-therapy` 与 `/calculator/sales` 补首屏直答卡、FAQ 与上下文内链。
+- **验证证据**: `npm run check` / `npm run guard:all` 0 findings、`test:guard`（25 夹具 + 14 + 51 + 63 新断言）、SOP-13 变异 `10/10 KILLED`（Worker 8/8 + CTO 2/2）0 残留、`next build 343/343`、最大 chunk `219.26 KB`、`rel="sponsored"=0`、`/es noindex` 完好、`site_release_gate.py --sites 04` PASS、线上 5 路直抓 `HTTP 200`、IndexNow 已推（`growth.db #400–#403`）。
+
 ## 2026-12-19: `BL-178 + BL-169` 第 63 套件 `/calculator/revenue-per-employee` + 教程层与归因错位修内链 (`TASK-096` / `DEC-065`, Commit `ef057f4`)
 - **执行概要**: 由双擎主力 B `antigravity (gemini-helium-xhigh)` 在隔离 worktree 交付 `c3b5ea8` → 总管 Neon 盲审验证 `--no-ff` 合入 `master`（`ef057f4`，回滚基线 `a8e126f`）并推送 Cloudflare Pages 上线：新增 `/calculator/revenue-per-employee`（57c Title、1,513w、`NumericInput` + `parseQueryNumber` + 5 行业基准 + CSV + 8 FAQ 1:1 `FAQPage`），同步将 `/calculator/employee` 同名模块收口为摘要+内链防争词；6 张高曝光工具页补上下文内链至 `/guides` 并在 guides 补 3 个直答块；修净 3 处归因错位锚文本（`productivity-percentage`→`physical-therapy`、首页→`logistics` UPH / `snf-productivity`）。
 - **验证证据**: `npm run check` / `npm run guard:all` 0 findings、`test:guard`（25 夹具 + 14 + 51 单测）、SOP-13 变异 `7/7 KILLED` 0 残留、`next build 333/333`、最大 chunk `219.3 KB`、`rel="sponsored"=0`、`/es noindex` 完好、`site_release_gate.py --site 04` PASS、线上 6 路直抓全 `HTTP 200`（`growth.db #373–#375`）。
