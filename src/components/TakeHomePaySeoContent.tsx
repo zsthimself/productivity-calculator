@@ -64,7 +64,16 @@ export default function TakeHomePaySeoContent() {
                     <Link href="/calculator/exempt-vs-non-exempt" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Exempt vs Non-Exempt Calculator
                     </Link>{" "}
-                    runs the FLSA tests before a salary covers every hour.
+                    runs the FLSA tests before a salary covers every hour. For single paycheck math, 26 vs. 27 pay
+                    periods, and employer FICA + FUTA cost, open the{" "}
+                    <Link href="/calculator/biweekly-payroll" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        Biweekly Payroll Calculator
+                    </Link>
+                    , and track 14-day hourly shifts in the{" "}
+                    <Link href="/calculator/biweekly-time-card" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        Biweekly Time Card Calculator
+                    </Link>
+                    .
                 </p>
             </div>
 

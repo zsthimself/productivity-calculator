@@ -69,6 +69,8 @@ import { workEfficiencyFaqs } from "./workEfficiency";
 import { lawnMowingCostFaqs } from "./lawnMowingCost";
 import { handymanPricingFaqs } from "./handymanPricing";
 import { revenuePerEmployeeFaqs } from "./revenuePerEmployee";
+import { biweeklyTimeCardFaqs } from "./biweeklyTimeCard";
+import { biweeklyPayrollFaqs } from "./biweeklyPayroll";
 
 export function getIndustryFaqs(slug: string): FAQItem[] {
     switch (slug) {
@@ -198,6 +200,10 @@ export function getIndustryFaqs(slug: string): FAQItem[] {
             return handymanPricingFaqs;
         case "revenue-per-employee":
             return revenuePerEmployeeFaqs;
+        case "biweekly-time-card":
+            return biweeklyTimeCardFaqs;
+        case "biweekly-payroll":
+            return biweeklyPayrollFaqs;
         default:
             return [];
     }

@@ -1725,5 +1725,61 @@
       "good": 380000,
       "excellent": 500000
     }
+  },
+  {
+    "slug": "biweekly-time-card",
+    "name": "Biweekly Time Card",
+    "title": "Biweekly Time Card Calculator",
+    "description": "Free biweekly time card calculator with 14-day clock-in/out or hours entry, unpaid lunch deduction, overnight shift support, FLSA independent 40-hour workweek overtime, and CSV export.",
+    "inputs": [
+      {
+        "label": "Week 1 Hours",
+        "unit": "hours",
+        "key": "output",
+        "placeholder": "e.g., 44"
+      },
+      {
+        "label": "Week 2 Hours",
+        "unit": "hours",
+        "key": "input",
+        "placeholder": "e.g., 38"
+      }
+    ],
+    "resultLabel": "Biweekly Gross Pay",
+    "resultUnit": "USD",
+    "icon": "🗓️",
+    "benchmark": {
+      "average": 76,
+      "good": 80,
+      "excellent": 84
+    }
+  },
+  {
+    "slug": "biweekly-payroll",
+    "name": "Biweekly Payroll",
+    "title": "Biweekly Payroll Calculator",
+    "description": "Free biweekly payroll calculator for 2026. Switch between annual salary (26 or 27 pay periods) and hourly FLSA mode with federal withholding, FICA, state tax, pre-tax deductions, and employer cost.",
+    "inputs": [
+      {
+        "label": "Annual Salary",
+        "unit": "USD",
+        "key": "output",
+        "placeholder": "e.g., 78000"
+      },
+      {
+        "label": "Pay Periods / Year",
+        "unit": "periods",
+        "key": "input",
+        "placeholder": "e.g., 26"
+      }
+    ],
+    "resultLabel": "Biweekly Net Pay",
+    "resultUnit": "USD",
+    "icon": "💵",
+    "benchmark": {
+      "average": 2000,
+      "good": 3000,
+      "excellent": 4500
+    }
   }
 ]

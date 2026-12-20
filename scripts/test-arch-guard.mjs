@@ -601,4 +601,157 @@ function runRevenuePerEmployeeUnitTests() {
 
 const unitCount = runParseQueryNumberUnitTests();
 const rpeCount = runRevenuePerEmployeeUnitTests();
-console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee assertions green.`);
+const bl203Count = runBl203AndBl189Tests();
+console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee + ${bl203Count} BL-203/189 assertions green.`);
+
+function runBl203AndBl189Tests() {
+  const btc = loadTsLibModule("biweeklyTimeCard.ts");
+  const bp = loadTsLibModule("biweeklyPayroll.ts");
+  let assertions = 0;
+  const eq = (label, actual, expected) => {
+    assert.ok(Object.is(actual, expected), `BL203 [${label}]: expected ${String(expected)}, got ${String(actual)}`);
+    assertions += 1;
+  };
+  const ok = (label, cond) => {
+    assert.ok(cond, `BL203 [${label}]`);
+    assertions += 1;
+  };
+
+  // --- Biweekly Time Card: FLSA independent 40h workweek (45h + 35h = 75 reg + 5 OT) ---
+  const flsaDays = btc.createEmptyBiweeklyDays();
+  for (let i = 0; i < 5; i += 1) {
+    flsaDays[i] = { ...flsaDays[i], directHours: 9, lunchMinutes: 0 }; // Week 1: 45h
+    flsaDays[7 + i] = { ...flsaDays[7 + i], directHours: 7, lunchMinutes: 0 }; // Week 2: 35h
+  }
+  const flsaRes = btc.computeBiweeklyTimeCard(flsaDays, { ...btc.DEFAULT_TIME_CARD_CONFIG, mode: "hours", hourlyRate: 20 });
+  eq("flsa totalHours", flsaRes.totalHours, 80);
+  eq("flsa regularHours", flsaRes.regularHours, 75);
+  eq("flsa overtimeHours", flsaRes.overtimeHours, 5);
+  eq("flsa week1 OT", flsaRes.week1.overtimeHours, 5);
+  eq("flsa week2 OT", flsaRes.week2.overtimeHours, 0);
+  eq("flsa grossPay", flsaRes.grossPay, 1650);
+
+  // Daily cap guard (cannot exceed 24h in one day)
+  const overDay = btc.computeTimeCardDay({ week: 1, day: "Mon", clockIn: "", clockOut: "", lunchMinutes: 0, directHours: 30 }, "hours");
+  eq("daily max 24h clamped", overDay.netHours, 24);
+
+  // Sample preset: Week 1 = 44h (4 OT), Week 2 = 38h (0 OT)
+  const sampleDays = btc.createSampleBiweeklyDays();
+  const sampleRes = btc.computeBiweeklyTimeCard(sampleDays, btc.DEFAULT_TIME_CARD_CONFIG);
+  eq("sample week1 hrs", sampleRes.week1.totalHours, 44);
+  eq("sample week2 hrs", sampleRes.week2.totalHours, 38);
+  eq("sample regular hrs", sampleRes.regularHours, 78);
+  eq("sample overtime hrs", sampleRes.overtimeHours, 4);
+
+  // Overnight shift, equal punch, lunch clamp, negative/NaN, malformed time
+  const night = btc.computeTimeCardDay({ week: 1, day: "Mon", clockIn: "22:00", clockOut: "06:00", lunchMinutes: 30, directHours: 0 }, "clock");
+  eq("overnight flag", night.isOvernight, true);
+  eq("overnight netHours", night.netHours, 7.5);
+  const samePunch = btc.computeTimeCardDay({ week: 1, day: "Mon", clockIn: "09:00", clockOut: "09:00", lunchMinutes: 30, directHours: 0 }, "clock");
+  eq("equal punch netHours", samePunch.netHours, 0);
+  const bigLunch = btc.computeTimeCardDay({ week: 1, day: "Mon", clockIn: "", clockOut: "", lunchMinutes: 999, directHours: 4 }, "hours");
+  eq("oversized lunch clamped", bigLunch.netHours, 0);
+  const negInputs = btc.computeTimeCardDay({ week: 1, day: "Mon", clockIn: "", clockOut: "", lunchMinutes: -30, directHours: -5 }, "hours");
+  eq("negative hours clamped", negInputs.netHours, 0);
+  eq("negative break clamped", negInputs.appliedBreakMinutes, 0);
+  const badClock = btc.computeTimeCardDay({ week: 1, day: "Mon", clockIn: "25:99", clockOut: "17:00", lunchMinutes: 0, directHours: 0 }, "clock");
+  eq("bad clock error set", badClock.error !== null, true);
+  eq("bad clock netMinutes", badClock.netMinutes, 0);
+
+  // Double-time split (65h week, OT=40, DT=60)
+  const dtSplit = btc.splitWeeklyHoursAndPay(65, {
+    hourlyRate: 20, overtimeThreshold: 40, overtimeMultiplier: 1.5,
+    doubleTimeEnabled: true, doubleTimeThreshold: 60, doubleTimeMultiplier: 2,
+  });
+  eq("dt regularHours", dtSplit.regularHours, 40);
+  eq("dt overtimeHours", dtSplit.overtimeHours, 20);
+  eq("dt doubleTimeHours", dtSplit.doubleTimeHours, 5);
+  eq("dt grossPay", dtSplit.grossPay, 1600);
+
+  // CSV escaping & format
+  eq("tc csv escape", btc.escapeCsvField('Mon, "OT"'), '"Mon, ""OT"""');
+  const tcCsv = btc.buildBiweeklyTimeCardCsv(sampleDays, sampleRes);
+  ok("tc csv header", tcCsv.startsWith("Week,Day,Clock In,Clock Out,Lunch (min),Net (HH:MM),Net (hrs),Overnight\r\n"));
+  ok("tc csv total row", tcCsv.includes("BIWEEKLY TOTAL (FLSA)"));
+
+  // --- Biweekly Payroll: salary ÷ 26 vs 27, pre-tax deduction order, FICA & employer FUTA ---
+  const sal26 = bp.computeBiweeklyPayroll(bp.DEFAULT_SALARY_PAYROLL_INPUT);
+  eq("salary 26 grossPay", sal26.grossPay, 3000);
+  eq("salary 26 ficaWagesAnnual", sal26.ficaWagesAnnual, 74880); // 401k does NOT reduce FICA
+  eq("salary 26 federalTaxableAnnual", sal26.federalTaxableAnnual, 54880); // 78000 - 3900 - 3120 - 16100
+  eq("salary 26 employerFuta", sal26.employerFuta, 1.62); // 7000 * 0.006 / 26 = 1.615...
+  eq("salary 26 employerFicaTotal", sal26.employerFicaTotal, 220.32); // 178.56 + 41.76
+  eq("salary 26 employerTotalCost", sal26.employerTotalCost, 3221.94);
+
+  const sal27 = bp.computeBiweeklyPayroll({ ...bp.DEFAULT_SALARY_PAYROLL_INPUT, payPeriodsPerYear: 27 });
+  eq("salary 27 grossPay", sal27.grossPay, 2888.89);
+
+  // High-income SS cap & Additional Medicare
+  const highEarner = bp.computeBiweeklyPayroll({
+    ...bp.DEFAULT_SALARY_PAYROLL_INPUT,
+    annualSalary: 260_000, preTax401kPerPeriod: 0, preTaxHealthPerPeriod: 0, stateTaxRatePct: 0,
+  });
+  eq("high earner ssWageBaseCapped", highEarner.ssWageBaseCapped, true);
+  eq("high earner addl medicare > 0", highEarner.employeeAdditionalMedicare > 0, true);
+
+  // Hourly FLSA delegation & negative/zero/over-gross clamping
+  const hourly = bp.computeBiweeklyPayroll(bp.SAMPLE_HOURLY_PAYROLL_INPUT);
+  eq("hourly regularHours", hourly.regularHours, 78);
+  eq("hourly overtimeHours", hourly.overtimeHours, 4);
+  eq("hourly grossPay", hourly.grossPay, 2352);
+
+  const zeroPay = bp.computeBiweeklyPayroll({
+    ...bp.DEFAULT_SALARY_PAYROLL_INPUT,
+    annualSalary: -5000, preTax401kPerPeriod: 999, preTaxHealthPerPeriod: 999, stateTaxRatePct: -5,
+  });
+  eq("neg salary clamped gross", zeroPay.grossPay, 0);
+  eq("over-gross preTax clamped", zeroPay.preTaxTotal, 0);
+  eq("neg salary netPay 0", zeroPay.netPay, 0);
+  eq("neg salary employerTotalCost 0", zeroPay.employerTotalCost, 0);
+
+  const bpCsv = bp.buildBiweeklyPayrollCsv(sal26);
+  ok("bp csv net pay", bpCsv.includes(`Employee Biweekly Net Pay (USD),${sal26.netPay.toFixed(2)}`));
+  ok("bp csv employer cost", bpCsv.includes(`Employer Biweekly True Labor Cost (USD),${sal26.employerTotalCost.toFixed(2)}`));
+
+  // --- SEO, Meta Anti-Cannibalization, Sitemap, LLMS, Cluster, BL-189 Untouched Title/H1 & FAQ 1:1 ---
+  const read = (rel) => fs.readFileSync(path.join(TARGET_ROOT, rel), "utf8");
+  const sitemap = read("public/sitemap.xml");
+  const llms = read("public/llms.txt");
+  const cluster = read("src/components/PayrollClusterLinks.tsx");
+  const metaExtra = read("src/lib/calculatorMetaExtra.ts");
+  const metaCore = read("src/lib/calculatorMetaCore.ts");
+  for (const slug of ["biweekly-time-card", "biweekly-payroll"]) {
+    ok(`sitemap has ${slug}`, sitemap.includes(`/calculator/${slug}`));
+    ok(`llms has ${slug}`, llms.includes(`/calculator/${slug}`));
+    ok(`cluster has ${slug}`, cluster.includes(`"${slug}"`));
+  }
+
+  const tcMetaMatch = /BIWEEKLY_TIME_CARD_META[\s\S]*?metaTitle:\s*"([^"]+)"/.exec(metaExtra);
+  const bpMetaMatch = /BIWEEKLY_PAYROLL_META[\s\S]*?metaTitle:\s*"([^"]+)"/.exec(metaExtra);
+  ok("biweekly-time-card title <= 60", Boolean(tcMetaMatch && tcMetaMatch[1].length <= 60));
+  ok("biweekly-time-card anti-cannibal", Boolean(tcMetaMatch && !/overtime calculator|\bpto\b/i.test(tcMetaMatch[1])));
+  ok("biweekly-payroll title <= 60", Boolean(bpMetaMatch && bpMetaMatch[1].length <= 60));
+
+  // BL-189: PT and Sales Title & H1 must remain byte-for-byte untouched
+  ok("PT metaTitle preserved", metaCore.includes('metaTitle: "Physical Therapy Productivity Calculator | PT & OT"'));
+  ok("PT titlePrefix preserved", metaCore.includes('titlePrefix: "Physical Therapy (PT)"'));
+  ok("Sales metaTitle preserved", metaCore.includes('metaTitle: "Sales Productivity Calculator (2026): Free Sales Team Tool"'));
+  ok("Sales titlePrefix preserved", metaCore.includes('titlePrefix: "Sales Pipeline & Quota"'));
+
+  // BL-189: FAQ 1:1 verbatim match between schema & visible content
+  const salesSchema = read("src/lib/schemas/faqs/sales.ts");
+  const salesSeo = read("src/components/SalesProductivitySeoContent.tsx");
+  const salesAnswer = "The best productivity calculator for sales teams measures three metrics together: Quota Attainment = (Actual Revenue ÷ Quota) × 100, Revenue per Rep = Closed Revenue ÷ Sales Reps, and Sales Velocity = (Opps × Win Rate % × ACV) ÷ Cycle Days, plus Sales per Selling Hour to spot CRM drag.";
+  ok("sales FAQ schema sync", salesSchema.includes(salesAnswer));
+  ok("sales SEO visible sync", salesSeo.includes(salesAnswer));
+  ok("sales links revenue-per-employee", salesSeo.includes("/calculator/revenue-per-employee"));
+  ok("sales links biweekly-payroll", salesSeo.includes("/calculator/biweekly-payroll"));
+
+  const ptSchema = read("src/lib/schemas/faqs/physicalTherapy.ts");
+  const ptSeo = read("src/components/PhysicalTherapySeoContent.tsx");
+  const ptAnswer = "Most outpatient and skilled nursing clinics target 80%–85% physical therapy productivity: (Billable Minutes ÷ Paid Minutes) × 100 after subtracting unpaid lunch. Under the Medicare 8-Minute Rule, timed CPT codes earn 1 unit at 8–22 minutes, 2 at 23–37, 3 at 38–52, and 4 at 53–67 minutes.";
+  ok("pt FAQ schema sync", ptSchema.includes(ptAnswer));
+  ok("pt SEO visible sync", ptSeo.includes(ptAnswer));
+
+  return assertions;
+}

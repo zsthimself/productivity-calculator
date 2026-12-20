@@ -32,4 +32,8 @@ export const physicalTherapyFaqs: FAQItem[] = [
         question: "What is the difference between timed and untimed CPT codes in PT billing?",
         answer: "Timed CPT codes (like 97110 for therapeutic exercise, 97112 for neuromuscular re-education, and 97140 for manual therapy) require direct one-on-one contact and are billed in 15-minute increments governed by the 8-minute rule. Untimed CPT codes (such as 97161–97163 for PT evaluations or 97597 for wound care) are billed as a single unit regardless of whether the procedure took 20, 45, or 60 minutes.",
     },
+    {
+        question: "What is the physical therapy productivity benchmark and how does it relate to the 8-Minute Rule?",
+        answer: "Most outpatient and skilled nursing clinics target 80%–85% physical therapy productivity: (Billable Minutes ÷ Paid Minutes) × 100 after subtracting unpaid lunch. Under the Medicare 8-Minute Rule, timed CPT codes earn 1 unit at 8–22 minutes, 2 at 23–37, 3 at 38–52, and 4 at 53–67 minutes.",
+    },
 ];

@@ -13,6 +13,8 @@ interface PayrollClusterLinksProps {
 
 const CLUSTER_LINKS: { slug: string; label: string }[] = [
     { slug: "time-card-with-lunch", label: "Time Card Calculator with Lunch" },
+    { slug: "biweekly-time-card", label: "Biweekly Time Card Calculator" },
+    { slug: "biweekly-payroll", label: "Biweekly Payroll Calculator" },
     { slug: "overtime-pay", label: "Overtime Pay Calculator" },
     { slug: "pto-accrual", label: "PTO Accrual Calculator" },
     { slug: "cost-of-an-employee", label: "Cost of an Employee Calculator" },

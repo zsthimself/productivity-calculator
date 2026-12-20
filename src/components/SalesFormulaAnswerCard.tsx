@@ -28,6 +28,14 @@ export default function SalesFormulaAnswerCard() {
         pass. Use revenue per rep for capacity planning and sales per hour to
         expose CRM drag.
       </p>
+      <div className="mt-4 pt-4 border-t border-white/10 space-y-1.5">
+        <h3 className="font-display text-base md:text-lg font-bold text-white">
+          What is the best productivity calculator for sales teams?
+        </h3>
+        <p className="text-sm text-[var(--text-secondary)] font-body leading-relaxed">
+          The best productivity calculator for sales teams measures three metrics together: Quota Attainment = (Actual Revenue ÷ Quota) × 100, Revenue per Rep = Closed Revenue ÷ Sales Reps, and Sales Velocity = (Opps × Win Rate % × ACV) ÷ Cycle Days, plus Sales per Selling Hour to spot CRM drag.
+        </p>
+      </div>
     </section>
   );
 }

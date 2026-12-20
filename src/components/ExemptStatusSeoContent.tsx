@@ -136,7 +136,15 @@ export default function ExemptStatusSeoContent() {
                     <Link href="/calculator/take-home-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Take Home Pay Calculator
                     </Link>{" "}
-                    shows what the salary actually nets after federal tax, FICA and state tax in all 50 states, and the{" "}
+                    shows what the salary actually nets after federal tax, FICA and state tax in all 50 states, the{" "}
+                    <Link href="/calculator/biweekly-time-card" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        Biweekly Time Card Calculator
+                    </Link>{" "}
+                    enforces independent 40-hour FLSA weeks on two-week timesheets, the{" "}
+                    <Link href="/calculator/biweekly-payroll" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        Biweekly Payroll Calculator
+                    </Link>{" "}
+                    projects employee net pay and employer FICA + FUTA cost, and the{" "}
                     <Link href="/calculator/paid-sick-leave" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Paid Sick Leave Calculator
                     </Link>{" "}
