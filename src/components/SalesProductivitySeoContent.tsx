@@ -275,7 +275,15 @@ export default function SalesProductivitySeoContent() {
           <Link href="/calculator/labor" className="text-indigo-400 hover:underline font-semibold">
             labor productivity calculator
           </Link>{" "}
-          when the question is output per paid hour rather than revenue per rep.
+          when the question is output per paid hour rather than revenue per rep. For company-wide output per FTE, check the{" "}
+          <Link href="/calculator/revenue-per-employee" className="text-indigo-400 hover:underline font-semibold">
+            revenue per employee calculator
+          </Link>
+          , and to model rep compensation paychecks with taxes, use the{" "}
+          <Link href="/calculator/biweekly-payroll" className="text-indigo-400 hover:underline font-semibold">
+            biweekly payroll calculator
+          </Link>
+          .
         </p>
 
         <div className="overflow-x-auto rounded-xl border border-border/60 bg-card/30">
@@ -391,7 +399,7 @@ export default function SalesProductivitySeoContent() {
               <span className="transition group-open:rotate-180">▾</span>
             </summary>
             <p className="mt-3 text-xs text-muted-foreground leading-normal">
-              <strong>The best productivity calculator for sales teams measures three things at once: Quota Attainment, Pipeline Velocity, and Sales Per Hour.</strong> Rather than merely measuring backward-looking closed revenue, our specialized calculator reveals how changes in average contract value, sales cycle duration, and qualified win rates alter daily pipeline throughput.
+              The best productivity calculator for sales teams measures three metrics together: Quota Attainment = (Actual Revenue ÷ Quota) × 100, Revenue per Rep = Closed Revenue ÷ Sales Reps, and Sales Velocity = (Opps × Win Rate % × ACV) ÷ Cycle Days, plus Sales per Selling Hour to spot CRM drag.
             </p>
           </details>
 

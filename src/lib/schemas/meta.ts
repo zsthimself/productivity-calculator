@@ -394,6 +394,18 @@ export function getIndustryMeta(
                 description:
                     "Free revenue per employee calculator with FTE conversion, profit per employee, operating margin, 5 industry benchmarks, and 1-click CSV export.",
             };
+        case "biweekly-time-card":
+            return {
+                name: "Biweekly Time Card Calculator",
+                description:
+                    "Free biweekly time card calculator and biweekly timesheet calculator with lunch breaks, overnight shifts, independent 40-hour workweek FLSA math, and CSV export.",
+            };
+        case "biweekly-payroll":
+            return {
+                name: "Biweekly Payroll Calculator",
+                description:
+                    "Free 2026 biweekly payroll calculator for salary (26 or 27 pay periods) and hourly FLSA pay. Estimate net paycheck, pre-tax deductions, FICA, state tax, and employer cost.",
+            };
         default:
             return {
                 name: fallbackTitle,

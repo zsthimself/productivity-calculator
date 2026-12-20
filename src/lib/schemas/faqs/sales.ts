@@ -10,7 +10,7 @@ import { FAQItem } from "./types";
 export const salesFaqs: FAQItem[] = [
     {
         question: "What is the best productivity calculator for sales teams?",
-        answer: "The best sales productivity calculator measures revenue generated per full-time sales rep (Revenue per Rep) alongside activity velocity: Sales Productivity = Total Closed Revenue ÷ Total Sales Headcount (or Selling Hours). Leading B2B SaaS and enterprise revenue teams use this calculator to establish realistic rep quotas, evaluate pipeline velocity, and benchmark sales capacity across quarters.",
+        answer: "The best productivity calculator for sales teams measures three metrics together: Quota Attainment = (Actual Revenue ÷ Quota) × 100, Revenue per Rep = Closed Revenue ÷ Sales Reps, and Sales Velocity = (Opps × Win Rate % × ACV) ÷ Cycle Days, plus Sales per Selling Hour to spot CRM drag.",
     },
     {
         question: "What is Sales Velocity and why is it superior to static quota attainment?",

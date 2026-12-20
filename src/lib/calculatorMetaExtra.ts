@@ -308,3 +308,41 @@ export const REVENUE_PER_EMPLOYEE_META: IndustrySuiteMeta = {
         "operating leverage calculator",
     ],
 };
+
+export const BIWEEKLY_TIME_CARD_META: IndustrySuiteMeta = {
+    badgeText: "Biweekly Timesheet & FLSA Pay Suite",
+    titlePrefix: "Biweekly Time Card",
+    titleSuffix: "Calculator",
+    subtitle:
+        "Log 14 days across Week 1 and Week 2 with unpaid lunch deductions, overnight shifts, independent 40-hour FLSA workweek overtime, optional double-time, and CSV export.",
+    metaTitle: "Biweekly Time Card Calculator | FLSA 40-Hour Rule",
+    metaDescription:
+        "Free biweekly time card calculator and biweekly timesheet calculator with lunch breaks, overnight shifts, independent 40-hour workweek FLSA math, and CSV export.",
+    keywords: [
+        "biweekly time card calculator",
+        "biweekly timesheet calculator",
+        "two week time card calculator",
+        "flsa biweekly hours calculator",
+        "time card calculator with lunch break",
+        "14 day timesheet calculator",
+    ],
+};
+
+export const BIWEEKLY_PAYROLL_META: IndustrySuiteMeta = {
+    badgeText: "2026 Biweekly Paycheck & Employer Cost",
+    titlePrefix: "Biweekly Payroll",
+    titleSuffix: "Calculator",
+    subtitle:
+        "Calculate 2026 biweekly gross pay, net take-home pay, federal withholding, FICA, state tax, and employer FICA plus FUTA cost across salary (26/27 periods) or hourly FLSA mode.",
+    metaTitle: "Biweekly Payroll Calculator | 2026 Taxes & Net Pay",
+    metaDescription:
+        "Free 2026 biweekly payroll calculator for salary (26 or 27 pay periods) and hourly FLSA pay. Estimate net paycheck, pre-tax deductions, FICA, state tax, and employer cost.",
+    keywords: [
+        "biweekly payroll calculator",
+        "biweekly paycheck calculator 2026",
+        "salary to biweekly calculator",
+        "26 vs 27 pay periods calculator",
+        "employer payroll cost calculator",
+        "biweekly tax withholding calculator",
+    ],
+};

@@ -196,7 +196,11 @@ export default function HoursTrackerSeoContent() {
                     <Link href="/calculator/time-card-with-lunch" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Time Card Calculator with Lunch
                     </Link>{" "}
-                    turns punches into weekly hours, and the{" "}
+                    turns punches into weekly hours, the{" "}
+                    <Link href="/calculator/biweekly-time-card" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        Biweekly Time Card Calculator
+                    </Link>{" "}
+                    splits two-week pay periods under FLSA rules, and the{" "}
                     <Link href="/calculator/overtime-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Overtime Pay &amp; Time and a Half Calculator
                     </Link>{" "}
