@@ -28,6 +28,11 @@ export default function ProductivityPercentageSeoContent() {
                     <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         how to calculate productivity guide
                     </Link>
+                    . This page focuses strictly on shift percentage and quota comparisons; for revenue per FTE, profit
+                    per employee, compensation ROI, and department headcount ratios, use our dedicated{" "}
+                    <Link href="/calculator/employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        Employee Productivity Calculator
+                    </Link>
                     .
                 </p>
 
@@ -319,6 +324,11 @@ export default function ProductivityPercentageSeoContent() {
                         href: "/calculator/cleaning-services",
                         anchor: "Cleaning Services Productivity Calculator (ISSA 612 Cleaning Times)",
                         note: "Calculate commercial cleaning sq ft per hour and crew hours per 1,000 sq ft.",
+                    },
+                    {
+                        href: "/calculator/employee",
+                        anchor: "Employee Productivity Calculator",
+                        note: "Measure revenue per FTE, profit per employee, ROI multiplier, and department quotas (separate from shift %).",
                     },
                     {
                         href: "/calculator/productivity-index",

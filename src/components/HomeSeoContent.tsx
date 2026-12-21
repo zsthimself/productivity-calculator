@@ -132,14 +132,15 @@ export default function HomeSeoContent() {
               >
                 Manufacturing Productivity Calculator
               </Link>{" "}
-              instead of this general output ÷ input baseline, or open the{" "}
+              instead of this general output ÷ input baseline. To measure revenue per FTE, profit per employee,
+              compensation ROI, or department quotas, use the dedicated{" "}
               <Link
                 href="/calculator/employee"
                 className="text-[var(--neon-cyan)] hover:underline font-semibold"
               >
                 Employee Productivity Calculator
               </Link>{" "}
-              for department quotas and compensation ROI.
+              rather than this general calculator.
             </p>
 
             <h3 className="font-display text-xl font-semibold text-white mt-10 mb-4">
