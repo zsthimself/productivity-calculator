@@ -1,11 +1,13 @@
 /**
- * [INPUT]: None (Static semantic workforce employee productivity content, SVG diagram, and benchmark tables)
+ * [INPUT]: employeeFaqs from @/lib/schemas/faqs/employee, ProductivityClusterLinks, next/image, next/link
  * [OUTPUT]: EmployeeProductivitySeoContent component for /calculator/employee
- * [POS]: High-density executive reference, S&P 500 benchmark matrix, department quotas, and FAQ section
- * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ * [POS]: High-density executive reference, S&P 500 benchmark matrix, department quotas, 1:1 synced FAQ, and sibling cluster cross-links
+ * [PROTOCOL]: 变更时更新此头部，并同步检查 FAQ 一致性与正文词数 (<= 1,800 words)
  */
 import Image from "next/image";
 import Link from "next/link";
+import { employeeFaqs } from "@/lib/schemas/faqs/employee";
+import ProductivityClusterLinks from "@/components/ProductivityClusterLinks";
 
 export default function EmployeeProductivitySeoContent() {
   return (
@@ -310,81 +312,71 @@ export default function EmployeeProductivitySeoContent() {
         </ul>
       </div>
 
-      {/* Frequently Asked Questions */}
-      <div className="card-neon rounded-2xl p-8 md:p-12 space-y-8">
+      {/* Frequently Asked Questions (1:1 synced with employeeFaqs JSON-LD) */}
+      <div className="card-neon rounded-2xl p-8 md:p-12 space-y-6">
         <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
           Frequently Asked Questions About Employee Productivity
         </h2>
 
-        <div className="space-y-6">
-          <div className="space-y-2 border-b border-white/10 pb-5">
-            <h3 className="font-display text-base md:text-lg font-bold text-[var(--neon-cyan)]">
-              How is employee productivity calculated?
-            </h3>
-            <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
-              Employee productivity is primarily calculated by dividing total business revenue by full-time equivalent staff: <code>Revenue per Employee = Total Gross Revenue ÷ Total FTE Headcount</code>. For specific departments, output can also be measured as units, projects, or deals closed divided by team headcount.
-            </p>
-          </div>
-
-          <div className="space-y-2 border-b border-white/10 pb-5">
-            <h3 className="font-display text-base md:text-lg font-bold text-[var(--neon-cyan)]">
-              What is a good revenue per employee benchmark?
-            </h3>
-            <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
-              Across S&amp;P 500 companies, the overall median revenue per employee is approximately $320,000. In digital technology and software businesses, top-quartile companies generate between $400,000 and $1,000,000+ per employee. In professional services and agencies, $150,000 to $250,000 is considered a sustainable benchmark.
-            </p>
-          </div>
-
-          <div className="space-y-2 border-b border-white/10 pb-5">
-            <h3 className="font-display text-base md:text-lg font-bold text-[var(--neon-cyan)]">
-              What is the difference between employee productivity and labor productivity?
-            </h3>
-            <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
-              Labor productivity typically measures short-term micro output per labor hour (e.g., units made per man-hour in a factory or warehouse). Employee productivity is a broader strategic and executive metric evaluating corporate revenue, operating leverage, and profit generated per full-time headcount annually.
-            </p>
-          </div>
-
-          <div className="space-y-2 border-b border-white/10 pb-5">
-            <h3 className="font-display text-base md:text-lg font-bold text-[var(--neon-cyan)]">
-              How do part-time workers and contractors factor into FTE calculations?
-            </h3>
-            <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
-              Part-time workers and contractors are converted into Full-Time Equivalents (FTE) based on standard working hours. For example, two part-time employees working 20 hours per week equate to 1.0 FTE (40 hours total). A company with 10 full-time staff and 4 half-time contractors has a total headcount of 12.0 FTEs.
-            </p>
-          </div>
-
-          <div className="space-y-2 border-b border-white/10 pb-5">
-            <h3 className="font-display text-base md:text-lg font-bold text-[var(--neon-cyan)]">
-              What is a good employee ROI ratio?
-            </h3>
-            <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
-              A healthy employee ROI multiplier is between 3.0x and 5.0x: an employee should ideally generate $3.00 to $5.00 in gross client value or business revenue for every $1.00 of loaded compensation (salary, medical benefits, taxes, and software) paid by the company. Ratios below 2.0x leave little margin for overhead and profitability.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <h3 className="font-display text-base md:text-lg font-bold text-[var(--neon-cyan)]">
-              How can a company increase profit per employee?
-            </h3>
-            <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
-              To increase profit per employee, leadership should eliminate low-margin service offerings, automate manual tasks through software tools, establish disciplined hiring standards that prioritize talent density over raw headcount growth, and realign sales incentives around high-margin recurring revenue products.
-            </p>
-          </div>
+        <div className="space-y-4">
+          {employeeFaqs.map((faq) => (
+            <details
+              key={faq.question}
+              className="group rounded-xl bg-slate-900/60 border border-white/10 p-4"
+            >
+              <summary className="font-display text-base md:text-lg font-bold text-white cursor-pointer list-none flex justify-between items-center gap-3">
+                <span>{faq.question}</span>
+                <span className="text-[var(--neon-cyan)] text-xs font-mono group-open:rotate-45 transition-transform">
+                  +
+                </span>
+              </summary>
+              <p className="mt-2.5 text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
         </div>
       </div>
 
-      {/* Related Reading */}
-      <div className="card-neon rounded-2xl p-8 md:p-12 space-y-4">
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-          Related Reading &amp; Formula References
-        </h2>
-        <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
-          Revenue per employee is one branch of a single universal equation. For the complete output ÷ input framework, cross-industry formula reference table, and the most common measurement mistakes, read the{" "}
-          <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-            Complete Productivity Formula Guide
-          </Link>.
-        </p>
-      </div>
+      {/* Sibling Workforce & Efficiency Cluster Links */}
+      <ProductivityClusterLinks
+        currentSlug="employee"
+        heading="Related Workforce, Payroll &amp; Productivity Calculators"
+        intro="Connect company-wide FTE productivity with specialized hourly, percentage, payroll, and cost-burden calculators:"
+        variant="neon"
+        links={[
+          {
+            href: "/calculator/revenue-per-employee",
+            anchor: "Revenue Per Employee Calculator",
+            note: "Part-time FTE conversion, operating margin, 5-sector benchmarks, and 1-click CSV export.",
+          },
+          {
+            href: "/calculator/labor",
+            anchor: "Labor Productivity Calculator",
+            note: "Measure micro output per worked hour, units per labor hour, and shift cost per unit.",
+          },
+          {
+            href: "/calculator/productivity-percentage",
+            anchor: "Productivity Percentage Calculator",
+            note: "Calculate daily shift percentage with unpaid lunch deduction and target clock-out pacing.",
+          },
+          {
+            href: "/calculator/biweekly-payroll",
+            anchor: "Biweekly Payroll Calculator",
+            note: "Compute gross-to-net biweekly pay, employer FICA/FUTA taxes, and true payroll cost.",
+          },
+          {
+            href: "/calculator/cost-of-an-employee",
+            anchor: "Cost of an Employee Calculator",
+            note: "Estimate fully loaded annual compensation including benefits, taxes, and overhead.",
+          },
+          {
+            href: "/guides/how-to-calculate-productivity",
+            anchor: "Complete Productivity Formula Guide",
+            note: "Universal output ÷ input equation, worked examples, and measurement pitfalls.",
+          },
+        ]}
+      />
     </section>
   );
 }

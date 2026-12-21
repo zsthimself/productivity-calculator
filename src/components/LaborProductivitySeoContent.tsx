@@ -257,12 +257,12 @@ export default function LaborProductivitySeoContent() {
           <Link href="/calculator/sales" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             sales productivity calculator
           </Link>{" "}
-          adds quota attainment and pipeline velocity on top of revenue per rep. When the question is the fully loaded
-          cost behind each hour, the{" "}
+          adds quota attainment and pipeline velocity on top of revenue per rep. When the question is annual revenue
+          per FTE, profit per employee, compensation ROI, or department quotas rather than hourly units, switch to the{" "}
           <Link href="/calculator/employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-            employee productivity calculator
-          </Link>{" "}
-          covers salary, payroll taxes, and benefits, and for plant-level OEE and units per hour the{" "}
+            Employee Productivity Calculator
+          </Link>
+          , and for plant-level OEE and units per hour the{" "}
           <Link href="/calculator/manufacturing" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             manufacturing productivity calculator
           </Link>{" "}
@@ -446,7 +446,11 @@ export default function LaborProductivitySeoContent() {
           <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             Complete Productivity Formula Guide
           </Link>{" "}
-          for the universal output ÷ input equation, worked cross-industry examples, Excel templates, and the five measurement mistakes that distort labor reporting.
+          for the universal output ÷ input equation, worked cross-industry examples, Excel templates, and the five measurement mistakes that distort labor reporting. To compare company-wide headcount leverage instead of shift hours, open the{" "}
+          <Link href="/calculator/employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            Employee Productivity Calculator
+          </Link>
+          .
         </p>
       </div>
     </section>

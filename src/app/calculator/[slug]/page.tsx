@@ -28,6 +28,7 @@ import CleaningIssaAnswerCard from "@/components/CleaningIssaAnswerCard";
 import TimeEfficiencyAnswerCard from "@/components/TimeEfficiencyAnswerCard";
 import ProductivityPercentageAnswerCard from "@/components/ProductivityPercentageAnswerCard";
 import RevenuePerEmployeeAnswerCard from "@/components/RevenuePerEmployeeAnswerCard";
+import EmployeeProductivityAnswerCard from "@/components/EmployeeProductivityAnswerCard";
 import BiweeklyTimeCardAnswerCard from "@/components/BiweeklyTimeCardAnswerCard";
 import BiweeklyPayrollAnswerCard from "@/components/BiweeklyPayrollAnswerCard";
 import PhysicalTherapyAnswerCard from "@/components/PhysicalTherapyAnswerCard";
@@ -257,6 +258,7 @@ export default async function IndustryCalculatorPage({ params }: PageProps) {
                     {slug === "cleaning-services" ? <CleaningIssaAnswerCard /> : null}
                     {slug === "time-efficiency" ? <TimeEfficiencyAnswerCard /> : null}
                     {slug === "productivity-percentage" ? <ProductivityPercentageAnswerCard /> : null}
+                    {slug === "employee" ? <EmployeeProductivityAnswerCard /> : null}
                     {slug === "revenue-per-employee" ? <RevenuePerEmployeeAnswerCard /> : null}
                     {slug === "biweekly-time-card" ? <BiweeklyTimeCardAnswerCard /> : null}
                     {slug === "biweekly-payroll" ? <BiweeklyPayrollAnswerCard /> : null}
