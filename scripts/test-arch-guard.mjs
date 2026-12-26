@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 依赖 Node 内置 assert/child_process/fs/module/os/path/process 与 typescript；通过子进程调用 scripts/arch-guard.mjs 并编译测验 src/lib/numericInput.ts
- * [OUTPUT]: 离线测试套件（覆盖干净放行、假阳性免疫、A01-A08 全规则单测、A07 全部子项、A01-A03 +1 棘轮阻断、A02/A08 零豁免严格阻断与 parseQueryNumber 运行时单测）；
+ * [INPUT]: 依赖 Node 内置 assert/child_process/fs/module/os/path/process 与 typescript；通过子进程调用 scripts/arch-guard.mjs 并编译测验 src/lib/numericInput.ts；HTML 产物断言来自 ./guard-html-assertions.mjs
+ * [OUTPUT]: 离线测试套件（覆盖干净放行、假阳性免疫、A01-A08 全规则单测、A07 全部子项、A01-A03 +1 棘轮阻断、A02/A08 零豁免严格阻断、parseQueryNumber 运行时单测与 BL-212/BL-293 构建产物 HTML 断言）；
  *          全部通过退出码 0，任一断言失败抛错并以非零码退出，tmp 目录在 finally 中强制清理
  * [POS]: scripts/ 的 arch-guard 自证与回归守卫（npm run test:guard 核心执行体），零外部生产依赖
  * [PROTOCOL]: 新增或调整 scripts/arch-guard.mjs 规则或子项时同步增补对应断言用例
@@ -14,6 +14,7 @@ import os from "node:os";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { runBl212Tests, runBl293Tests } from "./guard-html-assertions.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rootFlagIdx = process.argv.indexOf("--root");
@@ -602,8 +603,9 @@ function runRevenuePerEmployeeUnitTests() {
 const unitCount = runParseQueryNumberUnitTests();
 const rpeCount = runRevenuePerEmployeeUnitTests();
 const bl203Count = runBl203AndBl189Tests();
-const bl212Count = runBl212Tests();
-console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee + ${bl203Count} BL-203/189 + ${bl212Count} BL-212 assertions green.`);
+const bl212Count = runBl212Tests(TARGET_ROOT);
+const bl293Count = runBl293Tests(TARGET_ROOT);
+console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee + ${bl203Count} BL-203/189 + ${bl212Count} BL-212 + ${bl293Count} BL-293 assertions green.`);
 
 function runBl203AndBl189Tests() {
   const btc = loadTsLibModule("biweeklyTimeCard.ts");
@@ -755,40 +757,4 @@ function runBl203AndBl189Tests() {
   ok("pt SEO visible sync", ptSeo.includes(ptAnswer));
 
   return assertions;
-}
-
-function runBl212Tests() {
-  let n = 0;
-  const ok = (label, cond) => { assert.ok(cond, `BL212 [${label}]`); n += 1; };
-  const rd = (rel) => fs.readFileSync(path.join(TARGET_ROOT, rel), "utf8");
-  const dec = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'");
-  const mainOnly = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "").replace(/<footer[\s\S]*?<\/footer>/gi, "").split('id="industries"')[0];
-  const empAnchor = /<a\b[^>]*\bhref="\/calculator\/employee"[^>]*>Employee Productivity Calculator<\/a>/;
-  ok("home Title src", rd("src/app/page.tsx").includes('const HOME_TITLE = "Productivity Calculator: 48 Free Tools, No Signup";'));
-  ok("pct metaTitle src", rd("src/lib/calculatorMetaExtended.ts").includes('metaTitle: "Productivity Percentage Calculator: Shift & Lunch Break %"'));
-  ok("emp metaTitle src", rd("src/lib/calculatorMetaCore.ts").includes('metaTitle: "Employee Productivity Calculator | Revenue per FTE"'));
-  ok("emp FAQ maps schema", rd("src/components/EmployeeProductivitySeoContent.tsx").includes("employeeFaqs.map("));
-  ok("emp AnswerCard wired", rd("src/app/calculator/[slug]/page.tsx").includes('slug === "employee" ? <EmployeeProductivityAnswerCard />'));
-  for (const f of ["HomeSeoContent", "ProductivityPercentageSeoContent", "LaborProductivitySeoContent"]) ok(`${f} links /employee`, rd(`src/components/${f}.tsx`).includes('href="/calculator/employee"'));
-  if (!fs.existsSync(path.join(TARGET_ROOT, "out/calculator/employee.html"))) return n;
-  const titleOf = (h) => dec((/<title>([^<]*)<\/title>/.exec(h) || [])[1] || "");
-  const h1Of = (h) => dec(((/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(h) || [])[1] || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
-  const homeHtml = rd("out/index.html"), pctHtml = rd("out/calculator/productivity-percentage.html"), empHtml = rd("out/calculator/employee.html"), laborHtml = rd("out/calculator/labor.html"), esHtml = rd("out/es.html");
-  ok("out home Title", titleOf(homeHtml) === "Productivity Calculator: 48 Free Tools, No Signup");
-  ok("out home H1", h1Of(homeHtml) === "Productivity Calculator");
-  ok("out home emp anchor", empAnchor.test(mainOnly(homeHtml)));
-  ok("out pct Title", titleOf(pctHtml) === "Productivity Percentage Calculator: Shift & Lunch Break %");
-  ok("out pct H1", h1Of(pctHtml) === "Productivity Percentage Calculator");
-  ok("out pct emp anchor", empAnchor.test(mainOnly(pctHtml)));
-  ok("out labor emp anchor", empAnchor.test(mainOnly(laborHtml)));
-  ok("out emp Title", titleOf(empHtml) === "Employee Productivity Calculator | Revenue per FTE");
-  ok("out emp H1", h1Of(empHtml) === "Employee Productivity Calculator");
-  ok("out emp AnswerCard", empHtml.includes('aria-label="Direct answer: how to calculate employee productivity"'));
-  const empMain = mainOnly(empHtml), empVisible = dec(empMain);
-  for (const sib of ["/calculator/revenue-per-employee", "/calculator/labor", "/calculator/productivity-percentage", "/calculator/biweekly-payroll"]) ok(`out emp -> ${sib}`, empMain.includes(`href="${sib}"`));
-  const faqSchema = [...empHtml.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => { const d = JSON.parse(m[1]); return Array.isArray(d) ? d : [d]; }).find((x) => x["@type"] === "FAQPage");
-  ok("out emp FAQPage >= 6", Boolean(faqSchema && faqSchema.mainEntity.length >= 6));
-  for (const q of faqSchema.mainEntity) { ok(`emp FAQ Q: ${q.name.slice(0, 20)}`, empVisible.includes(q.name)); ok(`emp FAQ A: ${q.name.slice(0, 20)}`, empVisible.includes(q.acceptedAnswer.text)); }
-  ok("out es noindex", /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*\bnoindex\b/i.test(esHtml) || /<meta\b[^>]*content=["'][^"']*\bnoindex\b[^"']*["'][^>]*name=["']robots["']/i.test(esHtml));
-  return n;
 }

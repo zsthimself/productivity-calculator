@@ -18,6 +18,7 @@
 | `LogisticsProductivitySeoContent.tsx` | 仓储物流权威深度语义指南：SVG 公式图、UPH 拣货/打包基准表、UPH 到单均人工成本 H2 与 details 可见 FAQ（与 FAQPage 1:1，BL-094） |
 | `OvertimePayCalculator.tsx` | 加班费三模式计算器：加班拆解 / 1.5x 与 2x 速查表 / 固定薪资非豁免（BL-044 Wave 1） |
 | `OvertimePaySeoContent.tsx` | 加班费与 time and a half 深度指南，时薪对照表、FLSA 与加州日加班对照与 FAQ |
+| `OvertimePayGeoNote.tsx` | /calculator/overtime-pay 首屏 Hero 副标题下方 SSR GEO 事实说明（free + no signup，零客户端 JS，BL-293） |
 | `PtoAccrualCalculator.tsx` | PTO 三模式计算器：按薪资周期累积与余额 / 按工时累积 / 未休假折现（BL-044 Wave 1） |
 | `PtoAccrualSeoContent.tsx` | PTO 累积深度指南，累积速率对照表、BLS 任期基准、Excel 公式与 FAQ |
 | `CostOfAnEmployeeCalculator.tsx` | 员工全成本双模式计算器：雇主负担成本拆解 / W-2 与 1099 对比（BL-047 Wave 2） |
