@@ -1,7 +1,7 @@
 /**
- * [INPUT]: industries.json (静态配置), URL slug 参数, getIndustrySuiteMeta / loadIndustrySuiteComponents, generateIndustrySchema
+ * [INPUT]: industries.json (静态配置), URL slug 参数, getIndustrySuiteMeta / loadIndustrySuiteComponents, generateIndustrySchema, OvertimePayGeoNote
  * [OUTPUT]: IndustryCalculatorPage - 动态生成行业专属页面，支持所有专业垂直套件
- * [POS]: pSEO 模板与垂直突围页 - 承接 slug 对应 26+ 行业页面，按 slug 懒加载套件组件以拆分 JS chunk
+ * [POS]: pSEO 模板与垂直突围页 - 承接 slug 对应 26+ 行业页面，按 slug 懒加载套件组件以拆分 JS chunk；/calculator/overtime-pay 首屏 Hero 副标题下方 SSR GEO 事实句（BL-293）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import { Metadata } from "next";
@@ -32,6 +32,7 @@ import EmployeeProductivityAnswerCard from "@/components/EmployeeProductivityAns
 import BiweeklyTimeCardAnswerCard from "@/components/BiweeklyTimeCardAnswerCard";
 import BiweeklyPayrollAnswerCard from "@/components/BiweeklyPayrollAnswerCard";
 import PhysicalTherapyAnswerCard from "@/components/PhysicalTherapyAnswerCard";
+import OvertimePayGeoNote from "@/components/OvertimePayGeoNote";
 
 const industryData = industries as IndustryData[];
 const BASE_URL = "https://productivitycalculator.work";
@@ -239,6 +240,9 @@ export default async function IndustryCalculatorPage({ params }: PageProps) {
                         <p className="text-lg md:text-xl text-[var(--text-secondary)] max-w-2xl mx-auto font-body leading-relaxed">
                             {suite ? suite.subtitle : industry.description}
                         </p>
+
+                        {/* BL-293 GEO: SSR first-screen free / no signup fact (must stay in static HTML) */}
+                        {slug === "overtime-pay" ? <OvertimePayGeoNote /> : null}
 
                         {/* Decorative line */}
                         <div className="mt-4 mx-auto flex items-center justify-center gap-4">
