@@ -122,8 +122,8 @@ export const INDUSTRY_SUITE_META_CORE: Record<string, IndustrySuiteMeta> = {
         titlePrefix: "UPH Calculator",
         titleSuffix: "(Units Per Hour)",
         subtitle: "Calculate warehouse units per hour (UPH), dock-to-stock speed, and per-order fulfillment labor cost.",
-        metaTitle: "UPH Calculator – Units Per Hour (Warehouse & Pick Rate)",
-        metaDescription: "Free UPH calculator for warehouse teams. Measure units per hour, pick rate, order cycle time, and labor cost per order with real warehouse benchmarks.",
+        metaTitle: "UPH Calculator: Warehouse Units Per Hour & Pick Rate (Free)",
+        metaDescription: "Free warehouse UPH calculator: enter units picked, labor hours and shifts to calculate units per hour, pick rate benchmarks and labor cost per order.",
         keywords: [
             "uph calculator",
             "units per hour calculator",

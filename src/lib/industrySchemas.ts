@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 @/types/industry 的 IndustryData, 依赖 ./schemas/meta 与 ./schemas/faqs
- * [OUTPUT]: 导出 generateIndustrySchema 函数，构建 WebApplication、BreadcrumbList 与 FAQPage 结构化数据
- * [POS]: src/lib/industrySchemas.ts 专注于结构化数据构建入口，通过微模块解耦保持单文件精炼（<100行）
+ * [OUTPUT]: 导出 generateIndustrySchema 函数，构建 WebApplication、BreadcrumbList、FAQPage 与按需 HowTo 结构化数据
+ * [POS]: src/lib/industrySchemas.ts 专注于结构化数据构建入口，通过微模块解耦保持单文件精炼（<120行）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -70,6 +70,36 @@ export function generateIndustrySchema(
                     text: faq.answer,
                 },
             })),
+        });
+    }
+
+    if (industry.slug === "commercial-cleaning-pricing") {
+        schemas.push({
+            "@context": "https://schema.org",
+            "@type": "HowTo",
+            name: "How to Calculate a Commercial Cleaning Bid Per Square Foot",
+            description:
+                "Estimate a commercial janitorial contract in three steps: measure cleanable square footage, verify burdened crew hours, and audit production against ISSA 612.",
+            step: [
+                {
+                    "@type": "HowToStep",
+                    position: 1,
+                    name: "Set building type, square footage, and frequency",
+                    text: "Select your facility type, rate basis, regional cost tier, cleanable square footage, and visits per week to generate a base monthly contract price and per-visit estimate.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 2,
+                    name: "Rebuild the bid with burdened crew labor cost",
+                    text: "Enter cleaners per visit, hours per cleaner, hourly wage, payroll burden percentage, supplies, overhead, and target profit margin to confirm the quote covers real payroll.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 3,
+                    name: "Audit production rate against ISSA 612",
+                    text: "Divide facility square footage by total crew labor hours to verify your janitorial bid lands within the 2,500 to 4,500 sq ft per labor hour office benchmark.",
+                },
+            ],
         });
     }
 

@@ -1,6 +1,6 @@
 /**
  * [INPUT]: React useState/useEffect, lucide-react 图标
- * [OUTPUT]: CommercialCleaningPricingCalculator 三模式计算器（按平方英尺月合同报价 / 班组工时与负担人工投标 / ISSA 612 投标审计）
+ * [OUTPUT]: CommercialCleaningPricingCalculator 三模式计算器（按平方英尺月合同报价 / 班组工时与负担人工投标 / ISSA 612 投标审计）及 3 个行业一键预设（BL-319）
  * [POS]: src/components/CommercialCleaningPricingCalculator.tsx 为 /calculator/commercial-cleaning-pricing 提供商业保洁报价与投标核算
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -31,6 +31,39 @@ const BUILDINGS: BuildingPreset[] = [
     { value: "warehouse", label: "Warehouse / Industrial", low: 0.06, high: 0.12, defMonthly: 0.08, defVisit: 0.07 },
     { value: "restaurant", label: "Restaurant / Kitchen", low: 0.25, high: 0.45, defMonthly: 0.35, defVisit: 0.3 },
 ];
+
+const INDUSTRY_PRESETS = [
+    {
+        key: "office_2500",
+        label: "2,500 sq ft Office",
+        building: "office",
+        sqFt: 2500,
+        visitsPerWeek: 3,
+        rate: 0.18,
+        supplyPct: 6,
+        marginPct: 30,
+    },
+    {
+        key: "medical_5000",
+        label: "5,000 sq ft Medical",
+        building: "medical",
+        sqFt: 5000,
+        visitsPerWeek: 5,
+        rate: 0.3,
+        supplyPct: 8,
+        marginPct: 35,
+    },
+    {
+        key: "retail_10000",
+        label: "10,000 sq ft Retail",
+        building: "retail",
+        sqFt: 10000,
+        visitsPerWeek: 5,
+        rate: 0.18,
+        supplyPct: 6,
+        marginPct: 28,
+    },
+] as const;
 
 const RATE_BASES: { value: RateBasis; label: string }[] = [
     { value: "monthly", label: "Monthly Contract Rate ($/sq ft/mo, 3x/wk base)" },
@@ -163,6 +196,24 @@ export default function CommercialCleaningPricingCalculator() {
     const [totalHours, setTotalHours] = useState<number>(3.5);
 
     const [copied, setCopied] = useState<boolean>(false);
+    const [activePreset, setActivePreset] = useState<string | null>(null);
+
+    function applyIndustryPreset(presetKey: (typeof INDUSTRY_PRESETS)[number]["key"]) {
+        const chosen = INDUSTRY_PRESETS.find((item) => item.key === presetKey);
+        if (!chosen) return;
+        setActivePreset(chosen.key);
+        setMode("sqft");
+        setRateBasis("monthly");
+        setRegion("national");
+        setCustomRate(false);
+        setBuilding(chosen.building);
+        setSqFt(chosen.sqFt);
+        setAuditSqFt(chosen.sqFt);
+        setVisitsPerWeek(chosen.visitsPerWeek);
+        setRate(chosen.rate);
+        setSupplyPct(chosen.supplyPct);
+        setMarginPct(chosen.marginPct);
+    }
 
     useEffect(() => {
         if (typeof window === "undefined") return;
@@ -359,6 +410,28 @@ export default function CommercialCleaningPricingCalculator() {
                 >
                     3. Bid Audit vs. ISSA 612
                 </button>
+            </div>
+
+            {/* 3 Industry Quick Presets (BL-319) */}
+            <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-mono uppercase tracking-wider text-slate-400 mr-1">
+                    Industry Presets:
+                </span>
+                {INDUSTRY_PRESETS.map((item) => (
+                    <button
+                        key={item.key}
+                        type="button"
+                        data-ccp-preset={item.key}
+                        onClick={() => applyIndustryPreset(item.key)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-mono border transition cursor-pointer ${
+                            activePreset === item.key
+                                ? "border-[var(--neon-cyan)] bg-[var(--neon-cyan)]/20 text-white"
+                                : "border-white/15 bg-white/5 text-slate-300 hover:text-white hover:bg-white/10"
+                        }`}
+                    >
+                        {item.label}
+                    </button>
+                ))}
             </div>
 
             {mode === "sqft" && (

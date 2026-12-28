@@ -143,7 +143,11 @@ export default function EmployeeUtilizationSeoContent() {
                     <Link href="/calculator/sales" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         sales productivity calculator
                     </Link>{" "}
-                    turns utilization into revenue per rep-hour and quota attainment.
+                    turns utilization into revenue per rep-hour and quota attainment; for distribution teams, the{" "}
+                    <Link href="/calculator/logistics" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        warehouse productivity calculator
+                    </Link>{" "}
+                    converts shift hours into pick rate and UPH.
                 </p>
             </div>
 

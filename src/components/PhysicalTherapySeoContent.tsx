@@ -318,7 +318,7 @@ export default function PhysicalTherapySeoContent() {
               <p className="text-[var(--text-secondary)] leading-relaxed">
               Yes. Physical Therapy (PT), Occupational Therapy (OT), and Speech-Language Pathology (SLP) operate under identical CMS 8-minute billing thresholds and timecard formulas. For skilled nursing rehabilitation and PDPM 25% group limits, use our{" "}
               <Link href="/calculator/snf-productivity" className="text-[var(--neon-cyan)] hover:underline">
-                SNF Productivity Calculator
+                SNF productivity calculator
               </Link>
               {" "}or{" "}
               <Link href="/calculator/billing-units" className="text-[var(--neon-cyan)] hover:underline">

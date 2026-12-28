@@ -32,6 +32,7 @@ import EmployeeProductivityAnswerCard from "@/components/EmployeeProductivityAns
 import BiweeklyTimeCardAnswerCard from "@/components/BiweeklyTimeCardAnswerCard";
 import BiweeklyPayrollAnswerCard from "@/components/BiweeklyPayrollAnswerCard";
 import PhysicalTherapyAnswerCard from "@/components/PhysicalTherapyAnswerCard";
+import LogisticsUphAnswerCard from "@/components/LogisticsUphAnswerCard";
 import OvertimePayGeoNote from "@/components/OvertimePayGeoNote";
 
 const industryData = industries as IndustryData[];
@@ -267,6 +268,7 @@ export default async function IndustryCalculatorPage({ params }: PageProps) {
                     {slug === "biweekly-time-card" ? <BiweeklyTimeCardAnswerCard /> : null}
                     {slug === "biweekly-payroll" ? <BiweeklyPayrollAnswerCard /> : null}
                     {slug === "physical-therapy" ? <PhysicalTherapyAnswerCard /> : null}
+                    {slug === "logistics" ? <LogisticsUphAnswerCard /> : null}
 
                     {/* Calculator Component */}
                     {suite ? <IndustrySuiteCalculatorClient slug={slug} /> : <Calculator industry={industry} />}

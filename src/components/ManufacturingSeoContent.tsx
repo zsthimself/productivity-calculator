@@ -418,7 +418,7 @@ export default function ManufacturingSeoContent() {
           </li>
           <li>
             <Link href="/calculator/logistics" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-              UPH Calculator (Units Per Hour)
+              UPH calculator (units per hour)
             </Link>{" "}
             — warehouse pick rate, container unloading speed, and fulfillment labor cost per order.
           </li>

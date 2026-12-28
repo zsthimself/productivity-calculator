@@ -56,7 +56,7 @@ export function getIndustryMeta(
             return {
                 name: "Logistics Productivity Calculator",
                 description:
-                    "Free logistics productivity calculator. Calculate warehouse units per hour (UPH), pick and pack labor velocity, dock-to-stock latency, order fulfillment cycle time, and fleet cost per parcel.",
+                    "Free warehouse UPH calculator: enter units picked, labor hours and shifts to calculate units per hour, pick rate benchmarks and labor cost per order.",
             };
         case "cleaning-services":
             return {
@@ -194,7 +194,7 @@ export function getIndustryMeta(
             return {
                 name: "SNF Productivity Calculator",
                 description:
-                    "Free SNF productivity calculator for skilled nursing PT, PTA, OT, COTA, and SLP teams. Compute shift efficiency, clock-out targets, and PDPM 25% cap.",
+                    "Free SNF productivity calculator for PT, PTA, OT, COTA & SLP. Enter billable minutes, shift hours and lunch break to get target clock-out & PDPM 25% check.",
             };
         case "productivity-percentage":
             return {
@@ -284,7 +284,7 @@ export function getIndustryMeta(
             return {
                 name: "Commercial Cleaning Pricing Calculator",
                 description:
-                    "Free commercial cleaning pricing calculator. Build per-square-foot janitorial bids, monthly contract value, burdened labor quotes, and ISSA 612 audits.",
+                    "Free commercial cleaning pricing & cost calculator: estimate per sq ft janitorial bids, ISSA 612 labor hours, burdened payroll cost and monthly contracts.",
             };
         case "house-cleaning-price":
             return {

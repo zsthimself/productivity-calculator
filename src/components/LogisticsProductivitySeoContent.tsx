@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 react；依赖 lucide-react 图标；依赖 logisticsFaqs（与 FAQPage JSON-LD 同源）与 ProductivityClusterLinks
  * [OUTPUT]: 导出 LogisticsProductivitySeoContent 组件
- * [POS]: src/components 的仓储物流与供应链深度权威 SEO 内容与基准矩阵，承接 /calculator/logistics 路由；含 UPH Calculator 拣货/打包基准表、集装箱卸货 UPH 例题、UPH 到单均人工成本 H2、词群互链与 6 条 details 可见 FAQ
+ * [POS]: src/components 的仓储物流与供应链深度权威 SEO 内容与基准矩阵，承接 /calculator/logistics 路由；含 UPH Calculator 拣货/打包基准表、Warehouse Productivity Calculator & Pick Rate Benchmarks H2、集装箱卸货 UPH 例题、UPH 到单均人工成本 H2、词群互链与 8 条 details 可见 FAQ（BL-319）
  * [PROTOCOL]: 变更时更新此头部，并同步更新 src/components/_META.md
  */
 
@@ -244,6 +244,34 @@ export default function LogisticsProductivitySeoContent() {
             <p className="text-xs text-muted-foreground">
               Standardize packing tables with pneumatic void-fill dispensers, integrated digital scales, overhead tape guns, and automated shipping label printers. Minimizing physical reach distances and touchpoints cuts pack times from 45 seconds to under 18 seconds per parcel.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 5b0. Warehouse Productivity Calculator & Pick Rate Benchmarks (BL-319) */}
+      <section className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <Package className="w-5 h-5 text-amber-500" />
+          <span>Warehouse Productivity Calculator &amp; Pick Rate Benchmarks</span>
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Operations leads use a <strong className="text-foreground">warehouse productivity calculator</strong> and <strong className="text-foreground">pick rate calculator</strong> together to evaluate individual shift pacing alongside site-wide throughput. Calculate aisle pick rate separately from packing and shipping using <code className="font-mono text-amber-400">Pick Rate = Total Units Picked ÷ Direct Pick Hours</code>, then compare against the three core facility tiers below:
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div className="p-4 rounded-xl bg-card/50 border border-border/60 space-y-1.5">
+            <div className="font-semibold text-foreground">E-Commerce Fulfillment</div>
+            <div className="font-mono text-sm font-bold text-amber-400">120 – 160 UPH</div>
+            <p className="text-muted-foreground">Batch piece-picking with cart sortation; aim for under 30 seconds per item pulled.</p>
+          </div>
+          <div className="p-4 rounded-xl bg-card/50 border border-border/60 space-y-1.5">
+            <div className="font-semibold text-foreground">Wholesale Pallet (3PL)</div>
+            <div className="font-mono text-sm font-bold text-amber-400">70 – 95 UPH</div>
+            <p className="text-muted-foreground">Full-case and pallet picking with forklift aisle safety buffers and heavier SKU weights.</p>
+          </div>
+          <div className="p-4 rounded-xl bg-card/50 border border-border/60 space-y-1.5">
+            <div className="font-semibold text-foreground">Cold-Chain &amp; Pharma</div>
+            <div className="font-mono text-sm font-bold text-amber-400">60 – 85 UPH</div>
+            <p className="text-muted-foreground">Temperature-controlled staging, lot/serial scans, and strict FEFO rotation checks.</p>
           </div>
         </div>
       </section>

@@ -73,8 +73,8 @@ export const INDUSTRY_SUITE_META_EXTENDED: Record<string, IndustrySuiteMeta> = {
         titlePrefix: "SNF",
         titleSuffix: "Productivity Calculator",
         subtitle: "Free SNF productivity calculator for skilled nursing PT, PTA, OT, COTA, and SLP clinicians. Track shift % with lunch deduction, clock-out time, and 25% PDPM cap.",
-        metaTitle: "SNF Productivity Calculator | PT, OT & PDPM 25% Cap",
-        metaDescription: "Free SNF productivity calculator for skilled nursing therapy. Calculate daily SNF % with lunch break, target clock-out time, and CMS PDPM 25% group/conc cap.",
+        metaTitle: "SNF Productivity Calculator: Lunch, End Time & PDPM 25%",
+        metaDescription: "Free SNF productivity calculator for PT, PTA, OT, COTA & SLP. Enter billable minutes, shift hours and lunch break to get target clock-out & PDPM 25% check.",
         keywords: [
             "snf productivity calculator",
             "skilled nursing productivity calculator",
@@ -311,8 +311,8 @@ export const INDUSTRY_SUITE_META_EXTENDED: Record<string, IndustrySuiteMeta> = {
         titlePrefix: "Commercial Cleaning Pricing",
         titleSuffix: "Calculator",
         subtitle: "Price janitorial contracts per square foot, rebuild the same bid from burdened crew hours, and audit production rates against ISSA 612.",
-        metaTitle: "Commercial Cleaning Pricing Calculator | Per Sq Ft Bid",
-        metaDescription: "Free commercial cleaning pricing calculator. Build per-square-foot janitorial bids, monthly contract value, burdened labor quotes, and ISSA 612 audits.",
+        metaTitle: "Commercial Cleaning Pricing & Cost Calculator (Per Sq Ft)",
+        metaDescription: "Free commercial cleaning pricing & cost calculator: estimate per sq ft janitorial bids, ISSA 612 labor hours, burdened payroll cost and monthly contracts.",
         keywords: [
             "commercial cleaning pricing calculator",
             "commercial cleaning cost per square foot",

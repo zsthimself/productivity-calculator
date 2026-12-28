@@ -1,7 +1,7 @@
 /**
  * [INPUT]: Next/Link, commercialCleaningPricingFaqs from @/lib/schemas/faqs/commercialCleaningPricing
  * [OUTPUT]: CommercialCleaningPricingSeoContent component for /calculator/commercial-cleaning-pricing
- * [POS]: 商业保洁报价深度攻略：每平方英尺与月度合同基准、Per-Sq-Ft 与工时定价选型、两个实例、ISSA 612 审计、FAQ 与内链闭环
+ * [POS]: 商业保洁报价深度攻略：每平方英尺与月度合同基准、Per-Sq-Ft 与工时定价选型、快速投标示例与 Janitorial Bid H3、两个实例、ISSA 612 审计、FAQ 与内链闭环（BL-319）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from "react";
@@ -38,8 +38,10 @@ export default function CommercialCleaningPricingSeoContent() {
     return (
         <section className="mt-14 space-y-12 text-[var(--text-secondary)] font-body leading-relaxed">
             <p className="text-xs md:text-sm text-slate-400">
-                Estimates below are planning figures only. A real janitorial quote depends on floor material, soil level,
-                security and access rules, and the local minimum wage where the building sits.
+                Use this free commercial cleaning <strong className="text-slate-200">cost &amp; bid calculator</strong> to
+                estimate monthly janitorial contracts and labor budgets before sending a proposal. Estimates below are
+                planning figures only; a real janitorial quote depends on floor material, soil level, security and access
+                rules, and the local minimum wage where the building sits.
             </p>
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-6">
@@ -47,7 +49,8 @@ export default function CommercialCleaningPricingSeoContent() {
                     How the Commercial Cleaning Pricing Calculator Works
                 </h2>
                 <p>
-                    A <strong className="text-white">commercial cleaning pricing calculator</strong> has to answer two
+                    A <strong className="text-white">commercial cleaning pricing calculator</strong>—built to serve as a
+                    per-sq-ft cost &amp; bid calculator in one screen—has to answer two
                     questions at once: what does the work cost you, and what can you charge for it without losing the
                     account. Most janitorial bids fail on the second half. The contractor computes a labor number, adds a
                     thin percentage, and signs a two-year contract that stops making money the first time wages rise or a
@@ -198,6 +201,64 @@ export default function CommercialCleaningPricingSeoContent() {
                         </div>
                     ))}
                 </div>
+            </div>
+
+            <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+                    Commercial Cleaning Bid Calculator (Quick Office &amp; Medical Examples)
+                </h2>
+                <p>
+                    Click any preset above to load these three common facility profiles directly into the commercial
+                    cleaning cost &amp; bid calculator. All monthly contract figures below use the national average
+                    regional tier (1.00x) and the exact frequency scale from Mode 1 (3x/wk = 1.00x, 5x/wk = 1.45x).
+                </p>
+                <div className="overflow-x-auto rounded-xl border border-white/10">
+                    <table className="w-full text-left text-sm">
+                        <thead className="bg-slate-900/90 text-xs uppercase tracking-wider text-white">
+                            <tr>
+                                <th className="px-4 py-3">Preset Scenario</th>
+                                <th className="px-4 py-3">Schedule &amp; Base Rate</th>
+                                <th className="px-4 py-3">Per-Visit Price</th>
+                                <th className="px-4 py-3">Monthly Contract</th>
+                                <th className="px-4 py-3">Annual Value</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/10 text-xs md:text-sm font-mono">
+                            <tr className="hover:bg-white/5">
+                                <td className="px-4 py-3 font-sans font-medium text-white">2,500 sq ft Office</td>
+                                <td className="px-4 py-3 text-slate-300">3x/wk @ $0.18 (1.00x)</td>
+                                <td className="px-4 py-3 text-white">$34.62</td>
+                                <td className="px-4 py-3 text-[var(--neon-cyan)]">$450.00</td>
+                                <td className="px-4 py-3 text-white">$5,400.00</td>
+                            </tr>
+                            <tr className="hover:bg-white/5">
+                                <td className="px-4 py-3 font-sans font-medium text-white">5,000 sq ft Medical</td>
+                                <td className="px-4 py-3 text-slate-300">5x/wk @ $0.30 (1.45x)</td>
+                                <td className="px-4 py-3 text-white">$100.39</td>
+                                <td className="px-4 py-3 text-[var(--neon-cyan)]">$2,175.00</td>
+                                <td className="px-4 py-3 text-white">$26,100.00</td>
+                            </tr>
+                            <tr className="hover:bg-white/5">
+                                <td className="px-4 py-3 font-sans font-medium text-white">10,000 sq ft Retail</td>
+                                <td className="px-4 py-3 text-slate-300">5x/wk @ $0.18 (1.45x)</td>
+                                <td className="px-4 py-3 text-white">$120.47</td>
+                                <td className="px-4 py-3 text-[var(--neon-cyan)]">$2,610.00</td>
+                                <td className="px-4 py-3 text-white">$31,320.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 className="font-display text-xl font-bold text-[var(--neon-cyan)] pt-2">
+                    Janitorial Bid Calculator
+                </h3>
+                <p>
+                    Using Mode 2 as a <strong className="text-white">janitorial bid calculator</strong> prevents
+                    underbidding high-touch restrooms, medical exam rooms, and retail glass. Multiply expected crew hours
+                    by the fully loaded hourly wage (base pay plus 20%–28% payroll burden), add supplies and overhead,
+                    then divide by <code className="font-mono text-white">(1 − target profit margin)</code> so your
+                    per-square-foot proposal matches real labor costs.
+                </p>
             </div>
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">

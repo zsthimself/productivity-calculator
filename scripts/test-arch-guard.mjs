@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 Node 内置 assert/child_process/fs/module/os/path/process 与 typescript；通过子进程调用 scripts/arch-guard.mjs 并编译测验 src/lib/numericInput.ts；HTML 产物断言来自 ./guard-html-assertions.mjs
- * [OUTPUT]: 离线测试套件（覆盖干净放行、假阳性免疫、A01-A08 全规则单测、A07 全部子项、A01-A03 +1 棘轮阻断、A02/A08 零豁免严格阻断、parseQueryNumber 运行时单测与 BL-212/BL-293/BL-317 构建产物 HTML 断言）；
+ * [OUTPUT]: 离线测试套件（覆盖干净放行、假阳性免疫、A01-A08 全规则单测、A07 全部子项、A01-A03 +1 棘轮阻断、A02/A08 零豁免严格阻断、parseQueryNumber 运行时单测与 BL-212/BL-293/BL-317/BL-319 构建产物 HTML 断言）；
  *          全部通过退出码 0，任一断言失败抛错并以非零码退出，tmp 目录在 finally 中强制清理
  * [POS]: scripts/ 的 arch-guard 自证与回归守卫（npm run test:guard 核心执行体），零外部生产依赖
  * [PROTOCOL]: 新增或调整 scripts/arch-guard.mjs 规则或子项时同步增补对应断言用例
@@ -14,7 +14,7 @@ import os from "node:os";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import { runBl212Tests, runBl293Tests, runBl317Tests } from "./guard-html-assertions.mjs";
+import { runBl212Tests, runBl293Tests, runBl317Tests, runBl319Tests } from "./guard-html-assertions.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rootFlagIdx = process.argv.indexOf("--root");
@@ -606,7 +606,8 @@ const bl203Count = runBl203AndBl189Tests();
 const bl212Count = runBl212Tests(TARGET_ROOT);
 const bl293Count = runBl293Tests(TARGET_ROOT);
 const bl317Count = runBl317Tests(TARGET_ROOT);
-console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee + ${bl203Count} BL-203/189 + ${bl212Count} BL-212 + ${bl293Count} BL-293 + ${bl317Count} BL-317 assertions green.`);
+const bl319Count = runBl319Tests(TARGET_ROOT);
+console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee + ${bl203Count} BL-203/189 + ${bl212Count} BL-212 + ${bl293Count} BL-293 + ${bl317Count} BL-317 + ${bl319Count} BL-319 assertions green.`);
 
 function runBl203AndBl189Tests() {
   const btc = loadTsLibModule("biweeklyTimeCard.ts");

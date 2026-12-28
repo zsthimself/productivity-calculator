@@ -1,13 +1,14 @@
 /**
- * [INPUT]: 依赖 react；依赖 next/link；依赖 lucide-react 图标
- * [OUTPUT]: SnfProductivitySeoContent 组件（承接 /calculator/snf-productivity 长尾语义指南、PT/PTA/OT/COTA/SLP 行业标准表、PDPM 合规说明与 Excel 公式）
- * [POS]: src/components 的 SNF 专业护理机构康复生产力指南与 FAQ 可见正文
+ * [INPUT]: 依赖 react；依赖 next/link；依赖 lucide-react 图标；依赖 snfProductivityFaqs（与 FAQPage JSON-LD 同源）
+ * [OUTPUT]: SnfProductivitySeoContent 组件（承接 /calculator/snf-productivity 长尾语义指南、PT/PTA/OT/COTA/SLP 行业标准表、450/480 分钟实操算例表、PDPM 合规说明、Excel 公式与 1:1 可见 FAQ）
+ * [POS]: src/components 的 SNF 专业护理机构康复生产力指南与 FAQ 可见正文（BL-319）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import React from "react";
 import Link from "next/link";
 import { Calculator, Clock, FileSpreadsheet, HelpCircle, ShieldCheck } from "lucide-react";
+import { snfProductivityFaqs } from "@/lib/schemas/faqs/snfProductivity";
 
 export default function SnfProductivitySeoContent() {
   return (
@@ -94,6 +95,54 @@ export default function SnfProductivitySeoContent() {
         </div>
       </section>
 
+      {/* 2b. Worked-Example Table (BL-319) */}
+      <section className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <FileSpreadsheet className="w-5 h-5 text-teal-400" />
+          <span>PT/OT/SLP Practical Calculation Examples</span>
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Use these three shift examples to double-check net paid minutes after subtracting a 30-minute unpaid lunch break and calculate exact target billable minutes for 450-minute and 480-minute paid workdays.
+        </p>
+
+        <div className="overflow-x-auto rounded-xl border border-border/60 bg-card/40">
+          <table className="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead className="bg-white/5 text-white font-display uppercase tracking-wider text-[11px]">
+              <tr>
+                <th className="p-3 border-b border-white/10">Discipline / Shift</th>
+                <th className="p-3 border-b border-white/10">Scheduled − Lunch</th>
+                <th className="p-3 border-b border-white/10">Net Paid Mins</th>
+                <th className="p-3 border-b border-white/10">Target %</th>
+                <th className="p-3 border-b border-white/10">Target Billable Mins</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/10 text-muted-foreground font-mono">
+              <tr>
+                <td className="p-3 font-sans font-semibold text-white">PT / OT (8.0h Scheduled)</td>
+                <td className="p-3">480 − 30 min lunch</td>
+                <td className="p-3 text-teal-300">450 mins</td>
+                <td className="p-3">85%</td>
+                <td className="p-3 text-white">383 mins (382.5 exact, 67m buffer)</td>
+              </tr>
+              <tr>
+                <td className="p-3 font-sans font-semibold text-white">PT / OT (8.5h Scheduled)</td>
+                <td className="p-3">510 − 30 min lunch</td>
+                <td className="p-3 text-teal-300">480 mins</td>
+                <td className="p-3">85%</td>
+                <td className="p-3 text-white">408 mins (72m doc buffer)</td>
+              </tr>
+              <tr>
+                <td className="p-3 font-sans font-semibold text-white">PTA / COTA &amp; SLP (8.5h Scheduled)</td>
+                <td className="p-3">510 − 30 min lunch</td>
+                <td className="p-3 text-teal-300">480 mins</td>
+                <td className="p-3">90% / 80%</td>
+                <td className="p-3 text-white">432 mins (PTA/COTA) / 384 mins (SLP)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       {/* 3. CMS PDPM Rules & Excel Formulas */}
       <section className="space-y-4">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
@@ -134,13 +183,25 @@ export default function SnfProductivitySeoContent() {
         </div>
       </section>
 
-      {/* 4. FAQ & Cross Links */}
+      {/* 4. FAQ & Cross Links (1:1 synced with snfProductivityFaqs JSON-LD) */}
       <section className="space-y-4">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-teal-400" />
           <span>Skilled Nursing Productivity Calculator FAQ</span>
         </h2>
         <div className="space-y-3">
+          {snfProductivityFaqs.map((faq) => (
+            <details key={faq.question} className="group rounded-xl border border-white/10 bg-white/5 p-4">
+              <summary className="font-display text-sm font-bold text-white cursor-pointer list-none flex items-center justify-between gap-3">
+                <span>{faq.question}</span>
+                <span className="text-xs font-mono text-[var(--text-muted)] group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+
+        <div className="space-y-3 pt-2">
           <div className="rounded-xl border border-white/10 bg-white/5 p-4">
             <h3 className="text-sm font-bold text-white mb-1 flex items-center gap-2">
               <FileSpreadsheet className="w-4 h-4 text-teal-400" />

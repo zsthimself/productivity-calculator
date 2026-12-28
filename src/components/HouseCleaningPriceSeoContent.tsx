@@ -355,7 +355,7 @@ export default function HouseCleaningPriceSeoContent() {
                 <p>
                     For offices, clinics, and warehouses, switch to the{" "}
                     <Link href="/calculator/commercial-cleaning-pricing" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                        Commercial Cleaning Pricing &amp; Per Sq Ft Bid Calculator
+                        commercial cleaning cost calculator
                     </Link>
                     . The labor hours behind both residential and commercial jobs come from the{" "}
                     <Link href="/calculator/cleaning-services" className="text-[var(--neon-cyan)] hover:underline font-semibold">

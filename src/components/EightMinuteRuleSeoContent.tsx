@@ -107,6 +107,10 @@ export default function EightMinuteRuleSeoContent() {
             or measure clinician shift utilization with our{" "}
             <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] hover:underline font-semibold">
               Physical Therapy Productivity Calculator
+            </Link>{" "}
+            or our{" "}
+            <Link href="/calculator/snf-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+              SNF therapy productivity calculator
             </Link>
             .
           </p>
