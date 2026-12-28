@@ -1,7 +1,7 @@
 /**
  * [INPUT]: React useState/useMemo, lucide-react icons, Next/Link
  * [OUTPUT]: SnfProductivityCalculator component for /calculator/snf-productivity
- * [POS]: 专业护理机构(SNF)康复计算引擎：三模式计算 SNF 班次生产力百分比（含午休扣除与并发/小组加权）、Target Clock-Out 倒推、CMS PDPM 25% 上限自检
+ * [POS]: 专业护理机构(SNF)康复计算引擎：三模式计算 SNF 班次生产力百分比（含午休扣除与并发/小组加权）、Target Clock-Out 倒推、CMS PDPM 25% 上限自检；含 3 个一键场景预设（BL-319）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 "use client";
@@ -136,7 +136,38 @@ export default function SnfProductivityCalculator() {
     }
   };
 
+  const [activeScenario, setActiveScenario] = useState<string | null>(null);
+
+  const applyScenarioPreset = (preset: "snf_85" | "snf_90" | "pdpm_25") => {
+    setActiveScenario(preset);
+    if (preset === "snf_85") {
+      setMode("snf_shift");
+      setShiftHours("8.5");
+      setLunchMinutes("30");
+      setIndividualMins("368");
+      setConcurrentPatientMins("20");
+      setGroupPatientMins("20");
+      setRoleTarget("85");
+      return;
+    }
+    if (preset === "snf_90") {
+      setMode("snf_shift");
+      setShiftHours("8.5");
+      setLunchMinutes("30");
+      setIndividualMins("372");
+      setConcurrentPatientMins("30");
+      setGroupPatientMins("30");
+      setRoleTarget("90");
+      return;
+    }
+    setMode("pdpm_cap");
+    setCapIndivMins("900");
+    setCapConcMins("150");
+    setCapGroupMins("150");
+  };
+
   const resetAll = () => {
+    setActiveScenario(null);
     setShiftHours("8.5");
     setLunchMinutes("30");
     setIndividualMins("350");
@@ -194,6 +225,32 @@ export default function SnfProductivityCalculator() {
           <ShieldCheck className="w-4 h-4" />
           <span>3. PDPM 25% Cap Audit</span>
         </button>
+      </div>
+
+      {/* 3 One-Click Scenario Presets (BL-319) */}
+      <div className="mb-6 flex flex-wrap items-center gap-2">
+        <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mr-1">
+          Quick Scenarios:
+        </span>
+        {[
+          { key: "snf_85" as const, label: "SNF 85% / 30 min lunch" },
+          { key: "snf_90" as const, label: "SNF 90% / 30 min lunch" },
+          { key: "pdpm_25" as const, label: "PDPM Group Cap 25%" },
+        ].map((preset) => (
+          <button
+            key={preset.key}
+            type="button"
+            data-snf-preset={preset.key}
+            onClick={() => applyScenarioPreset(preset.key)}
+            className={`px-3 py-1.5 rounded-lg text-xs font-mono border transition cursor-pointer ${
+              activeScenario === preset.key
+                ? "border-[var(--neon-cyan)] bg-[var(--neon-cyan)]/20 text-white"
+                : "border-white/15 bg-white/5 text-[var(--text-secondary)] hover:text-white hover:bg-white/10"
+            }`}
+          >
+            {preset.label}
+          </button>
+        ))}
       </div>
 
       {/* Mode 1: SNF Shift % */}

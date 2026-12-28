@@ -333,7 +333,7 @@ export default function HowToCalculateProductivityGuide() {
                   <td className="p-3.5 text-white font-semibold">Logistics (UPH)</td>
                   <td className="p-3.5 font-mono text-[var(--neon-cyan)]">Units Handled ÷ Total Warehouse Labor Hours</td>
                   <td className="p-3.5 text-slate-400">Units per hour (UPH) for picks, packs, and pallet moves</td>
-                  <td className="p-3.5"><Link href="/calculator/logistics" className="text-[var(--neon-cyan)] hover:underline font-semibold">Logistics Calculator</Link></td>
+                  <td className="p-3.5"><Link href="/calculator/logistics" className="text-[var(--neon-cyan)] hover:underline font-semibold">warehouse UPH calculator</Link></td>
                 </tr>
                 <tr>
                   <td className="p-3.5 text-white font-semibold">Cleaning Services</td>

@@ -298,6 +298,10 @@ export default function CostOfAnEmployeeSeoContent() {
                     <Link href="/calculator/labor" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Labor Productivity Calculator
                     </Link>
+                    . Contractors pricing recurring facility contracts can plug this burdened wage straight into the{" "}
+                    <Link href="/calculator/commercial-cleaning-pricing" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        janitorial labor bid calculator
+                    </Link>
                     . Together they turn a salary into a complete workforce economics model.
                 </p>
             </div>

@@ -266,7 +266,11 @@ export default function LaborProductivitySeoContent() {
           <Link href="/calculator/manufacturing" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             manufacturing productivity calculator
           </Link>{" "}
-          is the closer fit.
+          is the closer fit. Warehouse and fulfillment supervisors tracking hourly pick speed can use the{" "}
+          <Link href="/calculator/logistics" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            pick rate &amp; UPH calculator
+          </Link>
+          .
         </p>
       </div>
 

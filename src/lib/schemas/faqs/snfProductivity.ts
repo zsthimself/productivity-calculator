@@ -32,4 +32,12 @@ export const snfProductivityFaqs: FAQItem[] = [
         question: "What happens if an SNF resident exceeds the 25% PDPM concurrent and group cap?",
         answer: "Medicare Part A claims receive a non-fatal warning edit on Minimum Data Set (MDS) assessments when concurrent plus group minutes exceed 25% of total minutes in a discipline, triggering heightened ADR audit scrutiny if a facility shows systematic overuse.",
     },
+    {
+        question: "What is a normal SNF productivity percentage?",
+        answer: "A normal SNF productivity percentage is typically 85% to 88% for evaluating PTs and OTs, 90% to 92% for PTAs and COTAs, and 80% to 85% for SLPs. These ranges leave 38 to 96 minutes per 8-hour paid shift for evaluations, MDS documentation, care conferences, and resident prep.",
+    },
+    {
+        question: "How do you calculate SNF productivity with lunch?",
+        answer: "Subtract your unpaid meal break of 30 minutes or more from total scheduled shift minutes to get net paid minutes, then divide total billable treatment minutes by net paid minutes and multiply by 100. For example, an 8.5-hour shift (510 minutes) minus a 30-minute unpaid lunch equals 480 net paid minutes, so 408 billable minutes yields (408 / 480) x 100 = 85.0%.",
+    },
 ];

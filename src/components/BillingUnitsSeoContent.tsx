@@ -184,7 +184,7 @@ export default function BillingUnitsSeoContent() {
           </Link>
           , track units per shift in the{" "}
           <Link href="/calculator/snf-productivity" className="text-[var(--neon-cyan)] underline hover:text-white">
-            SNF Productivity Calculator
+            SNF productivity calculator
           </Link>
           , or convert units to productivity % with the{" "}
           <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] underline hover:text-white">

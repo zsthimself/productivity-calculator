@@ -126,7 +126,7 @@ export default function DimensionalWeightSeoContent() {
                 <p>
                     If you are sizing a warehouse operation rather than a single parcel, the{" "}
                     <Link href="/calculator/logistics" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                        UPH Calculator (Units Per Hour)
+                        warehouse UPH calculator
                     </Link>{" "}
                     measures pick and pack throughput, and the{" "}
                     <Link href="/calculator/manufacturing" className="text-[var(--neon-cyan)] hover:underline font-semibold">

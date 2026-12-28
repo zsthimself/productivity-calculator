@@ -390,7 +390,7 @@ export default function CleaningServicesProductivitySeoContent() {
         <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
           Once the labor hours are known, turn them into a number the client will sign. Use the{" "}
           <Link href="/calculator/commercial-cleaning-pricing" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-            Commercial Cleaning Pricing &amp; Per Sq Ft Bid Calculator
+            commercial cleaning pricing calculator
           </Link>{" "}
           for office, clinic, and warehouse contracts, and the{" "}
           <Link href="/calculator/house-cleaning-price" className="text-[var(--neon-cyan)] hover:underline font-semibold">

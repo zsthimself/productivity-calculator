@@ -100,7 +100,12 @@ export default function EmployeeBurdenRateSeoContent() {
                     Start from the fully loaded hourly cost, add the overhead allocation for the role, then add your
                     target profit margin to reach a billable rate. A $60.87 fully loaded hourly cost with 25% overhead
                     allocation is $76.09; a 20% margin on price pushes the billable rate near $95. Rounding to a clean
-                    number after the math keeps the bid defensible instead of guessed.
+                    number after the math keeps the bid defensible instead of guessed. For recurring janitorial
+                    proposals, feed that loaded hourly cost straight into the{" "}
+                    <Link href="/calculator/commercial-cleaning-pricing" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        commercial cleaning pricing calculator
+                    </Link>
+                    .
                 </p>
                 <p>
                     Review the burden rate once a year and whenever health premiums, workers comp rates or payroll taxes

@@ -289,7 +289,7 @@ export default function PressureWashingPricingSeoContent() {
                     Exterior washing is usually quoted alongside recurring interior work. For commercial accounts, use
                     the{" "}
                     <Link href="/calculator/commercial-cleaning-pricing" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                        Commercial Cleaning Pricing Calculator
+                        commercial cleaning bid calculator
                     </Link>{" "}
                     to build per-square-foot janitorial bids. For residential interiors and short-term rental turnovers,
                     the{" "}

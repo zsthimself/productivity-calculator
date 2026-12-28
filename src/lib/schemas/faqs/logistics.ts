@@ -32,4 +32,12 @@ export const logisticsFaqs: FAQItem[] = [
         question: "How does wave picking improve warehouse units per hour?",
         answer: "Wave picking groups orders by common criteria—such as shipping carrier cutoff, delivery zone, or shared SKU location—into scheduled execution waves. Instead of individual pickers traversing the entire warehouse for isolated orders, associates pick high-density SKU batches along optimized routes, reducing travel time by up to 40% and elevating UPH.",
     },
+    {
+        question: "What is a good warehouse UPH benchmark?",
+        answer: "A good warehouse UPH benchmark is 120 to 160 units per hour for e-commerce fulfillment, 70 to 95 UPH for wholesale pallet and 3PL bulk storage, and 60 to 85 UPH for cold-chain or pharmaceutical depots. High-speed retail cross-docking hubs typically reach 180 to 250 UPH.",
+    },
+    {
+        question: "How do you calculate pick rate per hour?",
+        answer: "Calculate pick rate per hour by dividing total units picked during a shift window by total direct picking labor hours: Pick Rate = Total Units Picked ÷ Direct Pick Hours. Exclude indirect breaks and packing hours so the metric measures true aisle picking speed.",
+    },
 ];

@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 Node 内置 assert/fs/path；由 scripts/test-arch-guard.mjs 传入 targetRoot 调用
- * [OUTPUT]: 导出 runBl212Tests(targetRoot)、runBl293Tests(targetRoot) 与 runBl317Tests(targetRoot) —— 基于静态构建产物 out/*.html 的 SEO/SSR 断言
+ * [OUTPUT]: 导出 runBl212Tests(targetRoot)、runBl293Tests(targetRoot)、runBl317Tests(targetRoot) 与 runBl319Tests(targetRoot) —— 基于静态构建产物 out/*.html 的 SEO/SSR 断言
  * [POS]: scripts/ 的 HTML 产物断言模块（为 scripts/test-arch-guard.mjs 保持 ≤800 行预算而拆出，仍由 npm run test:guard 唯一入口执行）
  * [PROTOCOL]: 新增/调整断言时同步更新 scripts/test-arch-guard.mjs 的调用计数与输出
  */
@@ -264,6 +264,171 @@ export function runBl317Tests(targetRoot) {
   // ---------- Redlines ----------
   ok("/es noindex preserved", noindexOf(esHtml));
   for (const [label, html] of [["home", homeHtml], ["sales", salesHtml], ["lunch", lunchHtml], ["es", esHtml]]) {
+    ok(`${label} rel=sponsored count 0`, sponsoredCount(html) === 0);
+  }
+  return n;
+}
+
+export function runBl319Tests(targetRoot) {
+  let n = 0;
+  const ok = (label, cond) => { assert.ok(cond, `BL319 [${label}]`); n += 1; };
+  const rd = (rel) => fs.readFileSync(path.join(targetRoot, rel), "utf8");
+  const dec = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&nbsp;/g, " ");
+  const norm = (s) => s.replace(/\s+/g, " ").trim();
+  const titleOf = (h) => dec((/<title>([^<]*)<\/title>/.exec(h) || [])[1] || "");
+  const h1Of = (h) => dec(norm(((/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(h) || [])[1] || "").replace(/<[^>]+>/g, " ")));
+  const descOf = (h) => {
+    for (const tag of h.match(/<meta\b[^>]*>/gi) || []) {
+      if (/\bname\s*=\s*["']description["']/i.test(tag)) {
+        const m = /\bcontent\s*=\s*"([^"]*)"/i.exec(tag);
+        if (m) return dec(m[1]);
+      }
+    }
+    return "";
+  };
+  const mainOf = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "")
+    .replace(/<header[\s\S]*?<\/header>/gi, "").replace(/<footer[\s\S]*?<\/footer>/gi, "");
+  const visibleOf = (h) => norm(dec(mainOf(h).replace(/<[^>]+>/g, " ")));
+  const h2sOf = (h) => [...h.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => dec(norm(m[1].replace(/<[^>]+>/g, " "))));
+  const h3sOf = (h) => [...h.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => dec(norm(m[1].replace(/<[^>]+>/g, " "))));
+  const anchorsOf = (h) => [...mainOf(h).matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
+    .map((m) => ({ href: m[1], text: dec(norm(m[2].replace(/<[^>]+>/g, " "))) }));
+  const hasAnchor = (h, href, text) => anchorsOf(h).some((a) => a.href === href && a.text === text);
+  const jsonLdOf = (h) => [...h.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    .flatMap((m) => { const d = JSON.parse(m[1]); return Array.isArray(d) ? d : [d]; });
+  const noindexOf = (h) => /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*\bnoindex\b[^"']*["']/i.test(h)
+    || /<meta\b[^>]*content=["'][^"']*\bnoindex\b[^"']*["'][^>]*name=["']robots["']/i.test(h);
+  const sponsoredCount = (h) => (h.match(/\brel\s*=\s*["'][^"']*\bsponsored\b[^"']*["']/gi) || []).length;
+  const faqFullParity = (pageLabel, html, requiredQuestions, minCount) => {
+    const faq = jsonLdOf(html).find((x) => x["@type"] === "FAQPage");
+    ok(`${pageLabel} FAQPage exists`, Boolean(faq) && Array.isArray(faq.mainEntity));
+    ok(`${pageLabel} FAQ count >= ${minCount}`, Boolean(faq) && faq.mainEntity.length >= minCount);
+    const visible = visibleOf(html);
+    if (faq && Array.isArray(faq.mainEntity)) {
+      for (const item of faq.mainEntity) {
+        const q = dec(item.name);
+        const a = dec(item.acceptedAnswer.text);
+        ok(`${pageLabel} FAQ Q visible 1:1: ${q.slice(0, 32)}`, visible.includes(q));
+        ok(`${pageLabel} FAQ A visible 1:1: ${q.slice(0, 32)}`, visible.includes(a));
+      }
+      for (const rq of requiredQuestions) {
+        ok(`${pageLabel} target FAQ present: ${rq}`, faq.mainEntity.some((x) => dec(x.name) === rq));
+      }
+    }
+  };
+
+  // Source wiring checks
+  const metaExt = rd("src/lib/calculatorMetaExtended.ts");
+  const metaCore = rd("src/lib/calculatorMetaCore.ts");
+  ok("src snf metaTitle", metaExt.includes('metaTitle: "SNF Productivity Calculator: Lunch, End Time & PDPM 25%"'));
+  ok("src cleaning metaTitle", metaExt.includes('metaTitle: "Commercial Cleaning Pricing & Cost Calculator (Per Sq Ft)"'));
+  ok("src logistics metaTitle", metaCore.includes('metaTitle: "UPH Calculator: Warehouse Units Per Hour & Pick Rate (Free)"'));
+  ok("src page wires LogisticsUphAnswerCard", rd("src/app/calculator/[slug]/page.tsx").includes('{slug === "logistics" ? <LogisticsUphAnswerCard /> : null}'));
+  ok("src industrySchemas HowTo wired", rd("src/lib/industrySchemas.ts").includes('if (industry.slug === "commercial-cleaning-pricing")'));
+  ok("src SNF presets", rd("src/components/SnfProductivityCalculator.tsx").includes("data-snf-preset={preset.key}"));
+  ok("src SNF FAQ maps schema", rd("src/components/SnfProductivitySeoContent.tsx").includes("snfProductivityFaqs.map("));
+  ok("src cleaning presets", rd("src/components/CommercialCleaningPricingCalculator.tsx").includes("data-ccp-preset={item.key}"));
+
+  const snfRel = "out/calculator/snf-productivity.html";
+  const cleanRel = "out/calculator/commercial-cleaning-pricing.html";
+  const logRel = "out/calculator/logistics.html";
+  if (!fs.existsSync(path.join(targetRoot, snfRel)) || !fs.existsSync(path.join(targetRoot, cleanRel)) || !fs.existsSync(path.join(targetRoot, logRel))) {
+    return n;
+  }
+
+  const snfHtml = rd(snfRel);
+  const cleanHtml = rd(cleanRel);
+  const logHtml = rd(logRel);
+  const esHtml = rd("out/es.html");
+
+  // ---------- Page 1: /calculator/snf-productivity ----------
+  ok("snf title", titleOf(snfHtml) === "SNF Productivity Calculator: Lunch, End Time & PDPM 25%");
+  ok("snf description", descOf(snfHtml) === "Free SNF productivity calculator for PT, PTA, OT, COTA & SLP. Enter billable minutes, shift hours and lunch break to get target clock-out & PDPM 25% check.");
+  ok("snf h1", h1Of(snfHtml) === "SNF Productivity Calculator");
+  for (const [key, label] of [
+    ["snf_85", "SNF 85% / 30 min lunch"],
+    ["snf_90", "SNF 90% / 30 min lunch"],
+    ["pdpm_25", "PDPM Group Cap 25%"],
+  ]) {
+    ok(`snf preset ${key}`, snfHtml.includes(`data-snf-preset="${key}"`) && visibleOf(snfHtml).includes(label));
+  }
+  ok("snf worked-example H2", h2sOf(snfHtml).includes("PT/OT/SLP Practical Calculation Examples"));
+  for (const cell of ["450 mins", "480 mins", "383 mins", "408 mins", "432 mins"]) {
+    ok(`snf worked-example "${cell}"`, visibleOf(snfHtml).includes(cell));
+  }
+  faqFullParity("snf", snfHtml, [
+    "What is a normal SNF productivity percentage?",
+    "How do you calculate SNF productivity with lunch?",
+  ], 8);
+
+  // ---------- Page 2: /calculator/commercial-cleaning-pricing ----------
+  ok("cleaning title", titleOf(cleanHtml) === "Commercial Cleaning Pricing & Cost Calculator (Per Sq Ft)");
+  ok("cleaning description", descOf(cleanHtml) === "Free commercial cleaning pricing & cost calculator: estimate per sq ft janitorial bids, ISSA 612 labor hours, burdened payroll cost and monthly contracts.");
+  ok("cleaning h1", h1Of(cleanHtml) === "Commercial Cleaning Pricing Calculator");
+  ok("cleaning opening cost & bid phrasing", visibleOf(cleanHtml).toLowerCase().includes("cost & bid calculator"));
+  for (const [key, label] of [
+    ["office_2500", "2,500 sq ft Office"],
+    ["medical_5000", "5,000 sq ft Medical"],
+    ["retail_10000", "10,000 sq ft Retail"],
+  ]) {
+    ok(`cleaning preset ${key}`, cleanHtml.includes(`data-ccp-preset="${key}"`) && visibleOf(cleanHtml).includes(label));
+  }
+  ok("cleaning bid H2", h2sOf(cleanHtml).includes("Commercial Cleaning Bid Calculator (Quick Office & Medical Examples)"));
+  ok("cleaning janitorial H3", h3sOf(cleanHtml).includes("Janitorial Bid Calculator"));
+  for (const amount of ["$450.00", "$2,175.00", "$2,610.00"]) {
+    ok(`cleaning bid example "${amount}"`, visibleOf(cleanHtml).includes(amount));
+  }
+  const cleanSchemas = jsonLdOf(cleanHtml);
+  ok("cleaning WebApplication schema preserved", cleanSchemas.some((x) => x["@type"] === "WebApplication"));
+  const howTo = cleanSchemas.find((x) => x["@type"] === "HowTo");
+  ok("cleaning HowTo schema exists with 3 steps", Boolean(howTo && Array.isArray(howTo.step) && howTo.step.length === 3));
+  faqFullParity("cleaning", cleanHtml, [], 6);
+
+  // ---------- Page 3: /calculator/logistics ----------
+  ok("logistics title", titleOf(logHtml) === "UPH Calculator: Warehouse Units Per Hour & Pick Rate (Free)");
+  ok("logistics description", descOf(logHtml) === "Free warehouse UPH calculator: enter units picked, labor hours and shifts to calculate units per hour, pick rate benchmarks and labor cost per order.");
+  ok("logistics h1", h1Of(logHtml) === "UPH Calculator (Units Per Hour)");
+  const cardIdx = logHtml.indexOf('aria-label="Direct answer: UPH formula and warehouse benchmark tiers"');
+  const calcIdx = logHtml.indexOf('data-calculator-slug="logistics"');
+  ok("logistics formula card rendered before calculator", cardIdx > -1 && calcIdx > cardIdx);
+  const cardText = visibleOf(logHtml.slice(cardIdx, calcIdx));
+  for (const t of ["UPH = Total Units ÷ Total Labor Hours", "E-commerce fulfillment", "Wholesale pallet", "Cold-chain"]) {
+    ok(`logistics formula card "${t}"`, cardText.includes(t));
+  }
+  ok("logistics warehouse H2", h2sOf(logHtml).includes("Warehouse Productivity Calculator & Pick Rate Benchmarks"));
+  faqFullParity("logistics", logHtml, [
+    "What is a good warehouse UPH benchmark?",
+    "How do you calculate pick rate per hour?",
+  ], 8);
+
+  // ---------- 15 exact-anchor internal links ----------
+  for (const [slug, anchor] of [
+    ["physical-therapy", "SNF productivity calculator"],
+    ["rehab-productivity", "SNF productivity calculator (PDPM 25%)"],
+    ["billing-units", "SNF productivity calculator"],
+    ["8-minute-rule", "SNF therapy productivity calculator"],
+    ["productivity-with-lunch-break", "SNF productivity calculator with lunch"],
+  ]) ok(`inbound snf from ${slug} "${anchor}"`, hasAnchor(rd(`out/calculator/${slug}.html`), "/calculator/snf-productivity", anchor));
+
+  for (const [slug, anchor] of [
+    ["cleaning-services", "commercial cleaning pricing calculator"],
+    ["house-cleaning-price", "commercial cleaning cost calculator"],
+    ["pressure-washing-pricing", "commercial cleaning bid calculator"],
+    ["cost-of-an-employee", "janitorial labor bid calculator"],
+    ["employee-burden-rate", "commercial cleaning pricing calculator"],
+  ]) ok(`inbound cleaning from ${slug} "${anchor}"`, hasAnchor(rd(`out/calculator/${slug}.html`), "/calculator/commercial-cleaning-pricing", anchor));
+
+  for (const [slug, anchor] of [
+    ["dimensional-weight", "warehouse UPH calculator"],
+    ["manufacturing", "UPH calculator (units per hour)"],
+    ["employee-utilization", "warehouse productivity calculator"],
+    ["labor", "pick rate & UPH calculator"],
+  ]) ok(`inbound logistics from ${slug} "${anchor}"`, hasAnchor(rd(`out/calculator/${slug}.html`), "/calculator/logistics", anchor));
+  ok('inbound logistics from guide "warehouse UPH calculator"', hasAnchor(rd("out/guides/how-to-calculate-productivity.html"), "/calculator/logistics", "warehouse UPH calculator"));
+
+  // ---------- Redlines ----------
+  ok("/es noindex preserved", noindexOf(esHtml));
+  for (const [label, html] of [["snf", snfHtml], ["cleaning", cleanHtml], ["logistics", logHtml], ["es", esHtml]]) {
     ok(`${label} rel=sponsored count 0`, sponsoredCount(html) === 0);
   }
   return n;
