@@ -76,7 +76,11 @@ export default function RevenuePerEmployeeSeoContent() {
                     >
                         how to calculate productivity
                     </Link>
-                    .
+                    . For quota-carrying revenue teams, the{" "}
+                    <Link href="/calculator/sales" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        sales team productivity calculator
+                    </Link>{" "}
+                    splits revenue per rep-hour from company-wide revenue per FTE.
                 </p>
             </div>
 

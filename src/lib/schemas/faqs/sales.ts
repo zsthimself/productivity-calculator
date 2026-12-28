@@ -52,4 +52,12 @@ export const salesFaqs: FAQItem[] = [
         question: "Which sales productivity metrics should a small team track first?",
         answer: "Start with three: revenue per rep, sales per selling hour, and pipeline velocity. They are computable from a CRM export without a data team, and together they separate a capacity problem from a time-allocation problem or a pipeline-quality problem. Add quota attainment spread once the team exceeds about ten reps.",
     },
+    {
+        question: "How do you calculate sales productivity?",
+        answer: "Sales productivity = Closed Revenue ÷ Active Selling Hours. A team closing $1,200,000 across 6 reps × 12 weeks × 40 hours × 35% active selling time (1,008 selling hours) produces $1,190.48 per selling hour; divide closed revenue by quota to read quota attainment, or by quota-carrying reps to read revenue per rep.",
+    },
+    {
+        question: "What is a good sales productivity score?",
+        answer: "A good sales productivity score is quota attainment of 100% or more for at least 65% to 75% of quota-carrying reps, paired with revenue per rep at or above the assigned quota and a payroll ROI multiple of 4x to 6x. Attainment below 80% signals a pipeline capacity deficit, while above 105% suggests quotas are set too low.",
+    },
 ];

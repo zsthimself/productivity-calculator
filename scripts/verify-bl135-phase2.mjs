@@ -37,9 +37,9 @@ const LIB_FILES = ["calculatorMeta.ts", "calculatorMetaCore.ts", "calculatorMeta
 /* ==================== 0da7a25 Baseline (Byte-Exact Immutability Lock) ==================== */
 
 const HOME_BASELINE = {
-    title: "Productivity Calculator: 48 Free Tools, No Signup",
+    title: "Productivity Calculator: 66 Free Tools, No Signup",
     description:
-        "Pick a productivity calculator and get your number on one screen — work hours, output, cleaning rates, labor and billing units. 48 free tools, no signup.",
+        "Pick a productivity calculator and get your answer on one screen: work hours, output, labor, cleaning and billing units. 66 free tools, no signup.",
     h1: "Productivity Calculator",
     faqCount: 6,
 };
@@ -240,7 +240,7 @@ const MUTATIONS = [
         edits: [
             {
                 file: "src/app/page.tsx",
-                from: 'const HOME_TITLE = "Productivity Calculator: 48 Free Tools, No Signup";',
+                from: 'const HOME_TITLE = "Productivity Calculator: 66 Free Tools, No Signup";',
                 to: 'const HOME_TITLE = "Manufacturing & General Productivity Calculator";',
             },
         ],

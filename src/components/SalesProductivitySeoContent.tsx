@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 react；依赖 lucide-react 图标
  * [OUTPUT]: 导出 SalesProductivitySeoContent 组件及默认导出
- * [POS]: src/components 的销售人效、管道流速与每小时产值深度权威 SEO 内容与基准矩阵，承接 /calculator/sales 路由
+ * [POS]: src/components 的销售人效、管道流速与每小时产值深度权威 SEO 内容与基准矩阵，承接 /calculator/sales 路由（BL-317：Spreadsheet vs 本页 vs 通用 % 计算器对比表 + 2 条新 FAQ 1:1）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -258,7 +258,7 @@ export default function SalesProductivitySeoContent() {
       <section className="space-y-4">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
           <Target className="w-5 h-5 text-indigo-400" />
-          <span>What Is the Best Productivity Calculator for Sales Teams?</span>
+          <span>How to Choose a Sales Team Productivity Calculator</span>
         </h2>
         <p className="text-sm text-muted-foreground">
           The best productivity calculator for sales teams measures revenue per rep, quota attainment, and pipeline
@@ -315,6 +315,52 @@ export default function SalesProductivitySeoContent() {
                 <td className="p-3 font-sans font-semibold text-foreground">Opps, Win Rate, ACV, Cycle Days</td>
                 <td className="p-3">(Opps × Win % × ACV) ÷ Days</td>
                 <td className="p-3 text-emerald-400">Pipeline velocity $/day</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* 5b-2. Comparison Table: Spreadsheet vs This Calculator vs Generic % Calculator */}
+      <section className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-display flex items-center gap-2">
+          <Layers className="w-5 h-5 text-indigo-400" />
+          <span>Spreadsheet vs Sales Productivity Calculator vs Generic % Calculator</span>
+        </h2>
+        <div className="overflow-x-auto rounded-xl border border-border/60 bg-card/30">
+          <table className="w-full text-left text-xs md:text-sm">
+            <thead className="bg-muted/40 text-muted-foreground font-display uppercase tracking-wider text-[11px]">
+              <tr>
+                <th className="p-3">Criteria</th>
+                <th className="p-3">Spreadsheet</th>
+                <th className="p-3">This Sales Productivity Calculator</th>
+                <th className="p-3">Generic % Calculator</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border/40">
+              <tr className="hover:bg-muted/20">
+                <td className="p-3 font-sans font-semibold text-foreground">Setup Time</td>
+                <td className="p-3">10–30 minutes to build quota, ramp, velocity and selling-hour formulas</td>
+                <td className="p-3 text-emerald-400">Instant — 3 sales team presets fill every field in one click</td>
+                <td className="p-3">Instant, but only one ratio</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-3 font-sans font-semibold text-foreground">Output Metrics</td>
+                <td className="p-3">Only the formulas you remember to write</td>
+                <td className="p-3 text-emerald-400">Quota attainment, revenue per rep, revenue per rep-hour, pipeline velocity, reps needed</td>
+                <td className="p-3">One output ÷ input percentage</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-3 font-sans font-semibold text-foreground">Signup Required</td>
+                <td className="p-3">Google Sheets or Excel account</td>
+                <td className="p-3 text-emerald-400">No — runs in the browser with no signup</td>
+                <td className="p-3">No</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-3 font-sans font-semibold text-foreground">CSV Export</td>
+                <td className="p-3">Manual export and cleanup</td>
+                <td className="p-3 text-emerald-400">Yes — one-click Export CSV of the current dashboard</td>
+                <td className="p-3">No</td>
               </tr>
             </tbody>
           </table>
@@ -511,6 +557,26 @@ export default function SalesProductivitySeoContent() {
               Start with three: revenue per rep, sales per selling hour, and pipeline velocity. They are computable from a
               CRM export without a data team, and together they separate a capacity problem from a time-allocation problem
               or a pipeline-quality problem. Add quota attainment spread once the team exceeds about ten reps.
+            </p>
+          </details>
+
+          <details className="group rounded-xl border border-border/60 bg-card/30 p-4 transition-all [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer items-center justify-between font-medium text-foreground text-sm">
+              <span>How do you calculate sales productivity?</span>
+              <span className="transition group-open:rotate-180">▾</span>
+            </summary>
+            <p className="mt-3 text-xs text-muted-foreground leading-normal">
+              Sales productivity = Closed Revenue ÷ Active Selling Hours. A team closing $1,200,000 across 6 reps × 12 weeks × 40 hours × 35% active selling time (1,008 selling hours) produces $1,190.48 per selling hour; divide closed revenue by quota to read quota attainment, or by quota-carrying reps to read revenue per rep.
+            </p>
+          </details>
+
+          <details className="group rounded-xl border border-border/60 bg-card/30 p-4 transition-all [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer items-center justify-between font-medium text-foreground text-sm">
+              <span>What is a good sales productivity score?</span>
+              <span className="transition group-open:rotate-180">▾</span>
+            </summary>
+            <p className="mt-3 text-xs text-muted-foreground leading-normal">
+              A good sales productivity score is quota attainment of 100% or more for at least 65% to 75% of quota-carrying reps, paired with revenue per rep at or above the assigned quota and a payroll ROI multiple of 4x to 6x. Attainment below 80% signals a pipeline capacity deficit, while above 105% suggests quotas are set too low.
             </p>
           </details>
         </div>

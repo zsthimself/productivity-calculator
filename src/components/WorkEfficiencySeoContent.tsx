@@ -113,6 +113,11 @@ export default function WorkEfficiencySeoContent() {
                     <Link href="/calculator/billable-hours" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Billable Hours Calculator
                     </Link>
+                    . If the standard hours are scored against a shift that includes an unpaid meal period, run the
+                    denominator through the{" "}
+                    <Link href="/calculator/productivity-with-lunch-break" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        productivity calculator with lunch break
+                    </Link>
                     .
                 </p>
             </div>

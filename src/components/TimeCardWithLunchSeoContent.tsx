@@ -321,9 +321,9 @@ export default function TimeCardWithLunchSeoContent() {
                     </Link>
                     . If you are measuring billable output against paid shift time rather than wages, switch to the{" "}
                     <Link href="/calculator/productivity-with-lunch-break" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                        Productivity Calculator With Lunch Break
+                        productivity calculator with lunch break
                     </Link>
-                    . You can also benchmark shift utilization with the{" "}
+                    , which deducts 30, 45, or 60 unpaid meal minutes before scoring the shift. You can also benchmark shift utilization with the{" "}
                     <Link href="/calculator/time-efficiency" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Time Efficiency Calculator
                     </Link>{" "}

@@ -96,9 +96,9 @@ export function getIndustryMeta(
             };
         case "sales":
             return {
-                name: "Sales Productivity Calculator",
+                name: "Best Productivity Calculator for Sales Teams",
                 description:
-                    "Free sales productivity calculator for sales teams. Measure quota attainment, pipeline velocity, sales per hour, and revenue per rep instantly—no signup.",
+                    "What is the best productivity calculator for sales teams? Enter quota, revenue and hours to get revenue per rep-hour, quota attainment and reps needed. Free.",
             };
         case "data-entry":
             return {
@@ -206,7 +206,7 @@ export function getIndustryMeta(
             return {
                 name: "Productivity Calculator With Lunch Break",
                 description:
-                    "Free productivity calculator with lunch break deduction. Subtract unpaid 30, 45, or 60-minute meal periods, compute net efficiency %, and solve clock-out times.",
+                    "Enter start time, end time and lunch minutes to get paid hours and productivity %. Free, 30/45/60-min presets, no signup.",
             };
         case "productivity-index":
             return {

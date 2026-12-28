@@ -73,6 +73,10 @@ export default function TakeHomePaySeoContent() {
                     <Link href="/calculator/biweekly-time-card" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Biweekly Time Card Calculator
                     </Link>
+                    . When the question is output per paid hour rather than take-home pay, start from the{" "}
+                    <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        productivity calculator
+                    </Link>
                     .
                 </p>
             </div>

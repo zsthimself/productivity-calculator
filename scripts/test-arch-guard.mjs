@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 Node 内置 assert/child_process/fs/module/os/path/process 与 typescript；通过子进程调用 scripts/arch-guard.mjs 并编译测验 src/lib/numericInput.ts；HTML 产物断言来自 ./guard-html-assertions.mjs
- * [OUTPUT]: 离线测试套件（覆盖干净放行、假阳性免疫、A01-A08 全规则单测、A07 全部子项、A01-A03 +1 棘轮阻断、A02/A08 零豁免严格阻断、parseQueryNumber 运行时单测与 BL-212/BL-293 构建产物 HTML 断言）；
+ * [OUTPUT]: 离线测试套件（覆盖干净放行、假阳性免疫、A01-A08 全规则单测、A07 全部子项、A01-A03 +1 棘轮阻断、A02/A08 零豁免严格阻断、parseQueryNumber 运行时单测与 BL-212/BL-293/BL-317 构建产物 HTML 断言）；
  *          全部通过退出码 0，任一断言失败抛错并以非零码退出，tmp 目录在 finally 中强制清理
  * [POS]: scripts/ 的 arch-guard 自证与回归守卫（npm run test:guard 核心执行体），零外部生产依赖
  * [PROTOCOL]: 新增或调整 scripts/arch-guard.mjs 规则或子项时同步增补对应断言用例
@@ -14,7 +14,7 @@ import os from "node:os";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import { runBl212Tests, runBl293Tests } from "./guard-html-assertions.mjs";
+import { runBl212Tests, runBl293Tests, runBl317Tests } from "./guard-html-assertions.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rootFlagIdx = process.argv.indexOf("--root");
@@ -605,7 +605,8 @@ const rpeCount = runRevenuePerEmployeeUnitTests();
 const bl203Count = runBl203AndBl189Tests();
 const bl212Count = runBl212Tests(TARGET_ROOT);
 const bl293Count = runBl293Tests(TARGET_ROOT);
-console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee + ${bl203Count} BL-203/189 + ${bl212Count} BL-212 + ${bl293Count} BL-293 assertions green.`);
+const bl317Count = runBl317Tests(TARGET_ROOT);
+console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee + ${bl203Count} BL-203/189 + ${bl212Count} BL-212 + ${bl293Count} BL-293 + ${bl317Count} BL-317 assertions green.`);
 
 function runBl203AndBl189Tests() {
   const btc = loadTsLibModule("biweeklyTimeCard.ts");
@@ -735,11 +736,11 @@ function runBl203AndBl189Tests() {
   ok("biweekly-time-card anti-cannibal", Boolean(tcMetaMatch && !/overtime calculator|\bpto\b/i.test(tcMetaMatch[1])));
   ok("biweekly-payroll title <= 60", Boolean(bpMetaMatch && bpMetaMatch[1].length <= 60));
 
-  // BL-189: PT and Sales Title & H1 must remain byte-for-byte untouched
+  // BL-189: PT Title & H1 remain byte-for-byte untouched; Sales Title & H1 re-locked to the BL-317 surgery values
   ok("PT metaTitle preserved", metaCore.includes('metaTitle: "Physical Therapy Productivity Calculator | PT & OT"'));
   ok("PT titlePrefix preserved", metaCore.includes('titlePrefix: "Physical Therapy (PT)"'));
-  ok("Sales metaTitle preserved", metaCore.includes('metaTitle: "Sales Productivity Calculator (2026): Free Sales Team Tool"'));
-  ok("Sales titlePrefix preserved", metaCore.includes('titlePrefix: "Sales Pipeline & Quota"'));
+  ok("Sales metaTitle (BL-317)", metaCore.includes('metaTitle: "Best Productivity Calculator for Sales Teams — Free & Fast"'));
+  ok("Sales titlePrefix (BL-317)", metaCore.includes('titlePrefix: "What Is the Best"'));
 
   // BL-189: FAQ 1:1 verbatim match between schema & visible content
   const salesSchema = read("src/lib/schemas/faqs/sales.ts");

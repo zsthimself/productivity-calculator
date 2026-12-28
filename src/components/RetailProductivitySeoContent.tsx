@@ -6,6 +6,7 @@
  */
 
 import React from "react";
+import Link from "next/link";
 import {
   Store,
   Clock,
@@ -29,6 +30,13 @@ export default function RetailProductivitySeoContent() {
         </h2>
         <p className="text-sm text-muted-foreground">
           Using this comprehensive <strong>retail productivity calculator</strong>, store managers, retail district directors, chief commercial officers (CCOs), and visual merchandising planners can accurately measure Sales Per Labor Hour (SPLH), determine store payroll-to-sales ratios, evaluate Sales Per Square Foot (SPSF) space yield, and optimize Gross Margin Return on Inventory Investment (GMROI). Developed in alignment with National Retail Federation (NRF) operational guidelines, McKinsey Retail Practice benchmarks, and modern omnichannel retail operations, this analytical tool eliminates guesswork from labor scheduling and reveals exactly where floor square footage and inventory working capital generate peak profitability.
+        </p>
+        <p className="text-sm text-muted-foreground">
+          When the floor is selling through a quota-carrying team rather than hourly staff, hand the revenue numbers to the{" "}
+          <Link href="/calculator/sales" className="text-emerald-400 hover:underline font-semibold">
+            sales productivity calculator
+          </Link>{" "}
+          for quota attainment, revenue per rep-hour, and pipeline velocity.
         </p>
 
         <div className="rounded-xl overflow-hidden border border-border/60 bg-card/40 p-2 my-6 shadow-lg">

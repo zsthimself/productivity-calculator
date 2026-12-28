@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 react (useState, useMemo)；依赖 lucide-react 图标；依赖 src/components/NumericInput
- * [OUTPUT]: 导出 SalesProductivityCalculator 交互组件及默认导出
+ * [OUTPUT]: 导出 SalesProductivityCalculator 交互组件及默认导出（BL-317：SDR/AE/Channel 团队预设、reps needed 指标、Export CSV 导出）
  * [POS]: src/components 的销售人效、管道流速与每小时产值计算引擎，承接 /calculator/sales 路由
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -9,6 +9,7 @@
 
 import React, { useState, useMemo } from "react";
 import { NumericInput } from "@/components/NumericInput";
+import { buildSalesProductivityCsv, type SalesCsvRow } from "@/lib/salesProductivityCsv";
 import {
   TrendingUp,
   Clock,
@@ -58,6 +59,7 @@ export function SalesProductivityCalculator() {
     const attainmentPct = effectiveQuota > 0 ? (actualRev / effectiveQuota) * 100 : 0;
     const revPerRep = actualRev / reps;
     const gapToQuota = actualRev - effectiveQuota;
+    const repsNeeded = quotaPerRep > 0 ? Math.ceil(actualRev / quotaPerRep) : 0;
 
     let performanceTier = "Balanced Attainment (Healthy)";
     let tierColor = "text-indigo-400";
@@ -73,7 +75,7 @@ export function SalesProductivityCalculator() {
       badgeBg = "bg-rose-500/10 border-rose-500/30";
     }
 
-    return { reps, effectiveQuota, actualRev, attainmentPct, revPerRep, gapToQuota, performanceTier, tierColor, badgeBg };
+    return { reps, effectiveQuota, actualRev, attainmentPct, revPerRep, gapToQuota, repsNeeded, performanceTier, tierColor, badgeBg };
   }, [repCount, quotaPerRep, actualTotalRevenue, rampEfficiencyPct]);
 
   // Mode 2 Computations
@@ -198,6 +200,36 @@ export function SalesProductivityCalculator() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  // Sales team presets: one-click valid state for SDR, AE, and channel teams
+  const applyTeamPreset = (team: "sdr" | "ae" | "channel") => {
+    if (team === "sdr") {
+      setRepCount(8); setQuotaPerRep(350000); setActualTotalRevenue(2800000); setRampEfficiencyPct(85);
+      setQualifiedOpps(120); setWinRatePct(18.0); setAvgDealSize(6200); setSalesCycleDays(24);
+      setPeriodRevenue(700000); setRepsForHours(8); setWeeksEvaluated(13); setActiveSellingTimePct(45); setFullyLoadedRepCost(95000);
+    } else if (team === "ae") {
+      setRepCount(5); setQuotaPerRep(1100000); setActualTotalRevenue(4950000); setRampEfficiencyPct(95);
+      setQualifiedOpps(32); setWinRatePct(27.0); setAvgDealSize(52000); setSalesCycleDays(62);
+      setPeriodRevenue(1237500); setRepsForHours(5); setWeeksEvaluated(13); setActiveSellingTimePct(36); setFullyLoadedRepCost(185000);
+    } else {
+      setRepCount(3); setQuotaPerRep(900000); setActualTotalRevenue(2430000); setRampEfficiencyPct(90);
+      setQualifiedOpps(18); setWinRatePct(32.0); setAvgDealSize(45000); setSalesCycleDays(48);
+      setPeriodRevenue(607500); setRepsForHours(3); setWeeksEvaluated(13); setActiveSellingTimePct(40); setFullyLoadedRepCost(150000);
+    }
+    setMode("quota_attainment");
+  };
+
+  const downloadCsv = () => {
+    const rows: SalesCsvRow[] = mode === "quota_attainment"
+      ? [["Team Quota Attainment (%)", mode1Stats.attainmentPct.toFixed(1)], ["Revenue per Rep (USD)", Math.round(mode1Stats.revPerRep)], ["Reps Needed at Full Quota", mode1Stats.repsNeeded], ["Effective Target (USD)", Math.round(mode1Stats.effectiveQuota)]]
+      : mode === "sales_velocity"
+      ? [["Daily Pipeline Velocity (USD)", Math.round(mode2Stats.dailyVelocity)], ["Monthly Velocity (USD)", Math.round(mode2Stats.monthlyVelocity)], ["Expected Won Deals", mode2Stats.expectedWonDeals.toFixed(1)]]
+      : [["Revenue per Rep-Hour (USD)", mode3Stats.grossPerHour.toFixed(2)], ["Sales Per Active Hour (USD)", mode3Stats.activePerHour.toFixed(2)], ["Revenue per Payroll Dollar", mode3Stats.multiplier.toFixed(2)]];
+    const url = URL.createObjectURL(new Blob([buildSalesProductivityCsv(`Sales Productivity - ${mode}`, rows)], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url; link.download = `sales-productivity-${mode}.csv`; link.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="card-neon rounded-2xl p-6 md:p-8 space-y-8">
       {/* Mode Selector Tabs */}
@@ -267,6 +299,37 @@ export function SalesProductivityCalculator() {
           className="px-3 py-1.5 rounded-lg text-xs font-medium bg-black/30 border border-purple-500/30 text-purple-300 hover:bg-purple-500/10 transition-all"
         >
           Consultative Agency Sales
+        </button>
+      </div>
+
+      {/* Sales Team Presets (1-click fill for SDR, AE, and channel teams) */}
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mr-2 flex items-center gap-1">
+          <Users className="w-3.5 h-3.5 text-cyan-400" /> Sales Team Presets:
+        </span>
+        <button
+          type="button"
+          data-team-preset="sdr"
+          onClick={() => applyTeamPreset("sdr")}
+          className="px-3 py-1.5 rounded-lg text-xs font-medium bg-black/30 border border-sky-500/30 text-sky-300 hover:bg-sky-500/10 transition-all"
+        >
+          SDR Team (8 reps)
+        </button>
+        <button
+          type="button"
+          data-team-preset="ae"
+          onClick={() => applyTeamPreset("ae")}
+          className="px-3 py-1.5 rounded-lg text-xs font-medium bg-black/30 border border-amber-500/30 text-amber-300 hover:bg-amber-500/10 transition-all"
+        >
+          AE Team (5 reps)
+        </button>
+        <button
+          type="button"
+          data-team-preset="channel"
+          onClick={() => applyTeamPreset("channel")}
+          className="px-3 py-1.5 rounded-lg text-xs font-medium bg-black/30 border border-rose-500/30 text-rose-300 hover:bg-rose-500/10 transition-all"
+        >
+          Channel Sales (3 reps)
         </button>
       </div>
 
@@ -537,13 +600,22 @@ export function SalesProductivityCalculator() {
                 <Gauge className="w-4 h-4 text-indigo-400" />
                 <span>Executive Metric Dashboard</span>
               </h2>
-              <button
-                onClick={copyReport}
-                className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 text-[var(--text-secondary)] hover:text-white transition-all border border-white/10"
-              >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? "Copied" : "Copy Audit"}</span>
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={downloadCsv}
+                  className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 text-[var(--text-secondary)] hover:text-white transition-all border border-white/10"
+                >
+                  <span>Export CSV</span>
+                </button>
+                <button
+                  onClick={copyReport}
+                  className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 text-[var(--text-secondary)] hover:text-white transition-all border border-white/10"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copied ? "Copied" : "Copy Audit"}</span>
+                </button>
+              </div>
             </div>
 
             {mode === "quota_attainment" && (
@@ -598,6 +670,10 @@ export function SalesProductivityCalculator() {
                     <span className="font-mono text-white">
                       ${(mode1Stats.reps * quotaPerRep).toLocaleString()}
                     </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Reps Needed at Full Quota:</span>
+                    <span className="font-mono text-white font-semibold">{mode1Stats.repsNeeded} Reps</span>
                   </div>
                 </div>
               </div>
@@ -677,7 +753,7 @@ export function SalesProductivityCalculator() {
 
                 <div className="grid grid-cols-2 gap-3 text-xs">
                   <div className="p-3 rounded-lg bg-black/20 border border-white/5">
-                    <span className="text-[var(--text-muted)] block mb-1">Sales / Gross Hour</span>
+                    <span className="text-[var(--text-muted)] block mb-1">Revenue per Rep-Hour</span>
                     <span className="font-mono text-sm font-bold text-white">
                       ${mode3Stats.grossPerHour.toFixed(2)}/hr
                     </span>

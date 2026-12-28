@@ -657,7 +657,7 @@ function checkBl155() {
         const heads = [...extractHeadings(html, "h2"), ...extractHeadings(html, "h3")];
         const hits = heads.filter((h) => /productivity|calculator/i.test(h)).length;
         truthy([[`bl155 home: out/index.html ${bytes} bytes <= ${BL155.homeMaxBytes}`, bytes <= BL155.homeMaxBytes], [`bl155 home: H2/H3 keyword coverage ${hits}/${heads.length} >= 80%`, heads.length > 0 && hits / heads.length >= BL155.homeHeadingMin],
-            ["bl155 home: HOME_TITLE unchanged", extractTitle(html) === "Productivity Calculator: 48 Free Tools, No Signup"], ["bl155 home: H1 unchanged", extractH1(html) === "Productivity Calculator"]]);
+            ["bl155 home: HOME_TITLE unchanged", extractTitle(html) === "Productivity Calculator: 66 Free Tools, No Signup"], ["bl155 home: H1 unchanged", extractH1(html) === "Productivity Calculator"]]);
     }
     const restPath = path.join(htmlDir, "calculator", "restaurant.html");
     if (!fs.existsSync(restPath)) failures.push(`bl155: missing ${restPath}`);

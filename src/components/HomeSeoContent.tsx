@@ -1,6 +1,6 @@
 /**
  * [INPUT]: next/link（仅服务端渲染，无客户端 bundle）
- * [OUTPUT]: HomeSeoContent - 首页正文 SEO 长文块 + FAQ 区块 + FAQPage JSON-LD（全部 H2/H3 命中 Productivity/Calculator 词族）
+ * [OUTPUT]: HomeSeoContent - 首页正文 SEO 长文块 + FAQ 区块 + FAQPage JSON-LD（全部 H2/H3 命中 Productivity/Calculator 词族；BL-317：66 specialized tools、Therapy Productivity Calculator H2、FAQ 9 条 1:1）
  * [POS]: src/components/HomeSeoContent.tsx 被 src/app/page.tsx 引用，拆出以保证 page.tsx <= 800 行
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -37,11 +37,65 @@ const HOME_FAQS = [
     answer:
       "It depends on your goals. For personal productivity, weekly tracking helps identify patterns. For teams, monthly reviews work well. For high-volume shift operations or sales pipelines, daily or shift-based tracking may be necessary. The key is consistency—choose a frequency you can maintain.",
   },
+  {
+    question: "How do you calculate productivity?",
+    answer:
+      "Productivity = Total Output ÷ Total Input. If a 4-person team packages 2,240 orders in a 160-hour week, productivity is 2,240 ÷ 160 = 14.0 orders per labor hour; swap in revenue for output and the same formula returns revenue per labor hour.",
+  },
+  {
+    question: "How does a productivity calc work for percentages?",
+    answer:
+      "A percentage productivity calc divides productive or billable minutes by net paid minutes, then multiplies by 100. For example, 408 billable minutes out of 480 paid minutes is 408 ÷ 480 × 100 = 85.0%. Enter your own numbers in the shift productivity percentage calculator at /calculator/productivity-percentage to get the percentage and the clock-out time needed to hit a target.",
+  },
+  {
+    question: "How do I use an employee productivity calculator?",
+    answer:
+      "Enter total revenue, employee headcount (or FTE), and fully loaded payroll cost. The employee productivity calculator at /calculator/employee returns revenue per employee, profit per FTE, and the payroll ROI multiple so you can compare teams or departments on one screen.",
+  },
 ];
+
+function renderFaqAnswer(answer: string) {
+  return answer.split(/(\/calculator\/[a-z-]+)/g).map((part, index) =>
+    part.startsWith("/calculator/") ? (
+      <Link key={index} href={part} className="text-[var(--neon-cyan)] hover:underline font-semibold">
+        {part}
+      </Link>
+    ) : (
+      <span key={index}>{part}</span>
+    ),
+  );
+}
 
 export default function HomeSeoContent() {
   return (
     <>
+      {/* Therapy cluster: GSC related queries land on the homepage with no dedicated anchor */}
+      <section className="mt-12 max-w-3xl mx-auto">
+        <div className="card-neon rounded-2xl p-8 md:p-12 space-y-4">
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-gradient">
+            Therapy Productivity Calculator (With Lunch Break)
+          </h2>
+          <p className="text-[var(--text-secondary)] font-body leading-relaxed">
+            Physical therapists, PTAs, and outpatient rehab managers measure billable treatment minutes against paid
+            shift minutes after the unpaid lunch break is removed. Use the{" "}
+            <Link
+              href="/calculator/physical-therapy"
+              className="text-[var(--neon-cyan)] hover:underline font-semibold"
+            >
+              physical therapy productivity calculator
+            </Link>{" "}
+            for clinical utilization targets, or the{" "}
+            <Link
+              href="/calculator/productivity-with-lunch-break"
+              className="text-[var(--neon-cyan)] hover:underline font-semibold"
+            >
+              productivity calculator with lunch break
+            </Link>{" "}
+            to deduct 30, 45, or 60 minutes and solve clock-out time.
+          </p>
+        </div>
+      </section>
+
       {/* SEO Content */}
       <section className="mt-12 max-w-3xl mx-auto">
         <div className="card-neon rounded-2xl p-8 md:p-12 text-center">
@@ -215,7 +269,7 @@ export default function HomeSeoContent() {
             </div>
 
             <div className="rounded-xl border border-[var(--neon-cyan)]/25 bg-[var(--neon-cyan)]/5 p-5 mt-8 text-xs text-[var(--text-secondary)] leading-relaxed">
-              <strong className="text-white">Editorial &amp; Privacy Standard:</strong> All mathematical formulas on ProductivityCalculator.work reference standard economic definitions published by the BLS and OECD. Calculations run 100% client-side inside your browser; shift inputs, payroll assumptions, and business figures are never uploaded to external servers. For deep single-sector benchmarks, explore the 48 specialized tools listed below.
+              <strong className="text-white">Editorial &amp; Privacy Standard:</strong> All mathematical formulas on ProductivityCalculator.work reference standard economic definitions published by the BLS and OECD. Calculations run 100% client-side inside your browser; shift inputs, payroll assumptions, and business figures are never uploaded to external servers. For deep single-sector benchmarks, explore the 66 specialized tools listed below.
             </div>
           </div>
         </div>
@@ -236,7 +290,7 @@ export default function HomeSeoContent() {
                   <span className="text-[var(--neon-cyan)] transition-transform group-open:rotate-45">+</span>
                 </summary>
                 <p className="mt-4 text-[var(--text-secondary)] font-body leading-relaxed">
-                  {faq.answer}
+                  {renderFaqAnswer(faq.answer)}
                 </p>
               </details>
             ))}

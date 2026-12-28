@@ -105,8 +105,8 @@ export const INDUSTRY_SUITE_META_EXTENDED: Record<string, IndustrySuiteMeta> = {
         titlePrefix: "Productivity Calculator",
         titleSuffix: "With Lunch Break",
         subtitle: "Free productivity calculator with lunch break deduction. Subtract 30, 45, or 60-minute unpaid meal breaks, compute net shift efficiency %, and solve clock-out times.",
-        metaTitle: "Productivity Calculator With Lunch Break | Net Shift %",
-        metaDescription: "Free productivity calculator with lunch break deduction. Subtract unpaid 30, 45, or 60-min meal breaks, calculate net efficiency %, and solve clock-out time.",
+        metaTitle: "Productivity Calculator With Lunch Break — Free & Instant",
+        metaDescription: "Enter start time, end time and lunch minutes to get paid hours and productivity %. Free, 30/45/60-min presets, no signup.",
         keywords: [
             "productivity calculator with lunch break",
             "lunch break productivity calculator",

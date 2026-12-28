@@ -258,11 +258,14 @@ export const INDUSTRY_SUITE_META_CORE: Record<string, IndustrySuiteMeta> = {
     },
     sales: {
         badgeText: "Revenue Operations & B2B Sales Suite",
-        titlePrefix: "Sales Pipeline & Quota",
+        titlePrefix: "What Is the Best",
+        titleSuffix: "Productivity Calculator for Sales Teams?",
         subtitle: "Free sales productivity calculator for sales teams—track revenue per rep, pipeline velocity, and quota attainment against direct selling hours.",
-        metaTitle: "Sales Productivity Calculator (2026): Free Sales Team Tool",
-        metaDescription: "Free sales productivity calculator for sales teams. Measure quota attainment, pipeline velocity, sales per hour, and revenue per rep instantly—no signup.",
+        metaTitle: "Best Productivity Calculator for Sales Teams — Free & Fast",
+        metaDescription: "What is the best productivity calculator for sales teams? Enter quota, revenue and hours to get revenue per rep-hour, quota attainment and reps needed. Free.",
         keywords: [
+            "what is the best productivity calculator for sales teams",
+            "best productivity calculator for sales teams",
             "sales productivity calculator",
             "sales per hour calculator",
             "sales per hour",

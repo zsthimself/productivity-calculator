@@ -40,4 +40,16 @@ export const productivityLunchBreakFaqs: FAQItem[] = [
         question: "How do I compare an 8-hour shift against a 10-hour shift on the same 85% target?",
         answer: "Convert both to net paid minutes first. An 8-hour paid shift is 480 net minutes and needs 408 productive minutes at 85%. A 10-hour shift with a 30-minute lunch is 570 net paid minutes and needs 484.5 productive minutes. Comparing gross clock spans without removing lunch is what makes the longer shift look artificially unproductive.",
     },
+    {
+        question: "What is a 30 minute lunch break calculator?",
+        answer: "A 30 minute lunch break calculator subtracts a 30-minute unpaid meal period from the clock-in-to-clock-out span before computing productivity. On an 8:00 AM to 4:30 PM shift (510 minutes), deducting 30 minutes leaves 480 net paid minutes, so 408 billable minutes scores 408 ÷ 480 × 100 = 85.0% instead of 80.0%.",
+    },
+    {
+        question: "How do you calculate productivity with lunch break?",
+        answer: "Productivity with lunch break = (Billable or Productive Minutes ÷ (Clock-Out − Clock-In − Unpaid Lunch Minutes)) × 100. For a 450-minute workday with a 30-minute unpaid lunch and 306 billable minutes: 306 ÷ (450 − 30) × 100 = 72.9%.",
+    },
+    {
+        question: "Is lunch deducted from productivity?",
+        answer: "Yes, when the lunch break is an unpaid bona fide meal period of 30 minutes or more under DOL 29 CFR § 785.19. The unpaid lunch is removed from the denominator before productivity is calculated; paid rest breaks of 5 to 20 minutes stay in paid time and are not deducted.",
+    },
 ];
