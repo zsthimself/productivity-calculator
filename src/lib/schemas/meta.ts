@@ -406,6 +406,12 @@ export function getIndustryMeta(
                 description:
                     "Free 2026 biweekly payroll calculator for salary (26 or 27 pay periods) and hourly FLSA pay. Estimate net paycheck, pre-tax deductions, FICA, state tax, and employer cost.",
             };
+        case "pto-payout":
+            return {
+                name: "PTO Payout Calculator",
+                description:
+                    "Free PTO payout calculator for US employees & HR. Convert hourly wage or annual salary (÷ 2,080) and unused PTO hours into gross and estimated net payout.",
+            };
         default:
             return {
                 name: fallbackTitle,

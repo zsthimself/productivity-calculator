@@ -5,6 +5,7 @@
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import Link from "next/link";
+import { LIVE_CALCULATOR_COUNT } from "@/lib/calculatorMeta";
 
 const HOME_FAQS = [
   {
@@ -269,7 +270,7 @@ export default function HomeSeoContent() {
             </div>
 
             <div className="rounded-xl border border-[var(--neon-cyan)]/25 bg-[var(--neon-cyan)]/5 p-5 mt-8 text-xs text-[var(--text-secondary)] leading-relaxed">
-              <strong className="text-white">Editorial &amp; Privacy Standard:</strong> All mathematical formulas on ProductivityCalculator.work reference standard economic definitions published by the BLS and OECD. Calculations run 100% client-side inside your browser; shift inputs, payroll assumptions, and business figures are never uploaded to external servers. For deep single-sector benchmarks, explore the 66 specialized tools listed below.
+              <strong className="text-white">Editorial &amp; Privacy Standard:</strong> All mathematical formulas on ProductivityCalculator.work reference standard economic definitions published by the BLS and OECD. Calculations run 100% client-side inside your browser; shift inputs, payroll assumptions, and business figures are never uploaded to external servers. For deep single-sector benchmarks, explore the {LIVE_CALCULATOR_COUNT} specialized tools listed below.
             </div>
           </div>
         </div>

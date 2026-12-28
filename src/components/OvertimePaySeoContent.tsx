@@ -306,9 +306,13 @@ export default function OvertimePaySeoContent() {
                     <Link href="/calculator/time-card-with-lunch" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Time Card Calculator with Lunch
                     </Link>
-                    . For leave balances and vacation cash-out, open the{" "}
+                    . For leave balances and vacation accrual, open the{" "}
                     <Link href="/calculator/pto-accrual" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         PTO Accrual Calculator
+                    </Link>
+                    , or estimate final-check unused vacation cash-out after taxes with the{" "}
+                    <Link href="/calculator/pto-payout" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        PTO payout calculator
                     </Link>
                     . If you want output per paid hour rather than wages, use the{" "}
                     <Link href="/calculator/labor" className="text-[var(--neon-cyan)] hover:underline font-semibold">

@@ -93,6 +93,7 @@ const CALCULATORS: Record<string, Calc> = {
     "revenue-per-employee": dynamic(() => import("@/components/RevenuePerEmployeeCalculator")),
     "biweekly-time-card": dynamic(() => import("@/components/BiweeklyTimeCardCalculator")),
     "biweekly-payroll": dynamic(() => import("@/components/BiweeklyPayrollCalculator")),
+    "pto-payout": dynamic(() => import("@/components/PtoPayoutCalculator")),
 };
 
 export default function IndustrySuiteCalculatorClient({ slug }: { slug: string }) {

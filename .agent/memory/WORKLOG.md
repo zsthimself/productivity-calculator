@@ -1,5 +1,9 @@
 # WORKLOG.md - Site 04 Engineering Activity Log
 
+## 2026-12-28: Item #74 老板拍板 R1 新建并上线 `/calculator/pto-payout`（休假折现计算器）+ 全站动态工具计数真源 (`TASK-102` / `DEC-071`, 回滚基线 `2e291d8` / `5f243cc`)
+- **执行概要**: 新增第 66 套活计算器 `/calculator/pto-payout`（占本周限速 `1/3`，0 触碰 R2 `sales-commission`）：纯计算模块 `src/lib/ptoPayout.ts` + 客户端套件 `PtoPayoutCalculator.tsx`（全 `<NumericInput />` + `parseQueryNumber`）+ SSR `PtoPayoutAnswerCard.tsx` + `PtoPayoutSeoContent.tsx` + `pto-payout-formula.svg` + `ptoPayout.ts` 7 条 1:1 FAQ + `SoftwareApplication`/`HowTo`/`BreadcrumbList`/`FAQPage` JSON-LD + `sitemap.xml`/`llms.txt`/`Footer`/`PayrollClusterLinks` 与 5 张强相关老页（`pto-accrual`/`overtime-pay`/`take-home-pay`/`biweekly-payroll`/`paid-sick-leave`）精准锚文本内链 + `LIVE_CALCULATOR_COUNT`（`=66`）动态计数真源。
+- **验证证据**: `next build 348/348`、`npm run check` / `npm run guard:all` 0 findings、`test:guard` 新增 105 条 PTO-Payout 断言全绿、SOP-13 变异体检 **`8/8 KILLED`**（含 M3 负工时夹紧补强，SHA-256 0 残留）、最大 JS chunk `219.26 KB`、`rel="sponsored"=0`、`/es noindex` 完好；推送 `origin/master` 触发 Cloudflare Pages 部署并完成线上 HTTP 200 回读、IndexNow 推送与 `ego-browser` Profile 1 双视口真机交互验证。
+
 ## 2026-12-28: 午班双波次 `BL-317 + BL-319` 六张老商业页绿灯 5 件套手术全量上线生产 (`TASK-100~101` / `DEC-069~070`, Commits `7b666ba` + `2e291d8`)
 - **执行概要**: 严格执行 `DEC-20261221-332` 双擎 50/50（1 DeepSeek max + 1 Helium XHigh，零 Neon 敲码/套娃），分两波顺序施工、独立盲审与对抗变异后合入 `master` 并推送 `origin/master` 触发 Cloudflare Pages 上线（回滚基线 `eb00655`）：
   1. **Wave 1 (`BL-317` · `TASK-100` · 0 积分 DeepSeek `e6e35df` → 盲审合入 `7b666ba`)**：`/` 6 处过期 `48→66` 文案清零 + Therapy H2 + 3 条 1:1 FAQ + 5 强页入链 + 3 个旧断言脚本同步；`/calculator/sales` 问句 H1 + 新 Title/Desc + 30 秒直答卡 + 3 组销售团队预设 + 对比表 + CSV 导出 + 2 条 1:1 FAQ + 5 强页入链；`/calculator/productivity-with-lunch-break` 新 Title/Desc + 30/45/60 分钟预设 + Therapist H2 算例 + 3 行对比表 + 3 条 1:1 FAQ + 5 强页入链。

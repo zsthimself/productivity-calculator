@@ -16,7 +16,7 @@ export function runBl212Tests(targetRoot) {
   const dec = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'");
   const mainOnly = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "").replace(/<footer[\s\S]*?<\/footer>/gi, "").split('id="industries"')[0];
   const empAnchor = /<a\b[^>]*\bhref="\/calculator\/employee"[^>]*>Employee Productivity Calculator<\/a>/;
-  ok("home Title src", rd("src/app/page.tsx").includes('const HOME_TITLE = "Productivity Calculator: 66 Free Tools, No Signup";'));
+  ok("home Title src dynamic", rd("src/app/page.tsx").includes("const HOME_TITLE = `Productivity Calculator: ${LIVE_CALCULATOR_COUNT} Free Tools, No Signup`;"));
   ok("pct metaTitle src", rd("src/lib/calculatorMetaExtended.ts").includes('metaTitle: "Productivity Percentage Calculator: Shift & Lunch Break %"'));
   ok("emp metaTitle src", rd("src/lib/calculatorMetaCore.ts").includes('metaTitle: "Employee Productivity Calculator | Revenue per FTE"'));
   ok("emp FAQ maps schema", rd("src/components/EmployeeProductivitySeoContent.tsx").includes("employeeFaqs.map("));
@@ -160,9 +160,9 @@ export function runBl317Tests(targetRoot) {
 
   // Source wiring (keeps mutations in src caught without waiting for a rebuild)
   const homeSrc = rd("src/app/page.tsx");
-  ok("src HOME_TITLE 66", homeSrc.includes('const HOME_TITLE = "Productivity Calculator: 66 Free Tools, No Signup";'));
-  ok("src HOME_DESCRIPTION 66", homeSrc.includes("66 free tools, no signup."));
-  ok("src HomeSeoContent 66 specialized", rd("src/components/HomeSeoContent.tsx").includes("66 specialized tools"));
+  ok("src HOME_TITLE dynamic", homeSrc.includes("const HOME_TITLE = `Productivity Calculator: ${LIVE_CALCULATOR_COUNT} Free Tools, No Signup`;"));
+  ok("src HOME_DESCRIPTION dynamic", homeSrc.includes("${LIVE_CALCULATOR_COUNT} free tools, no signup."));
+  ok("src HomeSeoContent dynamic specialized", rd("src/components/HomeSeoContent.tsx").includes("{LIVE_CALCULATOR_COUNT} specialized tools"));
   ok("src sales metaTitle", rd("src/lib/calculatorMetaCore.ts").includes('metaTitle: "Best Productivity Calculator for Sales Teams — Free & Fast"'));
   ok("src sales H1 parts", rd("src/lib/calculatorMetaCore.ts").includes('titlePrefix: "What Is the Best"')
     && rd("src/lib/calculatorMetaCore.ts").includes('titleSuffix: "Productivity Calculator for Sales Teams?"'));

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bgPtoPayout" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="payoutGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="url(#bgPtoPayout)"/>
+  <text x="400" y="44" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="800">PTO PAYOUT CALCULATOR FORMULA</text>
+  <text x="400" y="70" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="13">Gross PTO Payout = Effective Hourly Rate x Unused Accrued PTO Hours</text>
+
+  <rect x="56" y="96" width="688" height="44" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="400" y="124" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="15" font-weight="700">$78,000 / 2,080 hrs = $37.50/hr  |  $37.50 x 80 PTO hrs = $3,000.00 Gross</text>
+
+  <rect x="56" y="158" width="688" height="16" rx="8" fill="#1E293B"/>
+  <rect x="56" y="158" width="449" height="16" rx="8" fill="url(#payoutGrad)"/>
+  <text x="56" y="194" fill="#10B981" font-family="monospace" font-size="12" font-weight="700">Estimated Net Take-Home: $1,960.50 (65.35%)</text>
+  <text x="744" y="194" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">Est. Taxes: $1,039.50 (34.65%)</text>
+
+  <rect x="56" y="218" width="328" height="142" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="76" y="246" fill="#06B6D4" font-family="monospace" font-size="13" font-weight="700">1. GROSS PAYOUT MATH</text>
+  <text x="76" y="274" fill="#E2E8F0" font-family="monospace" font-size="13">Salary Rate = Salary / 2,080</text>
+  <text x="76" y="298" fill="#E2E8F0" font-family="monospace" font-size="13">Gross = Hourly Rate x Hours</text>
+  <text x="76" y="330" fill="#10B981" font-family="monospace" font-size="13" font-weight="700">Example: $37.50 x 80h = $3,000</text>
+
+  <rect x="416" y="218" width="328" height="142" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="436" y="246" fill="#F59E0B" font-family="monospace" font-size="13" font-weight="700">2. ESTIMATED NET WITHHOLDING</text>
+  <text x="436" y="274" fill="#E2E8F0" font-family="monospace" font-size="13">Federal Supplemental: 22.00%</text>
+  <text x="436" y="298" fill="#E2E8F0" font-family="monospace" font-size="13">State (5%) + FICA (7.65%)</text>
+  <text x="436" y="330" fill="#10B981" font-family="monospace" font-size="13" font-weight="700">Net = $3,000 - $1,039.50 = $1,960.50</text>
+</svg>

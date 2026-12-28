@@ -346,3 +346,23 @@ export const BIWEEKLY_PAYROLL_META: IndustrySuiteMeta = {
         "biweekly tax withholding calculator",
     ],
 };
+
+export const PTO_PAYOUT_META: IndustrySuiteMeta = {
+    badgeText: "Unused PTO Cash-Out & Net Payout Suite",
+    titlePrefix: "PTO Payout",
+    titleSuffix: "Calculator",
+    subtitle:
+        "Calculate gross and estimated after-tax PTO payout from your hourly rate or annual salary (÷ 2,080) and unused accrued hours — free, instant, no signup.",
+    metaTitle: "PTO Payout Calculator: Gross & After-Tax Vacation Cash-Out",
+    metaDescription:
+        "Free PTO payout calculator for US employees & HR. Convert hourly wage or annual salary (÷ 2,080) and unused PTO hours into gross and estimated net payout.",
+    keywords: [
+        "pto payout calculator",
+        "unused pto payout calculator",
+        "pto cash out calculator",
+        "vacation payout calculator",
+        "accrued pto payout calculator",
+        "pto payout tax calculator",
+        "unused vacation payout calculator",
+    ],
+};

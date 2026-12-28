@@ -21,6 +21,9 @@
 | `OvertimePayGeoNote.tsx` | /calculator/overtime-pay 首屏 Hero 副标题下方 SSR GEO 事实说明（free + no signup，零客户端 JS，BL-293） |
 | `PtoAccrualCalculator.tsx` | PTO 三模式计算器：按薪资周期累积与余额 / 按工时累积 / 未休假折现（BL-044 Wave 1） |
 | `PtoAccrualSeoContent.tsx` | PTO 累积深度指南，累积速率对照表、BLS 任期基准、Excel 公式与 FAQ |
+| `PtoPayoutAnswerCard.tsx` | /calculator/pto-payout 首屏直答卡（SSR 直出，零客户端 JS） |
+| `PtoPayoutCalculator.tsx` | PTO 休假折现计算器：时薪/年薪(÷2,080)双模式、小时/天数、可选联邦补充税(22%)+州税+FICA 估算、预设/分享/CSV 导出 |
+| `PtoPayoutSeoContent.tsx` | PTO 折现深度指南，合规声明、800x400 公式 SVG、3 步 HowTo、美国州级差异提示、速查表、7 条 1:1 FAQ 与集群互链 |
 | `CostOfAnEmployeeCalculator.tsx` | 员工全成本双模式计算器：雇主负担成本拆解 / W-2 与 1099 对比（BL-047 Wave 2） |
 | `CostOfAnEmployeeSeoContent.tsx` | 员工全成本深度指南，800x400 公式 SVG、成本科目拆解表、行业负担倍数基准、Excel 公式与 FAQ |
 | `ShiftDifferentialCalculator.tsx` | 班次津贴三模式计算器：百分比津贴 / 固定金额津贴 / 混合班次与 FLSA 加权加班（BL-047 Wave 2） |

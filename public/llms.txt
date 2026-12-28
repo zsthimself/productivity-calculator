@@ -4,7 +4,7 @@
 
 ## Core Calculators
 
-- [Productivity Calculator Home](https://productivitycalculator.work/): Unified directory of 30+ vertical productivity and efficiency calculators.
+- [Productivity Calculator Home](https://productivitycalculator.work/): Unified directory of 66 vertical productivity, payroll, and efficiency calculators.
 - [How to Calculate Productivity & Formula Guide](https://productivitycalculator.work/guides/how-to-calculate-productivity): Complete guide to the universal productivity formula, worked labor and multifactor TFP examples, and Excel equations.
 - [Labor Productivity Calculator](https://productivitycalculator.work/calculator/labor): Output per labor hour, unit labor cost, and shift efficiency calculator.
 - [Employee Productivity Calculator](https://productivitycalculator.work/calculator/employee): Revenue per employee, billable utilization, and output benchmarks.
@@ -18,6 +18,7 @@
 - [Time Card Calculator with Lunch](https://productivitycalculator.work/calculator/time-card-with-lunch): Weekly punch-in/punch-out time card with unpaid lunch deduction, regular vs. overtime hours, and gross pay.
 - [Overtime Pay & Time and a Half Calculator](https://productivitycalculator.work/calculator/overtime-pay): 1.5x time and a half, 2.0x double time, salaried non-exempt overtime, and blended hourly rate.
 - [PTO Accrual Calculator](https://productivitycalculator.work/calculator/pto-accrual): Paid time off earned per pay period or hour worked, current balance, rollover caps, and unused PTO cash-out.
+- [PTO Payout Calculator](https://productivitycalculator.work/calculator/pto-payout): Convert hourly wage or annual salary (divided by 2,080 hours) and unused accrued PTO hours or days into gross PTO payout and estimated after-tax net payout (22% federal supplemental default, state tax, and FICA).
 - [Cost of an Employee Calculator](https://productivitycalculator.work/calculator/cost-of-an-employee): Employer burdened cost with FICA, FUTA and SUTA, workers comp, health insurance, 401(k) match, overhead, and W-2 vs 1099 comparison.
 - [Shift Differential Calculator](https://productivitycalculator.work/calculator/shift-differential): Percentage and flat dollar shift differentials, effective shift rates, weekly bonus pay, and FLSA weighted regular rate overtime.
 - [Holiday Pay Calculator](https://productivitycalculator.work/calculator/holiday-pay): Worked holiday pay at 1.5x or 2.0x, paid holiday day value, and FLSA weekly paychecks with holiday hours.

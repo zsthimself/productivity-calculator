@@ -287,7 +287,13 @@ export default function PaidSickLeaveSeoContent() {
                     <Link href="/calculator/shift-differential" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Shift Differential Calculator
                     </Link>{" "}
-                    shows how the premium changes the effective rate.
+                    shows how the premium changes the effective rate. Unlike statutory sick leave, unused vacation or
+                    combined PTO may be paid out on separation depending on state law and company policy — estimate that
+                    amount with the{" "}
+                    <Link href="/calculator/pto-payout" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        PTO payout calculator
+                    </Link>
+                    .
                 </p>
             </div>
         </section>

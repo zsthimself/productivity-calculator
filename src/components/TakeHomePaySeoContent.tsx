@@ -73,6 +73,10 @@ export default function TakeHomePaySeoContent() {
                     <Link href="/calculator/biweekly-time-card" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Biweekly Time Card Calculator
                     </Link>
+                    . Leaving a job with unused vacation hours? Estimate gross and after-tax cash-out with the{" "}
+                    <Link href="/calculator/pto-payout" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        PTO payout calculator
+                    </Link>
                     . When the question is output per paid hour rather than take-home pay, start from the{" "}
                     <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         productivity calculator

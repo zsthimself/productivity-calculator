@@ -13,6 +13,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HomeSeoContent from "@/components/HomeSeoContent";
 import industries from "@/data/industries.json";
+import { LIVE_CALCULATOR_COUNT } from "@/lib/calculatorMeta";
 import { IndustryData } from "@/types/industry";
 
 const industryData = industries as IndustryData[];
@@ -20,9 +21,9 @@ const generalIndustry = industryData.find((i) => i.slug === "general")!;
 
 const BASE_URL = "https://productivitycalculator.work";
 
-const HOME_TITLE = "Productivity Calculator: 66 Free Tools, No Signup";
+const HOME_TITLE = `Productivity Calculator: ${LIVE_CALCULATOR_COUNT} Free Tools, No Signup`;
 const HOME_DESCRIPTION =
-  "Pick a productivity calculator and get your answer on one screen: work hours, output, labor, cleaning and billing units. 66 free tools, no signup.";
+  `Pick a productivity calculator and get your answer on one screen: work hours, output, labor, cleaning and billing units. ${LIVE_CALCULATOR_COUNT} free tools, no signup.`;
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Productivity Calculator — 66 Free Online Tools",
+        alt: `Productivity Calculator — ${LIVE_CALCULATOR_COUNT} Free Online Tools`,
       },
     ],
   },
@@ -73,7 +74,7 @@ const appSchema = {
     priceCurrency: "USD",
   },
   description:
-    "Free online productivity calculator for measuring output vs input efficiency across 66 industry calculators including construction, sales, writing, and more.",
+    `Free online productivity calculator for measuring output vs input efficiency across ${LIVE_CALCULATOR_COUNT} industry calculators including construction, sales, writing, and more.`,
   featureList: [
     "Calculate productivity rate",
     "Calculate required output",
@@ -179,7 +180,7 @@ export default function HomePage() {
 
             {/* Subtitle */}
             <p className="text-lg md:text-xl text-[var(--text-secondary)] max-w-2xl mx-auto font-body leading-relaxed">
-              66 free calculators for work hours, output, cleaning rates, labor, and billing units.
+              {LIVE_CALCULATOR_COUNT} free calculators for work hours, output, cleaning rates, labor, and billing units.
             </p>
 
             {/* Direct answer paragraph (left-aligned, above the tool grid) */}

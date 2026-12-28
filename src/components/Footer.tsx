@@ -7,7 +7,8 @@
  */
 import Link from "next/link";
 import { Locale, DEFAULT_LOCALE, getLocalePath } from "@/lib/i18n";
-import { ShieldCheck, Heart, Mail, ExternalLink } from "lucide-react";
+import { LIVE_CALCULATOR_COUNT } from "@/lib/calculatorMeta";
+import { ShieldCheck } from "lucide-react";
 
 interface FooterProps {
   locale?: Locale;
@@ -29,7 +30,7 @@ export default function Footer({ locale = DEFAULT_LOCALE }: FooterProps) {
               <span>⚡ Productivity Calculator</span>
             </Link>
             <p className="text-xs md:text-sm text-[var(--text-secondary)] leading-relaxed max-w-sm">
-              Free, instantaneous, and privacy-first productivity estimation tools for professionals across 20+ industries. Built to calculate output, shift quotas, and reverse clock-out times without intrusive paywalls.
+              Free, instantaneous, and privacy-first productivity estimation tools for professionals across {LIVE_CALCULATOR_COUNT} specialized calculators. Built to calculate output, shift quotas, payroll math, and reverse clock-out times without intrusive paywalls.
             </p>
             <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] pt-1">
               <ShieldCheck className="w-4 h-4 text-[var(--neon-cyan)]" />
@@ -135,6 +136,12 @@ export default function Footer({ locale = DEFAULT_LOCALE }: FooterProps) {
               <li>
                 <Link href={`${basePath}/calculator/pto-accrual`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
                   <span>PTO Accrual Calculator</span>
+                  <span className="text-[10px] text-emerald-400 font-mono font-bold">NEW</span>
+                </Link>
+              </li>
+              <li>
+                <Link href={`${basePath}/calculator/pto-payout`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
+                  <span>PTO Payout Calculator</span>
                   <span className="text-[10px] text-emerald-400 font-mono font-bold">NEW</span>
                 </Link>
               </li>

@@ -17,6 +17,7 @@ const CLUSTER_LINKS: { slug: string; label: string }[] = [
     { slug: "biweekly-payroll", label: "Biweekly Payroll Calculator" },
     { slug: "overtime-pay", label: "Overtime Pay Calculator" },
     { slug: "pto-accrual", label: "PTO Accrual Calculator" },
+    { slug: "pto-payout", label: "PTO Payout Calculator" },
     { slug: "cost-of-an-employee", label: "Cost of an Employee Calculator" },
     { slug: "shift-differential", label: "Shift Differential Calculator" },
 ];

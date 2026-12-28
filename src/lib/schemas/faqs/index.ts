@@ -71,6 +71,7 @@ import { handymanPricingFaqs } from "./handymanPricing";
 import { revenuePerEmployeeFaqs } from "./revenuePerEmployee";
 import { biweeklyTimeCardFaqs } from "./biweeklyTimeCard";
 import { biweeklyPayrollFaqs } from "./biweeklyPayroll";
+import { ptoPayoutFaqs } from "./ptoPayout";
 
 export function getIndustryFaqs(slug: string): FAQItem[] {
     switch (slug) {
@@ -204,6 +205,8 @@ export function getIndustryFaqs(slug: string): FAQItem[] {
             return biweeklyTimeCardFaqs;
         case "biweekly-payroll":
             return biweeklyPayrollFaqs;
+        case "pto-payout":
+            return ptoPayoutFaqs;
         default:
             return [];
     }

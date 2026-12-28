@@ -81,6 +81,10 @@ export default function BiweeklyPayrollSeoContent() {
                     <Link href="/calculator/exempt-vs-non-exempt" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Exempt vs Non-Exempt Calculator
                     </Link>
+                    . For final-paycheck unused vacation cash-out with supplemental withholding, open the{" "}
+                    <Link href="/calculator/pto-payout" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        PTO payout calculator
+                    </Link>
                     . When the question is output per paid hour rather than pay, the{" "}
                     <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         productivity calculator

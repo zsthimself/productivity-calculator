@@ -31,6 +31,7 @@ import RevenuePerEmployeeAnswerCard from "@/components/RevenuePerEmployeeAnswerC
 import EmployeeProductivityAnswerCard from "@/components/EmployeeProductivityAnswerCard";
 import BiweeklyTimeCardAnswerCard from "@/components/BiweeklyTimeCardAnswerCard";
 import BiweeklyPayrollAnswerCard from "@/components/BiweeklyPayrollAnswerCard";
+import PtoPayoutAnswerCard from "@/components/PtoPayoutAnswerCard";
 import PhysicalTherapyAnswerCard from "@/components/PhysicalTherapyAnswerCard";
 import LogisticsUphAnswerCard from "@/components/LogisticsUphAnswerCard";
 import OvertimePayGeoNote from "@/components/OvertimePayGeoNote";
@@ -267,6 +268,7 @@ export default async function IndustryCalculatorPage({ params }: PageProps) {
                     {slug === "revenue-per-employee" ? <RevenuePerEmployeeAnswerCard /> : null}
                     {slug === "biweekly-time-card" ? <BiweeklyTimeCardAnswerCard /> : null}
                     {slug === "biweekly-payroll" ? <BiweeklyPayrollAnswerCard /> : null}
+                    {slug === "pto-payout" ? <PtoPayoutAnswerCard /> : null}
                     {slug === "physical-therapy" ? <PhysicalTherapyAnswerCard /> : null}
                     {slug === "logistics" ? <LogisticsUphAnswerCard /> : null}
 

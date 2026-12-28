@@ -1,7 +1,7 @@
 /**
  * @INPUT: 纯静态 slug 元数据（badge / 标题 / 副标题 / meta / keywords），无任何 React 组件依赖；数据本体来自 calculatorMetaCore.ts / calculatorMetaExtended.ts / calculatorMetaExtra.ts
- * @OUTPUT: 导出 IndustrySuiteMeta 接口、INDUSTRY_SUITE_META 注册表（合并 calculatorMetaCore / calculatorMetaExtended / calculatorMetaExtra 三个数据子模块，共 64 套）与 getIndustrySuiteMeta(slug)
- * @POS: src/lib 的纯数据层汇总出口，供 generateMetadata 与页面骨架使用，避免把 36 个客户端计算器打进同一个 JS chunk
+ * @OUTPUT: 导出 IndustrySuiteMeta 接口、INDUSTRY_SUITE_META 注册表（合并三个数据子模块）、LIVE_CALCULATOR_COUNT 动态工具总数真源与 getIndustrySuiteMeta(slug)
+ * @POS: src/lib 的纯数据层汇总出口，供 generateMetadata、首页动态计数与页面骨架使用，避免把客户端计算器打进同一个 JS chunk
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新所属文件夹的 _META.md。
  */
@@ -24,6 +24,7 @@ import {
     REVENUE_PER_EMPLOYEE_META,
     BIWEEKLY_TIME_CARD_META,
     BIWEEKLY_PAYROLL_META,
+    PTO_PAYOUT_META,
 } from "./calculatorMetaExtra";
 import { INDUSTRY_SUITE_META_CORE } from "./calculatorMetaCore";
 import { INDUSTRY_SUITE_META_EXTENDED } from "./calculatorMetaExtended";
@@ -58,7 +59,11 @@ export const INDUSTRY_SUITE_META: Record<string, IndustrySuiteMeta> = {
     "revenue-per-employee": REVENUE_PER_EMPLOYEE_META,
     "biweekly-time-card": BIWEEKLY_TIME_CARD_META,
     "biweekly-payroll": BIWEEKLY_PAYROLL_META,
+    "pto-payout": PTO_PAYOUT_META,
 };
+
+/** 全站在线计算器数量动态真源（与非重定向套件注册表 1:1 绑定，杜绝过期硬编码计数）。 */
+export const LIVE_CALCULATOR_COUNT = Object.keys(INDUSTRY_SUITE_META).length;
 
 export function getIndustrySuiteMeta(slug: string): IndustrySuiteMeta | undefined {
     return INDUSTRY_SUITE_META[slug];

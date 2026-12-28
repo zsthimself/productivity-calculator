@@ -307,6 +307,11 @@ export default function PtoAccrualSeoContent() {
                     <Link href="/calculator/overtime-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Overtime Pay Calculator
                     </Link>
+                    . When leaving a role and cashing out unused hours with federal supplemental, state, and FICA tax
+                    withholding, use the dedicated{" "}
+                    <Link href="/calculator/pto-payout" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        PTO payout calculator
+                    </Link>
                     . For headcount economics, open the{" "}
                     <Link href="/calculator/employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Employee Productivity Calculator

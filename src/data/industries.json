@@ -1781,5 +1781,33 @@
       "good": 3000,
       "excellent": 4500
     }
+  },
+  {
+    "slug": "pto-payout",
+    "name": "PTO Payout",
+    "title": "PTO Payout Calculator",
+    "description": "Free PTO payout calculator for US employees and HR. Convert hourly wage or annual salary (÷ 2,080) and unused accrued PTO hours into gross and estimated net payout.",
+    "inputs": [
+      {
+        "label": "Annual Salary",
+        "unit": "USD",
+        "key": "output",
+        "placeholder": "e.g., 78000"
+      },
+      {
+        "label": "Unused PTO Hours",
+        "unit": "hours",
+        "key": "input",
+        "placeholder": "e.g., 80"
+      }
+    ],
+    "resultLabel": "Gross PTO Payout",
+    "resultUnit": "USD",
+    "icon": "🌴",
+    "benchmark": {
+      "average": 1500,
+      "good": 3000,
+      "excellent": 5000
+    }
   }
 ]

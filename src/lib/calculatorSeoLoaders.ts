@@ -78,6 +78,7 @@ const SEO_LOADERS: Record<string, SeoLoader> = {
     "revenue-per-employee": async () => (await import("@/components/RevenuePerEmployeeSeoContent")).default,
     "biweekly-time-card": async () => (await import("@/components/BiweeklyTimeCardSeoContent")).default,
     "biweekly-payroll": async () => (await import("@/components/BiweeklyPayrollSeoContent")).default,
+    "pto-payout": async () => (await import("@/components/PtoPayoutSeoContent")).default,
 };
 
 export async function loadIndustrySuiteSeoContent(slug: string): Promise<React.ComponentType | null> {
