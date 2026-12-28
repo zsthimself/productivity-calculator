@@ -274,7 +274,7 @@ export default function HowToCalculateProductivityGuide() {
               <p>
                 A therapist works an 8.5-hour shift (510 minutes) with a 30-minute unpaid lunch break, leaving <strong>480 net paid minutes</strong>. Logging <strong>390 billable treatment minutes</strong> gives <code className="text-white font-mono">(390 ÷ 480) × 100 = 81.25%</code>. Calculate clinical targets with our{" "}
                 <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] hover:underline font-semibold">Physical Therapy Productivity Calculator</Link>{" "}
-                or <Link href="/calculator/productivity-with-lunch-break" className="text-[var(--neon-cyan)] hover:underline font-semibold">Lunch Break Productivity Calculator</Link>.
+                or <Link href="/calculator/productivity-with-lunch-break" className="text-[var(--neon-cyan)] hover:underline font-semibold">productivity calculator with lunch break</Link>.
               </p>
             </div>
 

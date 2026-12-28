@@ -349,7 +349,11 @@ export default function PhysicalTherapySeoContent() {
           <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             How to Calculate Productivity Guide
           </Link>
-          .
+          . For shift math with an unpaid meal period, the{" "}
+          <Link href="/calculator/productivity-with-lunch-break" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            therapist productivity calculator with lunch
+          </Link>{" "}
+          deducts 30, 45, or 60 minutes and solves the clock-out time.
         </p>
       </div>
 

@@ -1,6 +1,6 @@
 /**
  * [INPUT]: productivityLunchBreakFaqs from @/lib/schemas/faqs/productivityLunchBreak, Next/Link, ProductivityClusterLinks
- * [OUTPUT]: 导出 ProductivityLunchBreakSeoContent 组件（涵盖公式、0-CLS 图解、午休矩阵、班次扣减章节、1:1 可见 FAQ 与词群内链）
+ * [OUTPUT]: 导出 ProductivityLunchBreakSeoContent 组件（涵盖公式、0-CLS 图解、午休矩阵、班次扣减章节、1:1 可见 FAQ 与词群内链；BL-317：Therapist Productivity Calculator With Lunch H2、不扣/30/45 分钟对比表、/ 首页锚链）
  * [POS]: src/components/ProductivityLunchBreakSeoContent.tsx 为 /calculator/productivity-with-lunch-break 提供深度 SEO 内容
  * [PROTOCOL]: 变更时更新此头部，并同步更新 src/components/_META.md
  */
@@ -108,6 +108,71 @@ export default function ProductivityLunchBreakSeoContent() {
                         </tbody>
                     </table>
                 </div>
+            </section>
+
+            <section>
+                <h2 className="text-2xl font-bold text-white mb-3">
+                    Productivity % With No Lunch vs 30-Minute vs 45-Minute Unpaid Lunch
+                </h2>
+                <p className="mb-4">
+                    Every row below runs the same inputs — clock in 8:00 AM, clock out 4:30 PM (510-minute gross span),
+                    408 billable minutes — so only the unpaid lunch deduction changes:
+                </p>
+                <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-sm bg-slate-900/50 rounded-xl overflow-hidden">
+                        <thead>
+                            <tr className="border-b border-slate-700 text-slate-200 bg-slate-800/80">
+                                <th className="py-3 px-4">Lunch deduction</th>
+                                <th className="py-3 px-4">Net paid minutes</th>
+                                <th className="py-3 px-4">Billable minutes</th>
+                                <th className="py-3 px-4 text-right">Productivity %</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-800 font-mono text-xs sm:text-sm">
+                            <tr>
+                                <td className="py-2.5 px-4 text-amber-300 font-semibold">No lunch deduction</td>
+                                <td className="py-2.5 px-4">510 min</td>
+                                <td className="py-2.5 px-4">408 min</td>
+                                <td className="py-2.5 px-4 text-right text-emerald-400">80.0%</td>
+                            </tr>
+                            <tr>
+                                <td className="py-2.5 px-4 text-amber-300 font-semibold">30-minute unpaid lunch</td>
+                                <td className="py-2.5 px-4">480 min</td>
+                                <td className="py-2.5 px-4">408 min</td>
+                                <td className="py-2.5 px-4 text-right text-emerald-400">85.0%</td>
+                            </tr>
+                            <tr>
+                                <td className="py-2.5 px-4 text-amber-300 font-semibold">45-minute unpaid lunch</td>
+                                <td className="py-2.5 px-4">465 min</td>
+                                <td className="py-2.5 px-4">408 min</td>
+                                <td className="py-2.5 px-4 text-right text-emerald-400">87.7%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2 className="text-2xl font-bold text-white mb-3">
+                    Therapist Productivity Calculator With Lunch
+                </h2>
+                <p className="mb-4">
+                    Take a 450-minute workday (7.5 hours on the clock, 8:00 AM to 3:30 PM) with a 30-minute unpaid lunch:
+                    net paid time is 450 − 30 = 420 minutes, so 306 billable minutes is 306 ÷ 420 = 72.9% productivity.
+                    To reach an 85% target on those same 306 billable minutes you need 306 ÷ 0.85 = 360 net paid minutes
+                    (6.0 hours), then add the 30-minute unpaid lunch back to get a 390-minute on-site span — clock in at
+                    8:00 AM and clock out at 2:30 PM.
+                </p>
+                <p>
+                    The unpaid lunch is deducted exactly once, before the percentage is taken: dividing 306 by the raw
+                    450-minute clock span (68.0%) would count the unpaid meal period as paid work time and understate the
+                    therapist by nearly five percentage points. Clinic managers comparing therapists against an 85%
+                    benchmark should use the net paid denominator for every shift, and run output per hour through the{" "}
+                    <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        productivity calculator
+                    </Link>{" "}
+                    when the question is units per hour rather than billable utilization.
+                </p>
             </section>
 
             <section className="grid grid-cols-1 md:grid-cols-2 gap-6">

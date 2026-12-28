@@ -1,6 +1,6 @@
 /**
  * [INPUT]: React useState/useMemo 与 Tailwind 主题变量
- * [OUTPUT]: 导出 ProductivityLunchBreakCalculator 组件（三模式：班次午休扣减 %、目标下班倒推、五日周汇总）
+ * [OUTPUT]: 导出 ProductivityLunchBreakCalculator 组件（三模式：班次午休扣减 %、目标下班倒推、五日周汇总；BL-317：30/45/60 分钟午休预设按钮加 data-lunch-preset 标识）
  * [POS]: src/components/ProductivityLunchBreakCalculator.tsx 为 /calculator/productivity-with-lunch-break 提供交互引擎
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -174,6 +174,8 @@ export default function ProductivityLunchBreakCalculator() {
                                     <button
                                         key={preset}
                                         type="button"
+                                        data-lunch-preset={preset}
+                                        aria-label={`Set unpaid lunch to ${preset} minutes`}
                                         onClick={() => setLunchMins(String(preset))}
                                         className="px-3 py-2 rounded-lg text-xs font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 cursor-pointer"
                                     >

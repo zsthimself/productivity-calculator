@@ -104,7 +104,11 @@ export default function ProductivityPercentageSeoContent() {
                     <Link href="/calculator/time-efficiency" className="text-[var(--neon-cyan)] hover:underline">
                         time efficiency calculator
                     </Link>{" "}
-                    to separate slow-cycle losses from unpaid-break accounting.
+                    to separate slow-cycle losses from unpaid-break accounting, or jump straight to the dedicated{" "}
+                    <Link href="/calculator/productivity-with-lunch-break" className="text-[var(--neon-cyan)] hover:underline">
+                        productivity calculator with lunch break
+                    </Link>{" "}
+                    when the meal deduction and target clock-out time are the only variables.
                 </p>
             </div>
 

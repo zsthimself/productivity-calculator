@@ -81,7 +81,11 @@ export default function BiweeklyPayrollSeoContent() {
                     <Link href="/calculator/exempt-vs-non-exempt" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Exempt vs Non-Exempt Calculator
                     </Link>
-                    .
+                    . When the question is output per paid hour rather than pay, the{" "}
+                    <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        productivity calculator
+                    </Link>{" "}
+                    covers labor and shift efficiency.
                 </p>
             </div>
 

@@ -134,6 +134,17 @@ export default function EmployeeUtilizationSeoContent() {
                     fixed overhead. The calculator marks your utilization as below, within or above each band, and the CSV
                     export carries the full comparison for a board or partner review.
                 </p>
+                <p>
+                    For a single-screen output ÷ input baseline, open the{" "}
+                    <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        free productivity calculator
+                    </Link>
+                    ; for quota-carrying revenue teams, the{" "}
+                    <Link href="/calculator/sales" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        sales productivity calculator
+                    </Link>{" "}
+                    turns utilization into revenue per rep-hour and quota attainment.
+                </p>
             </div>
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-6">

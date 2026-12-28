@@ -1,6 +1,6 @@
 /**
  * @INPUT: industries.json (静态数据) - 获取 "general" 通用行业配置
- * @OUTPUT: HomePage React 组件 - 生产力计算器首页（首页快捷工具网格改为数据驱动 .home-tool-card 轻量锚点，压降 SSR HTML + 内联 RSC payload）
+ * @OUTPUT: HomePage React 组件 - 生产力计算器首页（首页快捷工具网格改为数据驱动 .home-tool-card 轻量锚点，压降 SSR HTML + 内联 RSC payload；BL-317：Title/Meta/OG/副标题/schema 48→66，Sales 卡片标题改 Sales Productivity Calculator (Quota Attainment)）
  * @POS: 路由入口 - 网站首页，展示通用版计算器和行业列表
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新 app/_META.md。
@@ -20,9 +20,9 @@ const generalIndustry = industryData.find((i) => i.slug === "general")!;
 
 const BASE_URL = "https://productivitycalculator.work";
 
-const HOME_TITLE = "Productivity Calculator: 48 Free Tools, No Signup";
+const HOME_TITLE = "Productivity Calculator: 66 Free Tools, No Signup";
 const HOME_DESCRIPTION =
-  "Pick a productivity calculator and get your number on one screen — work hours, output, cleaning rates, labor and billing units. 48 free tools, no signup.";
+  "Pick a productivity calculator and get your answer on one screen: work hours, output, labor, cleaning and billing units. 66 free tools, no signup.";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Productivity Calculator — 48 Free Online Tools",
+        alt: "Productivity Calculator — 66 Free Online Tools",
       },
     ],
   },
@@ -73,7 +73,7 @@ const appSchema = {
     priceCurrency: "USD",
   },
   description:
-    "Free online productivity calculator for measuring output vs input efficiency across 48 industries including construction, sales, writing, and more.",
+    "Free online productivity calculator for measuring output vs input efficiency across 66 industry calculators including construction, sales, writing, and more.",
   featureList: [
     "Calculate productivity rate",
     "Calculate required output",
@@ -107,7 +107,7 @@ const POPULAR_TOOLS: HomeTool[] = [
   { href: "/calculator/total-factor-productivity", icon: "⚖️", title: "Total Factor Productivity", desc: "Cobb-Douglas TFP & KLEMS MFP index", accent: "purple" },
   { href: "/calculator/snf-productivity", icon: "🏥", title: "SNF Productivity Calculator", desc: "SNF rehab % & PDPM 25% cap", accent: "teal" },
   { href: "/calculator/video-production", icon: "🎬", title: "Video Production Cost", desc: "Editing hours vs delivered minutes", accent: "pink" },
-  { href: "/calculator/sales", icon: "💼", title: "Sales Quota Attainment", desc: "Quota attainment & revenue per hour", accent: "violet" },
+  { href: "/calculator/sales", icon: "💼", title: "Sales Productivity Calculator (Quota Attainment)", desc: "Quota attainment & revenue per rep-hour", accent: "violet" },
   { href: "/calculator/productivity-percentage", icon: "📊", title: "Shift Productivity %", desc: "Shift % with lunch & clock-out time", accent: "amber", badge: "NEW" },
   { href: "/calculator/agriculture", icon: "🌾", title: "Agriculture Yield", desc: "Crop yield per acre & farm labor ROI", accent: "emerald" },
   { href: "/calculator/data-entry", icon: "⌨️", title: "Data Entry KPH", desc: "Records/hr, KPH & error accuracy" },
@@ -179,7 +179,7 @@ export default function HomePage() {
 
             {/* Subtitle */}
             <p className="text-lg md:text-xl text-[var(--text-secondary)] max-w-2xl mx-auto font-body leading-relaxed">
-              48 free calculators for work hours, output, cleaning rates, labor, and billing units.
+              66 free calculators for work hours, output, cleaning rates, labor, and billing units.
             </p>
 
             {/* Direct answer paragraph (left-aligned, above the tool grid) */}

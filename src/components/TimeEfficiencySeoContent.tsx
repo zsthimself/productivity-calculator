@@ -302,6 +302,10 @@ export default function TimeEfficiencySeoContent() {
             <Link href="/calculator/productivity-percentage" className="text-[var(--neon-cyan)] hover:underline">
               shift productivity percentage calculator
             </Link>.
+            For the core output ÷ input baseline, start from the{" "}
+            <Link href="/" className="text-[var(--neon-cyan)] hover:underline">
+              productivity calculator
+            </Link>.
           </p>
         </div>
       </div>
