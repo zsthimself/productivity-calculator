@@ -1,6 +1,6 @@
 /**
  * [INPUT]: React useState/useMemo, lucide-react icons, Next/Link
- * [OUTPUT]: TimeEfficiencyCalculator component for /calculator/time-efficiency
+ * [OUTPUT]: TimeEfficiencyCalculator component for /calculator/time-efficiency，顶部含 3 个一键场景预设（Standard 60m vs Actual 48m / Warehouse 8h Shift / Agency Task Batch）
  * [POS]: 时间效率与工时利用率三模式核心计算引擎：标准/实际工时比、班次有效利用率、团队流程提效年化收益对比
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -25,6 +25,86 @@ const CYCLE_PRESETS: CyclePreset[] = [
   { label: "Fast Task (45m vs 36m)", standard: "45", actual: "36", units: "12", unitType: "minutes" },
   { label: "CNC Batch (120m vs 135m)", standard: "120", actual: "135", units: "8", unitType: "minutes" },
   { label: "Sprint Story (16h vs 14h)", standard: "16", actual: "14", units: "4", unitType: "hours" },
+];
+
+interface ScenarioPreset {
+  key: string;
+  label: string;
+  mode: Mode;
+  timeUnit: TimeUnit;
+  standardTime: string;
+  actualTime: string;
+  tasksCompleted: string;
+  scheduledHours: string;
+  breakDowntimeMins: string;
+  adminOverheadMins: string;
+  hourlyRate: string;
+  beforeMins: string;
+  afterMins: string;
+  dailyVolume: string;
+  teamCount: string;
+  workDaysYear: string;
+  blendedWage: string;
+}
+
+const SCENARIO_PRESETS: ScenarioPreset[] = [
+  {
+    key: "standard_60_48",
+    label: "Standard 60m vs Actual 48m",
+    mode: "cycle_ratio",
+    timeUnit: "minutes",
+    standardTime: "60",
+    actualTime: "48",
+    tasksCompleted: "12",
+    scheduledHours: "8",
+    breakDowntimeMins: "45",
+    adminOverheadMins: "35",
+    hourlyRate: "48",
+    beforeMins: "28",
+    afterMins: "19",
+    dailyVolume: "40",
+    teamCount: "6",
+    workDaysYear: "250",
+    blendedWage: "42",
+  },
+  {
+    key: "warehouse_8h",
+    label: "Warehouse 8h Shift",
+    mode: "shift_utilization",
+    timeUnit: "minutes",
+    standardTime: "45",
+    actualTime: "36",
+    tasksCompleted: "12",
+    scheduledHours: "8",
+    breakDowntimeMins: "30",
+    adminOverheadMins: "45",
+    hourlyRate: "28",
+    beforeMins: "28",
+    afterMins: "19",
+    dailyVolume: "40",
+    teamCount: "6",
+    workDaysYear: "250",
+    blendedWage: "42",
+  },
+  {
+    key: "agency_task_batch",
+    label: "Agency Task Batch",
+    mode: "workflow_savings",
+    timeUnit: "minutes",
+    standardTime: "45",
+    actualTime: "36",
+    tasksCompleted: "12",
+    scheduledHours: "8",
+    breakDowntimeMins: "45",
+    adminOverheadMins: "35",
+    hourlyRate: "48",
+    beforeMins: "45",
+    afterMins: "30",
+    dailyVolume: "24",
+    teamCount: "5",
+    workDaysYear: "250",
+    blendedWage: "45",
+  },
 ];
 
 function formatHours(hours: number): string {
@@ -185,6 +265,24 @@ export default function TimeEfficiencyCalculator() {
     setBlendedWage("42");
   };
 
+  const applyScenarioPreset = (preset: ScenarioPreset) => {
+    setMode(preset.mode);
+    setTimeUnit(preset.timeUnit);
+    setStandardTime(preset.standardTime);
+    setActualTime(preset.actualTime);
+    setTasksCompleted(preset.tasksCompleted);
+    setScheduledHours(preset.scheduledHours);
+    setBreakDowntimeMins(preset.breakDowntimeMins);
+    setAdminOverheadMins(preset.adminOverheadMins);
+    setHourlyRate(preset.hourlyRate);
+    setBeforeMins(preset.beforeMins);
+    setAfterMins(preset.afterMins);
+    setDailyVolume(preset.dailyVolume);
+    setTeamCount(preset.teamCount);
+    setWorkDaysYear(preset.workDaysYear);
+    setBlendedWage(preset.blendedWage);
+  };
+
   const handleCopySummary = async () => {
     let text = "";
     if (mode === "cycle_ratio") {
@@ -225,6 +323,24 @@ export default function TimeEfficiencyCalculator() {
   return (
     <div className="max-w-4xl mx-auto">
       <div className="card-neon rounded-2xl p-6 md:p-8 space-y-6">
+        {/* One-click scenario presets */}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
+            Scenario Presets:
+          </span>
+          {SCENARIO_PRESETS.map((preset) => (
+            <button
+              key={preset.key}
+              type="button"
+              data-te-preset={preset.key}
+              onClick={() => applyScenarioPreset(preset)}
+              className="px-3 py-1.5 rounded-lg text-xs font-mono bg-[var(--bg-elevated)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-white hover:border-[var(--neon-cyan)] transition-colors cursor-pointer"
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+
         {/* Mode Switcher */}
         <div className="flex flex-wrap gap-2 p-1.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
           <button

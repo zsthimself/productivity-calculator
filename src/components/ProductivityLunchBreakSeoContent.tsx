@@ -282,6 +282,11 @@ export default function ProductivityLunchBreakSeoContent() {
                 </h2>
                 <p className="text-sm mb-3">
                     Pair this <strong>lunch break calculator</strong> with the payroll, clinical billing, and shift tools below.
+                    Need a pure output-vs-target score with 2026 industry percentile ranges? Use the{" "}
+                    <Link href="/calculator/productivity-percentage" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        productivity percentage calculator
+                    </Link>
+                    .
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm not-prose">
                     <Link href="/calculator/productivity-percentage" className="block p-3.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-[var(--neon-cyan)] transition">

@@ -322,6 +322,11 @@ export default function OvertimePaySeoContent() {
                     <Link href="/calculator/employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Employee Productivity Calculator
                     </Link>
+                    . To see what premium hours cost the employer once FICA, SUTA, workers comp and benefits are
+                    added, run the base wage through the{" "}
+                    <Link href="/calculator/employee-burden-rate" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        payroll burden rate calculator
+                    </Link>
                     . Run the weekly hours through an{" "}
                     <strong className="text-white">overtime pay calculator</strong> before you approve the schedule.
                 </p>

@@ -1,6 +1,6 @@
 /**
  * @INPUT: FAQItem 类型
- * @OUTPUT: 导出 employeeBurdenRateFaqs 问答数组（8 条，与页面可见 FAQ 严格一致）
+ * @OUTPUT: 导出 employeeBurdenRateFaqs 问答数组（10 条，与页面可见 FAQ 严格一致）
  * @POS: src/lib/schemas/faqs/employeeBurdenRate.ts 为 /calculator/employee-burden-rate 提供 FAQPage 结构化数据
  * @PROTOCOL: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -46,5 +46,15 @@ export const employeeBurdenRateFaqs: FAQItem[] = [
         question: "Why is the fully loaded multiplier above 1.0x?",
         answer:
             "Because the multiplier compares total employer cost to direct wages. Direct wages are 1.0x by definition, and every indirect cost adds to the numerator, so the multiplier is always greater than 1.0x whenever there is any burden at all. A 32% burden rate produces a 1.32x multiplier; a 26.62% burden rate produces 1.266x.",
+    },
+    {
+        question: "What is a typical payroll burden rate in the US?",
+        answer:
+            "Most US employers land in a 22% to 35% payroll burden range on top of direct wages: roughly 22% to 28% for office and professional roles, 28% to 35% for healthcare and manufacturing, and 35% to 50% for construction where workers comp is the largest line. A $25/hr employee at a 28% burden rate costs $32.00 per hour fully burdened.",
+    },
+    {
+        question: "Labor burden vs payroll tax: what is the difference?",
+        answer:
+            "Payroll tax is only the statutory slice — employer FICA at 7.65% plus FUTA and SUTA. Labor burden is the full indirect cost of employment: payroll taxes, workers comp, health insurance, 401(k) match, paid leave and training. That is why a 7.65% FICA rate sits far below a typical 22% to 35% total burden rate.",
     },
 ];

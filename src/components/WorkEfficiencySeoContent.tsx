@@ -118,6 +118,14 @@ export default function WorkEfficiencySeoContent() {
                     <Link href="/calculator/productivity-with-lunch-break" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         productivity calculator with lunch break
                     </Link>
+                    . For the pure standard-vs-actual cycle ratio, run the{" "}
+                    <Link href="/calculator/time-efficiency" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        time efficiency calculator
+                    </Link>
+                    , and to compare shift scores against 2026 percentile ranges use the{" "}
+                    <Link href="/calculator/productivity-percentage" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        productivity percentage benchmarks
+                    </Link>
                     .
                 </p>
             </div>

@@ -134,6 +134,8 @@ export default function RehabProductivitySeoContent() {
                 </pre>
                 <p>
                     To calculate the minimum billable minutes needed to meet an 88% facility target for any shift length in <code>C2</code>, use <code>=C2*60*0.88</code>. Monitoring this daily gap prevents small 15-minute documentation overruns from compounding into a missed weekly productivity review.
+                    For a generic output-vs-target score with 2026 industry percentile ranges, use the{" "}
+                    <Link href="/calculator/productivity-percentage" className="text-cyan-300 hover:underline">productivity percentage calculator</Link>.
                 </p>
             </section>
 

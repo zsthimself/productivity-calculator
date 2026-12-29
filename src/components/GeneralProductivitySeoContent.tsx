@@ -336,7 +336,12 @@ export default function GeneralProductivitySeoContent() {
                     <Link href="/calculator/total-factor-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Total Factor Productivity Calculator
                     </Link>{" "}
-                    is the right tool.
+                    is the right tool. To compare a task&apos;s standard time against actual time and paid-shift
+                    utilization, use the{" "}
+                    <Link href="/calculator/time-efficiency" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        time efficiency calculator
+                    </Link>
+                    .
                 </p>
             </div>
         </section>

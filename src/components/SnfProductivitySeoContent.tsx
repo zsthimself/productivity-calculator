@@ -221,6 +221,8 @@ export default function SnfProductivitySeoContent() {
               <Link href="/calculator/healthcare" className="text-[var(--neon-cyan)] hover:underline">Healthcare wRVU &amp; Clinical Staffing</Link>
               <span>&bull;</span>
               <Link href="/calculator/time-efficiency" className="text-[var(--neon-cyan)] hover:underline">Time Efficiency Calculator</Link>
+              <span>&bull;</span>
+              <Link href="/calculator/productivity-percentage" className="text-[var(--neon-cyan)] hover:underline">calculate shift productivity %</Link>
             </p>
           </div>
         </div>
