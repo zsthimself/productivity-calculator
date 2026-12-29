@@ -2,6 +2,7 @@
 > L2 | 父级: ../CLAUDE.md
 
 成员清单
+adsenseGate.ts: AdSense 客户端 3 门禁纯判定层（生产环境 / 正式域名白名单 / noindex+404+协议页+webdriver+prerender+防重复），零 React/DOM 依赖
 analytics.ts: 转化可观测性统一埋点层，封装 PVUV 目标事件 (tool_use / calc_complete / aff_click) 与 Clarity 声明
 brand.ts: 全站品牌消歧单一真源（ProductivityCalculator.work + 独立声明 + WebSite/Organization JSON-LD 构造纯函数），零外部依赖
 numericInput.ts: 受控数字输入纯状态机辅助模块（草稿校验、空值兜底、失焦夹紧），零 React 依赖

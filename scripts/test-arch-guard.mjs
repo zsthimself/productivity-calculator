@@ -18,6 +18,7 @@ import { runBl212Tests, runBl293Tests, runBl317Tests, runBl319Tests, runBl322Tes
 import { runPtoPayoutTests } from "./guard-pto-payout-tests.mjs";
 import { runBl324AndBl325Tests } from "./guard-bl324-bl325-tests.mjs";
 import { runGeoWave1Tests } from "./guard-geo-wave1-tests.mjs";
+import { runAdSenseGateTests } from "./guard-adsense-gate-tests.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rootFlagIdx = process.argv.indexOf("--root");
@@ -55,7 +56,13 @@ function seedCleanFixture(root) {
   );
   writeRel(root, "src/lib/exact800.ts", Array(800).fill("export const ok = 1;").join("\n"));
   writeRel(root, "scripts/verify-numeric-input.mjs", "console.log('frozen legacy');\n");
+  writeRel(root, "public/ads.txt", "google.com, pub-5918682936014293, DIRECT, f08c47fec0942fa0\n");
+  writeRel(root, "src/app/layout.tsx", 'import AdSenseLoader from "@/components/AdSenseLoader";\nexport default function R(){return <html><body><AdSenseLoader /></body></html>;}\n');
+  writeRel(root, "src/lib/adsenseGate.ts", 'export const G = ["production","productivitycalculator.work","www.productivitycalculator.work","noindex","/privacy","/terms","/404","webdriver","prerender","data-adsense-loader","ca-pub-5918682936014293","adsbygoogle.js"];\n');
+  writeRel(root, "src/components/AdSenseLoader.tsx", 'export default function AdSenseLoader(){return process.env.NODE_ENV ? null : null;}\n');
   writeRel(root, "out/es.html", '<!doctype html><html><head><meta content="noindex, follow" name="robots"/></head></html>');
+  writeRel(root, "out/404.html", '<!doctype html><html><head><meta name="robots" content="noindex"/></head></html>');
+  writeRel(root, "out/ads.txt", "google.com, pub-5918682936014293, DIRECT, f08c47fec0942fa0\n");
   writeRel(root, "out/_next/static/chunks/app.js", Buffer.alloc(230400, 97));
   writeRel(root, "out/calculator/graphic-design.html", '<input type="text" inputmode="decimal" />');
   writeRel(root, "out/calculator/time-card-with-lunch.html", '<input type="text" inputMode="decimal" />');
@@ -614,7 +621,8 @@ const bl322Count = runBl322Tests(TARGET_ROOT, loadTsLibModule);
 const ptoPayoutCount = runPtoPayoutTests(TARGET_ROOT, loadTsLibModule);
 const bl324325Count = runBl324AndBl325Tests(TARGET_ROOT, loadTsLibModule);
 const geoWave1Count = runGeoWave1Tests(TARGET_ROOT, loadTsLibModule);
-console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee + ${bl203Count} BL-203/189 + ${bl212Count} BL-212 + ${bl293Count} BL-293 + ${bl317Count} BL-317 + ${bl319Count} BL-319 + ${bl322Count} BL-322 + ${ptoPayoutCount} PTO-Payout + ${bl324325Count} BL-324/325 + ${geoWave1Count} GEO-Wave1 assertions green.`);
+const adSenseGateCount = runAdSenseGateTests(TARGET_ROOT, loadTsLibModule, { withFixture, runCli, writeRel });
+console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee + ${bl203Count} BL-203/189 + ${bl212Count} BL-212 + ${bl293Count} BL-293 + ${bl317Count} BL-317 + ${bl319Count} BL-319 + ${bl322Count} BL-322 + ${ptoPayoutCount} PTO-Payout + ${bl324325Count} BL-324/325 + ${geoWave1Count} GEO-Wave1 + ${adSenseGateCount} AdSense-Gate assertions green.`);
 
 function runBl203AndBl189Tests() {
   const btc = loadTsLibModule("biweeklyTimeCard.ts");

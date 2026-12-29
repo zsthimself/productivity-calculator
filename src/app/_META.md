@@ -7,7 +7,7 @@ Next.js App Router 目录，包含所有页面路由、全局配置及 Google Ad
 | 文件/目录 | 地位/作用 |
 |-----------|----------|
 | `page.tsx` | 首页（通用生产力计算器），路由入口 |
-| `layout.tsx` | 根布局组件，包裹所有页面（挂载 AdSense、`st-analytics.win / FTQtoiYB` 与 `AnalyticsBootstrap` Clarity `zsuzhl5vjf`） |
+| `layout.tsx` | 根布局组件，包裹所有页面（挂载 `st-analytics.win / FTQtoiYB`、`AnalyticsBootstrap` Clarity `zsuzhl5vjf` 与 `AdSenseLoader` 三门禁加载器） |
 | `globals.css` | 全局样式，包含 Tailwind 导入和自定义动画 |
 | `calculator/` | pSEO 动态路由子目录 |
 | `privacy/` | 隐私政策路由（GDPR / CCPA / Google DART、`st-analytics.win` 与 Microsoft Clarity 披露） |

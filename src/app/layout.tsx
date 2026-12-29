@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Orbitron, Barlow } from "next/font/google";
 import AnalyticsBootstrap from "@/components/AnalyticsBootstrap";
+import AdSenseLoader from "@/components/AdSenseLoader";
 import { SITE_BASE_URL, SITE_BRAND_NAME, buildSiteSchemas } from "@/lib/brand";
 import "./globals.css";
 
@@ -93,11 +94,6 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5918682936014293"
-          crossOrigin="anonymous"
-        />
-        <script
           defer
           src="https://st-analytics.win/f.js"
           data-site="FTQtoiYB"
@@ -111,6 +107,7 @@ export default function RootLayout({
       <body className={`${orbitron.variable} ${barlow.variable} antialiased`}>
         {children}
         <AnalyticsBootstrap />
+        <AdSenseLoader />
       </body>
     </html>
   );

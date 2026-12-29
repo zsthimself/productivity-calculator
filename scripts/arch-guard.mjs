@@ -3,8 +3,8 @@
  *          支持 CLI 参数 --root <dir>、--check-html、--json
  * [OUTPUT]: 导出 ALLOW_SPONSORED_AFFILIATE 常量与 runArchGuard()；CLI 退出码 0 = 0 违规，1 = 存在违规或缺失产物；
  *          --json 输出 { root, errors, findings: [{ rule, file, message }] }
- * [POS]: scripts/ 的确定性静态架构与构建门禁（A01-A08；A02/A08 全仓 0 豁免、A01 存量 42 文件/315 标签只减不增、A07 校验 10 条迁移路由 SSR inputMode），将历史故障固化为 <1s 机械护栏，接替散文约束
- * [PROTOCOL]: 新增或清理存量棘轮条目、修改规则阈值 A01-A08 时同步更新本文件头部与 scripts/test-arch-guard.mjs
+ * [POS]: scripts/ 的确定性静态架构与构建门禁（A01-A09；A02/A08 全仓 0 豁免、A01 存量 42 文件/315 标签只减不增、A07 校验 10 条迁移路由 SSR inputMode、A09 守护 AdSense 三门禁与 0 静态标签及 ads.txt），将历史故障固化为 <1s 机械护栏，接替散文约束
+ * [PROTOCOL]: 新增或清理存量棘轮条目、修改规则阈值 A01-A09 时同步更新本文件头部与 scripts/test-arch-guard.mjs
  */
 
 import fs from "node:fs";
@@ -79,6 +79,23 @@ const A07_TARGET_HTML = [
 ];
 const SPONSORED_JSX_RE = /\brel\s*=\s*(?:"[^"]*\bsponsored\b[^"]*"|'[^']*\bsponsored\b[^']*'|\{\s*(?:"[^"]*\bsponsored\b[^"]*"|'[^']*\bsponsored\b[^']*')\s*\})/i;
 const SPONSORED_HTML_RE = /\brel\s*=\s*(?:"[^"]*\bsponsored\b[^"]*"|'[^']*\bsponsored\b[^']*')/i;
+const STATIC_ADSENSE_RE = /adsbygoogle\.js|pagead2\.googlesyndication\.com/i;
+const ADSENSE_PUB_ID = "pub-5918682936014293";
+const ADSENSE_GATE_REQUIRED_TOKENS = [
+  ["NODE_ENV", /\bNODE_ENV\b/],
+  ['"production"', /["']production["']/],
+  ["productivitycalculator.work", /["']productivitycalculator\.work["']/],
+  ["www.productivitycalculator.work", /["']www\.productivitycalculator\.work["']/],
+  ["noindex", /\bnoindex\b/i],
+  ["/privacy", /["']\/privacy["']/],
+  ["/terms", /["']\/terms["']/],
+  ["/404", /["']\/404["']/],
+  ["webdriver", /\bwebdriver\b/],
+  ["prerender", /["']prerender["']/],
+  ["data-adsense-loader", /["']data-adsense-loader["']/],
+  ["ca-pub-5918682936014293", /ca-pub-5918682936014293/],
+  ["adsbygoogle.js", /adsbygoogle\.js/],
+];
 
 /* ==================== Filesystem & Lexer Helpers ==================== */
 
@@ -354,6 +371,51 @@ const hasNoindexRobotsMeta = (html) =>
     (tag) => /\bname\s*=\s*["']robots["']/i.test(tag) && /\bcontent\s*=\s*["'][^"']*\bnoindex\b[^"']*["']/i.test(tag),
   );
 
+function checkAdSenseSource(root, findings) {
+  const layoutAbs = path.join(root, "src", "app", "layout.tsx");
+  if (!fs.existsSync(layoutAbs)) {
+    findings.push({ rule: "A09", file: "src/app/layout.tsx", message: "Missing src/app/layout.tsx for AdSense gate verification." });
+  } else {
+    const layoutStripped = stripComments(fs.readFileSync(layoutAbs, "utf8"));
+    if (STATIC_ADSENSE_RE.test(layoutStripped)) {
+      findings.push({ rule: "A09", file: "src/app/layout.tsx", message: "Static adsbygoogle.js / googlesyndication script is forbidden in layout.tsx; use <AdSenseLoader />." });
+    }
+    if (!/<AdSenseLoader\b/.test(layoutStripped)) {
+      findings.push({ rule: "A09", file: "src/app/layout.tsx", message: "src/app/layout.tsx must mount <AdSenseLoader />." });
+    }
+  }
+
+  const adsTxtAbs = path.join(root, "public", "ads.txt");
+  if (!fs.existsSync(adsTxtAbs)) {
+    findings.push({ rule: "A09", file: "public/ads.txt", message: "Missing public/ads.txt." });
+  } else {
+    const firstLine = (fs.readFileSync(adsTxtAbs, "utf8").split(/\r?\n/)[0] || "").trim();
+    if (!firstLine.includes(ADSENSE_PUB_ID) || !firstLine.includes("google.com") || !firstLine.includes("DIRECT")) {
+      findings.push({ rule: "A09", file: "public/ads.txt", message: `public/ads.txt:1 must preserve google.com, ${ADSENSE_PUB_ID}, DIRECT.` });
+    }
+  }
+
+  const loaderAbs = path.join(root, "src", "components", "AdSenseLoader.tsx");
+  const gateAbs = path.join(root, "src", "lib", "adsenseGate.ts");
+  if (!fs.existsSync(loaderAbs)) {
+    findings.push({ rule: "A09", file: "src/components/AdSenseLoader.tsx", message: "Missing src/components/AdSenseLoader.tsx." });
+  }
+  if (!fs.existsSync(gateAbs)) {
+    findings.push({ rule: "A09", file: "src/lib/adsenseGate.ts", message: "Missing src/lib/adsenseGate.ts." });
+  }
+  if (fs.existsSync(loaderAbs) && fs.existsSync(gateAbs)) {
+    const combined = `${stripComments(fs.readFileSync(gateAbs, "utf8"))}\n${stripComments(fs.readFileSync(loaderAbs, "utf8"))}`;
+    const missing = ADSENSE_GATE_REQUIRED_TOKENS.filter(([, re]) => !re.test(combined)).map(([label]) => label);
+    if (missing.length > 0) {
+      findings.push({
+        rule: "A09",
+        file: "src/components/AdSenseLoader.tsx",
+        message: `AdSense 3-gate implementation is missing required token(s): ${missing.join(", ")}.`,
+      });
+    }
+  }
+}
+
 function checkOutArtifacts(root, findings) {
   const outDir = path.join(root, "out");
   if (!fs.existsSync(outDir) || !fs.statSync(outDir).isDirectory()) {
@@ -363,6 +425,14 @@ function checkOutArtifacts(root, findings) {
   const esHtml = path.join(outDir, "es.html");
   if (!fs.existsSync(esHtml) || !hasNoindexRobotsMeta(fs.readFileSync(esHtml, "utf8"))) {
     findings.push({ rule: "A07", file: "out/es.html", message: 'out/es.html must exist and declare <meta name="robots" content="noindex...">.' });
+  }
+  const notFoundHtml = path.join(outDir, "404.html");
+  if (!fs.existsSync(notFoundHtml) || !hasNoindexRobotsMeta(fs.readFileSync(notFoundHtml, "utf8"))) {
+    findings.push({ rule: "A09", file: "out/404.html", message: 'out/404.html must exist and declare <meta name="robots" content="noindex...">.' });
+  }
+  const outAdsTxt = path.join(outDir, "ads.txt");
+  if (!fs.existsSync(outAdsTxt) || !(fs.readFileSync(outAdsTxt, "utf8").split(/\r?\n/)[0] || "").includes(ADSENSE_PUB_ID)) {
+    findings.push({ rule: "A09", file: "out/ads.txt", message: `out/ads.txt:1 must exist and preserve ${ADSENSE_PUB_ID}.` });
   }
   const chunksDir = path.join(outDir, "_next", "static", "chunks");
   if (!fs.existsSync(chunksDir)) {
@@ -383,11 +453,13 @@ function checkOutArtifacts(root, findings) {
     if (!/\binputmode\s*=\s*["'](?:decimal|numeric)["']/i.test(html)) findings.push({ rule: "A07", file: rel, message: `${rel} is missing inputMode="decimal" or inputMode="numeric".` });
     if (/\btype\s*=\s*["']number["']/i.test(html)) findings.push({ rule: "A07", file: rel, message: `${rel} contains forbidden type="number".` });
   }
-  if (!ALLOW_SPONSORED_AFFILIATE) {
-    for (const abs of walkFiles(outDir, [".html"])) {
-      if (SPONSORED_HTML_RE.test(fs.readFileSync(abs, "utf8"))) {
-        findings.push({ rule: "A06", file: toPosixRel(root, abs), message: 'Built HTML contains rel="sponsored" while ALLOW_SPONSORED_AFFILIATE = false.' });
-      }
+  for (const abs of walkFiles(outDir, [".html"])) {
+    const html = fs.readFileSync(abs, "utf8");
+    if (!ALLOW_SPONSORED_AFFILIATE && SPONSORED_HTML_RE.test(html)) {
+      findings.push({ rule: "A06", file: toPosixRel(root, abs), message: 'Built HTML contains rel="sponsored" while ALLOW_SPONSORED_AFFILIATE = false.' });
+    }
+    if (STATIC_ADSENSE_RE.test(html)) {
+      findings.push({ rule: "A09", file: toPosixRel(root, abs), message: "Built static HTML must not contain unconditional adsbygoogle.js / googlesyndication script tags." });
     }
   }
 }
@@ -400,6 +472,7 @@ export function runArchGuard({ root = process.cwd(), checkHtml = false } = {}) {
   checkComponents(resolvedRoot, findings);
   checkSourceAndScripts(resolvedRoot, findings);
   checkVerifyScripts(resolvedRoot, findings);
+  checkAdSenseSource(resolvedRoot, findings);
   if (checkHtml) checkOutArtifacts(resolvedRoot, findings);
   return { root: resolvedRoot, errors: findings.length, findings };
 }

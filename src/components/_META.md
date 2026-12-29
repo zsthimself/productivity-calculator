@@ -6,6 +6,7 @@
 
 | 文件/目录 | 地位/作用 |
 |-----------|----------|
+| `AdSenseLoader.tsx` | 客户端轻量 AdSense 3 门禁加载器：仅生产环境 + 正式域名白名单 + 跳过 noindex/404/协议页/webdriver/prerender 且防重复注入 `adsbygoogle.js` |
 | `AnalyticsBootstrap.tsx` | 客户端空闲挂载器：异步加载 Microsoft Clarity (`zsuzhl5vjf`) 与声明式 `aff_click` 代理监听 |
 | `Calculator.tsx` | 核心计算器组件，使用 shadcn/ui Card/Button/Input/Label（含 `tool_use`/`calc_complete` 埋点） |
 | `CalculatorTelemetryBoundary.tsx` | 行业套件计算器统一遥测包装边界，捕获 46 套计算器 `tool_use`/`calc_complete` |
