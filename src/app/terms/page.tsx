@@ -9,14 +9,14 @@ import { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { FileCheck, AlertTriangle, Scale, CheckCircle2 } from "lucide-react";
+import { SITE_BASE_URL, SITE_BRAND_NAME } from "@/lib/brand";
+import { FileCheck, AlertTriangle, Scale } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Productivity Calculator",
-  description:
-    "Terms of Service and legal disclaimers for using Productivity Calculator tools across 20+ industries.",
+  title: "Terms of Service",
+  description: `Terms of Service and legal disclaimers for using ${SITE_BRAND_NAME} tools across 20+ industries.`,
   alternates: {
-    canonical: "https://productivitycalculator.work/terms",
+    canonical: `${SITE_BASE_URL}/terms`,
   },
 };
 
@@ -57,7 +57,7 @@ export default function TermsOfServicePage() {
               1. Acceptance of Terms
             </h2>
             <p>
-              By accessing and using <strong>Productivity Calculator</strong> (the &quot;Service&quot;), you accept and agree to be
+              By accessing and using <strong>{SITE_BRAND_NAME}</strong> (the &quot;Service&quot;), you accept and agree to be
               bound by the terms and provisions of this agreement. In addition, when using these particular services, you
               shall be subject to any posted guidelines or rules applicable to such services.
             </p>
@@ -72,7 +72,7 @@ export default function TermsOfServicePage() {
               2. Professional Disclaimer (Important)
             </h2>
             <p className="text-sm">
-              All tools, equations, benchmark figures, and calculators provided on Productivity Calculator are for
+              All tools, equations, benchmark figures, and calculators provided on {SITE_BRAND_NAME} are for
               <strong> informational, educational, and general estimation purposes only</strong>.
             </p>
             <ul className="list-disc pl-6 space-y-1 text-xs md:text-sm text-amber-200/80">
@@ -109,9 +109,9 @@ export default function TermsOfServicePage() {
           <section className="space-y-3">
             <h2 className="font-display text-xl md:text-2xl font-bold text-white">4. Limitation of Liability</h2>
             <p>
-              In no event shall Productivity Calculator or its creators be liable for any damages (including, without
+              In no event shall {SITE_BRAND_NAME} or its creators be liable for any damages (including, without
               limitation, damages for loss of data or profit, employment disputes, or business interruption) arising out of
-              the use or inability to use the materials on Productivity Calculator&apos;s website, even if notified orally or in
+              the use or inability to use the materials on {SITE_BRAND_NAME}&apos;s website, even if notified orally or in
               writing of the possibility of such damage.
             </p>
           </section>
@@ -119,7 +119,7 @@ export default function TermsOfServicePage() {
           <section className="space-y-3">
             <h2 className="font-display text-xl md:text-2xl font-bold text-white">5. Accuracy of Materials</h2>
             <p>
-              The materials appearing on Productivity Calculator could include technical, typographical, or photographic
+              The materials appearing on {SITE_BRAND_NAME} could include technical, typographical, or photographic
               errors. We do not warrant that any of the materials on its website are 100% error-free. We may make changes to
               the materials contained on its website at any time without notice.
             </p>

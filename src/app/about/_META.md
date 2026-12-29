@@ -4,4 +4,4 @@
 
 | 文件/目录 | 地位/作用 |
 |-----------|----------|
-| `page.tsx` | 平台使命与方法论介绍页，阐述公式算法来源、免注册/纯前端隐私理念与 E-E-A-T 权威性 |
+| `page.tsx` | ProductivityCalculator.work 平台使命、独立品牌声明（与 productivitycalculator.co 无关联）与算法方法论介绍页 |

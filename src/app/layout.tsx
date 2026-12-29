@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Orbitron, Barlow } from "next/font/google";
 import AnalyticsBootstrap from "@/components/AnalyticsBootstrap";
+import { SITE_BASE_URL, SITE_BRAND_NAME, buildSiteSchemas } from "@/lib/brand";
 import "./globals.css";
 
 const orbitron = Orbitron({
@@ -17,13 +18,13 @@ const barlow = Barlow({
   display: "swap",
 });
 
-const BASE_URL = "https://productivitycalculator.work";
+const BASE_URL = SITE_BASE_URL;
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
     default: "Productivity Calculator 2026: Free Tool for 20+ Industries",
-    template: "%s | Productivity Calculator",
+    template: `%s | ${SITE_BRAND_NAME}`,
   },
   description:
     "Calculate your productivity instantly with our free online calculator. Measure output vs input efficiency for construction, sales, writing, and 20+ industries.",
@@ -34,8 +35,9 @@ export const metadata: Metadata = {
     "work productivity",
     "labor productivity",
   ],
-  authors: [{ name: "Productivity Calculator" }],
-  creator: "Productivity Calculator",
+  authors: [{ name: SITE_BRAND_NAME, url: BASE_URL }],
+  creator: SITE_BRAND_NAME,
+  publisher: SITE_BRAND_NAME,
   robots: {
     index: true,
     follow: true,
@@ -51,7 +53,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: BASE_URL,
-    siteName: "Productivity Calculator",
+    siteName: SITE_BRAND_NAME,
     title: "Productivity Calculator 2026: Free Tool for 20+ Industries",
     description:
       "Calculate your productivity instantly. Measure output vs input efficiency for construction, sales, writing, and 20+ industries.",
@@ -60,7 +62,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Productivity Calculator - Free Online Tool for 20+ Industries",
+        alt: `${SITE_BRAND_NAME} - Free Online Productivity & Payroll Calculators`,
       },
     ],
   },
@@ -79,23 +81,8 @@ export const metadata: Metadata = {
   },
 };
 
-// WebSite Schema for SEO
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Productivity Calculator",
-  url: BASE_URL,
-  description:
-    "Free online productivity calculator for measuring output vs input efficiency across 20+ industries.",
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: `${BASE_URL}/calculator/{search_term_string}`,
-    },
-    "query-input": "required name=search_term_string",
-  },
-};
+// WebSite + Organization Schema for SEO & GEO brand disambiguation
+const siteSchemas = buildSiteSchemas(BASE_URL);
 
 export default function RootLayout({
   children,
@@ -118,7 +105,7 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchemas) }}
         />
       </head>
       <body className={`${orbitron.variable} ${barlow.variable} antialiased`}>

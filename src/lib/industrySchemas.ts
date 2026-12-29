@@ -6,12 +6,13 @@
  */
 
 import { IndustryData } from "@/types/industry";
+import { buildOrganizationRef, SITE_BASE_URL } from "./brand";
 import { getIndustryMeta } from "./schemas/meta";
 import { getIndustryFaqs } from "./schemas/faqs";
 
 export function generateIndustrySchema(
     industry: IndustryData,
-    baseUrl: string = "https://productivitycalculator.work"
+    baseUrl: string = SITE_BASE_URL
 ) {
     const pageUrl = `${baseUrl}/calculator/${industry.slug}`;
     const meta = getIndustryMeta(industry.slug, industry.title, industry.description);
@@ -33,6 +34,7 @@ export function generateIndustrySchema(
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web Browser",
             url: pageUrl,
+            publisher: buildOrganizationRef(baseUrl),
             offers: {
                 "@type": "Offer",
                 price: "0",

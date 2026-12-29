@@ -14,12 +14,13 @@ import Footer from "@/components/Footer";
 import HomeSeoContent from "@/components/HomeSeoContent";
 import industries from "@/data/industries.json";
 import { LIVE_CALCULATOR_COUNT } from "@/lib/calculatorMeta";
+import { SITE_BASE_URL, SITE_BRAND_NAME, buildOrganizationRef } from "@/lib/brand";
 import { IndustryData } from "@/types/industry";
 
 const industryData = industries as IndustryData[];
 const generalIndustry = industryData.find((i) => i.slug === "general")!;
 
-const BASE_URL = "https://productivitycalculator.work";
+const BASE_URL = SITE_BASE_URL;
 
 const HOME_TITLE = `Productivity Calculator: ${LIVE_CALCULATOR_COUNT} Free Tools, No Signup`;
 const HOME_DESCRIPTION =
@@ -43,13 +44,13 @@ export const metadata: Metadata = {
     description: HOME_DESCRIPTION,
     url: BASE_URL,
     type: "website",
-    siteName: "Productivity Calculator",
+    siteName: SITE_BRAND_NAME,
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: `Productivity Calculator — ${LIVE_CALCULATOR_COUNT} Free Online Tools`,
+        alt: `${SITE_BRAND_NAME} — ${LIVE_CALCULATOR_COUNT} Free Online Tools`,
       },
     ],
   },
@@ -65,7 +66,10 @@ export const metadata: Metadata = {
 const appSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Productivity Calculator",
+  name: SITE_BRAND_NAME,
+  alternateName: "Productivity Calculator",
+  url: BASE_URL,
+  publisher: buildOrganizationRef(BASE_URL),
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web Browser",
   offers: {

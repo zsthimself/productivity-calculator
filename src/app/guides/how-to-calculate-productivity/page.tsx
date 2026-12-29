@@ -9,8 +9,9 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { SITE_BASE_URL, SITE_BRAND_NAME } from "@/lib/brand";
 
-const CANONICAL_URL = "https://productivitycalculator.work/guides/how-to-calculate-productivity";
+const CANONICAL_URL = `${SITE_BASE_URL}/guides/how-to-calculate-productivity`;
 
 const GUIDE_TITLE = "How to Calculate Productivity: Formula & 3 Examples";
 const GUIDE_DESCRIPTION =
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     description: GUIDE_DESCRIPTION,
     url: CANONICAL_URL,
     type: "article",
-    siteName: "Productivity Calculator",
+    siteName: SITE_BRAND_NAME,
     images: [
       {
         url: "/og-image.png",
@@ -96,12 +97,15 @@ const jsonLd = {
         "Step-by-step guide to the universal productivity formula, labor productivity, utilization percentages, multifactor TFP ratios, and Excel equations.",
       author: {
         "@type": "Organization",
-        name: "Productivity Calculator",
+        "@id": `${SITE_BASE_URL}/#organization`,
+        name: SITE_BRAND_NAME,
+        url: SITE_BASE_URL,
       },
       publisher: {
         "@type": "Organization",
-        name: "Productivity Calculator",
-        url: "https://productivitycalculator.work",
+        "@id": `${SITE_BASE_URL}/#organization`,
+        name: SITE_BRAND_NAME,
+        url: SITE_BASE_URL,
       },
       mainEntityOfPage: CANONICAL_URL,
     },

@@ -7,6 +7,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { SITE_BRAND_NAME } from "@/lib/brand";
 import { logisticsFaqs } from "@/lib/schemas/faqs/logistics";
 import ProductivityClusterLinks from "@/components/ProductivityClusterLinks";
 import {
@@ -33,7 +34,7 @@ export default function LogisticsProductivitySeoContent() {
           <span>UPH Calculator Architecture &amp; Warehouse Throughput Formulas</span>
         </h2>
         <p className="text-sm text-muted-foreground">
-          Using this interactive <strong>UPH calculator</strong>, supply chain leaders, warehouse operations directors, and 3PL facility managers can accurately quantify direct labor velocity, order fulfillment turnaround, and unit shipping economics. In high-velocity distribution centers, optimizing labor productivity requires balancing three core operational pillars: warehouse picking velocity measured in units per hour (UPH), dock-to-dispatch order cycle time (OCT), and total handling cost per parcel or freight drop.
+          Using this interactive <strong>UPH calculator</strong> on <strong>{SITE_BRAND_NAME}</strong>, supply chain leaders, warehouse operations directors, and 3PL facility managers can accurately quantify direct labor velocity, order fulfillment turnaround, and unit shipping economics. In high-velocity distribution centers, optimizing labor productivity requires balancing three core operational pillars: warehouse picking velocity measured in units per hour (UPH), dock-to-dispatch order cycle time (OCT), and total handling cost per parcel or freight drop.
         </p>
 
         <div className="rounded-xl overflow-hidden border border-border/60 bg-card/40 p-2 my-6 shadow-lg">
@@ -385,8 +386,12 @@ export default function LogisticsProductivitySeoContent() {
           <span>Frequently Asked Questions: Logistics &amp; Warehouse Productivity</span>
         </h2>
         <div className="space-y-3">
-          {logisticsFaqs.map((faq) => (
-            <details key={faq.question} className="group rounded-xl border border-border/60 bg-card/30 p-4 transition-all">
+          {logisticsFaqs.map((faq, idx) => (
+            <details
+              key={faq.question}
+              open={idx < 3}
+              className="group rounded-xl border border-border/60 bg-card/30 p-4 transition-all"
+            >
               <summary className="flex cursor-pointer items-center justify-between font-medium text-foreground text-sm list-none">
                 <span>{faq.question}</span>
                 <span className="text-muted-foreground group-open:rotate-180 transition-transform">▼</span>

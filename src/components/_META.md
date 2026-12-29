@@ -15,7 +15,8 @@
 | `BillingUnitsSeoContent.tsx` | 8 分钟规则计费单元深度指南：8 Minute Rule Billing Units Chart H2、CMS vs AMA 规则表、Excel 公式与 13 条 FAQ（与 FAQPage 1:1，BL-131） |
 | `TimeCardWithLunchCalculator.tsx` | 周时间卡与单班次工时计算器，含未付午休扣减、加班拆分与周薪（BL-044 Wave 1） |
 | `TimeCardWithLunchSeoContent.tsx` | 时间卡与午休扣减深度指南：time card with lunch 首段 + H2、十进制小时表、各州用餐休息概览、Excel 公式与 details 可见 FAQ（BL-044 / BL-094 / BL-131） |
-| `LogisticsProductivitySeoContent.tsx` | 仓储物流权威深度语义指南：SVG 公式图、UPH 拣货/打包基准表、UPH 到单均人工成本 H2 与 details 可见 FAQ（与 FAQPage 1:1，BL-094） |
+| `LogisticsProductivitySeoContent.tsx` | 仓储物流权威深度语义指南：SVG 公式图、UPH 拣货/打包基准表、UPH 到单均人工成本 H2、BL-324 补词与 9 条 details 可见 FAQ（前 3 条 SSR 展开，与 FAQPage 1:1，BL-319 + GEO Wave 1A） |
+| `LogisticsUphAnswerCard.tsx` | /calculator/logistics 首屏 GEO 直答卡：一句话定义 + 标准公式与 960÷8=120 算例 + 4 档语义 HTML 行业基准示例表（SSR 直出，BL-319 + GEO Wave 1A） |
 | `OvertimePayCalculator.tsx` | 加班费三模式计算器：加班拆解 / 1.5x 与 2x 速查表 / 固定薪资非豁免（BL-044 Wave 1） |
 | `OvertimePaySeoContent.tsx` | 加班费与 time and a half 深度指南，时薪对照表、FLSA 与加州日加班对照与 FAQ |
 | `OvertimePayGeoNote.tsx` | /calculator/overtime-pay 首屏 Hero 副标题下方 SSR GEO 事实说明（free + no signup，零客户端 JS，BL-293） |

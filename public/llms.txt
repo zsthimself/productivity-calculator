@@ -1,10 +1,11 @@
-# Productivity Calculator
+# ProductivityCalculator.work
 
-> Free industry-specific labor, manufacturing, healthcare, and business productivity calculators with formula breakdowns and benchmark tables.
+> ProductivityCalculator.work is an independent tool suite of 69 free, client-side productivity, payroll, and efficiency calculators with formula breakdowns and benchmark tables (not affiliated with productivitycalculator.co).
 
 ## Core Calculators
 
-- [Productivity Calculator Home](https://productivitycalculator.work/): Unified directory of 69 vertical productivity, payroll, and efficiency calculators.
+- [ProductivityCalculator.work Home](https://productivitycalculator.work/): Unified directory of 69 vertical productivity, payroll, and efficiency calculators.
+- [About ProductivityCalculator.work & Editorial Methodology](https://productivitycalculator.work/about): Mission, formula methodology, and independent brand notice confirming ProductivityCalculator.work is not affiliated with productivitycalculator.co.
 - [How to Calculate Productivity & Formula Guide](https://productivitycalculator.work/guides/how-to-calculate-productivity): Complete guide to the universal productivity formula, worked labor and multifactor TFP examples, and Excel equations.
 - [Labor Productivity Calculator](https://productivitycalculator.work/calculator/labor): Output per labor hour, unit labor cost, and shift efficiency calculator.
 - [Employee Productivity Calculator](https://productivitycalculator.work/calculator/employee): Revenue per employee, billable utilization, and output benchmarks.
@@ -56,4 +57,4 @@
 - [Construction Productivity Calculator](https://productivitycalculator.work/calculator/construction): Crew labor hours per unit installed and earned-value productivity.
 - [Sales Productivity Calculator](https://productivitycalculator.work/calculator/sales): Quota attainment, pipeline velocity, and revenue per rep.
 - [Customer Support & Call Center](https://productivitycalculator.work/calculator/customer-support): Tickets per hour (TPH), FCR, AHT, and occupancy rate calculators.
-- [Retail, Logistics & Healthcare](https://productivitycalculator.work/calculator/logistics): Picks per hour, sales per square foot, and clinical throughput tools.
+- [UPH Calculator & Warehouse Logistics Productivity](https://productivitycalculator.work/calculator/logistics): Warehouse Units Per Hour (UPH = Total Units ÷ Direct Labor Hours), pick rate vs pack rate benchmarks (120–160 e-commerce, 70–95 wholesale pallet, 60–85 cold-chain), and labor cost per order.

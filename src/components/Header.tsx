@@ -6,6 +6,7 @@
 import Link from "next/link";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { Locale, DEFAULT_LOCALE, getLocalePath } from "@/lib/i18n";
+import { SITE_BRAND_NAME } from "@/lib/brand";
 
 interface HeaderProps {
     locale?: Locale;
@@ -22,7 +23,7 @@ export default function Header({ locale = DEFAULT_LOCALE }: HeaderProps) {
                     href={homeHref}
                     className="font-display text-sm md:text-base text-gradient hover:opacity-80 transition-opacity shrink-0"
                 >
-                    ⚡ Productivity Calculator
+                    ⚡ {SITE_BRAND_NAME}
                 </Link>
 
                 {locale === DEFAULT_LOCALE ? (

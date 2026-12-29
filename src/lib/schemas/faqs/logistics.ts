@@ -9,6 +9,10 @@ import { FAQItem } from "./types";
 
 export const logisticsFaqs: FAQItem[] = [
     {
+        question: "What is UPH (Units Per Hour) in warehouse operations?",
+        answer: "UPH (Units Per Hour) is the standard warehouse productivity metric equal to total units picked, packed, or moved divided by direct labor hours (UPH = Total Units ÷ Direct Labor Hours). For example, picking 960 units in an 8-hour shift equals 120 UPH, matching the entry benchmark for e-commerce small-parcel fulfillment.",
+    },
+    {
         question: "What is a good warehouse picking UPH benchmark?",
         answer: "In standard ecommerce small-parcel fulfillment, a competitive target pick velocity ranges between 120 and 150 units per hour (UPH) for manual cart piece-picking, and 200+ UPH for goods-to-person automated shuttle systems. For heavy pallet and case-picking in 3PL industrial warehouses, benchmarks typically range from 60 to 90 UPH due to forklift transit and safety protocols.",
     },

@@ -8,6 +8,7 @@
 import Link from "next/link";
 import { Locale, DEFAULT_LOCALE, getLocalePath } from "@/lib/i18n";
 import { LIVE_CALCULATOR_COUNT } from "@/lib/calculatorMeta";
+import { SITE_BRAND_NAME } from "@/lib/brand";
 import { ShieldCheck } from "lucide-react";
 
 interface FooterProps {
@@ -27,10 +28,10 @@ export default function Footer({ locale = DEFAULT_LOCALE }: FooterProps) {
               href={basePath || "/"}
               className="font-display text-lg font-bold text-gradient inline-flex items-center gap-2 hover:opacity-80 transition-opacity"
             >
-              <span>⚡ Productivity Calculator</span>
+              <span>⚡ {SITE_BRAND_NAME}</span>
             </Link>
             <p className="text-xs md:text-sm text-[var(--text-secondary)] leading-relaxed max-w-sm">
-              Free, instantaneous, and privacy-first productivity estimation tools for professionals across {LIVE_CALCULATOR_COUNT} specialized calculators. Built to calculate output, shift quotas, payroll math, and reverse clock-out times without intrusive paywalls.
+              {SITE_BRAND_NAME} provides free, instantaneous, and privacy-first productivity estimation tools for professionals across {LIVE_CALCULATOR_COUNT} specialized calculators. Built to calculate output, shift quotas, payroll math, and reverse clock-out times without intrusive paywalls.
             </p>
             <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] pt-1">
               <ShieldCheck className="w-4 h-4 text-[var(--neon-cyan)]" />
@@ -308,7 +309,7 @@ export default function Footer({ locale = DEFAULT_LOCALE }: FooterProps) {
         {/* Legal Disclaimer & Copyright */}
         <div className="border-t border-[var(--border)]/30 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
           <p className="text-center md:text-left">
-            © {new Date().getFullYear()} Productivity Calculator. All rights reserved. Disclaimer: Calculations are estimates provided for planning purposes only and do not constitute formal legal, clinical, or financial advice.
+            © {new Date().getFullYear()} {SITE_BRAND_NAME}. All rights reserved. Disclaimer: Calculations are estimates provided for planning purposes only and do not constitute formal legal, clinical, or financial advice.
           </p>
           <div className="flex items-center gap-1 text-[var(--text-muted)] shrink-0">
             <span>Built for human efficiency</span>

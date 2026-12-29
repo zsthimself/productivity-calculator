@@ -15,6 +15,7 @@ import industries from "@/data/industries.json";
 import { IndustryData } from "@/types/industry";
 import { generateIndustrySchema } from "@/lib/industrySchemas";
 import { getIndustrySuiteMeta } from "@/lib/calculatorMeta";
+import { SITE_BASE_URL, SITE_BRAND_NAME } from "@/lib/brand";
 import { loadIndustrySuiteSeoContent } from "@/lib/calculatorSeoLoaders";
 import IndustrySuiteCalculatorClient from "@/components/IndustrySuiteCalculatorClient";
 import BillingUnitsAnswerCard from "@/components/BillingUnitsAnswerCard";
@@ -40,7 +41,7 @@ import LogisticsUphAnswerCard from "@/components/LogisticsUphAnswerCard";
 import OvertimePayGeoNote from "@/components/OvertimePayGeoNote";
 
 const industryData = industries as IndustryData[];
-const BASE_URL = "https://productivitycalculator.work";
+const BASE_URL = SITE_BASE_URL;
 
 interface PageProps {
     params: Promise<{ slug: string }>;
@@ -81,7 +82,7 @@ function buildMeta(
             description,
             url: pageUrl,
             type: "website",
-            siteName: "Productivity Calculator",
+            siteName: SITE_BRAND_NAME,
             images: [
                 {
                     url: `${BASE_URL}/og-image.png`,

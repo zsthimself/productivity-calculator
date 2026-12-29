@@ -1,7 +1,7 @@
 /**
- * @INPUT: 无
- * @OUTPUT: AboutUsPage - 平台使命、算法方法论与 E-E-A-T 站长背景介绍页
- * @POS: 核心信任页 - 确立计算器专业背景、算法公式来源与非营利/透明运营宗旨
+ * @INPUT: SITE_BRAND_NAME, SITE_INDEPENDENCE_STATEMENT, LIVE_CALCULATOR_COUNT
+ * @OUTPUT: AboutUsPage - ProductivityCalculator.work 平台使命、独立品牌声明、算法方法论与 E-E-A-T 站长背景介绍页
+ * @POS: 核心信任页 - 确立计算器专业背景、品牌消歧声明（与 productivitycalculator.co 无关联）与算法公式来源
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新 about/_META.md。
  */
@@ -9,14 +9,26 @@ import { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Sparkles, Target, Award, Users, Shield, Cpu, ArrowRight } from "lucide-react";
+import { LIVE_CALCULATOR_COUNT } from "@/lib/calculatorMeta";
+import {
+  SITE_BASE_URL,
+  SITE_BRAND_NAME,
+  SITE_INDEPENDENCE_STATEMENT,
+} from "@/lib/brand";
+import { Sparkles, Target, Award, Users, Shield, Cpu, ArrowRight, BadgeCheck } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About Us & Editorial Methodology | Productivity Calculator",
-  description:
-    "Learn about Productivity Calculator: our mission to provide free, transparent, and privacy-first efficiency estimation tools across 20+ specialized industries.",
+  title: "About Us & Editorial Methodology",
+  description: `Learn about ${SITE_BRAND_NAME}: an independent suite of ${LIVE_CALCULATOR_COUNT} free, client-side productivity and payroll calculators with transparent formulas and no signup.`,
   alternates: {
-    canonical: "https://productivitycalculator.work/about",
+    canonical: `${SITE_BASE_URL}/about`,
+  },
+  openGraph: {
+    title: `About Us & Editorial Methodology | ${SITE_BRAND_NAME}`,
+    description: `${SITE_INDEPENDENCE_STATEMENT} Explore our mission and editorial standards across ${LIVE_CALCULATOR_COUNT} free calculators.`,
+    url: `${SITE_BASE_URL}/about`,
+    type: "website",
+    siteName: SITE_BRAND_NAME,
   },
 };
 
@@ -39,19 +51,42 @@ export default function AboutPage() {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full neon-border mb-4">
             <Sparkles className="w-4 h-4 text-[var(--neon-pink)]" />
             <span className="font-display text-xs tracking-widest text-[var(--neon-pink)] uppercase">
-              Mission & Editorial Standards
+              Mission &amp; Editorial Standards
             </span>
           </div>
           <h1 className="font-display text-3xl md:text-5xl font-bold text-white mb-4 tracking-tight">
-            About Productivity Calculator
+            About {SITE_BRAND_NAME}
           </h1>
           <p className="text-lg text-[var(--text-secondary)] font-body max-w-2xl mx-auto">
             Democratizing workforce efficiency calculations with instant, private, and mathematically transparent tools
-            for professionals across 20+ industries.
+            across {LIVE_CALCULATOR_COUNT} specialized calculators on {SITE_BRAND_NAME}.
           </p>
         </div>
 
         <div className="space-y-8">
+          {/* Independent Brand Notice */}
+          <section
+            aria-label="Independent brand notice"
+            className="rounded-2xl border border-[var(--neon-cyan)]/40 bg-[var(--bg-elevated)]/90 p-6 md:p-8 space-y-3"
+          >
+            <h2 className="font-display text-xl font-bold text-white flex items-center gap-2.5">
+              <BadgeCheck className="w-5 h-5 text-[var(--neon-cyan)] shrink-0" />
+              <span>Independent Brand Notice</span>
+            </h2>
+            <p className="text-sm md:text-base text-white font-body leading-relaxed font-medium">
+              {SITE_INDEPENDENCE_STATEMENT}
+            </p>
+            <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
+              All {LIVE_CALCULATOR_COUNT} calculators, formula guides, and support communications (
+              <span className="font-mono text-[var(--neon-cyan)]">support@productivitycalculator.work</span>) are
+              operated exclusively on{" "}
+              <a href={SITE_BASE_URL} className="text-[var(--neon-cyan)] hover:underline">
+                {SITE_BASE_URL}
+              </a>{" "}
+              with 100% client-side execution and no account registration.
+            </p>
+          </section>
+
           {/* Mission Card */}
           <div className="card-neon rounded-2xl p-8 md:p-12 space-y-4">
             <h2 className="font-display text-2xl font-bold text-white flex items-center gap-3">
@@ -61,15 +96,15 @@ export default function AboutPage() {
             <p className="text-[var(--text-secondary)] font-body leading-relaxed">
               In an era dominated by heavy enterprise software, mandatory account registrations, and intrusive paywalls,
               calculating basic daily productivity shouldn&apos;t be complicated. We created{" "}
-              <strong>Productivity Calculator</strong> with a singular philosophy:{" "}
+              <strong>{SITE_BRAND_NAME}</strong> with a singular philosophy:{" "}
               <span className="text-white font-semibold">
                 give frontline workers, clinicians, estimators, and managers immediate clarity on their work metrics in under 5 seconds.
               </span>
             </p>
             <p className="text-[var(--text-secondary)] font-body leading-relaxed">
               Whether you are a Physical Therapist calculating Medicare 85% quota to leave work on time, a construction
-              project manager estimating cubic yard production per crew hour, or a customer service lead evaluating ticket
-              resolution velocity, our specialized calculators are tailored to the exact realities of your trade.
+              project manager estimating cubic yard production per crew hour, or a warehouse operations lead auditing
+              units per hour (UPH), our specialized calculators are tailored to the exact realities of your trade.
             </p>
           </div>
 
