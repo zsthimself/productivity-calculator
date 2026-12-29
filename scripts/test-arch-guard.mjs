@@ -16,6 +16,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { runBl212Tests, runBl293Tests, runBl317Tests, runBl319Tests, runBl322Tests } from "./guard-html-assertions.mjs";
 import { runPtoPayoutTests } from "./guard-pto-payout-tests.mjs";
+import { runBl324AndBl325Tests } from "./guard-bl324-bl325-tests.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rootFlagIdx = process.argv.indexOf("--root");
@@ -610,7 +611,8 @@ const bl317Count = runBl317Tests(TARGET_ROOT);
 const bl319Count = runBl319Tests(TARGET_ROOT);
 const bl322Count = runBl322Tests(TARGET_ROOT, loadTsLibModule);
 const ptoPayoutCount = runPtoPayoutTests(TARGET_ROOT, loadTsLibModule);
-console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee + ${bl203Count} BL-203/189 + ${bl212Count} BL-212 + ${bl293Count} BL-293 + ${bl317Count} BL-317 + ${bl319Count} BL-319 + ${bl322Count} BL-322 + ${ptoPayoutCount} PTO-Payout assertions green.`);
+const bl324325Count = runBl324AndBl325Tests(TARGET_ROOT, loadTsLibModule);
+console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee + ${bl203Count} BL-203/189 + ${bl212Count} BL-212 + ${bl293Count} BL-293 + ${bl317Count} BL-317 + ${bl319Count} BL-319 + ${bl322Count} BL-322 + ${ptoPayoutCount} PTO-Payout + ${bl324325Count} BL-324/325 assertions green.`);
 
 function runBl203AndBl189Tests() {
   const btc = loadTsLibModule("biweeklyTimeCard.ts");

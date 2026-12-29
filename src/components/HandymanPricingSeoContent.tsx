@@ -100,10 +100,13 @@ export default function HandymanPricingSeoContent() {
                 </div>
                 <p>
                     A 20%–35% material markup covers sourcing time, warranty risk and the cash float until the invoice is
-                    paid; 25% is a practical default. Mileage at the IRS rate — around 67 to 70 cents per mile — keeps the
-                    truck from being a silent subsidy. Overhead of 15%–25% on labor funds insurance, tools, software,
-                    marketing and accounting. Enter all three into the handyman pricing calculator to see materials
-                    billed and the markup profit separated from labor.
+                    paid; 25% is a practical default. Pricing travel with our{" "}
+                    <Link href="/calculator/mileage-reimbursement" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        mileage reimbursement calculator
+                    </Link>{" "}
+                    at the official IRS standard rate keeps the truck from being a silent subsidy. Overhead of 15%–25%
+                    on labor funds insurance, tools, software, marketing and accounting. Enter all three into the
+                    handyman pricing calculator to see materials billed and the markup profit separated from labor.
                 </p>
                 <p>
                     To check what your own labor really costs per hour, run the same wage through the{" "}

@@ -327,6 +327,14 @@ export default function OvertimePaySeoContent() {
                     <Link href="/calculator/employee-burden-rate" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         payroll burden rate calculator
                     </Link>
+                    . For supplemental 22% withholding on performance awards or separation packages, open the{" "}
+                    <Link href="/calculator/bonus-tax" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        bonus tax calculator
+                    </Link>{" "}
+                    or{" "}
+                    <Link href="/calculator/severance-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        severance pay calculator
+                    </Link>
                     . Run the weekly hours through an{" "}
                     <strong className="text-white">overtime pay calculator</strong> before you approve the schedule.
                 </p>

@@ -1809,5 +1809,89 @@
       "good": 3000,
       "excellent": 5000
     }
+  },
+  {
+    "slug": "bonus-tax",
+    "name": "Bonus Tax",
+    "title": "Bonus Tax Calculator",
+    "description": "Free 2026 bonus tax calculator: compare IRS 22% percentage method (37% over $1M) vs aggregate withholding, plus FICA, Medicare, 401(k) and state tax.",
+    "inputs": [
+      {
+        "label": "Gross Bonus",
+        "unit": "USD",
+        "key": "output",
+        "placeholder": "e.g., 10000"
+      },
+      {
+        "label": "Regular Annual Salary",
+        "unit": "USD",
+        "key": "input",
+        "placeholder": "e.g., 85000"
+      }
+    ],
+    "resultLabel": "Net Bonus Pay",
+    "resultUnit": "USD",
+    "icon": "💰",
+    "benchmark": {
+      "average": 3000,
+      "good": 6500,
+      "excellent": 16000
+    }
+  },
+  {
+    "slug": "mileage-reimbursement",
+    "name": "Mileage Reimbursement",
+    "title": "Mileage Reimbursement Calculator",
+    "description": "Free mileage reimbursement calculator with official 2025, 2026 (72.5¢ H1 / 76¢ H2) and 2027 (76.5¢) IRS rates, round-trip toggle, custom rates and CSV.",
+    "inputs": [
+      {
+        "label": "Total Miles",
+        "unit": "miles",
+        "key": "output",
+        "placeholder": "e.g., 360"
+      },
+      {
+        "label": "Rate per Mile",
+        "unit": "USD",
+        "key": "input",
+        "placeholder": "e.g., 0.76"
+      }
+    ],
+    "resultLabel": "Mileage Reimbursement",
+    "resultUnit": "USD",
+    "icon": "🚗",
+    "benchmark": {
+      "average": 150,
+      "good": 300,
+      "excellent": 600
+    }
+  },
+  {
+    "slug": "severance-pay",
+    "name": "Severance Pay",
+    "title": "Severance Pay Calculator",
+    "description": "Free severance pay calculator: multiply years of service by weeks per year (1, 2 or custom), add unused PTO cash-out link, and estimate 22% tax.",
+    "inputs": [
+      {
+        "label": "Annual Salary",
+        "unit": "USD",
+        "key": "output",
+        "placeholder": "e.g., 85000"
+      },
+      {
+        "label": "Years of Service",
+        "unit": "years",
+        "key": "input",
+        "placeholder": "e.g., 5"
+      }
+    ],
+    "resultLabel": "Gross Severance Pay",
+    "resultUnit": "USD",
+    "icon": "📑",
+    "benchmark": {
+      "average": 8000,
+      "good": 16000,
+      "excellent": 35000
+    }
   }
 ]

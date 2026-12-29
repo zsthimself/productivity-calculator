@@ -26,7 +26,7 @@ export function runBl212Tests(targetRoot) {
   const titleOf = (h) => dec((/<title>([^<]*)<\/title>/.exec(h) || [])[1] || "");
   const h1Of = (h) => dec(((/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(h) || [])[1] || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
   const homeHtml = rd("out/index.html"), pctHtml = rd("out/calculator/productivity-percentage.html"), empHtml = rd("out/calculator/employee.html"), laborHtml = rd("out/calculator/labor.html"), esHtml = rd("out/es.html");
-  ok("out home Title", titleOf(homeHtml) === "Productivity Calculator: 66 Free Tools, No Signup");
+  ok("out home Title", titleOf(homeHtml) === "Productivity Calculator: 69 Free Tools, No Signup");
   ok("out home H1", h1Of(homeHtml) === "Productivity Calculator");
   ok("out home emp anchor", empAnchor.test(mainOnly(homeHtml)));
   ok("out pct Title", titleOf(pctHtml) === "Productivity Percentage Calculator — Formula & Shift Score");
@@ -177,8 +177,8 @@ export function runBl317Tests(targetRoot) {
   const esHtml = rd("out/es.html");
 
   // ---------- Page 1: / ----------
-  ok("home title", titleOf(homeHtml) === "Productivity Calculator: 66 Free Tools, No Signup");
-  ok("home description", descOf(homeHtml) === "Pick a productivity calculator and get your answer on one screen: work hours, output, labor, cleaning and billing units. 66 free tools, no signup.");
+  ok("home title", titleOf(homeHtml) === "Productivity Calculator: 69 Free Tools, No Signup");
+  ok("home description", descOf(homeHtml) === "Pick a productivity calculator and get your answer on one screen: work hours, output, labor, cleaning and billing units. 69 free tools, no signup.");
   ok("home h1", h1Of(homeHtml) === "Productivity Calculator");
   for (const stale of ["48 Free Tools", "48 free tools", "48 free calculators", "48 industries", "48 specialized tools", "48 Free Online Tools"]) {
     ok(`home zero stale "${stale}"`, !homeHtml.includes(stale));
@@ -604,20 +604,20 @@ export function runBl322Tests(targetRoot, loadTsLibModule) {
     ok(`inbound ${target} from ${src} "${anchor}"`, hasAnchor(rd(`out/${src}.html`), `/calculator/${target}`, anchor));
   }
 
-  // ---------- Zero body_gap_checks forbidden strings on the 3 pages ----------
-  const forbidden = [
+  // ---------- Zero unapproved body_gap_checks strings on the 3 pages (BL-324 approved efficiency calculator time on time-efficiency and therapist productivity calculator with lunch on productivity-percentage) ----------
+  const forbiddenBase = [
     "efficiency time",
     "time efficiency online",
-    "efficiency calculator time",
     "calculate productivity rate",
     "productivity rate formula",
-    "therapist productivity calculator with lunch",
     "warehouse units per hour benchmark",
     "productivity calculation",
   ];
   for (const [label, html] of [["time-efficiency", teHtml], ["employee-burden-rate", ebrHtml], ["productivity-percentage", ppHtml]]) {
     const lower = dec(html).toLowerCase();
-    for (const phrase of forbidden) ok(`${label} zero body_gap "${phrase}"`, !lower.includes(phrase));
+    for (const phrase of forbiddenBase) ok(`${label} zero body_gap "${phrase}"`, !lower.includes(phrase));
+    if (label !== "time-efficiency") ok(`${label} zero body_gap "efficiency calculator time"`, !lower.includes("efficiency calculator time"));
+    if (label !== "productivity-percentage") ok(`${label} zero body_gap "therapist productivity calculator with lunch"`, !lower.includes("therapist productivity calculator with lunch"));
   }
 
   // ---------- Redlines ----------

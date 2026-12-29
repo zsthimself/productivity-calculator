@@ -312,6 +312,10 @@ export default function PtoAccrualSeoContent() {
                     <Link href="/calculator/pto-payout" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         PTO payout calculator
                     </Link>
+                    , or combine unused leave with weeks-per-year separation pay in the{" "}
+                    <Link href="/calculator/severance-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        severance pay calculator
+                    </Link>
                     . For headcount economics, open the{" "}
                     <Link href="/calculator/employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Employee Productivity Calculator

@@ -170,6 +170,10 @@ export default function EmployeeBurdenRateSeoContent() {
                     <Link href="/calculator/commercial-cleaning-pricing" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         commercial cleaning pricing calculator
                     </Link>
+                    , and track separate tax-free field driving allowances with the{" "}
+                    <Link href="/calculator/mileage-reimbursement" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        mileage reimbursement calculator
+                    </Link>
                     .
                 </p>
                 <p>

@@ -18,6 +18,9 @@ const CLUSTER_LINKS: { slug: string; label: string }[] = [
     { slug: "overtime-pay", label: "Overtime Pay Calculator" },
     { slug: "pto-accrual", label: "PTO Accrual Calculator" },
     { slug: "pto-payout", label: "PTO Payout Calculator" },
+    { slug: "bonus-tax", label: "Bonus Tax Calculator" },
+    { slug: "mileage-reimbursement", label: "Mileage Reimbursement Calculator" },
+    { slug: "severance-pay", label: "Severance Pay Calculator" },
     { slug: "cost-of-an-employee", label: "Cost of an Employee Calculator" },
     { slug: "shift-differential", label: "Shift Differential Calculator" },
 ];

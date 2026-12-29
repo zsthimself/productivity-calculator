@@ -412,6 +412,24 @@ export function getIndustryMeta(
                 description:
                     "Free PTO payout calculator for US employees & HR. Convert hourly wage or annual salary (÷ 2,080) and unused PTO hours into gross and estimated net payout.",
             };
+        case "bonus-tax":
+            return {
+                name: "Bonus Tax Calculator",
+                description:
+                    "Free 2026 bonus tax calculator: compare IRS 22% percentage method (37% over $1M) vs aggregate withholding, plus FICA, Medicare, 401(k) & state tax.",
+            };
+        case "mileage-reimbursement":
+            return {
+                name: "Mileage Reimbursement Calculator",
+                description:
+                    "Free mileage reimbursement calculator with official 2025, 2026 (72.5¢ H1 / 76¢ H2) and 2027 (76.5¢) IRS rates, round-trip toggle, custom rates & CSV.",
+            };
+        case "severance-pay":
+            return {
+                name: "Severance Pay Calculator",
+                description:
+                    "Free severance pay calculator: multiply years of service by weeks per year (1, 2 or custom), add unused PTO cash-out link, and estimate 22% tax.",
+            };
         default:
             return {
                 name: fallbackTitle,

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bgSeverance" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="sevNetGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" rx="16" fill="url(#bgSeverance)"/>
+  <text x="400" y="44" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="800">SEVERANCE PAY CALCULATOR FORMULA</text>
+  <text x="400" y="70" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="13">Gross Package = (Weekly Pay x Years of Service x Weeks/Yr) + Unused PTO Payout</text>
+
+  <rect x="56" y="96" width="688" height="44" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="400" y="124" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="15" font-weight="700">$85,000 / 52 = $1,634.62/wk  |  5 yrs x 2 wks/yr = 10 wks = $16,346.15 Gross</text>
+
+  <rect x="56" y="158" width="688" height="16" rx="8" fill="#1E293B"/>
+  <rect x="56" y="158" width="450" height="16" rx="8" fill="url(#sevNetGrad)"/>
+  <text x="56" y="194" fill="#10B981" font-family="monospace" font-size="12" font-weight="700">Estimated Net Package: $10,682.21 (65.35%)</text>
+  <text x="744" y="194" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">Est. Taxes: $5,663.94 (34.65%)</text>
+
+  <rect x="56" y="218" width="328" height="142" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="76" y="246" fill="#06B6D4" font-family="monospace" font-size="13" font-weight="700">1. GROSS SEVERANCE MATH</text>
+  <text x="76" y="274" fill="#E2E8F0" font-family="monospace" font-size="13">Weekly Pay = Salary / 52</text>
+  <text x="76" y="298" fill="#E2E8F0" font-family="monospace" font-size="13">Weeks = Tenure x (1 or 2 wks)</text>
+  <text x="76" y="330" fill="#10B981" font-family="monospace" font-size="13" font-weight="700">Optional: + Unused PTO Cash-Out</text>
+
+  <rect x="416" y="218" width="328" height="142" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="436" y="246" fill="#F59E0B" font-family="monospace" font-size="13" font-weight="700">2. SUPPLEMENTAL WITHHOLDING</text>
+  <text x="436" y="274" fill="#E2E8F0" font-family="monospace" font-size="13">Federal Supplemental: 22.00%</text>
+  <text x="436" y="298" fill="#E2E8F0" font-family="monospace" font-size="13">State (5%) + FICA (7.65%)</text>
+  <text x="436" y="330" fill="#10B981" font-family="monospace" font-size="13" font-weight="700">2.31 months of gross runway</text>
+</svg>

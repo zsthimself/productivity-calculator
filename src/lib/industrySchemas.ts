@@ -17,7 +17,13 @@ export function generateIndustrySchema(
     const meta = getIndustryMeta(industry.slug, industry.title, industry.description);
     const faqs = getIndustryFaqs(industry.slug);
 
-    const appSchemaType = industry.slug === "pto-payout" ? "SoftwareApplication" : "WebApplication";
+    const SOFTWARE_APP_SLUGS = new Set([
+        "pto-payout",
+        "bonus-tax",
+        "mileage-reimbursement",
+        "severance-pay",
+    ]);
+    const appSchemaType = SOFTWARE_APP_SLUGS.has(industry.slug) ? "SoftwareApplication" : "WebApplication";
 
     const schemas: Record<string, unknown>[] = [
         {
@@ -130,6 +136,96 @@ export function generateIndustrySchema(
                     position: 3,
                     name: "Adjust optional federal, state, and FICA tax rates",
                     text: "Review or customize the default 22% federal supplemental rate, state income tax percentage, and 7.65% FICA withholding to see Estimated Net Payout.",
+                },
+            ],
+        });
+    }
+
+    if (industry.slug === "bonus-tax") {
+        schemas.push({
+            "@context": "https://schema.org",
+            "@type": "HowTo",
+            name: "How to Calculate Bonus Tax Withholding in 3 Steps",
+            description:
+                "Estimate 2026 bonus tax withholding by comparing the IRS 22% percentage method (37% above $1M) against aggregate paycheck withholding, plus FICA, 401(k), and state tax.",
+            step: [
+                {
+                    "@type": "HowToStep",
+                    position: 1,
+                    name: "Enter gross bonus and year-to-date wages",
+                    text: "Enter your bonus amount, prior YTD supplemental wages to track the $1 million 37% tier, and YTD regular wages to apply the 2026 $184,500 Social Security cap.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 2,
+                    name: "Set traditional 401(k) deferral and state tax rate",
+                    text: "Enter your pre-tax 401(k) percentage (which reduces federal and state taxable bonus but not FICA) and your state supplemental or marginal tax rate.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 3,
+                    name: "Compare percentage method vs aggregate withholding",
+                    text: "Inspect side-by-side net bonus take-home for the flat 22%/37% percentage method and combined-check aggregate method, then export the breakdown to CSV.",
+                },
+            ],
+        });
+    }
+
+    if (industry.slug === "mileage-reimbursement") {
+        schemas.push({
+            "@context": "https://schema.org",
+            "@type": "HowTo",
+            name: "How to Calculate Mileage Reimbursement Using IRS Rates in 3 Steps",
+            description:
+                "Calculate tax-free mileage reimbursement with official 2025, 2026 split-year, and 2027 IRS standard mileage rates or a custom employer rate.",
+            step: [
+                {
+                    "@type": "HowToStep",
+                    position: 1,
+                    name: "Select IRS tax period and trip purpose",
+                    text: "Pick 2026 H2 (76 cents), 2027 (76.5 cents), 2026 H1 (72.5 cents), 2025 (70 cents), or Custom rate, and select Business, Medical/Military Moving, or Charity.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 2,
+                    name: "Enter miles, round-trip toggle, trips, and tolls",
+                    text: "Enter one-way miles, toggle Round Trip to double distance automatically, set trip count, and add reimbursable business tolls and parking.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 3,
+                    name: "Verify tax-free safe harbor and export CSV",
+                    text: "Confirm your total claim against the IRS tax-free Accountable Plan safe harbor and export a clean CSV mileage summary.",
+                },
+            ],
+        });
+    }
+
+    if (industry.slug === "severance-pay") {
+        schemas.push({
+            "@context": "https://schema.org",
+            "@type": "HowTo",
+            name: "How to Calculate Severance Pay and After-Tax Package in 3 Steps",
+            description:
+                "Estimate gross severance pay, combined separation package with unused PTO cash-out, and net take-home after 22% federal supplemental tax, state tax, and FICA.",
+            step: [
+                {
+                    "@type": "HowToStep",
+                    position: 1,
+                    name: "Set annual salary or hourly pay rate",
+                    text: "Choose Annual Salary (divided by 52 weeks) or Hourly Rate times weekly hours to establish your weekly base pay.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 2,
+                    name: "Enter years of service, weeks per year, and PTO add-on",
+                    text: "Multiply years of service by 1 week, 2 weeks, or custom weeks per year, apply any policy cap, and add optional unused PTO payout.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 3,
+                    name: "Review 22% supplemental tax and net runway",
+                    text: "Adjust federal supplemental (22% default), state tax, and FICA rates to inspect estimated net take-home cash and months of runway.",
                 },
             ],
         });

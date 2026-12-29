@@ -99,7 +99,9 @@ export default function ProductivityPercentageSeoContent() {
                     <code className="text-[var(--neon-cyan)]">45m</code>, or{" "}
                     <code className="text-[var(--neon-cyan)]">60m</code> lunch button. The calculator automatically
                     subtracts your unpaid meal break before computing your true productivity percentage and remaining
-                    non-billable documentation buffer.
+                    non-billable documentation buffer—working like a quick{" "}
+                    <strong className="text-white">therapist productivity calculator with lunch</strong> check when you
+                    want a daily percentage score against 2026 clinic benchmarks.
                 </p>
                 <p>
                     If your shift score is dragged down by tasks that simply take longer than the standard allows,

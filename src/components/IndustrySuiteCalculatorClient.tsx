@@ -94,6 +94,9 @@ const CALCULATORS: Record<string, Calc> = {
     "biweekly-time-card": dynamic(() => import("@/components/BiweeklyTimeCardCalculator")),
     "biweekly-payroll": dynamic(() => import("@/components/BiweeklyPayrollCalculator")),
     "pto-payout": dynamic(() => import("@/components/PtoPayoutCalculator")),
+    "bonus-tax": dynamic(() => import("@/components/BonusTaxCalculator")),
+    "mileage-reimbursement": dynamic(() => import("@/components/MileageReimbursementCalculator")),
+    "severance-pay": dynamic(() => import("@/components/SeverancePayCalculator")),
 };
 
 export default function IndustrySuiteCalculatorClient({ slug }: { slug: string }) {

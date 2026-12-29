@@ -79,6 +79,9 @@ const SEO_LOADERS: Record<string, SeoLoader> = {
     "biweekly-time-card": async () => (await import("@/components/BiweeklyTimeCardSeoContent")).default,
     "biweekly-payroll": async () => (await import("@/components/BiweeklyPayrollSeoContent")).default,
     "pto-payout": async () => (await import("@/components/PtoPayoutSeoContent")).default,
+    "bonus-tax": async () => (await import("@/components/BonusTaxSeoContent")).default,
+    "mileage-reimbursement": async () => (await import("@/components/MileageReimbursementSeoContent")).default,
+    "severance-pay": async () => (await import("@/components/SeverancePaySeoContent")).default,
 };
 
 export async function loadIndustrySuiteSeoContent(slug: string): Promise<React.ComponentType | null> {

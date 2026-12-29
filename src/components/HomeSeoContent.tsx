@@ -106,7 +106,8 @@ export default function HomeSeoContent() {
 
           <div className="space-y-6 text-[var(--text-secondary)] font-body leading-relaxed text-left mx-auto max-w-2xl">
             <p>
-              Productivity is the ratio of output to input. It measures how efficiently resources
+              Productivity is the ratio of output to input. Every standard{" "}
+              <strong className="text-white">productivity calculation</strong> measures how efficiently resources
               (time, labor, money) are converted into goods, services, or results.
             </p>
 

@@ -176,7 +176,7 @@ export function runPtoPayoutTests(targetRoot, loadTsLibModule) {
   // ---------- 2. Dynamic Truth Count, Sitemap, LLMS, Redlines ----------
   const industries = JSON.parse(rd("src/data/industries.json"));
   const liveCount = industries.filter((x) => x.slug !== "therapy").length;
-  eq("industries live count is 66", liveCount, 66);
+  eq("industries live count is 69", liveCount, 69);
   ok("industries includes pto-payout", industries.some((x) => x.slug === "pto-payout"));
   ok("redline: no sales-commission in industries", !industries.some((x) => x.slug === "sales-commission"));
 

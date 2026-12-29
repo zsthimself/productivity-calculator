@@ -24,6 +24,15 @@
 | `PtoPayoutAnswerCard.tsx` | /calculator/pto-payout 首屏直答卡（SSR 直出，零客户端 JS） |
 | `PtoPayoutCalculator.tsx` | PTO 休假折现计算器：时薪/年薪(÷2,080)双模式、小时/天数、可选联邦补充税(22%)+州税+FICA 估算、预设/分享/CSV 导出 |
 | `PtoPayoutSeoContent.tsx` | PTO 折现深度指南，合规声明、800x400 公式 SVG、3 步 HowTo、美国州级差异提示、速查表、7 条 1:1 FAQ 与集群互链 |
+| `BonusTaxAnswerCard.tsx` | /calculator/bonus-tax 首屏直答卡（SSR 直出，零客户端 JS） |
+| `BonusTaxCalculator.tsx` | 奖金税计算器：IRS Pub. 15 22%/37% 超 $1M vs Aggregate 对比、2026 FICA 封顶 $184,500、附加医保 0.9%、401(k)、州税、分享与 CSV |
+| `BonusTaxSeoContent.tsx` | 奖金税深度指南：合规声明、800x400 公式 SVG、3 步 HowTo、速查表、7 条 1:1 FAQ 与集群互链 |
+| `MileageReimbursementAnswerCard.tsx` | /calculator/mileage-reimbursement 首屏直答卡（SSR 直出，零客户端 JS） |
+| `MileageReimbursementCalculator.tsx` | 里程报销计算器：2025/2026 H1/2026 H2/2027 官方 IRS 费率切换、商/医/慈场景、往返开关、自定义费率与免税安全港、分享与 CSV |
+| `MileageReimbursementSeoContent.tsx` | 里程报销深度指南：合规声明、800x400 公式 SVG、3 步 HowTo、官方 IRS 费率史表、7 条 1:1 FAQ 与集群互链 |
+| `SeverancePayAnswerCard.tsx` | /calculator/severance-pay 首屏直答卡（SSR 直出，零客户端 JS） |
+| `SeverancePayCalculator.tsx` | 遣散费计算器：年薪/时薪双模、工龄 × 周数(1/2/自定义)、封顶、未休 PTO 联动、22%/37% 补充税+州税+FICA、分享与 CSV |
+| `SeverancePaySeoContent.tsx` | 遣散费深度指南：合规声明、800x400 公式 SVG、3 步 HowTo、职级基准表、7 条 1:1 FAQ 与集群互链 |
 | `CostOfAnEmployeeCalculator.tsx` | 员工全成本双模式计算器：雇主负担成本拆解 / W-2 与 1099 对比（BL-047 Wave 2） |
 | `CostOfAnEmployeeSeoContent.tsx` | 员工全成本深度指南，800x400 公式 SVG、成本科目拆解表、行业负担倍数基准、Excel 公式与 FAQ |
 | `ShiftDifferentialCalculator.tsx` | 班次津贴三模式计算器：百分比津贴 / 固定金额津贴 / 混合班次与 FLSA 加权加班（BL-047 Wave 2） |

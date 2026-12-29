@@ -306,6 +306,15 @@ export default function CostOfAnEmployeeSeoContent() {
                     <Link href="/calculator/employee-burden-rate" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         employee burden rate calculator
                     </Link>
+                    . For supplemental bonus withholding and tax-free IRS work-driving reimbursements, pair this budget
+                    with the{" "}
+                    <Link href="/calculator/bonus-tax" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        bonus tax calculator
+                    </Link>{" "}
+                    and{" "}
+                    <Link href="/calculator/mileage-reimbursement" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        mileage reimbursement calculator
+                    </Link>
                     . Together they turn a salary into a complete workforce economics model.
                 </p>
             </div>

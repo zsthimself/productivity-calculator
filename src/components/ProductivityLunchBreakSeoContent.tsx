@@ -164,10 +164,12 @@ export default function ProductivityLunchBreakSeoContent() {
                     8:00 AM and clock out at 2:30 PM.
                 </p>
                 <p>
-                    The unpaid lunch is deducted exactly once, before the percentage is taken: dividing 306 by the raw
-                    450-minute clock span (68.0%) would count the unpaid meal period as paid work time and understate the
-                    therapist by nearly five percentage points. Clinic managers comparing therapists against an 85%
-                    benchmark should use the net paid denominator for every shift, pair skilled nursing shifts with the{" "}
+                    In a <strong className="text-white">therapy productivity calculator with lunch</strong> deduction,
+                    the unpaid meal period is removed exactly once before the percentage is taken: dividing 306 by the
+                    raw 450-minute clock span (68.0%) would count the unpaid meal period as paid work time and
+                    understate the therapist by nearly five percentage points. Clinic managers comparing therapists
+                    against an 85% benchmark should use the net paid denominator for every shift, pair skilled nursing
+                    shifts with the{" "}
                     <Link href="/calculator/snf-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         SNF productivity calculator with lunch
                     </Link>

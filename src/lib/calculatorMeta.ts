@@ -25,6 +25,9 @@ import {
     BIWEEKLY_TIME_CARD_META,
     BIWEEKLY_PAYROLL_META,
     PTO_PAYOUT_META,
+    BONUS_TAX_META,
+    MILEAGE_REIMBURSEMENT_META,
+    SEVERANCE_PAY_META,
 } from "./calculatorMetaExtra";
 import { INDUSTRY_SUITE_META_CORE } from "./calculatorMetaCore";
 import { INDUSTRY_SUITE_META_EXTENDED } from "./calculatorMetaExtended";
@@ -60,6 +63,9 @@ export const INDUSTRY_SUITE_META: Record<string, IndustrySuiteMeta> = {
     "biweekly-time-card": BIWEEKLY_TIME_CARD_META,
     "biweekly-payroll": BIWEEKLY_PAYROLL_META,
     "pto-payout": PTO_PAYOUT_META,
+    "bonus-tax": BONUS_TAX_META,
+    "mileage-reimbursement": MILEAGE_REIMBURSEMENT_META,
+    "severance-pay": SEVERANCE_PAY_META,
 };
 
 /** 全站在线计算器数量动态真源（与非重定向套件注册表 1:1 绑定，杜绝过期硬编码计数）。 */

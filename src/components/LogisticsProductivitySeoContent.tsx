@@ -107,7 +107,7 @@ export default function LogisticsProductivitySeoContent() {
           <span>2026 Distribution Center &amp; Logistics Benchmarks</span>
         </h2>
         <p className="text-sm text-muted-foreground">
-          Operating performance varies dramatically depending on whether your facility manages high-SKU ecommerce piece-picking, heavy palletized freight, or pharmaceutical cold chains. Compare your facility metrics against WERC (Warehousing Education and Research Council) and APICS industry benchmarks:
+          Every <strong className="text-foreground">warehouse units per hour benchmark</strong> varies dramatically depending on whether your facility manages high-SKU ecommerce piece-picking, heavy palletized freight, or pharmaceutical cold chains. Compare your facility metrics against WERC (Warehousing Education and Research Council) and APICS industry benchmarks:
         </p>
 
         <div className="overflow-x-auto rounded-xl border border-border/60 bg-card/30">

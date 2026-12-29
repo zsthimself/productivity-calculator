@@ -133,6 +133,8 @@ export default function TimeEfficiencySeoContent() {
             <code className="text-white font-mono">45 ÷ 36 × 100 = 125.0%</code>. Conversely, if interruptions
             or tooling friction stretch that same task to 54 minutes, time efficiency falls to{" "}
             <code className="text-white font-mono">83.3%</code>, indicating a 9-minute variance per repetition.
+            Operations leads running an <strong className="text-white">efficiency calculator time</strong> audit
+            can use this same ratio to flag bottlenecks before overtime piles up.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">

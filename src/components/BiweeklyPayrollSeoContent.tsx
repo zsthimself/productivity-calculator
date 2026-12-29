@@ -85,6 +85,10 @@ export default function BiweeklyPayrollSeoContent() {
                     <Link href="/calculator/pto-payout" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         PTO payout calculator
                     </Link>
+                    , or compare IRS 22% flat vs. aggregate paycheck withholding on bonuses in the{" "}
+                    <Link href="/calculator/bonus-tax" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        bonus tax calculator
+                    </Link>
                     . When the question is output per paid hour rather than pay, the{" "}
                     <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         productivity calculator

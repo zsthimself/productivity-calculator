@@ -72,6 +72,9 @@ import { revenuePerEmployeeFaqs } from "./revenuePerEmployee";
 import { biweeklyTimeCardFaqs } from "./biweeklyTimeCard";
 import { biweeklyPayrollFaqs } from "./biweeklyPayroll";
 import { ptoPayoutFaqs } from "./ptoPayout";
+import { bonusTaxFaqs } from "./bonusTax";
+import { mileageReimbursementFaqs } from "./mileageReimbursement";
+import { severancePayFaqs } from "./severancePay";
 
 export function getIndustryFaqs(slug: string): FAQItem[] {
     switch (slug) {
@@ -207,6 +210,12 @@ export function getIndustryFaqs(slug: string): FAQItem[] {
             return biweeklyPayrollFaqs;
         case "pto-payout":
             return ptoPayoutFaqs;
+        case "bonus-tax":
+            return bonusTaxFaqs;
+        case "mileage-reimbursement":
+            return mileageReimbursementFaqs;
+        case "severance-pay":
+            return severancePayFaqs;
         default:
             return [];
     }

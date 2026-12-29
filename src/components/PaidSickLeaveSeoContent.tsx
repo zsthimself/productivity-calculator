@@ -292,6 +292,10 @@ export default function PaidSickLeaveSeoContent() {
                     amount with the{" "}
                     <Link href="/calculator/pto-payout" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         PTO payout calculator
+                    </Link>{" "}
+                    and model layoff separation weeks in the{" "}
+                    <Link href="/calculator/severance-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        severance pay calculator
                     </Link>
                     .
                 </p>

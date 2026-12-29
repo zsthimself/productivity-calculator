@@ -76,6 +76,18 @@ export default function TakeHomePaySeoContent() {
                     . Leaving a job with unused vacation hours? Estimate gross and after-tax cash-out with the{" "}
                     <Link href="/calculator/pto-payout" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         PTO payout calculator
+                    </Link>{" "}
+                    or model a full layoff package in the{" "}
+                    <Link href="/calculator/severance-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        severance pay calculator
+                    </Link>
+                    . To compare 22% flat vs. aggregate withholding on year-end awards, open the{" "}
+                    <Link href="/calculator/bonus-tax" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        bonus tax calculator
+                    </Link>
+                    , and track tax-free IRS work driving claims with the{" "}
+                    <Link href="/calculator/mileage-reimbursement" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        mileage reimbursement calculator
                     </Link>
                     . When the question is output per paid hour rather than take-home pay, start from the{" "}
                     <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">

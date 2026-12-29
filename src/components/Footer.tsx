@@ -146,6 +146,24 @@ export default function Footer({ locale = DEFAULT_LOCALE }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href={`${basePath}/calculator/bonus-tax`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
+                  <span>Bonus Tax Calculator</span>
+                  <span className="text-[10px] text-[var(--neon-cyan)] font-mono font-bold">NEW</span>
+                </Link>
+              </li>
+              <li>
+                <Link href={`${basePath}/calculator/mileage-reimbursement`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
+                  <span>Mileage Reimbursement Calculator</span>
+                  <span className="text-[10px] text-emerald-400 font-mono font-bold">NEW</span>
+                </Link>
+              </li>
+              <li>
+                <Link href={`${basePath}/calculator/severance-pay`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
+                  <span>Severance Pay Calculator</span>
+                  <span className="text-[10px] text-amber-300 font-mono font-bold">NEW</span>
+                </Link>
+              </li>
+              <li>
                 <Link href={`${basePath}/calculator/cost-of-an-employee`} className="hover:text-[var(--neon-cyan)] transition-colors inline-flex items-center gap-1">
                   <span>Cost of an Employee Calculator</span>
                   <span className="text-[10px] text-[var(--neon-cyan)] font-mono font-bold">NEW</span>

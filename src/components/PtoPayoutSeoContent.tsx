@@ -231,6 +231,14 @@ export default function PtoPayoutSeoContent() {
                     <Link href="/calculator/employee-burden-rate" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         employee burden rate calculator
                     </Link>
+                    . Combining unused PTO cash-out with a layoff package or supplemental award? Pair this page with our{" "}
+                    <Link href="/calculator/severance-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        severance pay calculator
+                    </Link>{" "}
+                    and{" "}
+                    <Link href="/calculator/bonus-tax" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        bonus tax calculator
+                    </Link>
                     .
                 </p>
             </div>

@@ -97,7 +97,11 @@ export default function ContractorVsEmployeeSeoContent() {
                     <Link href="/calculator/take-home-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Take Home Pay Calculator
                     </Link>{" "}
-                    shows net pay after federal, FICA and state tax.
+                    shows net pay after federal, FICA and state tax, while the{" "}
+                    <Link href="/calculator/mileage-reimbursement" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        mileage reimbursement calculator
+                    </Link>{" "}
+                    prices tax-free W-2 Accountable Plan travel versus 1099 Schedule C business miles.
                 </p>
             </div>
 

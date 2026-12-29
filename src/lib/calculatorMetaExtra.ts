@@ -366,3 +366,63 @@ export const PTO_PAYOUT_META: IndustrySuiteMeta = {
         "unused vacation payout calculator",
     ],
 };
+
+export const BONUS_TAX_META: IndustrySuiteMeta = {
+    badgeText: "IRS Supplemental Wage & Bonus Withholding Suite",
+    titlePrefix: "Bonus Tax",
+    titleSuffix: "Calculator",
+    subtitle:
+        "Compare 2026 IRS percentage method (22% flat / 37% over $1M) against aggregate paycheck withholding, with FICA caps, 401(k) deferral, and state tax.",
+    metaTitle: "Bonus Tax Calculator: 22% Flat vs Aggregate Method (2026)",
+    metaDescription:
+        "Free 2026 bonus tax calculator: compare IRS 22% percentage method (37% over $1M) vs aggregate withholding, plus FICA, Medicare, 401(k) & state tax.",
+    keywords: [
+        "bonus tax calculator",
+        "bonus tax rate calculator",
+        "supplemental tax rate calculator",
+        "22 percent bonus tax calculator",
+        "aggregate method bonus tax",
+        "bonus paycheck calculator 2026",
+        "how much tax on a bonus",
+    ],
+};
+
+export const MILEAGE_REIMBURSEMENT_META: IndustrySuiteMeta = {
+    badgeText: "Official IRS Standard Mileage Rate Suite",
+    titlePrefix: "Mileage Reimbursement",
+    titleSuffix: "Calculator",
+    subtitle:
+        "Calculate tax-free mileage claims using official 2025, 2026 split-year (72.5¢ H1 / 76¢ H2), and 2027 (76.5¢) IRS rates, round-trip mode, tolls, or custom $/mi.",
+    metaTitle: "Mileage Reimbursement Calculator: 2026 & 2027 IRS Rates",
+    metaDescription:
+        "Free mileage reimbursement calculator with official 2025, 2026 (72.5¢ H1 / 76¢ H2) and 2027 (76.5¢) IRS rates, round-trip toggle, custom rates & CSV.",
+    keywords: [
+        "mileage reimbursement calculator",
+        "irs mileage rate calculator",
+        "2026 mileage reimbursement rate",
+        "2027 irs mileage rate",
+        "business mileage calculator",
+        "mileage expense calculator",
+        "tax free mileage reimbursement",
+    ],
+};
+
+export const SEVERANCE_PAY_META: IndustrySuiteMeta = {
+    badgeText: "Layoff & Separation Package Estimator",
+    titlePrefix: "Severance Pay",
+    titleSuffix: "Calculator",
+    subtitle:
+        "Estimate gross severance pay from years of service × weeks per year (1, 2, or custom), add unused PTO cash-out, and preview after-tax take-home at 22% federal.",
+    metaTitle: "Severance Pay Calculator: Gross, After-Tax & PTO Package",
+    metaDescription:
+        "Free severance pay calculator: multiply years of service by weeks per year (1, 2 or custom), add unused PTO cash-out link, and estimate 22% tax.",
+    keywords: [
+        "severance pay calculator",
+        "severance package calculator",
+        "severance tax calculator",
+        "layoff severance calculator",
+        "how to calculate severance pay",
+        "weeks per year severance",
+        "after tax severance calculator",
+    ],
+};

@@ -32,6 +32,9 @@ import EmployeeProductivityAnswerCard from "@/components/EmployeeProductivityAns
 import BiweeklyTimeCardAnswerCard from "@/components/BiweeklyTimeCardAnswerCard";
 import BiweeklyPayrollAnswerCard from "@/components/BiweeklyPayrollAnswerCard";
 import PtoPayoutAnswerCard from "@/components/PtoPayoutAnswerCard";
+import BonusTaxAnswerCard from "@/components/BonusTaxAnswerCard";
+import MileageReimbursementAnswerCard from "@/components/MileageReimbursementAnswerCard";
+import SeverancePayAnswerCard from "@/components/SeverancePayAnswerCard";
 import PhysicalTherapyAnswerCard from "@/components/PhysicalTherapyAnswerCard";
 import LogisticsUphAnswerCard from "@/components/LogisticsUphAnswerCard";
 import OvertimePayGeoNote from "@/components/OvertimePayGeoNote";
@@ -269,6 +272,9 @@ export default async function IndustryCalculatorPage({ params }: PageProps) {
                     {slug === "biweekly-time-card" ? <BiweeklyTimeCardAnswerCard /> : null}
                     {slug === "biweekly-payroll" ? <BiweeklyPayrollAnswerCard /> : null}
                     {slug === "pto-payout" ? <PtoPayoutAnswerCard /> : null}
+                    {slug === "bonus-tax" ? <BonusTaxAnswerCard /> : null}
+                    {slug === "mileage-reimbursement" ? <MileageReimbursementAnswerCard /> : null}
+                    {slug === "severance-pay" ? <SeverancePayAnswerCard /> : null}
                     {slug === "physical-therapy" ? <PhysicalTherapyAnswerCard /> : null}
                     {slug === "logistics" ? <LogisticsUphAnswerCard /> : null}
 
