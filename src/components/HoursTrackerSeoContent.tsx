@@ -208,7 +208,12 @@ export default function HoursTrackerSeoContent() {
                     <Link href="/calculator/employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Employee Productivity Calculator
                     </Link>{" "}
-                    converts logged hours into revenue per FTE.
+                    converts logged hours into revenue per FTE. To see how much of a paid shift is productive versus
+                    break and admin drag, run the logged hours through the{" "}
+                    <Link href="/calculator/time-efficiency" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        shift time efficiency calculator
+                    </Link>
+                    .
                 </p>
             </div>
 

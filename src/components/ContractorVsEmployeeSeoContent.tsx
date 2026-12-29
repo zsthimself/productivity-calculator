@@ -84,7 +84,12 @@ export default function ContractorVsEmployeeSeoContent() {
                     <Link href="/calculator/employee-burden-rate" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Employee Burden Rate Calculator
                     </Link>{" "}
-                    breaks out burden rate and fully loaded hourly cost, and the{" "}
+                    breaks out burden rate and fully loaded hourly cost. To separate FICA, SUTA, workers comp and
+                    benefits line by line, open the{" "}
+                    <Link href="/calculator/employee-burden-rate" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        payroll burden calculator
+                    </Link>
+                    , and the{" "}
                     <Link href="/calculator/cost-of-an-employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Cost of an Employee Calculator
                     </Link>{" "}

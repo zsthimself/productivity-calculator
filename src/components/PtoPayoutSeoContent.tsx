@@ -227,6 +227,10 @@ export default function PtoPayoutSeoContent() {
                     <Link href="/calculator/paid-sick-leave" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Paid Sick Leave Calculator
                     </Link>
+                    . Paid leave is also a real employer cost — price it alongside payroll taxes and benefits in the{" "}
+                    <Link href="/calculator/employee-burden-rate" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        employee burden rate calculator
+                    </Link>
                     .
                 </p>
             </div>

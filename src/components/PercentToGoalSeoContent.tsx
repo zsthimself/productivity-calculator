@@ -66,7 +66,12 @@ export default function PercentToGoalSeoContent() {
                     <Link href="/calculator/employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Employee Productivity Calculator
                     </Link>{" "}
-                    converts the same progress into revenue per FTE.
+                    converts the same progress into revenue per FTE. For output-vs-target percentage scores and 2026
+                    industry percentile ranges instead of goal pacing, use the{" "}
+                    <Link href="/calculator/productivity-percentage" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        productivity percentage calculator
+                    </Link>
+                    .
                 </p>
             </div>
 

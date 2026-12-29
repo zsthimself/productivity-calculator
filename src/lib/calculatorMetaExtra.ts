@@ -195,9 +195,9 @@ export const EMPLOYEE_BURDEN_RATE_META: IndustrySuiteMeta = {
     titleSuffix: "Calculator",
     subtitle:
         "Add payroll taxes, workers comp, health insurance, benefits, paid leave and training to direct wages to get burden rate, fully loaded hourly cost and the burden multiplier.",
-    metaTitle: "Employee Burden Rate Calculator – Fully Loaded Labor Cost",
+    metaTitle: "Employee & Payroll Burden Rate Calculator (True Labor Cost)",
     metaDescription:
-        "Free employee burden rate calculator. Add payroll taxes, workers comp, health insurance, benefits, PTO and training to direct wages to get burden rate, multiplier and fully loaded hourly cost.",
+        "Free employee burden rate & payroll burden calculator: add FICA, FUTA/SUTA, workers comp and benefits to find true fully-burdened hourly labor cost.",
     keywords: [
         "employee burden rate calculator",
         "burden rate calculator",

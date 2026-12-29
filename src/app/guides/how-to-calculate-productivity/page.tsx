@@ -437,6 +437,13 @@ export default function HowToCalculateProductivityGuide() {
               </tbody>
             </table>
           </div>
+          <p className="text-sm md:text-base text-[var(--text-secondary)] font-body leading-relaxed">
+            Run any row above through the{" "}
+            <Link href="/calculator/time-efficiency" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+              time efficiency formula &amp; calculator
+            </Link>{" "}
+            to see standard vs. actual minutes, variance per task and annual hours saved.
+          </p>
         </section>
 
         {/* Section 4: Specialized Calculators Directory */}

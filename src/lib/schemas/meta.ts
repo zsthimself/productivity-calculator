@@ -182,7 +182,7 @@ export function getIndustryMeta(
             return {
                 name: "Time Efficiency Calculator",
                 description:
-                    "Calculate work and time efficiency in seconds. Compare standard vs actual task duration, shift utilization percentage, and weekly hours saved—free tool.",
+                    "Free time efficiency calculator: compare standard vs actual shift hours, calculate weekly time saved and utilization percentage with instant CSV export.",
             };
         case "total-factor-productivity":
             return {
@@ -200,7 +200,7 @@ export function getIndustryMeta(
             return {
                 name: "Productivity Percentage Calculator",
                 description:
-                    "Calculate your exact productivity percentage with unpaid lunch break deduction. Enter billable minutes and shift hours to see your real shift score.",
+                    "Free productivity percentage calculator: score actual output vs target, with 2026 industry percentile benchmarks for SNF, PT, warehouse and call center.",
             };
         case "productivity-with-lunch-break":
             return {
@@ -362,7 +362,7 @@ export function getIndustryMeta(
             return {
                 name: "Employee Burden Rate Calculator",
                 description:
-                    "Free employee burden rate calculator. Add payroll taxes, workers comp, health insurance, benefits, paid leave and training to direct wages to get burden rate, multiplier and fully loaded hourly cost.",
+                    "Free employee burden rate & payroll burden calculator: add FICA, FUTA/SUTA, workers comp and benefits to find true fully-burdened hourly labor cost.",
             };
         case "employee-utilization":
             return {

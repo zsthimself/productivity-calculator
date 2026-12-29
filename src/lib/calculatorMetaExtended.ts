@@ -38,8 +38,8 @@ export const INDUSTRY_SUITE_META_EXTENDED: Record<string, IndustrySuiteMeta> = {
         titlePrefix: "Time Efficiency",
         titleSuffix: "Calculator",
         subtitle: "Free time efficiency calculator and work efficiency calculator to compare standard vs. actual task duration, shift utilization percentage, and team hours saved.",
-        metaTitle: "Time Efficiency Calculator: Standard vs Actual Shift Time",
-        metaDescription: "Calculate work and time efficiency in seconds. Compare standard vs actual task duration, shift utilization percentage, and weekly hours saved—free tool.",
+        metaTitle: "Time Efficiency Calculator: Task Time, Formula & % Saved",
+        metaDescription: "Free time efficiency calculator: compare standard vs actual shift hours, calculate weekly time saved and utilization percentage with instant CSV export.",
         keywords: [
             "time efficiency calculator",
             "efficiency calculator",
@@ -89,8 +89,8 @@ export const INDUSTRY_SUITE_META_EXTENDED: Record<string, IndustrySuiteMeta> = {
         titlePrefix: "Productivity Percentage",
         titleSuffix: "Calculator",
         subtitle: "Free productivity percentage calculator with unpaid lunch break deduction, target clock-out time solver, and output vs. quota percentage tracking.",
-        metaTitle: "Productivity Percentage Calculator: Shift & Lunch Break %",
-        metaDescription: "Calculate your exact productivity percentage with unpaid lunch break deduction. Enter billable minutes and shift hours to see your real shift score.",
+        metaTitle: "Productivity Percentage Calculator — Formula & Shift Score",
+        metaDescription: "Free productivity percentage calculator: score actual output vs target, with 2026 industry percentile benchmarks for SNF, PT, warehouse and call center.",
         keywords: [
             "productivity percentage calculator",
             "productivity calculator with lunch break",

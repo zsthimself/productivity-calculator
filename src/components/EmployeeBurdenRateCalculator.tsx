@@ -1,6 +1,6 @@
 /**
  * @INPUT: src/lib/employeeBurdenRate 纯计算模块（间接负担明细 / Burden Rate % / Fully Loaded 年度成本 / Multiplier / Fully Loaded 时薪 / 行业基准对比 / CSV / 分享参数）；src/lib/numericInput（parseQueryNumber）；src/components/NumericInput 受控数字输入组件
- * @OUTPUT: EmployeeBurdenRateCalculator —— 直接年薪与负担项输入区 + Burden Rate / Fully Loaded 成本 / Multiplier / Fully Loaded 时薪四卡 + 成本拆解表 + 行业基准对比表 + CSV 导出 + 分享链接
+ * @OUTPUT: EmployeeBurdenRateCalculator —— 3 个行业一键预设（$25/hr Construction / $35/hr Office Staff / $45/hr Healthcare）+ 直接年薪与负担项输入区 + Burden Rate / Fully Loaded 成本 / Multiplier / Fully Loaded 时薪四卡 + 成本拆解表 + 行业基准对比表 + CSV 导出 + 分享链接
  * @POS: src/components 的 /calculator/employee-burden-rate 客户端套件，按 slug 懒加载，SSR 直出首屏表单
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新所属文件夹的 _META.md。
@@ -32,6 +32,59 @@ function money2(value: number): string {
 function pct(value: number, digits = 1): string {
     return `${value.toFixed(digits)}%`;
 }
+
+interface IndustryPreset {
+    key: string;
+    label: string;
+    annualSalary: number;
+    payrollTaxPct: number;
+    workersCompPct: number;
+    healthInsurance: number;
+    otherBenefits: number;
+    ptoDays: number;
+    trainingTools: number;
+    hoursPerWeek: number;
+}
+
+/** Hourly presets convert to annual salary at 2,080 hours (40 hrs × 52 weeks). */
+const INDUSTRY_PRESETS: IndustryPreset[] = [
+    {
+        key: "construction_25",
+        label: "$25/hr Construction",
+        annualSalary: 52000,
+        payrollTaxPct: 9.5,
+        workersCompPct: 8.5,
+        healthInsurance: 6200,
+        otherBenefits: 1800,
+        ptoDays: 10,
+        trainingTools: 1200,
+        hoursPerWeek: 40,
+    },
+    {
+        key: "office_35",
+        label: "$35/hr Office Staff",
+        annualSalary: 72800,
+        payrollTaxPct: 8.9,
+        workersCompPct: 1.2,
+        healthInsurance: 7800,
+        otherBenefits: 3200,
+        ptoDays: 15,
+        trainingTools: 1500,
+        hoursPerWeek: 40,
+    },
+    {
+        key: "healthcare_45",
+        label: "$45/hr Healthcare",
+        annualSalary: 93600,
+        payrollTaxPct: 8.8,
+        workersCompPct: 2.8,
+        healthInsurance: 9200,
+        otherBenefits: 3800,
+        ptoDays: 18,
+        trainingTools: 2400,
+        hoursPerWeek: 40,
+    },
+];
 
 export default function EmployeeBurdenRateCalculator() {
     const [annualSalary, setAnnualSalary] = useState(100000);
@@ -107,6 +160,17 @@ export default function EmployeeBurdenRateCalculator() {
         window.setTimeout(() => setCopyState("idle"), 2500);
     }
 
+    const applyIndustryPreset = (preset: IndustryPreset) => {
+        setAnnualSalary(preset.annualSalary);
+        setPayrollTaxPct(preset.payrollTaxPct);
+        setWorkersCompPct(preset.workersCompPct);
+        setHealthInsurance(preset.healthInsurance);
+        setOtherBenefits(preset.otherBenefits);
+        setPtoDays(preset.ptoDays);
+        setTrainingTools(preset.trainingTools);
+        setHoursPerWeek(preset.hoursPerWeek);
+    };
+
     const costLines: { label: string; value: number; note: string }[] = [
         { label: "Payroll taxes", value: result.payrollTaxes, note: `${pct(payrollTaxPct, 2)} of salary (employer FICA)` },
         { label: "Workers comp", value: result.workersComp, note: `${pct(workersCompPct, 2)} of salary` },
@@ -119,6 +183,28 @@ export default function EmployeeBurdenRateCalculator() {
     return (
         <div className="space-y-8">
             <div className="card-neon rounded-2xl p-5 md:p-6 space-y-5">
+                <div className="space-y-2">
+                    <div className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                        Industry Presets
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                        {INDUSTRY_PRESETS.map((preset) => (
+                            <button
+                                key={preset.key}
+                                type="button"
+                                data-ebr-preset={preset.key}
+                                onClick={() => applyIndustryPreset(preset)}
+                                className="px-3 py-1.5 rounded-lg text-xs font-mono bg-[var(--bg-elevated)] border border-[var(--border)] text-slate-200 hover:border-[var(--neon-cyan)] hover:text-[var(--neon-cyan)] transition-colors cursor-pointer"
+                            >
+                                {preset.label}
+                            </button>
+                        ))}
+                    </div>
+                    <p className="text-xs text-slate-400">
+                        Hourly presets convert to annual salary at 2,080 hours (40 hrs × 52 weeks) and prefill payroll
+                        tax, workers comp and benefit lines.
+                    </p>
+                </div>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <label className="block space-y-2">
                         <span className="text-xs uppercase font-mono text-slate-400">Direct annual salary (USD)</span>

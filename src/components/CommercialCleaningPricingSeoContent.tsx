@@ -390,7 +390,11 @@ export default function CommercialCleaningPricingSeoContent() {
                     <Link href="/calculator/cost-of-an-employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Cost of an Employee Calculator
                     </Link>
-                    .
+                    . For the crew wage line, the{" "}
+                    <Link href="/calculator/employee-burden-rate" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        burdened labor rate calculator
+                    </Link>{" "}
+                    converts base pay into a fully loaded hourly cost before overhead and profit.
                 </p>
             </div>
         </section>

@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 Node 内置 assert/fs/path；由 scripts/test-arch-guard.mjs 传入 targetRoot 调用
- * [OUTPUT]: 导出 runBl212Tests(targetRoot)、runBl293Tests(targetRoot)、runBl317Tests(targetRoot) 与 runBl319Tests(targetRoot) —— 基于静态构建产物 out/*.html 的 SEO/SSR 断言
+ * [OUTPUT]: 导出 runBl212Tests(targetRoot)、runBl293Tests(targetRoot)、runBl317Tests(targetRoot)、runBl319Tests(targetRoot) 与 runBl322Tests(targetRoot, loadTsLibModule) —— 基于静态构建产物 out/*.html 的 SEO/SSR 断言
  * [POS]: scripts/ 的 HTML 产物断言模块（为 scripts/test-arch-guard.mjs 保持 ≤800 行预算而拆出，仍由 npm run test:guard 唯一入口执行）
  * [PROTOCOL]: 新增/调整断言时同步更新 scripts/test-arch-guard.mjs 的调用计数与输出
  */
@@ -17,7 +17,7 @@ export function runBl212Tests(targetRoot) {
   const mainOnly = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "").replace(/<footer[\s\S]*?<\/footer>/gi, "").split('id="industries"')[0];
   const empAnchor = /<a\b[^>]*\bhref="\/calculator\/employee"[^>]*>Employee Productivity Calculator<\/a>/;
   ok("home Title src dynamic", rd("src/app/page.tsx").includes("const HOME_TITLE = `Productivity Calculator: ${LIVE_CALCULATOR_COUNT} Free Tools, No Signup`;"));
-  ok("pct metaTitle src", rd("src/lib/calculatorMetaExtended.ts").includes('metaTitle: "Productivity Percentage Calculator: Shift & Lunch Break %"'));
+  ok("pct metaTitle src", rd("src/lib/calculatorMetaExtended.ts").includes('metaTitle: "Productivity Percentage Calculator — Formula & Shift Score"'));
   ok("emp metaTitle src", rd("src/lib/calculatorMetaCore.ts").includes('metaTitle: "Employee Productivity Calculator | Revenue per FTE"'));
   ok("emp FAQ maps schema", rd("src/components/EmployeeProductivitySeoContent.tsx").includes("employeeFaqs.map("));
   ok("emp AnswerCard wired", rd("src/app/calculator/[slug]/page.tsx").includes('slug === "employee" ? <EmployeeProductivityAnswerCard />'));
@@ -29,7 +29,7 @@ export function runBl212Tests(targetRoot) {
   ok("out home Title", titleOf(homeHtml) === "Productivity Calculator: 66 Free Tools, No Signup");
   ok("out home H1", h1Of(homeHtml) === "Productivity Calculator");
   ok("out home emp anchor", empAnchor.test(mainOnly(homeHtml)));
-  ok("out pct Title", titleOf(pctHtml) === "Productivity Percentage Calculator: Shift & Lunch Break %");
+  ok("out pct Title", titleOf(pctHtml) === "Productivity Percentage Calculator — Formula & Shift Score");
   ok("out pct H1", h1Of(pctHtml) === "Productivity Percentage Calculator");
   ok("out pct emp anchor", empAnchor.test(mainOnly(pctHtml)));
   ok("out labor emp anchor", empAnchor.test(mainOnly(laborHtml)));
@@ -133,7 +133,7 @@ export function runBl317Tests(targetRoot) {
   };
   const mainOf = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "")
     .replace(/<header[\s\S]*?<\/header>/gi, "").replace(/<footer[\s\S]*?<\/footer>/gi, "");
-  const visibleOf = (h) => norm(dec(mainOf(h).replace(/<[^>]+>/g, " ")));
+  const visibleOf = (h) => norm(dec(mainOf(h).replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ")));
   const h2sOf = (h) => [...h.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => dec(norm(m[1].replace(/<[^>]+>/g, " "))));
   const anchorsOf = (h) => [...mainOf(h).matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
     .map((m) => ({ href: m[1], text: dec(norm(m[2].replace(/<[^>]+>/g, " "))) }));
@@ -430,6 +430,264 @@ export function runBl319Tests(targetRoot) {
   ok("/es noindex preserved", noindexOf(esHtml));
   for (const [label, html] of [["snf", snfHtml], ["cleaning", cleanHtml], ["logistics", logHtml], ["es", esHtml]]) {
     ok(`${label} rel=sponsored count 0`, sponsoredCount(html) === 0);
+  }
+  return n;
+}
+
+export function runBl322Tests(targetRoot, loadTsLibModule) {
+  let n = 0;
+  const ok = (label, cond) => { assert.ok(cond, `BL322 [${label}]`); n += 1; };
+  const rd = (rel) => fs.readFileSync(path.join(targetRoot, rel), "utf8");
+  const dec = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&nbsp;/g, " ");
+  const norm = (s) => s.replace(/\s+/g, " ").trim();
+  const titleOf = (h) => dec((/<title>([^<]*)<\/title>/.exec(h) || [])[1] || "");
+  const h1Of = (h) => dec(norm(((/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(h) || [])[1] || "").replace(/<[^>]+>/g, " ")));
+  const descOf = (h) => {
+    for (const tag of h.match(/<meta\b[^>]*>/gi) || []) {
+      if (/\bname\s*=\s*["']description["']/i.test(tag)) {
+        const m = /\bcontent\s*=\s*"([^"]*)"/i.exec(tag);
+        if (m) return dec(m[1]);
+      }
+    }
+    return "";
+  };
+  const canonicalOf = (h) => (/<link rel="canonical" href="([^"]+)"/.exec(h) || [])[1] || "";
+  const mainOf = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "")
+    .replace(/<header[\s\S]*?<\/header>/gi, "").replace(/<footer[\s\S]*?<\/footer>/gi, "");
+  const visibleOf = (h) => norm(dec(mainOf(h).replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ")));
+  const h2sOf = (h) => [...h.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => dec(norm(m[1].replace(/<[^>]+>/g, " "))));
+  const anchorsOf = (h) => [...mainOf(h).matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
+    .map((m) => ({ href: m[1], text: dec(norm(m[2].replace(/<[^>]+>/g, " "))) }));
+  const hasAnchor = (h, href, text) => anchorsOf(h).some((a) => a.href === href && a.text === text);
+  const jsonLdOf = (h) => [...h.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    .flatMap((m) => { const d = JSON.parse(m[1]); return Array.isArray(d) ? d : [d]; });
+  const noindexOf = (h) => /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*\bnoindex\b[^"']*["']/i.test(h)
+    || /<meta\b[^>]*content=["'][^"']*\bnoindex\b[^"']*["'][^>]*name=["']robots["']/i.test(h);
+  const sponsoredCount = (h) => (h.match(/\brel\s*=\s*["'][^"']*\bsponsored\b[^"']*["']/gi) || []).length;
+  const faqFullParity = (pageLabel, html, requiredQuestions, minCount) => {
+    const faq = jsonLdOf(html).find((x) => x["@type"] === "FAQPage");
+    ok(`${pageLabel} FAQPage exists`, Boolean(faq) && Array.isArray(faq.mainEntity));
+    ok(`${pageLabel} FAQ count >= ${minCount}`, Boolean(faq) && faq.mainEntity.length >= minCount);
+    const visible = visibleOf(html);
+    if (faq && Array.isArray(faq.mainEntity)) {
+      for (const item of faq.mainEntity) {
+        const q = dec(item.name);
+        const a = dec(item.acceptedAnswer.text);
+        ok(`${pageLabel} FAQ Q visible 1:1: ${q.slice(0, 36)}`, visible.includes(q));
+        ok(`${pageLabel} FAQ A visible 1:1: ${q.slice(0, 36)}`, visible.includes(a));
+      }
+      for (const rq of requiredQuestions) {
+        ok(`${pageLabel} target FAQ present: ${rq}`, faq.mainEntity.some((x) => dec(x.name) === rq));
+      }
+    }
+  };
+
+  const teRel = "out/calculator/time-efficiency.html";
+  const ebrRel = "out/calculator/employee-burden-rate.html";
+  const ppRel = "out/calculator/productivity-percentage.html";
+  if (!fs.existsSync(path.join(targetRoot, teRel)) || !fs.existsSync(path.join(targetRoot, ebrRel)) || !fs.existsSync(path.join(targetRoot, ppRel))) {
+    return n;
+  }
+  const teHtml = rd(teRel);
+  const ebrHtml = rd(ebrRel);
+  const ppHtml = rd(ppRel);
+  const esHtml = rd("out/es.html");
+
+  // ---------- 04-1 /calculator/time-efficiency ----------
+  ok("time-efficiency title", titleOf(teHtml) === "Time Efficiency Calculator: Task Time, Formula & % Saved");
+  ok("time-efficiency description", descOf(teHtml) === "Free time efficiency calculator: compare standard vs actual shift hours, calculate weekly time saved and utilization percentage with instant CSV export.");
+  ok("time-efficiency description length 140-165", descOf(teHtml).length >= 140 && descOf(teHtml).length <= 165);
+  ok("time-efficiency h1", h1Of(teHtml) === "Time Efficiency Calculator");
+  ok("time-efficiency canonical", canonicalOf(teHtml) === "https://productivitycalculator.work/calculator/time-efficiency");
+  const teVisible = visibleOf(teHtml);
+  const teCardStart = teHtml.indexOf('aria-label="Direct answer: how to calculate time efficiency percentage"');
+  const teCalcStart = teHtml.indexOf('data-calculator-slug="time-efficiency"');
+  ok("time-efficiency answer card precedes calculator", teCardStart > -1 && teCalcStart > teCardStart);
+  const teCardVisible = teCardStart > -1 && teCalcStart > teCardStart ? visibleOf(teHtml.slice(teCardStart, teCalcStart)) : "";
+  ok("time-efficiency formula H2", teCardVisible.includes("Time Efficiency Formula & Worked Examples"));
+  ok("time-efficiency formula Time Efficiency = Standard ÷ Actual × 100%", teCardVisible.includes("Time Efficiency = Standard ÷ Actual × 100%"));
+  ok("time-efficiency >100% interpretation", teCardVisible.includes("finishing a 60-minute standard task in 48 minutes is 125% time efficiency"));
+  ok("time-efficiency 60÷48 worked example", teCardVisible.includes("60 ÷ 48 × 100 = 125.0%"));
+  ok("time-efficiency 83.3% overrun example", teCardVisible.includes("45 ÷ 54 × 100 = 83.3%"));
+  for (const [key, label] of [
+    ["standard_60_48", "Standard 60m vs Actual 48m"],
+    ["warehouse_8h", "Warehouse 8h Shift"],
+    ["agency_task_batch", "Agency Task Batch"],
+  ]) {
+    ok(`time-efficiency preset ${key}`, teHtml.includes(`data-te-preset="${key}"`) && teVisible.includes(label));
+  }
+  ok("time-efficiency -> general convergence link", hasAnchor(teHtml, "/calculator/general", "general productivity calculator"));
+  ok("time-efficiency -> work-efficiency convergence link", hasAnchor(teHtml, "/calculator/work-efficiency", "work efficiency calculator"));
+  faqFullParity("time-efficiency", teHtml, [
+    "How is a time efficiency calculator used to measure work performance?",
+    "What is the general efficiency calculator formula?",
+    "Can time efficiency be over 100%?",
+  ], 8);
+
+  // ---------- 04-2 /calculator/employee-burden-rate ----------
+  ok("employee-burden-rate title", titleOf(ebrHtml) === "Employee & Payroll Burden Rate Calculator (True Labor Cost)");
+  ok("employee-burden-rate description", descOf(ebrHtml) === "Free employee burden rate & payroll burden calculator: add FICA, FUTA/SUTA, workers comp and benefits to find true fully-burdened hourly labor cost.");
+  ok("employee-burden-rate description length 140-165", descOf(ebrHtml).length >= 140 && descOf(ebrHtml).length <= 165);
+  ok("employee-burden-rate h1", h1Of(ebrHtml) === "Employee Burden Rate Calculator");
+  ok("employee-burden-rate canonical", canonicalOf(ebrHtml) === "https://productivitycalculator.work/calculator/employee-burden-rate");
+  const ebrVisible = visibleOf(ebrHtml);
+  ok("employee-burden-rate payroll burden H2", h2sOf(ebrHtml).includes("Payroll Burden Calculator: FICA, SUTA, Benefits & Overhead"));
+  ok("employee-burden-rate fully burdened rate heading", ebrVisible.includes("Fully Burdened Rate Comparison Table (22% / 28% / 35% Employer Burden)"));
+  for (const cell of [
+    "22% burden", "28% burden", "35% burden",
+    "$20/hr", "$25/hr", "$35/hr", "$45/hr", "$60/hr",
+    "$24.40", "$25.60", "$27.00", "$30.50", "$32.00", "$33.75",
+    "$42.70", "$44.80", "$47.25", "$54.90", "$57.60", "$60.75", "$73.20", "$76.80", "$81.00",
+  ]) {
+    ok(`employee-burden-rate table cell ${cell}`, ebrVisible.includes(cell));
+  }
+  for (const [key, label] of [
+    ["construction_25", "$25/hr Construction"],
+    ["office_35", "$35/hr Office Staff"],
+    ["healthcare_45", "$45/hr Healthcare"],
+  ]) {
+    ok(`employee-burden-rate preset ${key}`, ebrHtml.includes(`data-ebr-preset="${key}"`) && ebrVisible.includes(label));
+  }
+  ok("employee-burden-rate A07 inputMode decimal rendered", (ebrHtml.match(/\binputmode="decimal"/gi) || []).length >= 8);
+  ok("employee-burden-rate A07 zero type=number", !/\btype="number"/i.test(ebrHtml));
+  faqFullParity("employee-burden-rate", ebrHtml, [
+    "What is a typical payroll burden rate in the US?",
+    "Labor burden vs payroll tax: what is the difference?",
+  ], 10);
+
+  // ---------- 04-3 /calculator/productivity-percentage ----------
+  ok("productivity-percentage title", titleOf(ppHtml) === "Productivity Percentage Calculator — Formula & Shift Score");
+  ok("productivity-percentage description", descOf(ppHtml) === "Free productivity percentage calculator: score actual output vs target, with 2026 industry percentile benchmarks for SNF, PT, warehouse and call center.");
+  ok("productivity-percentage description length 140-165", descOf(ppHtml).length >= 140 && descOf(ppHtml).length <= 165);
+  ok("productivity-percentage h1", h1Of(ppHtml) === "Productivity Percentage Calculator");
+  ok("productivity-percentage canonical", canonicalOf(ppHtml) === "https://productivitycalculator.work/calculator/productivity-percentage");
+  const ppVisible = visibleOf(ppHtml);
+  ok("productivity-percentage lead formula", ppVisible.includes("Productivity % = (Actual Output ÷ Target Output) × 100"));
+  ok("productivity-percentage role split percentage score", ppVisible.includes("percentage score"));
+  ok("productivity-percentage role split 2026 benchmarks", ppVisible.includes("2026 industry percentile benchmarks"));
+  ok("productivity-percentage lunch-break route link", hasAnchor(ppHtml, "/calculator/productivity-with-lunch-break", "productivity calculator with lunch break"));
+  ok("productivity-percentage employee route link", hasAnchor(ppHtml, "/calculator/employee", "employee productivity calculator"));
+  ok("productivity-percentage 2026 benchmark H2", h2sOf(ppHtml).includes("2026 Industry Productivity % Benchmarks"));
+  for (const [row, range] of [
+    ["SNF (Skilled Nursing Facility)", "85–90%"],
+    ["Outpatient Physical Therapy (PT)", "80–85%"],
+    ["Warehouse / Fulfillment", "90–95%"],
+    ["Call Center", "78–85%"],
+  ]) {
+    ok(`productivity-percentage benchmark row ${row}`, ppVisible.includes(row));
+    ok(`productivity-percentage benchmark range ${range}`, ppVisible.includes(range));
+  }
+  faqFullParity("productivity-percentage", ppHtml, [
+    "How do you calculate productivity percentage?",
+    "What is a good productivity percentage benchmark?",
+  ], 8);
+
+  // ---------- 15 exact-anchor inbound links ----------
+  const inbound = [
+    ["time-efficiency", "calculator/general", "time efficiency calculator"],
+    ["time-efficiency", "calculator/work-efficiency", "time efficiency calculator"],
+    ["time-efficiency", "calculator/hours-tracker", "shift time efficiency calculator"],
+    ["time-efficiency", "calculator/billable-hours", "time efficiency % calculator"],
+    ["time-efficiency", "guides/how-to-calculate-productivity", "time efficiency formula & calculator"],
+    ["employee-burden-rate", "calculator/cost-of-an-employee", "employee burden rate calculator"],
+    ["employee-burden-rate", "calculator/contractor-vs-employee-cost", "payroll burden calculator"],
+    ["employee-burden-rate", "calculator/commercial-cleaning-pricing", "burdened labor rate calculator"],
+    ["employee-burden-rate", "calculator/pto-payout", "employee burden rate calculator"],
+    ["employee-burden-rate", "calculator/overtime-pay", "payroll burden rate calculator"],
+    ["productivity-percentage", "calculator/productivity-with-lunch-break", "productivity percentage calculator"],
+    ["productivity-percentage", "calculator/percent-to-goal", "productivity percentage calculator"],
+    ["productivity-percentage", "calculator/snf-productivity", "calculate shift productivity %"],
+    ["productivity-percentage", "calculator/rehab-productivity", "productivity percentage calculator"],
+    ["productivity-percentage", "calculator/work-efficiency", "productivity percentage benchmarks"],
+  ];
+  for (const [target, src, anchor] of inbound) {
+    ok(`inbound ${target} from ${src} "${anchor}"`, hasAnchor(rd(`out/${src}.html`), `/calculator/${target}`, anchor));
+  }
+
+  // ---------- Zero body_gap_checks forbidden strings on the 3 pages ----------
+  const forbidden = [
+    "efficiency time",
+    "time efficiency online",
+    "efficiency calculator time",
+    "calculate productivity rate",
+    "productivity rate formula",
+    "therapist productivity calculator with lunch",
+    "warehouse units per hour benchmark",
+    "productivity calculation",
+  ];
+  for (const [label, html] of [["time-efficiency", teHtml], ["employee-burden-rate", ebrHtml], ["productivity-percentage", ppHtml]]) {
+    const lower = dec(html).toLowerCase();
+    for (const phrase of forbidden) ok(`${label} zero body_gap "${phrase}"`, !lower.includes(phrase));
+  }
+
+  // ---------- Redlines ----------
+  ok("/es noindex preserved", noindexOf(esHtml));
+  ok("/es/calculator/time-efficiency noindex preserved", noindexOf(rd("out/es/calculator/time-efficiency.html")));
+  ok("/es/calculator/employee-burden-rate noindex preserved", noindexOf(rd("out/es/calculator/employee-burden-rate.html")));
+  ok("/es/calculator/productivity-percentage noindex preserved", noindexOf(rd("out/es/calculator/productivity-percentage.html")));
+  ok("ALLOW_SPONSORED_AFFILIATE stays false", rd("scripts/arch-guard.mjs").includes("export const ALLOW_SPONSORED_AFFILIATE = false;"));
+  for (const [label, html] of [["time-efficiency", teHtml], ["employee-burden-rate", ebrHtml], ["productivity-percentage", ppHtml], ["es", esHtml]]) {
+    ok(`${label} rel=sponsored count 0`, sponsoredCount(html) === 0);
+  }
+
+  // ---------- Non-target source pages' TDK unchanged ----------
+  const untouchedTdk = [
+    ["calculator/general", "General Productivity Calculator | Output, Hours & Efficiency", "General Productivity Calculator", "Free general productivity calculator to measure output per hour, efficiency ratio, units per shift, and revenue per worked hour across teams—no signup."],
+    ["calculator/work-efficiency", "Work Efficiency Calculator – Standard vs Actual Hours", "Work Efficiency Calculator", "Free work efficiency calculator. Compare standard hours allowed with actual hours worked, subtract rework and downtime, and get gross efficiency, net first-pass efficiency and hidden labor cost."],
+    ["calculator/hours-tracker", "Hours Tracker – Log Daily Work Hours & Export Timesheet", "Hours Tracker Log Daily Work Hours & Export Timesheet", "Free hours tracker: log daily work hours with start, end and break minutes, see total and billable hours in HH:MM and decimal, and export a CSV timesheet."],
+    ["calculator/billable-hours", "Billable Hours Calculator – Realization, Rate & Revenue", "Billable Hours Calculator", "Free billable hours calculator. Measure billable utilization, realization rate, effective hourly rate and annualized revenue, and compare 6-minute vs 15-minute billing increments."],
+    ["calculator/cost-of-an-employee", "Cost of an Employee Calculator | True Loaded Cost", "Cost of an Employee Calculator", "Free cost of an employee calculator. Compute the true cost of employee burden: FICA, FUTA, SUTA, workers comp, health, 401(k), and overhead."],
+    ["calculator/contractor-vs-employee-cost", "Contractor vs Employee Cost Calculator (2026 W-2 vs 1099)", "Contractor vs Employee Cost Calculator", "Free contractor vs employee cost calculator for 2026. Compare W-2 employer FICA, FUTA/SUTA, health, 401(k) and PTO against a 1099 hourly rate and find the breakeven multiplier."],
+    ["calculator/commercial-cleaning-pricing", "Commercial Cleaning Pricing & Cost Calculator (Per Sq Ft)", "Commercial Cleaning Pricing Calculator", "Free commercial cleaning pricing & cost calculator: estimate per sq ft janitorial bids, ISSA 612 labor hours, burdened payroll cost and monthly contracts."],
+    ["calculator/pto-payout", "PTO Payout Calculator: Gross & After-Tax Vacation Cash-Out", "PTO Payout Calculator", "Free PTO payout calculator for US employees & HR. Convert hourly wage or annual salary (÷ 2,080) and unused PTO hours into gross and estimated net payout."],
+    ["calculator/overtime-pay", "Overtime Pay & Time and a Half Calculator (1.5x & 2x Rate)", "Overtime Pay & Time and a Half Calculator", "Calculate overtime pay and time and a half (1.5x) rates instantly. Enter hourly wage, regular hours, and overtime or double-time hours for gross paycheck."],
+    ["calculator/productivity-with-lunch-break", "Productivity Calculator With Lunch Break — Free & Instant", "Productivity Calculator With Lunch Break", "Enter start time, end time and lunch minutes to get paid hours and productivity %. Free, 30/45/60-min presets, no signup."],
+    ["calculator/percent-to-goal", "Percent to Goal Calculator – Track Target Progress & Gap", "Percent to Goal Calculator", "Free percent to goal calculator. Track target progress against expected pace, see the remaining gap, project end-of-period attainment, and export a multi-goal CSV."],
+    ["calculator/snf-productivity", "SNF Productivity Calculator: Lunch, End Time & PDPM 25%", "SNF Productivity Calculator", "Free SNF productivity calculator for PT, PTA, OT, COTA & SLP. Enter billable minutes, shift hours and lunch break to get target clock-out & PDPM 25% check."],
+    ["calculator/rehab-productivity", "Rehab Productivity Calculator | PT, OT & SLP %", "Rehab Productivity Calculator", "Free rehab productivity calculator for PT, OT, and SLP therapists. Deduct unpaid lunch, check Medicare PDPM 25% group/concurrent caps, and solve clock-out time."],
+    ["guides/how-to-calculate-productivity", "How to Calculate Productivity: Formula & 3 Examples", "Productivity Formula: How to Calculate Productivity Step-by-Step", "How to calculate productivity step by step: the output ÷ input formula, labor and multifactor productivity, plus three worked examples with real numbers."],
+  ];
+  for (const [rel, title, h1, desc] of untouchedTdk) {
+    const html = rd(`out/${rel}.html`);
+    ok(`${rel} non-target title unchanged`, titleOf(html) === title);
+    ok(`${rel} non-target h1 unchanged`, h1Of(html) === h1);
+    ok(`${rel} non-target description unchanged`, descOf(html) === desc);
+  }
+
+  // ---------- JS chunk size budget ----------
+  const chunksDir = path.join(targetRoot, "out/_next/static/chunks");
+  const jsChunks = fs.readdirSync(chunksDir).filter((f) => f.endsWith(".js")).map((f) => fs.statSync(path.join(chunksDir, f)).size);
+  ok("JS chunks present", jsChunks.length > 0);
+  ok("max JS chunk < 225 KB", jsChunks.length > 0 && Math.max(...jsChunks) < 230400);
+
+  // ---------- Runtime math logic (real computeEmployeeBurden execution) ----------
+  if (typeof loadTsLibModule === "function") {
+    const ebr = loadTsLibModule("employeeBurdenRate.ts");
+    const construction = ebr.computeEmployeeBurden({
+      annualSalary: 52000, payrollTaxPct: 9.5, workersCompPct: 8.5, healthInsurance: 6200,
+      otherBenefits: 1800, ptoDays: 10, trainingTools: 1200, hoursPerWeek: 40,
+    });
+    ok("runtime construction preset baseHourly 25", construction.baseHourly === 25);
+    ok("runtime construction preset burdenRatePct 39.54", construction.burdenRatePct === 39.54);
+    ok("runtime construction preset fullyLoadedHourly 34.88", construction.fullyLoadedHourly === 34.88);
+    ok("runtime construction preset multiplier 1.395", construction.multiplier === 1.395);
+    const office = ebr.computeEmployeeBurden({
+      annualSalary: 72800, payrollTaxPct: 8.9, workersCompPct: 1.2, healthInsurance: 7800,
+      otherBenefits: 3200, ptoDays: 15, trainingTools: 1500, hoursPerWeek: 40,
+    });
+    ok("runtime office preset baseHourly 35", office.baseHourly === 35);
+    ok("runtime office preset burdenRatePct 33.04", office.burdenRatePct === 33.04);
+    ok("runtime office preset fullyLoadedHourly 46.56", office.fullyLoadedHourly === 46.56);
+    const healthcare = ebr.computeEmployeeBurden({
+      annualSalary: 93600, payrollTaxPct: 8.8, workersCompPct: 2.8, healthInsurance: 9200,
+      otherBenefits: 3800, ptoDays: 18, trainingTools: 2400, hoursPerWeek: 40,
+    });
+    ok("runtime healthcare preset baseHourly 45", healthcare.baseHourly === 45);
+    ok("runtime healthcare preset burdenRatePct 34.98", healthcare.burdenRatePct === 34.98);
+    ok("runtime healthcare preset fullyLoadedHourly 60.74", healthcare.fullyLoadedHourly === 60.74);
+    ok("runtime 52000/2080 = 25", 52000 / 2080 === 25);
+    ok("runtime 72800/2080 = 35", 72800 / 2080 === 35);
+    ok("runtime 93600/2080 = 45", 93600 / 2080 === 45);
   }
   return n;
 }

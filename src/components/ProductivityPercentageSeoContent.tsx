@@ -18,20 +18,23 @@ export default function ProductivityPercentageSeoContent() {
                     How the Productivity Percentage Calculator Works
                 </h2>
                 <p>
-                    A <strong className="text-white">productivity percentage calculator</strong> converts raw shift hours,
-                    billable treatment minutes, or completed output units into a single standardized utilization score.
-                    Whether you are a physical therapist verifying daily clinic targets, an operations manager auditing
-                    warehouse throughput, or a team lead tracking billable hours, the core ratio compares{" "}
-                    <strong className="text-white">productive output</strong> against{" "}
-                    <strong className="text-white">available paid input</strong>. For the broader output ÷ input
-                    framework and Excel templates, see our{" "}
-                    <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                        how to calculate productivity guide
+                    A <strong className="text-white">productivity percentage calculator</strong> turns actual output or
+                    billable minutes into a single percentage score against a target. This page focuses on that{" "}
+                    <strong className="text-white">percentage score</strong> and{" "}
+                    <strong className="text-white">2026 industry percentile benchmarks</strong>: enter actual output
+                    against a target quota, or billable minutes against net paid shift minutes. If you need to deduct
+                    an unpaid lunch break and solve the clock-out time, route to the{" "}
+                    <Link href="/calculator/productivity-with-lunch-break" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        productivity calculator with lunch break
                     </Link>
-                    . This page focuses strictly on shift percentage and quota comparisons; for revenue per FTE, profit
-                    per employee, compensation ROI, and department headcount ratios, use our dedicated{" "}
+                    ; for per-employee output, revenue per FTE, profit per employee and headcount ratios, use our
+                    dedicated{" "}
                     <Link href="/calculator/employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Employee Productivity Calculator
+                    </Link>
+                    . For the broader output ÷ input framework and Excel templates, see our{" "}
+                    <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        how to calculate productivity guide
                     </Link>
                     .
                 </p>
@@ -115,38 +118,28 @@ export default function ProductivityPercentageSeoContent() {
             {/* Section 3: Industry Benchmarks Table */}
             <div className="glass-card rounded-2xl p-6 md:p-8 space-y-5">
                 <h2 className="font-display text-2xl font-bold text-white">
-                    Productivity Percentage Benchmarks by Industry
+                    2026 Industry Productivity % Benchmarks
                 </h2>
                 <p>
                     A 100% score is rarely sustainable in knowledge work or clinical care because documentation,
                     equipment setup, and team handoffs require dedicated non-billable time. Compare your result
-                    against these standard industry ranges:
+                    against these 2026 industry percentile ranges:
                 </p>
                 <div className="overflow-x-auto rounded-xl border border-white/10">
                     <table className="w-full text-left text-sm">
                         <thead className="bg-slate-900/90 text-xs uppercase tracking-wider text-white">
                             <tr>
                                 <th className="px-4 py-3">Industry / Role</th>
-                                <th className="px-4 py-3">Healthy Target %</th>
+                                <th className="px-4 py-3">2026 Target Range</th>
                                 <th className="px-4 py-3">Primary Metric</th>
                                 <th className="px-4 py-3">Specialized Suite</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-white/10 text-xs md:text-sm">
                             <tr className="hover:bg-white/5">
-                                <td className="px-4 py-3 font-medium text-white">Outpatient Physical Therapy</td>
-                                <td className="px-4 py-3 font-mono text-emerald-400">80% – 85%</td>
-                                <td className="px-4 py-3">Billable treatment mins ÷ paid shift</td>
-                                <td className="px-4 py-3">
-                                    <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] hover:underline">
-                                        Physical Therapy Productivity Calculator →
-                                    </Link>
-                                </td>
-                            </tr>
-                            <tr className="hover:bg-white/5">
-                                <td className="px-4 py-3 font-medium text-white">SNF Rehab (PT/OT/SLP)</td>
-                                <td className="px-4 py-3 font-mono text-emerald-400">85% – 90%</td>
-                                <td className="px-4 py-3">Patient mins (PDPM 25% cap)</td>
+                                <td className="px-4 py-3 font-medium text-white">SNF (Skilled Nursing Facility)</td>
+                                <td className="px-4 py-3 font-mono text-emerald-400">85–90%</td>
+                                <td className="px-4 py-3">Patient mins ÷ net paid shift (PDPM 25% cap)</td>
                                 <td className="px-4 py-3">
                                     <Link href="/calculator/snf-productivity" className="text-[var(--neon-cyan)] hover:underline">
                                         SNF Calculator →
@@ -154,8 +147,38 @@ export default function ProductivityPercentageSeoContent() {
                                 </td>
                             </tr>
                             <tr className="hover:bg-white/5">
+                                <td className="px-4 py-3 font-medium text-white">Outpatient Physical Therapy (PT)</td>
+                                <td className="px-4 py-3 font-mono text-emerald-400">80–85%</td>
+                                <td className="px-4 py-3">Billable treatment mins ÷ net paid shift</td>
+                                <td className="px-4 py-3">
+                                    <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] hover:underline">
+                                        Physical Therapy Productivity Calculator →
+                                    </Link>
+                                </td>
+                            </tr>
+                            <tr className="hover:bg-white/5">
+                                <td className="px-4 py-3 font-medium text-white">Warehouse / Fulfillment</td>
+                                <td className="px-4 py-3 font-mono text-emerald-400">90–95%</td>
+                                <td className="px-4 py-3">Units picked ÷ hourly UPH quota</td>
+                                <td className="px-4 py-3">
+                                    <Link href="/calculator/logistics" className="text-[var(--neon-cyan)] hover:underline">
+                                        Logistics UPH Calculator →
+                                    </Link>
+                                </td>
+                            </tr>
+                            <tr className="hover:bg-white/5">
+                                <td className="px-4 py-3 font-medium text-white">Call Center</td>
+                                <td className="px-4 py-3 font-mono text-emerald-400">78–85%</td>
+                                <td className="px-4 py-3">Agent occupancy &amp; ticket velocity</td>
+                                <td className="px-4 py-3">
+                                    <Link href="/calculator/customer-support" className="text-[var(--neon-cyan)] hover:underline">
+                                        Customer Support Suite →
+                                    </Link>
+                                </td>
+                            </tr>
+                            <tr className="hover:bg-white/5">
                                 <td className="px-4 py-3 font-medium text-white">Data Entry &amp; BPO</td>
-                                <td className="px-4 py-3 font-mono text-emerald-400">90% – 98%</td>
+                                <td className="px-4 py-3 font-mono text-emerald-400">90–98%</td>
                                 <td className="px-4 py-3">Net KPH / records vs. SLA quota</td>
                                 <td className="px-4 py-3">
                                     <Link href="/calculator/data-entry" className="text-[var(--neon-cyan)] hover:underline">
@@ -164,32 +187,12 @@ export default function ProductivityPercentageSeoContent() {
                                 </td>
                             </tr>
                             <tr className="hover:bg-white/5">
-                                <td className="px-4 py-3 font-medium text-white">Customer Support</td>
-                                <td className="px-4 py-3 font-mono text-emerald-400">75% – 85%</td>
-                                <td className="px-4 py-3">Agent occupancy &amp; ticket velocity</td>
-                                <td className="px-4 py-3">
-                                    <Link href="/calculator/customer-support" className="text-[var(--neon-cyan)] hover:underline">
-                                        Support Suite →
-                                    </Link>
-                                </td>
-                            </tr>
-                            <tr className="hover:bg-white/5">
                                 <td className="px-4 py-3 font-medium text-white">Education &amp; Teaching</td>
-                                <td className="px-4 py-3 font-mono text-emerald-400">78% – 88%</td>
+                                <td className="px-4 py-3 font-mono text-emerald-400">78–88%</td>
                                 <td className="px-4 py-3">Instructional hours vs. prep load</td>
                                 <td className="px-4 py-3">
                                     <Link href="/calculator/education" className="text-[var(--neon-cyan)] hover:underline">
                                         Education Suite →
-                                    </Link>
-                                </td>
-                            </tr>
-                            <tr className="hover:bg-white/5">
-                                <td className="px-4 py-3 font-medium text-white">Agriculture &amp; Ag Ops</td>
-                                <td className="px-4 py-3 font-mono text-emerald-400">70% – 85%</td>
-                                <td className="px-4 py-3">Effective field capacity (EFC %)</td>
-                                <td className="px-4 py-3">
-                                    <Link href="/calculator/agriculture" className="text-[var(--neon-cyan)] hover:underline">
-                                        Agriculture Suite →
                                     </Link>
                                 </td>
                             </tr>

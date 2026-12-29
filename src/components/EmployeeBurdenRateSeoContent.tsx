@@ -1,12 +1,20 @@
 /**
  * @INPUT: Next/Link, employeeBurdenRateFaqs from @/lib/schemas/faqs/employeeBurdenRate
- * @OUTPUT: EmployeeBurdenRateSeoContent component for /calculator/employee-burden-rate
- * @POS: 员工负担率深度指南：负担率与 Fully Loaded 乘数口径、间接成本明细、行业基准对比与 8 条可见 FAQ
+ * @OUTPUT: EmployeeBurdenRateSeoContent component for /calculator/employee-burden-rate（含 Payroll Burden Calculator H2 与 Fully Burdened Rate 22%/28%/35% 对照表）
+ * @POS: 员工负担率深度指南：负担率与 Fully Loaded 乘数口径、间接成本明细、Payroll Burden / Labor Burden 拆解、Fully Burdened Rate 对照表、行业基准对比与 10 条可见 FAQ
  * @PROTOCOL: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import React from "react";
 import Link from "next/link";
 import { employeeBurdenRateFaqs } from "@/lib/schemas/faqs/employeeBurdenRate";
+
+const FULLY_BURDENED_ROWS = [
+    { base: 20, p22: "24.40", p28: "25.60", p35: "27.00" },
+    { base: 25, p22: "30.50", p28: "32.00", p35: "33.75" },
+    { base: 35, p22: "42.70", p28: "44.80", p35: "47.25" },
+    { base: 45, p22: "54.90", p28: "57.60", p35: "60.75" },
+    { base: 60, p22: "73.20", p28: "76.80", p35: "81.00" },
+];
 
 export default function EmployeeBurdenRateSeoContent() {
     return (
@@ -89,6 +97,63 @@ export default function EmployeeBurdenRateSeoContent() {
                         Employee Productivity Calculator
                     </Link>{" "}
                     measures the revenue each fully loaded employee returns.
+                </p>
+            </div>
+
+            <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+                    Payroll Burden Calculator: FICA, SUTA, Benefits &amp; Overhead
+                </h2>
+                <p>
+                    A payroll burden calculator adds the statutory employer taxes first: employer FICA at 7.65% of
+                    wages (6.2% Social Security up to the annual wage base plus 1.45% Medicare on every dollar), FUTA at
+                    an effective 0.6% on the first $7,000 of wages after the state credit, and SUTA at the state
+                    experience rate. It then layers the labor burden lines that vary by employer — workers comp by
+                    class code, health insurance, 401(k) match, paid leave and training.
+                </p>
+                <p>
+                    Two employers paying the same $25/hr base wage can carry very different labor burden. An office role
+                    with a low workers comp class code, a modest 401(k) match and standard PTO often lands near 22%,
+                    while a construction crew with a high workers comp rate, paid leave and tool allowances can pass
+                    35%.
+                </p>
+                <h3 className="font-display text-xl font-bold text-white">
+                    Fully Burdened Rate Comparison Table (22% / 28% / 35% Employer Burden)
+                </h3>
+                <p>
+                    True hourly labor cost = base hourly wage × (1 + employer burden rate). Use the table to convert a
+                    posted wage into the fully burdened rate you should budget, bid or compare against a contractor
+                    quote.
+                </p>
+                <div className="overflow-x-auto rounded-xl border border-white/10">
+                    <table className="w-full text-left text-sm">
+                        <caption className="px-4 py-3 text-left text-xs text-slate-400">
+                            Fully burdened hourly rate = base hourly wage × (1 + burden rate), rounded to cents.
+                        </caption>
+                        <thead className="bg-slate-900/90 text-xs uppercase tracking-wider text-white">
+                            <tr>
+                                <th className="px-4 py-3">Base hourly wage</th>
+                                <th className="px-4 py-3">22% burden</th>
+                                <th className="px-4 py-3">28% burden</th>
+                                <th className="px-4 py-3">35% burden</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/10 text-xs md:text-sm font-mono tabular-nums">
+                            {FULLY_BURDENED_ROWS.map((row) => (
+                                <tr key={row.base} className="hover:bg-white/5">
+                                    <td className="px-4 py-3 font-medium text-white">{`$${row.base}/hr`}</td>
+                                    <td className="px-4 py-3 text-[var(--neon-cyan)]">{`$${row.p22}`}</td>
+                                    <td className="px-4 py-3 text-emerald-300">{`$${row.p28}`}</td>
+                                    <td className="px-4 py-3 text-[var(--neon-pink)]">{`$${row.p35}`}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                <p>
+                    Worked example: a $25/hr employee at a 28% burden rate costs $25 × 1.28 = $32.00 per hour fully
+                    burdened, while the same wage at a 35% burden rate costs $33.75 per hour. The 13-point spread is
+                    about $3,640 a year across 2,080 hours.
                 </p>
             </div>
 

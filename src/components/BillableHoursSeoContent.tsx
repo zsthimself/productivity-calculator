@@ -104,7 +104,11 @@ export default function BillableHoursSeoContent() {
                         Hours Tracker
                     </Link>{" "}
                     to log daily hours and export a timesheet, then return here to convert those hours into utilization,
-                    realization and annual revenue. Export the CSV to share the full breakdown with a partner or client.
+                    realization and annual revenue. For a task-level standard-vs-actual view of the same week, run the{" "}
+                    <Link href="/calculator/time-efficiency" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        time efficiency % calculator
+                    </Link>
+                    . Export the CSV to share the full breakdown with a partner or client.
                 </p>
             </div>
 

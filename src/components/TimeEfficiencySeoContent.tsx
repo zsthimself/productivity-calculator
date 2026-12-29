@@ -164,27 +164,32 @@ export default function TimeEfficiencySeoContent() {
         </div>
       </div>
 
-      {/* Section 2: Difference Between Productivity & Time Efficiency */}
+      {/* Section 2: Scope split vs /calculator/general and /calculator/work-efficiency */}
       <div className="card-neon rounded-2xl p-8 md:p-12 space-y-6">
         <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-          Efficiency Calculator vs. Productivity Calculator: Key Differences
+          Time Efficiency vs. General Productivity vs. Work Efficiency
         </h2>
         <div className="space-y-4 text-[var(--text-secondary)] font-body text-sm md:text-base leading-relaxed">
           <p>
-            Managers frequently confuse general output productivity with time efficiency. A standard{" "}
+            This page stays on one question: how a task&apos;s standard time compares with its actual time (Standard ÷
+            Actual × 100%) and how much of a paid shift is productive. If you need output per worked hour across any
+            team, use the{" "}
+            <Link href="/calculator/general" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+              general productivity calculator
+            </Link>{" "}
+            instead. If you need to separate rework and downtime from actual hours for batch costing, use the{" "}
+            <Link href="/calculator/work-efficiency" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+              work efficiency calculator
+            </Link>
+            .
+          </p>
+          <p>
+            A standard{" "}
             <Link href="/calculator/labor" className="text-[var(--neon-cyan)] hover:underline">
               labor productivity calculator
             </Link>{" "}
-            measures units or revenue produced per hour (for example, 14 orders packed per hour). By contrast, an{" "}
-            <strong className="text-white">efficiency calculator</strong> is a dimensionless benchmark ratio that
-            measures actual resource consumption against an ideal or budgeted standard.
-          </p>
-          <p>
-            Combining both perspectives prevents silent operational failures. A department might boost raw hourly
-            volume by working unscheduled overtime while time efficiency drops below 80% due to rework. Using a
-            dedicated <strong className="text-white">time efficiency calculator</strong> alongside shift utilization
-            tracks whether each process step is genuinely becoming leaner or merely consuming more payroll. For the
-            full output ÷ input breakdown, review{" "}
+            measures units or revenue produced per hour; by contrast, a time efficiency score is a dimensionless
+            benchmark ratio. For the full output ÷ input breakdown, review{" "}
             <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] hover:underline font-semibold">
               how to calculate productivity step by step
             </Link>.

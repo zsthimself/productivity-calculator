@@ -302,6 +302,10 @@ export default function CostOfAnEmployeeSeoContent() {
                     <Link href="/calculator/commercial-cleaning-pricing" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         janitorial labor bid calculator
                     </Link>
+                    . To isolate burden rate and fully loaded hourly cost from overhead, open the{" "}
+                    <Link href="/calculator/employee-burden-rate" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        employee burden rate calculator
+                    </Link>
                     . Together they turn a salary into a complete workforce economics model.
                 </p>
             </div>
