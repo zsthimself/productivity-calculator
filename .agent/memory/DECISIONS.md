@@ -795,3 +795,12 @@
   2. 抽离零依赖纯门禁层 `src/lib/adsenseGate.ts`，全部 3 门禁 + 防重复通过后才注入 `<script async data-adsense-loader="1" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5918682936014293" crossorigin="anonymous">`：① `NODE_ENV === "production"`；② 严格白名单 `productivitycalculator.work` / `www.productivitycalculator.work`；③ 扫描全部 `<meta name="robots">`（实证兼容 Next.js `404.html` 同时存在 `noindex` 与 `index, follow` 双标签）+ 路径黑名单 `/privacy`/`/terms`/`/404`/`/_not-found`/`/500` + `navigator.webdriver === true` + `document.visibilityState === "prerender"` + DOM 查重防重复注入。
   3. `scripts/arch-guard.mjs` 新增永久规则 **A09**（封禁 `layout.tsx` 与 `out/**/*.html` 静态 `adsbygoogle.js`、校验 `public/ads.txt:1` 与 `out/ads.txt:1`、`out/404.html` `noindex` 及 3 门禁要素齐全），`scripts/guard-adsense-gate-tests.mjs` 补齐 97 条断言。
 - **验证凭证**: `next build 363/363`、`npm run check` / `guard:all` 0 findings、`test:guard` 97 条 AdSense-Gate 断言全绿、SOP-13 变异 **`8/8 KILLED`**（SHA-256 0 残留）、最大 chunk `219.26 KB`；线上 `703c401` 无 JS 5 路均 0 静态 `adsbygoogle.js` 且 `/ads.txt` 200 完好；`ego-browser` Profile 1 双视口实证 `webdriver=true`（`1440×900` & `390×844`）与 `/privacy`/`/es`/`404` 均 0 `googlesyndication.com` 请求、0 console error、0 溢出，正常访问 `/` 单次注入 `data-adsense-loader="1"`；回滚基线 `fbd6327`。
+
+
+## DEC-076 (2026-12-30): 04 号站 PVUV 统计探针迁移至哥飞线上版 `www.pvuv.ai` (`bi4TZ67e`) + 隐私披露与 363 页零残留构建守卫 (`TASK-107`, Code Commit `11d7cec`)
+- **决策依据**: 承接母舰 `DEC-20261230-343`（冻结自部署 `st-analytics.win v0.1.0`，主力站全迁哥飞线上版 `www.pvuv.ai` 获取前端真实报错 `/errors`、原生 404 榜、真假爬虫 IP 核验与流量撮合资质）。
+- **核心落地**:
+  1. `src/app/layout.tsx` 将 `<head>` 探针由 `https://st-analytics.win/f.js` / `FTQtoiYB` / `https://in.st-analytics.win` 切换为 `https://www.pvuv.ai/f.js` / `bi4TZ67e` / `https://in.pvuv.ai`；`src/lib/analytics.ts` 保持 `window.pvuv` 事件队列不变仅更新注释；
+  2. `src/app/privacy/page.tsx` 与 `src/app/_META.md`、`src/app/privacy/_META.md` 同步将隐私披露与元数据更新为 `pvuv.ai`；
+  3. `scripts/guard-adsense-gate-tests.mjs` 新增 5 条永久构建产物断言：全仓 363 页 HTML 零 `st-analytics.win` / `FTQtoiYB` 残留、`out/index.html` 挂载 `bi4TZ67e` 与 `www.pvuv.ai/f.js` / `in.pvuv.ai`、`out/privacy.html` 披露 `pvuv.ai`。
+- **验证凭证**: `next build 363/363`、`npm run check` / `guard:all` 0 findings、`test:guard` 102 AdSense-Gate & PVUV 断言全绿、SOP-13 运行态变异 **`5/5 KILLED`**（SHA-256 0 残留）、母舰 `radar_pvuv.py` 自动优先路由 `productivitycalculator.work → bi4TZ67e`（`FTQtoiYB` 保留查历史）；回滚基线 `dc0ebd2`。

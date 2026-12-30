@@ -853,3 +853,8 @@
 - **执行概要**: 依老板 14:39 拍板与协调者授权（Option A：仅推送 `productivity-calculator` `origin/master` 触发 Cloudflare Pages 自动部署，母舰 `网站生意` 仅本地提交），同仓顺序施工 `BL-324`（5 页正文补漏词，不改 Title 措辞，严拒 6 组拦截词）与 `BL-325`（新建 `/calculator/bonus-tax`、`/calculator/mileage-reimbursement`、`/calculator/severance-pay` 并更新动态真源 `LIVE_CALCULATOR_COUNT` `66 → 69`）。
 - **官方 IRS 口径实核**: ① Pub. 15 §7 补充薪资预扣 `22%`（超 `$1M` 强制 `37%`）+ 2026 社保上限 `$184,500` + 附加医保 `0.9%`（`$200k` 雇主预扣线 / `$250k` MFJ / `$125k` MFS）；② IRS 标准里程费率 2025（Notice 2025-5: 70¢/21¢/14¢）、2026 H1（Notice 2026-10: 72.5¢/20.5¢/14¢）、2026 H2（Announcement 2026-11: 76¢/23.5¢/14¢）、2027（Notice 2027-2: 76.5¢/22.5¢/14¢）。
 - **验证凭证**: `next build 363/363`、`npm run check` / `guard:all` 0 findings、`test:guard` 新增 235 条断言全绿、SOP-13 变异 **`11/11 KILLED`**（SHA-256 0 残留）、最大 chunk `219.26 KB`、`rel="sponsored"=0`、`/es noindex` 完好；回滚基线 `cf346d9` / `2ec4229`。
+
+
+## 2026-12-30 (下午): 04 号站 PVUV 探针迁至哥飞线上版 `www.pvuv.ai` (`bi4TZ67e`) 上线生产 (`TASK-107` / `DEC-076`, Commit `11d7cec`)
+- **执行概要**: 依母舰 `DEC-20261230-343` 与老板创建 `bi4TZ67e` 后，将 `src/app/layout.tsx` 探针切至 `https://www.pvuv.ai/f.js` + `data-site="bi4TZ67e"` + `data-api="https://in.pvuv.ai"`，同步更新 `src/app/privacy/page.tsx` 隐私披露与 `_META.md`，并在 `scripts/guard-adsense-gate-tests.mjs` 增补 363 页零 `st-analytics.win`/`FTQtoiYB` 残留断言；零触碰任何 SEO Title/H1、`/es noindex`、`rel="sponsored"` 与 AdSense 3 门禁。
+- **验证凭证**: `next build 363/363`、`npm run check` / `guard:all` 0 findings、SOP-13 变异 **`5/5 KILLED`**（SHA-256 0 残留）、推送 `origin/master`（`11d7cec`，回滚基线 `dc0ebd2`）触发 Cloudflare Pages 自动部署，母舰 `radar_pvuv.py` 自动路由 `productivitycalculator.work → bi4TZ67e`。

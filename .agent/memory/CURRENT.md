@@ -1,9 +1,9 @@
 # CURRENT.md - Site 04 Local Status & Active Loops
 
 ## 当前状态
-- **站点版本**: v1.69.2 (完成 `TASK-106 / DEC-075` HYP-016 AdSense 客户端 3 门禁加载改造 `src/lib/adsenseGate.ts` + `src/components/AdSenseLoader.tsx` + `arch-guard` A09 永久门禁，362/362 静态 HTML 零无条件 `adsbygoogle.js`；保留 `BL-322/324/325/GEO-Wave1A`、`LIVE_CALCULATOR_COUNT=69` / **363 静态页**、`public/ads.txt:1` 完好、`ESLint 0 errors`、最大 JS chunk **`219.26 KB`**、`rel="sponsored"=0`)
+- **站点版本**: v1.69.3 (完成 `TASK-107 / DEC-076` PVUV 统计探针从自部署 `st-analytics.win / FTQtoiYB` 迁移至哥飞线上版 `www.pvuv.ai / bi4TZ67e` 与 `/privacy` 隐私披露同步，363/363 静态 HTML 零旧探针残留；保留 `TASK-106` AdSense 客户端 3 门禁与 `BL-322/324/325/GEO-Wave1A`、`LIVE_CALCULATOR_COUNT=69`、`public/ads.txt:1` 完好、`ESLint 0 errors`、最大 JS chunk **`219.26 KB`**、`rel="sponsored"=0`)
 - **部署环境**: Cloudflare Pages (`productivitycalculator.work`, Git 自动部署)
-- **最近提交**: 见 `git rev-parse --short HEAD` (`TASK-106` / `DEC-075`，核心代码提交 `703c401`，回滚基线 `fbd6327`；HYP-016 AdSense 客户端 3 门禁加载上线)
+- **最近提交**: 见 `git rev-parse --short HEAD` (`TASK-107` / `DEC-076`，核心代码提交 `11d7cec`，回滚基线 `dc0ebd2`；迁移 PVUV 线上版 `bi4TZ67e`)
 - **核心架构升级**:
   - **2026-11-15 新增第 31 套件 `/calculator/productivity-percentage` 与首页权重聚焦**：依据哥飞 `/ideas/` + `/kd/` 实测锁定 `productivity percentage calculator` (50/mo, **KD 0/100 极易**) 与 `productivity calculator with lunch break` (90/mo ↑ +40%, **KD 16.8/100 极易**)，交付三模式交互引擎 (`ProductivityPercentageCalculator.tsx`：班次午休扣减 %、目标下班倒推、实际产出与定额占比)、`800x400` 公式 SVG、6 行业内链基准表与 6 组 FAQ；并在首页网格与 `Footer.tsx` 增配 `productivity-percentage`、`agriculture` (#8)、`data-entry` (#3)、`customer-support` (#2)、`education` (#3) 权重直链，`sitemap.xml` 扩至 36 条英文规范 URL，`172/172` 静态页面编译 0 错误。
   - **2026-11-13 (第二批) 新增第 29 & 第 30 套件**：`/calculator/total-factor-productivity`（TFP KD 15.3 极易、04 号站首页已占第 5 席 + MFP KD 28.6）与 `/calculator/snf-productivity`（`snf productivity calculator` 70/mo ↑ +35%、KD 21.7 容易），分别交付三模式交互引擎、`*-formula.svg`、`schemas/faqs/*`、双向内链与 35 URL `sitemap.xml`，Next.js `167/167` 静态页面编译 0 错误。
