@@ -804,3 +804,9 @@
   2. `src/app/privacy/page.tsx` 与 `src/app/_META.md`、`src/app/privacy/_META.md` 同步将隐私披露与元数据更新为 `pvuv.ai`；
   3. `scripts/guard-adsense-gate-tests.mjs` 新增 5 条永久构建产物断言：全仓 363 页 HTML 零 `st-analytics.win` / `FTQtoiYB` 残留、`out/index.html` 挂载 `bi4TZ67e` 与 `www.pvuv.ai/f.js` / `in.pvuv.ai`、`out/privacy.html` 披露 `pvuv.ai`。
 - **验证凭证**: `next build 363/363`、`npm run check` / `guard:all` 0 findings、`test:guard` 102 AdSense-Gate & PVUV 断言全绿、SOP-13 运行态变异 **`5/5 KILLED`**（SHA-256 0 残留）、母舰 `radar_pvuv.py` 自动优先路由 `productivitycalculator.work → bi4TZ67e`（`FTQtoiYB` 保留查历史）；回滚基线 `dc0ebd2`。
+
+
+## DEC-077 (2026-12-30): `BL-327` 04 号站 3 张 0 曝光老商业页绿灯 5 件套手术（`pressure-washing-pricing` + `shift-differential` + `no-tax-on-tips`）(`TASK-108`, Merge Commit `7eb1445`)
+- **决策依据**: 承接母舰 12-30 11:45 动态操盘班 `surgery_20261230.md` §一（零重叠 `BL-317/319/322/324/325`，3 页均 `recent_title_edit_5d=false`，晚班补单消化因 `autopilot_precheck.py` 严匹配 `READY` 被午班跳过的合法绿灯高 ROI 单）：`/calculator/pressure-washing-pricing` 15d 0 展（KD 1.7）；`/calculator/shift-differential` 18d 0 展（KD 19.8）；`/calculator/no-tax-on-tips` 17d 0 展且距 1 月报税峰 `4,400/月` 仅 2 天（KD 11.5）。严守 0 新页、0 `/es` 触碰、0 `body_gap` 漏词夹带、0 动 `AdSenseLoader` / `LIVE_CALCULATOR_COUNT=69`。
+- **核心落地**: 派 `antigravity (gemini-helium-xhigh)` 在隔离分支 `feat/bl327-site04-surgery` 交付 `d6de4c2`（29 文件均 `<=800` 行，抽离 3 份纯计算模块 `src/lib/{pressureWashingPricing,shiftDifferential,noTaxOnTips}.ts`）→ 总管 Neon 独立盲审与 2 项对抗变异（AM1 破 `$25K` 封顶、AM2 破首页精确锚链）全杀后 `--no-ff` 合入 `master`（`7eb1445`，回滚基线 `4b5434c`）并推送 `origin/master` 自动部署 Cloudflare Pages：① 3 页新 Title/H1、场景一键预设、2026–2027 速查表与 1:1 `FAQPage` Schema；② 15 条精确锚文本站内强页入链全接入；③ 新增 `scripts/guard-bl327-tests.mjs` 179 条运行时与构建 HTML 永久断言。
+- **验证凭证**: `next build 363/363`、`npm run check` / `guard:all` 0 findings、`test:guard` 含 `179 BL-327` 全绿、SOP-13 变异 **`12/12 KILLED`**（Worker 10/10 + CTO 2/2，0 残留）、最大 chunk `219.26 KB`、`rel="sponsored"=0`、`/es noindex` 与 `A09` 完好。
