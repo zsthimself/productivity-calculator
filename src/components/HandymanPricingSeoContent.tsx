@@ -121,7 +121,11 @@ export default function HandymanPricingSeoContent() {
                     <Link href="/calculator/lawn-mowing-cost" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Lawn Mowing Cost Calculator
                     </Link>{" "}
-                    uses the same cost-stack logic.
+                    uses the same cost-stack logic, and the{" "}
+                    <Link href="/calculator/pressure-washing-pricing" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        pressure washing quote calculator
+                    </Link>{" "}
+                    prices driveways, siding, and deck soft washes per square foot.
                 </p>
             </div>
 

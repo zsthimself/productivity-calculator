@@ -10,17 +10,17 @@ export const pressureWashingPricingFaqs: FAQItem[] = [
     {
         question: "How much does pressure washing cost per square foot?",
         answer:
-            "Most US pressure washing quotes land between $0.20 and $0.75 per square foot. Flat concrete driveways and sidewalks price at the bottom of that band ($0.20 to $0.40), house siding soft washes sit in the middle ($0.30 to $0.60), and wood decks, composite fences, and roof soft washes price at the top ($0.35 to $0.75) because they need lower pressure, more setup, and chemical dwell time.",
+            "Most US pressure washing quotes start between $0.10 and $0.40 per square foot for standard residential and commercial surfaces. Open concrete driveways typically run $0.10 to $0.25 per square foot ($0.15 target), house siding soft washes sit at $0.20 to $0.30 per square foot, and commercial soft washes range from $0.25 to $0.40 per square foot. Wood decks ($0.25 to $0.55) and steep roof soft washes ($0.30 to $0.65) price higher due to dwell time, pitch, and safety setup.",
     },
     {
         question: "What is the minimum service charge for a pressure washing job?",
         answer:
-            "Most operators set a minimum service charge between $150 and $200 to cover travel, setup, hose runs, and equipment depreciation. The minimum only matters on small jobs: a 300 square foot patio at $0.28 per square foot computes to $84.00, so the $175.00 minimum becomes the real quote. The calculator flags this automatically whenever the computed price falls below your minimum.",
+            "Most operators set a minimum service charge between $150 and $200 to cover travel, setup, hose runs, and equipment depreciation. The minimum only matters on small jobs: a 300 square foot patio at $0.15 per square foot computes to $45.00, so the $175.00 minimum becomes the real quote. The calculator flags this automatically whenever the computed price falls below your minimum.",
     },
     {
         question: "How much extra does a second or third story add?",
         answer:
-            "A second story typically adds about 18% to the surface price, and a third story or higher adds roughly 35%. The premium is not the water — it is ladder and lift setup, safety time, hose management, and slower production rates. A 2,000 square foot one-story soft wash priced at $840.00 becomes $991.20 for a two-story home with the same square footage.",
+            "A second story typically adds about 18% to the surface price, and a third story or higher adds roughly 35%. The premium is not the water — it is ladder and lift setup, safety time, hose management, and slower production rates. A 2,500 square foot one-story siding soft wash priced at $625.00 becomes $737.50 for a two-story home with the same square footage.",
     },
     {
         question: "Why is soft washing used for siding and roofs instead of high pressure?",

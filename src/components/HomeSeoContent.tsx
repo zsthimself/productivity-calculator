@@ -196,7 +196,29 @@ export default function HomeSeoContent() {
               >
                 Employee Productivity Calculator
               </Link>{" "}
-              rather than this general calculator.
+              rather than this general calculator. For exterior job quoting, night-shift pay comparisons, and 2026–2027
+              tip deduction planning, open our{" "}
+              <Link
+                href="/calculator/pressure-washing-pricing"
+                className="text-[var(--neon-cyan)] hover:underline font-semibold"
+              >
+                pressure washing cost calculator
+              </Link>
+              ,{" "}
+              <Link
+                href="/calculator/shift-differential"
+                className="text-[var(--neon-cyan)] hover:underline font-semibold"
+              >
+                shift differential calculator
+              </Link>
+              , and{" "}
+              <Link
+                href="/calculator/no-tax-on-tips"
+                className="text-[var(--neon-cyan)] hover:underline font-semibold"
+              >
+                no tax on tips calculator 2026–2027
+              </Link>
+              .
             </p>
 
             <h3 className="font-display text-xl font-semibold text-white mt-10 mb-4">

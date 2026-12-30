@@ -7,6 +7,7 @@
 import React from "react";
 import Link from "next/link";
 import { noTaxOnTipsFaqs } from "@/lib/schemas/faqs/noTaxOnTips";
+import { NO_TAX_TIPS_2026_2027_TABLE } from "@/lib/noTaxOnTips";
 
 const CAP_ROWS = [
     { status: "Single", cap: "$25,000", threshold: "$150,000", full: "$100 removed per full $1,000 over threshold; fully phased out at $400,000 MAGI" },
@@ -106,6 +107,39 @@ export default function NoTaxOnTipsSeoContent() {
                     </a>{" "}
                     guidance covers what must be reported, who reports it, and which records support the deduction.
                 </p>
+            </div>
+
+            <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+                    2026 vs 2027 No Tax on Tips Deduction Cap &amp; Phase-Out Table
+                </h2>
+                <p>
+                    Under OBBBA IRC § 224 (tax years 2025–2028), both 2026 and 2027 share the same statutory $25,000
+                    per-return deduction cap and MAGI phase-out thresholds. Confirm final IRS Schedule 1-A instructions
+                    before filing.
+                </p>
+                <div className="overflow-x-auto rounded-xl border border-white/10">
+                    <table className="w-full text-left text-sm">
+                        <thead className="bg-slate-900/90 text-xs uppercase tracking-wider text-white">
+                            <tr>
+                                <th className="px-4 py-3">Rule / Threshold</th>
+                                <th className="px-4 py-3">2026</th>
+                                <th className="px-4 py-3">2027</th>
+                                <th className="px-4 py-3">Key Note</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/10 text-xs md:text-sm">
+                            {NO_TAX_TIPS_2026_2027_TABLE.map((row) => (
+                                <tr key={row.item} className="hover:bg-white/5">
+                                    <td className="px-4 py-3 font-medium text-white">{row.item}</td>
+                                    <td className="px-4 py-3 font-mono text-[var(--neon-cyan)]">{row.year2026}</td>
+                                    <td className="px-4 py-3 font-mono text-emerald-400">{row.year2027}</td>
+                                    <td className="px-4 py-3 text-slate-400">{row.note}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
@@ -323,16 +357,36 @@ export default function NoTaxOnTipsSeoContent() {
                 </div>
             </div>
 
-            <div className="card-neon rounded-2xl p-6 md:p-8 space-y-4">
+            <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
                 <h2 className="font-display text-2xl font-bold text-white">
-                    Related Payroll and Tax Calculators
+                    Tax Deduction &amp; Withholding Family
                 </h2>
-                <p>
-                    Hourly workers have a parallel deduction with a smaller cap, so pair this page with the{" "}
-                    <Link href="/calculator/no-tax-on-overtime" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                        No Tax on Overtime Calculator
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <Link
+                        href="/calculator/no-tax-on-overtime"
+                        className="rounded-xl border border-[var(--neon-cyan)]/35 bg-slate-900/70 p-4 hover:border-[var(--neon-cyan)] transition space-y-1 block"
+                    >
+                        <div className="font-display text-base font-bold text-[var(--neon-cyan)]">
+                            No Tax on Overtime Calculator →
+                        </div>
+                        <p className="text-xs text-slate-300">
+                            Model the parallel IRC § 225 half-time (0.5x) overtime deduction up to $12,500 / $25,000 under Schedule 1-A.
+                        </p>
                     </Link>
-                    . For the gross wage numbers behind a tipped paycheck, use the{" "}
+                    <Link
+                        href="/calculator/bonus-tax"
+                        className="rounded-xl border border-[var(--neon-pink)]/35 bg-slate-900/70 p-4 hover:border-[var(--neon-pink)] transition space-y-1 block"
+                    >
+                        <div className="font-display text-base font-bold text-[var(--neon-pink)]">
+                            Bonus Tax Calculator →
+                        </div>
+                        <p className="text-xs text-slate-300">
+                            Compare 22% flat supplemental withholding (37% over $1M) vs aggregate paycheck tax, FICA, and 401(k).
+                        </p>
+                    </Link>
+                </div>
+                <p className="text-sm">
+                    For the gross wage numbers behind a tipped paycheck, use the{" "}
                     <Link href="/calculator/overtime-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Overtime Pay &amp; Time and a Half Calculator
                     </Link>

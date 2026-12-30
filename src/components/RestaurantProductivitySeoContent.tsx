@@ -6,6 +6,7 @@
  */
 
 import React from "react";
+import Link from "next/link";
 import { UtensilsCrossed, TrendingUp, BarChart3, DollarSign, HelpCircle } from "lucide-react";
 import { restaurantFaqs } from "@/lib/schemas/faqs/restaurant";
 
@@ -132,7 +133,12 @@ export default function RestaurantProductivitySeoContent() {
             RevPASH = Total Revenue ÷ (Available Seats × Operating Hours)
           </strong>
           . A 60-seat bistro open 5 hours has 300 seat hours; $6,300 of Friday revenue gives $21.00 per seat hour.
-          Close two hours earlier on a slow Tuesday with $2,700 and RevPASH drops to $15.00.
+          Close two hours earlier on a slow Tuesday with $2,700 and RevPASH drops to $15.00. To estimate federal tip
+          deductions for front-of-house staff, open our{" "}
+          <Link href="/calculator/no-tax-on-tips" className="text-orange-400 hover:underline font-semibold">
+            server &amp; bartender tip tax calculator
+          </Link>
+          .
         </p>
       </section>
 

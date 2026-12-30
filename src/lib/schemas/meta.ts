@@ -260,7 +260,7 @@ export function getIndustryMeta(
             return {
                 name: "Shift Differential Calculator",
                 description:
-                    "Free shift differential calculator for percentage and flat dollar premiums. Compute effective shift rates, weekly bonus pay, and FLSA weighted overtime.",
+                    "Free shift differential calculator: compare day vs night, weekend & RN pay offers with a 2026 shift differential pay chart and FLSA overtime math.",
             };
         case "holiday-pay":
             return {
@@ -276,9 +276,9 @@ export function getIndustryMeta(
             };
         case "no-tax-on-tips":
             return {
-                name: "No Tax on Tips Calculator",
+                name: "No Tax on Tips Calculator (2026–2027)",
                 description:
-                    "Free no tax on tips calculator for 2025-2028 IRS Schedule 1-A rules. Estimate the $25,000 qualified tips cap, the MAGI phaseout, and tipped minimum wage compliance.",
+                    "Free 2026–2027 no tax on tips calculator: estimate federal savings under the $25,000 Schedule 1-A cap, MAGI phase-out, and tipped minimum wage rules.",
             };
         case "commercial-cleaning-pricing":
             return {
@@ -294,9 +294,9 @@ export function getIndustryMeta(
             };
         case "pressure-washing-pricing":
             return {
-                name: "Pressure Washing Pricing Calculator",
+                name: "Pressure Washing Pricing & Cost Calculator",
                 description:
-                    "Free pressure washing pricing calculator. Quote driveways, soft wash siding, decks, and roofs per sq ft with minimum charge math.",
+                    "Free pressure washing pricing & cost calculator: estimate driveways ($0.15/sq ft), siding & soft wash bids ($0.10–$0.40/sq ft) with minimum fee math.",
             };
         case "paid-sick-leave":
             return {

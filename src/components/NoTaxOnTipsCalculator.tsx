@@ -1,16 +1,22 @@
 /**
- * [INPUT]: React useState/useEffect, lucide-react 图标
- * [OUTPUT]: NoTaxOnTipsCalculator 双标签计算器（小费税前扣除与工资单节税 / 小费最低工资与 tip credit 核验）
- * [POS]: src/components/NoTaxOnTipsCalculator.tsx 为 /calculator/no-tax-on-tips 提供 OBBBA IRC §224 小费扣除与小费工资合规估算
- * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ * [INPUT]: React useState/useEffect, lucide-react 图标, src/lib/noTaxOnTips 纯法定计算内核
+ * [OUTPUT]: NoTaxOnTipsCalculator 双标签计算器（3 职业一键预设 + 小费税前扣除与工资单节税 / 小费最低工资与 tip credit 核验）
+ * [POS]: src/components/NoTaxOnTipsCalculator.tsx 为 /calculator/no-tax-on-tips 提供 OBBBA IRC §224 小费扣除与小费工资合规估算（BL-327）
+ * [PROTOCOL]: 变更时更新此头部，并维持 A01 存量 <input type="number"> <= 1
  */
 "use client";
 
 import React, { useEffect, useState } from "react";
 import { Calculator as CalcIcon, Link2, Check, AlertTriangle } from "lucide-react";
+import {
+    TIP_OCCUPATION_PRESETS,
+    computeTipTaxDeduction,
+    computeTippedWageCompliance,
+    type TipFilingStatus,
+    type TipOccupationPreset,
+} from "@/lib/noTaxOnTips";
 
 type Tab = "deduction" | "wage";
-type FilingStatus = "single" | "hoh" | "mfj" | "mfs";
 
 const FREQUENCIES = [
     { label: "Weekly (52)", value: 52 },
@@ -19,7 +25,7 @@ const FREQUENCIES = [
     { label: "Monthly (12)", value: 12 },
 ];
 
-const STATUSES: { label: string; value: FilingStatus }[] = [
+const STATUSES: { label: string; value: TipFilingStatus }[] = [
     { label: "Single", value: "single" },
     { label: "Head of Household", value: "hoh" },
     { label: "Married Filing Jointly", value: "mfj" },
@@ -52,14 +58,6 @@ function money(n: number): string {
 
 function safe(n: number): number {
     return Number.isFinite(n) ? Math.max(0, n) : 0;
-}
-
-function baseCapFor(status: FilingStatus): number {
-    return status === "mfs" ? 0 : 25000;
-}
-
-function thresholdFor(status: FilingStatus): number {
-    return status === "mfj" ? 300000 : 150000;
 }
 
 interface FieldProps {
@@ -118,10 +116,11 @@ function Stat({ label, value, note, tone = "white" }: StatProps) {
 
 export default function NoTaxOnTipsCalculator() {
     const [tab, setTab] = useState<Tab>("deduction");
-    const [tipsPerPeriod, setTipsPerPeriod] = useState<number>(450);
+    const [occupationKey, setOccupationKey] = useState<string>("server");
+    const [tipsPerPeriod, setTipsPerPeriod] = useState<number>(500);
     const [periods, setPeriods] = useState<number>(26);
-    const [status, setStatus] = useState<FilingStatus>("single");
-    const [magi, setMagi] = useState<number>(55000);
+    const [status, setStatus] = useState<TipFilingStatus>("single");
+    const [magi, setMagi] = useState<number>(48000);
     const [bracket, setBracket] = useState<number>(12);
     const [selfEmployed, setSelfEmployed] = useState<boolean>(false);
     const [netBizIncome, setNetBizIncome] = useState<number>(25000);
@@ -151,38 +150,39 @@ export default function NoTaxOnTipsCalculator() {
             num("bracket", setBracket, BRACKETS);
             num("netbiz", setNetBizIncome);
             const st = p.get("status");
-            if (st && STATUSES.some((s) => s.value === st)) setStatus(st as FilingStatus);
+            if (st && STATUSES.some((s) => s.value === st)) setStatus(st as TipFilingStatus);
             if (p.get("se") === "1") setSelfEmployed(true);
         }, 0);
         return () => window.clearTimeout(id);
     }, []);
 
-    const periodsPerYear = Math.max(1, periods || 1);
-    const annualTips = safe(tipsPerPeriod) * periodsPerYear;
-    const magiValue = safe(magi);
-    const bracketRate = Math.min(0.37, Math.max(0, (bracket || 0) / 100));
+    function applyOccupationPreset(preset: TipOccupationPreset) {
+        setOccupationKey(preset.key);
+        setTipsPerPeriod(preset.tipsPerPeriod);
+        setPeriods(preset.periods);
+        setStatus(preset.status);
+        setMagi(preset.magi);
+        setBracket(preset.bracket);
+        setSelfEmployed(preset.selfEmployed);
+        setNetBizIncome(preset.netBizIncome);
+    }
 
-    const baseCap = baseCapFor(status);
-    const threshold = thresholdFor(status);
-    const reduction = magiValue > threshold ? Math.floor((magiValue - threshold) / 1000) * 100 : 0;
-    const phasedCap = Math.max(0, baseCap - reduction);
-    const seCap = selfEmployed ? safe(netBizIncome) : Number.POSITIVE_INFINITY;
-    const allowableDeduction = Math.min(annualTips, phasedCap, seCap);
-    const annualSavings = allowableDeduction * bracketRate;
-    const perPaycheckSavings = annualSavings / periodsPerYear;
-    const ineligible = status === "mfs";
+    const deduction = computeTipTaxDeduction({
+        tipsPerPeriod,
+        periods,
+        status,
+        magi,
+        bracket,
+        selfEmployed,
+        netBizIncome,
+    });
 
-    const hours = safe(shiftHours);
-    const cash = safe(cashWage);
-    const tips = safe(shiftTips);
-    const minWage = safe(stateMin);
-    const totalComp = hours > 0 ? cash * hours + tips : 0;
-    const effectiveHourly = hours > 0 ? totalComp / hours : 0;
-    const requiredComp = minWage * hours;
-    const makeUpPay = hours > 0 ? Math.max(0, requiredComp - totalComp) : 0;
-    const maxCreditPerHour = Math.max(0, minWage - cash);
-    const creditApplied = hours > 0 ? Math.min(maxCreditPerHour, tips / hours) : 0;
-    const compliant = makeUpPay <= 0;
+    const wage = computeTippedWageCompliance({
+        cashWage,
+        stateMin,
+        shiftHours,
+        shiftTips,
+    });
 
     function applyPreset(key: string) {
         setPresetKey(key);
@@ -197,9 +197,9 @@ export default function NoTaxOnTipsCalculator() {
         if (typeof window === "undefined") return;
         const p = new URLSearchParams({
             tips: String(safe(tipsPerPeriod)),
-            freq: String(periodsPerYear),
+            freq: String(deduction.periodsPerYear),
             status,
-            magi: String(magiValue),
+            magi: String(safe(magi)),
             bracket: String(bracket),
             se: selfEmployed ? "1" : "0",
             netbiz: String(safe(netBizIncome)),
@@ -243,15 +243,57 @@ export default function NoTaxOnTipsCalculator() {
 
             {tab === "deduction" && (
                 <div className="space-y-5">
+                    {/* 三职业一键预设 */}
+                    <div className="space-y-2 border-b border-white/10 pb-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                            <span className="uppercase tracking-wider text-slate-400">
+                                Quick Occupation Presets (2026–2027)
+                            </span>
+                            <span className="text-amber-300">
+                                Estimate only — not tax advice
+                            </span>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            {TIP_OCCUPATION_PRESETS.map((preset) => (
+                                <button
+                                    key={preset.key}
+                                    type="button"
+                                    data-ntt-preset={preset.key}
+                                    onClick={() => applyOccupationPreset(preset)}
+                                    className={`px-3 py-2.5 rounded-xl text-left font-mono text-xs transition border ${
+                                        occupationKey === preset.key
+                                            ? "border-[var(--neon-pink)] bg-[var(--neon-pink)]/15 text-white"
+                                            : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:border-[var(--neon-cyan)]/50"
+                                    }`}
+                                >
+                                    <span className="block font-bold">{preset.label}</span>
+                                    <span className="block text-[11px] text-[var(--neon-cyan)]">{preset.note}</span>
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <Field
                             id="nttTips"
                             label="Voluntary Reported Tips per Pay Period ($)"
                             value={tipsPerPeriod}
-                            onChange={setTipsPerPeriod}
+                            onChange={(v) => {
+                                setOccupationKey("");
+                                setTipsPerPeriod(v);
+                            }}
                             step={10}
                         />
-                        <Field id="nttMagi" label="Estimated Annual MAGI ($)" value={magi} onChange={setMagi} step={1000} />
+                        <Field
+                            id="nttMagi"
+                            label="Estimated Annual MAGI ($)"
+                            value={magi}
+                            onChange={(v) => {
+                                setOccupationKey("");
+                                setMagi(v);
+                            }}
+                            step={1000}
+                        />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -262,7 +304,10 @@ export default function NoTaxOnTipsCalculator() {
                             <select
                                 id="nttFreq"
                                 value={periods}
-                                onChange={(e) => setPeriods(Number(e.target.value) || 26)}
+                                onChange={(e) => {
+                                    setOccupationKey("");
+                                    setPeriods(Number(e.target.value) || 26);
+                                }}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                             >
                                 {FREQUENCIES.map((f) => (
@@ -279,7 +324,10 @@ export default function NoTaxOnTipsCalculator() {
                             <select
                                 id="nttStatus"
                                 value={status}
-                                onChange={(e) => setStatus(e.target.value as FilingStatus)}
+                                onChange={(e) => {
+                                    setOccupationKey("");
+                                    setStatus(e.target.value as TipFilingStatus);
+                                }}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                             >
                                 {STATUSES.map((s) => (
@@ -296,7 +344,10 @@ export default function NoTaxOnTipsCalculator() {
                             <select
                                 id="nttBracket"
                                 value={bracket}
-                                onChange={(e) => setBracket(Number(e.target.value) || 12)}
+                                onChange={(e) => {
+                                    setOccupationKey("");
+                                    setBracket(Number(e.target.value) || 12);
+                                }}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                             >
                                 {BRACKETS.map((b) => (
@@ -314,7 +365,10 @@ export default function NoTaxOnTipsCalculator() {
                                 id="nttSe"
                                 type="checkbox"
                                 checked={selfEmployed}
-                                onChange={(e) => setSelfEmployed(e.target.checked)}
+                                onChange={(e) => {
+                                    setOccupationKey("");
+                                    setSelfEmployed(e.target.checked);
+                                }}
                                 className="h-4 w-4 rounded border-white/20 bg-slate-900"
                             />
                             Self-employed: also cap the deduction at net income from the tipped trade
@@ -325,7 +379,10 @@ export default function NoTaxOnTipsCalculator() {
                                     id="nttNetBiz"
                                     label="Net Tipped Business Income ($)"
                                     value={netBizIncome}
-                                    onChange={setNetBizIncome}
+                                    onChange={(v) => {
+                                        setOccupationKey("");
+                                        setNetBizIncome(v);
+                                    }}
                                     step={500}
                                 />
                             </div>
@@ -333,15 +390,15 @@ export default function NoTaxOnTipsCalculator() {
                     </div>
 
                     <div className="result-glow rounded-xl border border-[var(--neon-cyan)]/35 bg-slate-950/85 p-5 grid grid-cols-2 lg:grid-cols-4 gap-4">
-                        <Stat label="Annual Reported Tips" value={money(annualTips)} note={`${periodsPerYear} pay periods`} tone="white" />
-                        <Stat label="Allowable Deduction" value={money(allowableDeduction)} note={`cap ${money(phasedCap)}`} tone="cyan" />
-                        <Stat label="Annual Federal Tax Savings" value={money(annualSavings)} note={`${bracket}% bracket`} tone="green" />
-                        <Stat label="Per-Paycheck Equivalent" value={money(perPaycheckSavings)} note="annual / periods" tone="pink" />
+                        <Stat label="Annual Reported Tips" value={money(deduction.annualTips)} note={`${deduction.periodsPerYear} pay periods`} tone="white" />
+                        <Stat label="Allowable Deduction" value={money(deduction.allowableDeduction)} note={`cap ${money(deduction.phasedCap)}`} tone="cyan" />
+                        <Stat label="Annual Federal Tax Savings" value={money(deduction.annualSavings)} note={`${bracket}% bracket`} tone="green" />
+                        <Stat label="Per-Paycheck Equivalent" value={money(deduction.perPaycheckSavings)} note="annual / periods" tone="pink" />
                     </div>
 
                     <div className="rounded-xl border border-[var(--neon-pink)]/30 bg-slate-950/70 p-4 space-y-2 text-xs text-slate-300">
                         <div className="font-mono uppercase tracking-wider text-[var(--neon-pink)]">
-                            Schedule 1-A Mechanics
+                            Schedule 1-A Mechanics (2026–2027)
                         </div>
                         <p>
                             Annual cap <span className="font-mono text-white">$25,000</span> per return for Single, Head of
@@ -349,7 +406,7 @@ export default function NoTaxOnTipsCalculator() {
                             Married Filing Separately. MAGI phaseout removes{" "}
                             <span className="font-mono text-white">$100</span> for each full{" "}
                             <span className="font-mono text-white">$1,000</span> above{" "}
-                            <span className="font-mono text-white">{money(threshold)}</span>. FICA at{" "}
+                            <span className="font-mono text-white">{money(deduction.threshold)}</span>. FICA at{" "}
                             <span className="font-mono text-white">7.65%</span> is still due on all tips.
                         </p>
                     </div>
@@ -411,25 +468,30 @@ export default function NoTaxOnTipsCalculator() {
                     </div>
 
                     <div className="result-glow rounded-xl border border-[var(--neon-cyan)]/35 bg-slate-950/85 p-5 grid grid-cols-2 lg:grid-cols-4 gap-4">
-                        <Stat label="Effective Hourly Rate" value={`${money(effectiveHourly)}/hr`} note="cash + tips / hours" tone="cyan" />
-                        <Stat label="Tip Credit Applied" value={`${money(creditApplied)}/hr`} note={`max ${money(maxCreditPerHour)}/hr`} tone="pink" />
-                        <Stat label="Total Shift Compensation" value={money(totalComp)} note={`required ${money(requiredComp)}`} tone="white" />
-                        <Stat label="Employer Make-Up Pay" value={money(makeUpPay)} note={compliant ? "no shortfall" : "employer owes"} tone={compliant ? "green" : "pink"} />
+                        <Stat label="Effective Hourly Rate" value={`${money(wage.effectiveHourly)}/hr`} note="cash + tips / hours" tone="cyan" />
+                        <Stat label="Tip Credit Applied" value={`${money(wage.creditApplied)}/hr`} note={`max ${money(wage.maxCreditPerHour)}/hr`} tone="pink" />
+                        <Stat label="Total Shift Compensation" value={money(wage.totalComp)} note={`required ${money(wage.requiredComp)}`} tone="white" />
+                        <Stat
+                            label="Employer Make-Up Pay"
+                            value={money(wage.makeUpPay)}
+                            note={wage.compliant ? "no shortfall" : "employer owes"}
+                            tone={wage.compliant ? "green" : "pink"}
+                        />
                     </div>
 
-                    {!compliant && (
+                    {!wage.compliant && (
                         <div className="flex items-start gap-2 rounded-xl border border-amber-400/40 bg-amber-500/10 p-4 text-xs text-amber-200">
                             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                             <span>
                                 Cash wage plus tips falls below the applicable minimum. The employer must pay make-up
-                                wages of {money(makeUpPay)} for this shift to reach {money(minWage)} per hour.
+                                wages of {money(wage.makeUpPay)} for this shift to reach {money(safe(stateMin))} per hour.
                             </span>
                         </div>
                     )}
                 </div>
             )}
 
-            {ineligible && tab === "deduction" && (
+            {deduction.ineligible && tab === "deduction" && (
                 <div className="rounded-xl border border-amber-400/40 bg-amber-500/10 p-4 text-xs text-amber-200">
                     Married Filing Separately returns are ineligible for the qualified tips deduction under IRS Schedule
                     1-A, so the allowable deduction is $0.00.
