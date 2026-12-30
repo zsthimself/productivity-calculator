@@ -1,5 +1,5 @@
 /**
- * @INPUT: window.pvuv (st-analytics.win/f.js) 与 window.clarity 全局探针队列
+ * @INPUT: window.pvuv (www.pvuv.ai/f.js) 与 window.clarity 全局探针队列
  * @OUTPUT: 导出 trackPvuvEvent, trackToolUse, trackCalcComplete, trackAffClick
  * @POS: src/lib/analytics.ts — 04号站转化可观测性统一埋点层 (BL-052 / BL-008 / GFW-03)
  *
@@ -53,7 +53,7 @@ function extractTargetHost(rawUrl?: string): string | undefined {
 }
 
 /**
- * 向 st-analytics.win (PVUV) 发送自定义目标事件；若 defer 脚本尚未就绪则写入 window.pvuv.q 等待回放。
+ * 向 pvuv.ai (PVUV 线上版) 发送自定义目标事件；若 defer 脚本尚未就绪则写入 window.pvuv.q 等待回放。
  * 严禁传入用户输入的数字、隐私内容或个人身份信息 (PII)。
  */
 export function trackPvuvEvent(

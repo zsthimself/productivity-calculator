@@ -95,9 +95,9 @@ export default function RootLayout({
       <head>
         <script
           defer
-          src="https://st-analytics.win/f.js"
-          data-site="FTQtoiYB"
-          data-api="https://in.st-analytics.win"
+          src="https://www.pvuv.ai/f.js"
+          data-site="bi4TZ67e"
+          data-api="https://in.pvuv.ai"
         />
         <script
           type="application/ld+json"

@@ -123,10 +123,8 @@ export default function PrivacyPolicyPage() {
               other information.
             </p>
             <p>
-              We also use a lightweight first-party anonymous analytics service (<code className="text-[var(--neon-cyan)]">st-analytics.win</code>,
-              setting anonymous session identifiers <code className="text-[var(--neon-cyan)]">_pv_id</code>,{" "}
-              <code className="text-[var(--neon-cyan)]">_pv_sid</code>, and{" "}
-              <code className="text-[var(--neon-cyan)]">_pv_ft</code>) strictly to measure aggregate traffic quality,
+              We also use a lightweight privacy-focused anonymous analytics service (<code className="text-[var(--neon-cyan)]">pvuv.ai</code>,
+              setting anonymous session identifiers) strictly to measure aggregate traffic quality,
               page dwell time, and anonymous tool interaction events (<code className="text-[var(--neon-cyan)]">tool_use</code>,{" "}
               <code className="text-[var(--neon-cyan)]">calc_complete</code>, and{" "}
               <code className="text-[var(--neon-cyan)]">aff_click</code>) using tool identifiers only. No personally

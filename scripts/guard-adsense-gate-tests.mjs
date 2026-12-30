@@ -202,13 +202,25 @@ export function runAdSenseGateTests(targetRoot, loadTsLibModule, { withFixture, 
   const htmlFiles = walkHtmlFiles(outDir);
   ok("out/ has >= 360 built HTML files", htmlFiles.length >= 360);
   const leaked = [];
+  const legacyPvuvLeaked = [];
   for (const abs of htmlFiles) {
     const html = fs.readFileSync(abs, "utf8");
     if (/adsbygoogle\.js|pagead2\.googlesyndication\.com/i.test(html)) {
       leaked.push(path.relative(targetRoot, abs).replace(/\\/g, "/"));
     }
+    if (/st-analytics\.win|FTQtoiYB/i.test(html)) {
+      legacyPvuvLeaked.push(path.relative(targetRoot, abs).replace(/\\/g, "/"));
+    }
   }
   eq(`0 built HTML files contain static adsbygoogle.js (leaked: ${leaked.join(",")})`, leaked.length, 0);
+  eq(`0 built HTML files contain legacy st-analytics.win/FTQtoiYB (leaked: ${legacyPvuvLeaked.join(",")})`, legacyPvuvLeaked.length, 0);
+
+  const indexHtml = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
+  ok("out/index.html mounts hosted pvuv.ai/f.js", indexHtml.includes('src="https://www.pvuv.ai/f.js"'));
+  ok("out/index.html sets data-site=bi4TZ67e", indexHtml.includes('data-site="bi4TZ67e"'));
+  ok("out/index.html sets data-api=https://in.pvuv.ai", indexHtml.includes('data-api="https://in.pvuv.ai"'));
+  const privacyHtml = fs.readFileSync(path.join(outDir, "privacy.html"), "utf8");
+  ok("out/privacy.html discloses pvuv.ai", privacyHtml.includes("pvuv.ai"));
 
   const html404 = fs.readFileSync(path.join(outDir, "404.html"), "utf8");
   ok(
