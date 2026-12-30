@@ -25,7 +25,8 @@ export default function ProductivityLunchBreakSeoContent() {
                 </p>
                 <p>
                     A <strong>lunch break calculator</strong> always works from net paid minutes rather than the raw
-                    clock span, so identical output is never scored against unpaid time.
+                    clock span, so identical output is never scored against unpaid time—treating the excluded meal
+                    period cleanly as a separate non productive time calculation rather than an idle work gap.
                 </p>
             </section>
 

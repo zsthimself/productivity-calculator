@@ -114,7 +114,7 @@ export default function TimeEfficiencySeoContent() {
             In industrial engineering, agile software planning, and corporate operations, teams <strong className="text-white">calculating work efficiency</strong> use our{" "}
             <strong className="text-white">time efficiency calculator</strong> to compare an expected time budget
             (standard time) against real execution duration (actual time), or to <strong className="text-white">calculate parts per hour</strong> against cycle targets. Because finishing faster represents
-            stronger performance, standard time sits in the numerator while actual time sits in the denominator.
+            stronger performance, standard time sits in the numerator while actual time sits in the denominator—allowing you to check time efficiency online directly in your browser without setting up a spreadsheet.
           </p>
 
           <div className="neon-border rounded-xl p-6 text-center my-6 bg-[var(--bg-elevated)]/70">
@@ -158,8 +158,9 @@ export default function TimeEfficiencySeoContent() {
                 Why Shift Utilization Caps at 100%
               </h3>
               <p className="text-xs md:text-sm text-[var(--text-secondary)]">
-                Shift utilization divides productive focus hours by total scheduled shift hours. Because breaks,
-                standups, and setup delays consume part of the clock, most teams target 80%–90% utilization.
+                When converting shift logs into efficiency calculator hours, utilization divides productive focus hours
+                by total scheduled shift hours. Because breaks, standups, and setup delays consume part of the clock,
+                most teams target 80%–90% utilization.
               </p>
             </div>
           </div>

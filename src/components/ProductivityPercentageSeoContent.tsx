@@ -60,8 +60,9 @@ export default function ProductivityPercentageSeoContent() {
                             Productivity % = (Productive Mins ÷ Net Paid Shift Mins) × 100
                         </p>
                         <p className="text-xs">
-                            Best for healthcare clinicians, consultants, agencies, and hourly service teams where
-                            utilization of paid shift time determines profitability.
+                            Use this formula to calculate productivity rate for healthcare clinicians, consultants,
+                            agencies, and hourly service teams where utilization of paid shift time determines
+                            profitability.
                         </p>
                     </div>
                     <div className="p-4 rounded-xl bg-slate-900/70 border border-white/10 space-y-2">

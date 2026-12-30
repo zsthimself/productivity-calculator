@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 Node 内置 assert/fs/path；由 scripts/test-arch-guard.mjs 传入 targetRoot 调用
- * [OUTPUT]: 导出 runBl212Tests(targetRoot)、runBl293Tests(targetRoot)、runBl317Tests(targetRoot)、runBl319Tests(targetRoot) 与 runBl322Tests(targetRoot, loadTsLibModule) —— 基于静态构建产物 out/*.html 的 SEO/SSR 断言
+ * [OUTPUT]: 导出 runBl212Tests(targetRoot)、runBl293Tests(targetRoot)、runBl317Tests(targetRoot)、runBl319Tests(targetRoot)、runBl322Tests(targetRoot, loadTsLibModule)、runBl327Tests 与 runItem115Y245Tests(targetRoot) —— 基于静态构建产物 out/*.html 的 SEO/SSR 断言
  * [POS]: scripts/ 的 HTML 产物断言模块（为 scripts/test-arch-guard.mjs 保持 ≤800 行预算而拆出，仍由 npm run test:guard 唯一入口执行）
  * [PROTOCOL]: 新增/调整断言时同步更新 scripts/test-arch-guard.mjs 的调用计数与输出
  */
@@ -606,11 +606,9 @@ export function runBl322Tests(targetRoot, loadTsLibModule) {
     ok(`inbound ${target} from ${src} "${anchor}"`, hasAnchor(rd(`out/${src}.html`), `/calculator/${target}`, anchor));
   }
 
-  // ---------- Zero unapproved body_gap_checks strings on the 3 pages (BL-324 approved efficiency calculator time on time-efficiency and therapist productivity calculator with lunch on productivity-percentage) ----------
+  // ---------- Zero unapproved body_gap_checks strings on the 3 pages (BL-324 & Item 115 Y4/Y5 approved scoped exemptions) ----------
   const forbiddenBase = [
     "efficiency time",
-    "time efficiency online",
-    "calculate productivity rate",
     "productivity rate formula",
     "warehouse units per hour benchmark",
     "productivity calculation",
@@ -618,8 +616,14 @@ export function runBl322Tests(targetRoot, loadTsLibModule) {
   for (const [label, html] of [["time-efficiency", teHtml], ["employee-burden-rate", ebrHtml], ["productivity-percentage", ppHtml]]) {
     const lower = dec(html).toLowerCase();
     for (const phrase of forbiddenBase) ok(`${label} zero body_gap "${phrase}"`, !lower.includes(phrase));
-    if (label !== "time-efficiency") ok(`${label} zero body_gap "efficiency calculator time"`, !lower.includes("efficiency calculator time"));
-    if (label !== "productivity-percentage") ok(`${label} zero body_gap "therapist productivity calculator with lunch"`, !lower.includes("therapist productivity calculator with lunch"));
+    if (label !== "time-efficiency") {
+      ok(`${label} zero body_gap "efficiency calculator time"`, !lower.includes("efficiency calculator time"));
+      ok(`${label} zero body_gap "time efficiency online"`, !lower.includes("time efficiency online"));
+    }
+    if (label !== "productivity-percentage") {
+      ok(`${label} zero body_gap "therapist productivity calculator with lunch"`, !lower.includes("therapist productivity calculator with lunch"));
+      ok(`${label} zero body_gap "calculate productivity rate"`, !lower.includes("calculate productivity rate"));
+    }
   }
 
   // ---------- Redlines ----------
@@ -690,6 +694,89 @@ export function runBl322Tests(targetRoot, loadTsLibModule) {
     ok("runtime 52000/2080 = 25", 52000 / 2080 === 25);
     ok("runtime 72800/2080 = 35", 72800 / 2080 === 35);
     ok("runtime 93600/2080 = 45", 93600 / 2080 === 45);
+  }
+  return n;
+}
+
+export function runItem115Y245Tests(targetRoot) {
+  let n = 0;
+  const ok = (label, cond) => { assert.ok(cond, `ITEM115_Y245 [${label}]`); n += 1; };
+  const eq = (label, actual, expected) => { assert.ok(Object.is(actual, expected), `ITEM115_Y245 [${label}]: expected ${String(expected)}, got ${String(actual)}`); n += 1; };
+  const rd = (rel) => fs.readFileSync(path.join(targetRoot, rel), "utf8");
+  const dec = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&nbsp;/g, " ").replace(/&#8211;|&ndash;/g, "–").replace(/&#8212;|&mdash;/g, "—");
+  const norm = (s) => s.replace(/\s+/g, " ").trim();
+  const titleOf = (h) => dec((/<title>([^<]*)<\/title>/.exec(h) || [])[1] || "");
+  const h1Of = (h) => dec(norm(((/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(h) || [])[1] || "").replace(/<[^>]+>/g, " ")));
+  const descOf = (h) => {
+    for (const tag of h.match(/<meta\b[^>]*>/gi) || []) {
+      if (/\bname\s*=\s*["']description["']/i.test(tag)) {
+        const m = /\bcontent\s*=\s*"([^"]*)"/i.exec(tag);
+        if (m) return dec(m[1]);
+      }
+    }
+    return "";
+  };
+  const canonicalOf = (h) => (/<link rel="canonical" href="([^"]+)"/.exec(h) || [])[1] || "";
+  const noindexOf = (h) => /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*\bnoindex\b[^"']*["']/i.test(h) || /<meta\b[^>]*content=["'][^"']*\bnoindex\b[^"']*["'][^>]*name=["']robots["']/i.test(h);
+  const mainOf = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "").replace(/<header[\s\S]*?<\/header>/gi, "").replace(/<footer[\s\S]*?<\/footer>/gi, "");
+  const visibleOf = (h) => norm(dec(mainOf(h).replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ")));
+
+  const specs = [
+    {
+      slug: "logistics",
+      title: "UPH Calculator: Warehouse Units Per Hour & Pick Rate (Free)",
+      h1: "UPH Calculator (Units Per Hour)",
+      desc: "Free warehouse UPH calculator: enter units picked, labor hours and shifts to calculate units per hour, pick rate benchmarks and labor cost per order.",
+      required: ["how to calculate uph", "uph calculation", "units per hour calculator", "warehouse units per hour benchmark"],
+      absent: ["efficiency calculator hours", "time efficiency online", "non productive time calculation", "calculate productivity rate"],
+    },
+    {
+      slug: "time-efficiency",
+      title: "Time Efficiency Calculator: Task Time, Formula & % Saved",
+      h1: "Time Efficiency Calculator",
+      desc: "Free time efficiency calculator: compare standard vs actual shift hours, calculate weekly time saved and utilization percentage with instant CSV export.",
+      required: ["efficiency calculator hours", "time efficiency online", "efficiency calculator time"],
+      absent: ["uph calculation", "how to calculate uph", "units per hour calculator", "non productive time calculation", "calculate productivity rate"],
+    },
+    {
+      slug: "productivity-percentage",
+      title: "Productivity Percentage Calculator — Formula & Shift Score",
+      h1: "Productivity Percentage Calculator",
+      desc: "Free productivity percentage calculator: score actual output vs target, with 2026 industry percentile benchmarks for SNF, PT, warehouse and call center.",
+      required: ["calculate productivity rate", "therapist productivity calculator with lunch"],
+      absent: ["non productive time calculation", "uph calculation", "how to calculate uph", "units per hour calculator"],
+    },
+    {
+      slug: "productivity-with-lunch-break",
+      title: "Productivity Calculator With Lunch Break — Free & Instant",
+      h1: "Productivity Calculator With Lunch Break",
+      desc: "Enter start time, end time and lunch minutes to get paid hours and productivity %. Free, 30/45/60-min presets, no signup.",
+      required: ["non productive time calculation", "therapy productivity calculator with lunch"],
+      absent: ["calculate productivity rate", "uph calculation", "how to calculate uph", "units per hour calculator"],
+    },
+  ];
+  const blocked = ["snf-productivity", "ppd calculator nursing home", "nursing home ppd calculator", "snf ability value calculator", "premier therapy", "productiviteit berekenen", "link gift card", "virtualgift", "ideogram 4.6 dev nsfw"];
+
+  const industries = JSON.parse(rd("src/data/industries.json"));
+  eq("LIVE_CALCULATOR_COUNT stays 69", industries.filter((x) => x.slug !== "therapy").length, 69);
+  if (!specs.every((s) => fs.existsSync(path.join(targetRoot, `out/calculator/${s.slug}.html`)))) return n;
+
+  for (const s of specs) {
+    const html = rd(`out/calculator/${s.slug}.html`);
+    const vis = visibleOf(html).toLowerCase();
+    eq(`${s.slug} title locked`, titleOf(html), s.title);
+    eq(`${s.slug} h1 locked`, h1Of(html), s.h1);
+    eq(`${s.slug} desc locked`, descOf(html), s.desc);
+    eq(`${s.slug} canonical locked`, canonicalOf(html), `https://productivitycalculator.work/calculator/${s.slug}`);
+    ok(`${s.slug} EN indexable`, !noindexOf(html));
+    ok(`${s.slug} /es noindex`, noindexOf(rd(`out/es/calculator/${s.slug}.html`)));
+    ok(`${s.slug} zero static adsbygoogle.js`, !/adsbygoogle\.js|pagead2\.googlesyndication\.com/i.test(html));
+    eq(`${s.slug} zero rel=sponsored`, (html.match(/\brel\s*=\s*["'][^"']*\bsponsored\b[^"']*["']/gi) || []).length, 0);
+    for (const ph of s.required) ok(`${s.slug} renders "${ph}"`, vis.includes(ph));
+    for (const ph of s.absent) ok(`${s.slug} excludes cross-page "${ph}"`, !vis.includes(ph));
+    for (const bad of blocked) ok(`${s.slug} zero blocked "${bad}"`, !vis.includes(bad));
+    ok(`${s.slug} zero standalone "ppd"`, !/\bppd\b/.test(vis));
+    ok(`${s.slug} zero standalone "productivity cal"`, !/\bproductivity cal\b/.test(vis));
   }
   return n;
 }

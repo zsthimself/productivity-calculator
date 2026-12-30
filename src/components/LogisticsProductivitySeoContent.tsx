@@ -56,7 +56,7 @@ export default function LogisticsProductivitySeoContent() {
           <span>The Core Mathematics: 3 Critical Warehouse &amp; Logistics Formulas</span>
         </h2>
         <p className="text-sm text-muted-foreground">
-          Modern warehouse management systems (WMS) and industrial engineering protocols rely on three foundational mathematical equations to assess facility labor efficiency and shipping margins:
+          If you are checking how to calculate UPH inside a warehouse management system (WMS) or running a quick UPH calculation before a shift briefing, this units per hour calculator relies on three foundational mathematical equations to assess facility labor efficiency and shipping margins:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
