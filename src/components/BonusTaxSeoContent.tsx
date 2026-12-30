@@ -164,6 +164,10 @@ export default function BonusTaxSeoContent() {
                     <Link href="/calculator/overtime-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Overtime Pay Calculator
                     </Link>
+                    . Earning voluntary tips alongside bonuses? Check our{" "}
+                    <Link href="/calculator/no-tax-on-tips" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        2026–2027 tip tax savings estimator
+                    </Link>
                     .
                 </p>
             </div>

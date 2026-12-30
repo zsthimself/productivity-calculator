@@ -1,83 +1,24 @@
 /**
- * [INPUT]: React useState/useEffect, lucide-react 图标, URL 查询参数（可分享报价）
- * [OUTPUT]: PressureWashingPricingCalculator 四类表面单价速查与报价计算器（面积 / 表面 / 污渍 / 楼层 / 最低上门费 / 附加项 / 地区乘数）
- * [POS]: src/components/PressureWashingPricingCalculator.tsx 为 /calculator/pressure-washing-pricing 提供高压清洗报价核算
- * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ * [INPUT]: React useState/useEffect, lucide-react 图标, src/lib/pressureWashingPricing 纯计算内核, URL 查询参数
+ * [OUTPUT]: PressureWashingPricingCalculator —— 3 档典型工况一键预设 + 五类表面单价速查与报价计算器（面积/污渍/楼层/地区/最低上门费/附加项）
+ * [POS]: src/components/PressureWashingPricingCalculator.tsx 为 /calculator/pressure-washing-pricing 提供高压清洗报价核算（BL-327）
+ * [PROTOCOL]: 变更时更新此头部，并维持 A01 存量 <input type="number"> <= 1
  */
 "use client";
 
 import React, { useEffect, useState } from "react";
 import { Calculator as CalcIcon, Link2, Check, Copy } from "lucide-react";
-
-interface SurfacePreset {
-    value: string;
-    label: string;
-    low: number;
-    target: number;
-    high: number;
-    sqftPerHour: number;
-    method: string;
-}
-
-const SURFACES: SurfacePreset[] = [
-    {
-        value: "driveway",
-        label: "Driveway / Concrete",
-        low: 0.2,
-        target: 0.28,
-        high: 0.4,
-        sqftPerHour: 350,
-        method: "Surface cleaner, 3,000–4,000 PSI",
-    },
-    {
-        value: "siding",
-        label: "House Siding (Soft Wash)",
-        low: 0.3,
-        target: 0.42,
-        high: 0.6,
-        sqftPerHour: 250,
-        method: "Soft wash under 500 PSI + biocide",
-    },
-    {
-        value: "deck",
-        label: "Wood / Composite Deck & Fence",
-        low: 0.35,
-        target: 0.5,
-        high: 0.7,
-        sqftPerHour: 200,
-        method: "Low pressure, wood-safe nozzle",
-    },
-    {
-        value: "roof",
-        label: "Roof Soft Wash",
-        low: 0.35,
-        target: 0.52,
-        high: 0.75,
-        sqftPerHour: 180,
-        method: "Soft wash only, no surface cleaner",
-    },
-];
-
-const SOIL_LEVELS = [
-    { value: "light", label: "Light (dust, pollen)", mult: 1.0 },
-    { value: "moderate", label: "Moderate (visible mildew)", mult: 1.2 },
-    { value: "heavy", label: "Heavy (algae, oil, neglect)", mult: 1.45 },
-];
-
-const STORIES = [
-    { value: "1", label: "1-Story", mult: 1.0 },
-    { value: "2", label: "2-Story", mult: 1.18 },
-    { value: "3", label: "3-Story+", mult: 1.35 },
-];
-
-const REGIONS = [
-    { value: "low", label: "Low Cost Metro (0.88x)", mult: 0.88 },
-    { value: "us", label: "US Average (1.00x)", mult: 1.0 },
-    { value: "high", label: "High-Cost Metro (1.25x)", mult: 1.25 },
-];
-
-const CHEMICAL_PER_SQFT = 0.05;
-const SEALER_PER_SQFT = 0.18;
+import {
+    CHEMICAL_PER_SQFT,
+    PRESSURE_WASHING_PRESETS,
+    PRESSURE_WASHING_SURFACES,
+    REGION_TIERS,
+    SEALER_PER_SQFT,
+    SOIL_LEVELS,
+    STORY_LEVELS,
+    computePressureWashingQuote,
+    type PressureWashingJobPreset,
+} from "@/lib/pressureWashingPricing";
 
 function money(n: number): string {
     const sign = n < 0 ? "-" : "";
@@ -94,11 +35,6 @@ function num(n: number, digits = 2): string {
 
 function safe(n: number): number {
     return Number.isFinite(n) ? Math.max(0, n) : 0;
-}
-
-function clamp(n: number, lo: number, hi: number): number {
-    if (!Number.isFinite(n)) return lo;
-    return Math.min(hi, Math.max(lo, n));
 }
 
 interface FieldProps {
@@ -157,13 +93,14 @@ function Stat({ label, value, note, tone = "white" }: StatProps) {
 }
 
 export default function PressureWashingPricingCalculator() {
+    const [activePreset, setActivePreset] = useState<string>("driveway_2000");
     const [surface, setSurface] = useState<string>("driveway");
-    const [area, setArea] = useState<number>(600);
-    const [soil, setSoil] = useState<string>("moderate");
+    const [area, setArea] = useState<number>(2000);
+    const [soil, setSoil] = useState<string>("light");
     const [stories, setStories] = useState<string>("1");
     const [region, setRegion] = useState<string>("us");
     const [minimum, setMinimum] = useState<number>(175);
-    const [chemical, setChemical] = useState<boolean>(true);
+    const [chemical, setChemical] = useState<boolean>(false);
     const [sealer, setSealer] = useState<boolean>(false);
     const [crewRate, setCrewRate] = useState<number>(60);
 
@@ -182,13 +119,13 @@ export default function PressureWashingPricingCalculator() {
                 setter(Math.max(0, v));
             };
             const s = p.get("surface");
-            if (s && SURFACES.some((x) => x.value === s)) setSurface(s);
+            if (s && PRESSURE_WASHING_SURFACES.some((x) => x.value === s)) setSurface(s);
             const so = p.get("soil");
             if (so && SOIL_LEVELS.some((x) => x.value === so)) setSoil(so);
             const st = p.get("stories");
-            if (st && STORIES.some((x) => x.value === st)) setStories(st);
+            if (st && STORY_LEVELS.some((x) => x.value === st)) setStories(st);
             const r = p.get("region");
-            if (r && REGIONS.some((x) => x.value === r)) setRegion(r);
+            if (r && REGION_TIERS.some((x) => x.value === r)) setRegion(r);
             numParam("area", setArea);
             numParam("min", setMinimum);
             numParam("crew", setCrewRate);
@@ -200,50 +137,41 @@ export default function PressureWashingPricingCalculator() {
         return () => window.clearTimeout(id);
     }, []);
 
-    const preset = SURFACES.find((s) => s.value === surface) ?? SURFACES[0];
-    const soilMult = (SOIL_LEVELS.find((s) => s.value === soil) ?? SOIL_LEVELS[0]).mult;
-    const storyMult = (STORIES.find((s) => s.value === stories) ?? STORIES[0]).mult;
-    const regionMult = (REGIONS.find((r) => r.value === region) ?? REGIONS[1]).mult;
+    function applyJobPreset(job: PressureWashingJobPreset) {
+        setActivePreset(job.key);
+        setSurface(job.surface);
+        setArea(job.area);
+        setSoil(job.soil);
+        setStories(job.stories);
+        setRegion(job.region);
+        setMinimum(job.minimum);
+        setCrewRate(job.crewRate);
+        setChemical(job.chemical);
+        setSealer(job.sealer);
+    }
 
-    const sqFt = safe(area);
-    const minCharge = clamp(minimum, 0, 2000);
-    const laborRate = clamp(crewRate, 0, 2000);
-
-    const multiplier = soilMult * storyMult * regionMult;
-    const addOnPerSqFt = (chemical ? CHEMICAL_PER_SQFT : 0) + (sealer ? SEALER_PER_SQFT : 0);
-    const addOnTotal = sqFt * addOnPerSqFt;
-
-    const rawLow = sqFt * preset.low * multiplier + addOnTotal;
-    const rawTarget = sqFt * preset.target * multiplier + addOnTotal;
-    const rawHigh = sqFt * preset.high * multiplier + addOnTotal;
-
-    const lowQuote = sqFt > 0 ? Math.max(rawLow, minCharge) : 0;
-    const targetQuote = sqFt > 0 ? Math.max(rawTarget, minCharge) : 0;
-    const highQuote = sqFt > 0 ? Math.max(rawHigh, minCharge) : 0;
-    const minimumTriggered = sqFt > 0 && rawTarget < minCharge;
-
-    const perSqFtTarget = sqFt > 0 ? targetQuote / sqFt : 0;
-    const perSqFtLow = sqFt > 0 ? lowQuote / sqFt : 0;
-    const perSqFtHigh = sqFt > 0 ? highQuote / sqFt : 0;
-
-    // Production time: base rate slowed by soil and story access, never below a 0.25 hr floor.
-    const paceFactor = soilMult * (storyMult > 1 ? storyMult : 1);
-    const estimatedHours = sqFt > 0 ? Math.max(0.25, (sqFt / preset.sqftPerHour) * paceFactor) : 0;
-    const effectiveHourly = estimatedHours > 0 ? targetQuote / estimatedHours : 0;
-    const crewCost = estimatedHours * laborRate;
-    const grossMargin = targetQuote - crewCost - addOnTotal;
-    const marginPct = targetQuote > 0 ? (grossMargin / targetQuote) * 100 : 0;
+    const q = computePressureWashingQuote({
+        surface,
+        area,
+        soil,
+        stories,
+        region,
+        minimum,
+        crewRate,
+        chemical,
+        sealer,
+    });
 
     function shareUrl(): string {
         if (typeof window === "undefined") return "";
         const p = new URLSearchParams({
             surface,
-            area: String(sqFt),
+            area: String(q.sqFt),
             soil,
             stories,
             region,
-            min: String(minCharge),
-            crew: String(laborRate),
+            min: String(q.minCharge),
+            crew: String(q.laborRate),
             chem: chemical ? "1" : "0",
             seal: sealer ? "1" : "0",
         });
@@ -264,13 +192,15 @@ export default function PressureWashingPricingCalculator() {
 
     function quoteSummary(): string {
         return [
-            `Pressure Washing Quote — ${preset.label}`,
-            `Area: ${sqFt.toLocaleString("en-US")} sq ft | Soil: ${soil} | Stories: ${stories} | Region: ${region}`,
-            `Low: ${money(lowQuote)} (${rate2(perSqFtLow)}/sq ft)`,
-            `Target: ${money(targetQuote)} (${rate2(perSqFtTarget)}/sq ft)`,
-            `High: ${money(highQuote)} (${rate2(perSqFtHigh)}/sq ft)`,
-            `Estimated time: ${num(estimatedHours)} hrs | Effective rate: ${money(effectiveHourly)}/hr`,
-            minimumTriggered ? `Minimum service charge of ${money(minCharge)} applied.` : "Minimum service charge not triggered.",
+            `Pressure Washing Quote — ${q.preset.label}`,
+            `Area: ${q.sqFt.toLocaleString("en-US")} sq ft | Soil: ${soil} | Stories: ${stories} | Region: ${region}`,
+            `Low: ${money(q.lowQuote)} (${rate2(q.perSqFtLow)}/sq ft)`,
+            `Target: ${money(q.targetQuote)} (${rate2(q.perSqFtTarget)}/sq ft)`,
+            `High: ${money(q.highQuote)} (${rate2(q.perSqFtHigh)}/sq ft)`,
+            `Estimated time: ${num(q.estimatedHours)} hrs | Effective rate: ${money(q.effectiveHourly)}/hr`,
+            q.minimumTriggered
+                ? `Minimum service charge of ${money(q.minCharge)} applied.`
+                : "Minimum service charge not triggered.",
         ].join("\n");
     }
 
@@ -287,12 +217,40 @@ export default function PressureWashingPricingCalculator() {
 
     return (
         <div className="card-neon rounded-2xl p-6 md:p-8 space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 border-b border-white/10 pb-4">
-                {SURFACES.map((s) => (
+            {/* 三档典型工况一键预设 */}
+            <div className="space-y-2 border-b border-white/10 pb-4">
+                <div className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                    Quick Job Presets (Click to Fill &amp; Recalculate)
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {PRESSURE_WASHING_PRESETS.map((job) => (
+                        <button
+                            key={job.key}
+                            type="button"
+                            data-pwp-preset={job.key}
+                            onClick={() => applyJobPreset(job)}
+                            className={`px-3 py-2.5 rounded-xl text-left font-mono text-xs transition border ${
+                                activePreset === job.key
+                                    ? "border-[var(--neon-pink)] bg-[var(--neon-pink)]/15 text-white"
+                                    : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:border-[var(--neon-cyan)]/50"
+                            }`}
+                        >
+                            <span className="block font-bold">{job.label}</span>
+                            <span className="block text-[11px] text-[var(--neon-cyan)]">{job.rateHint}</span>
+                        </button>
+                    ))}
+                </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 border-b border-white/10 pb-4">
+                {PRESSURE_WASHING_SURFACES.map((s) => (
                     <button
                         key={s.value}
                         type="button"
-                        onClick={() => setSurface(s.value)}
+                        onClick={() => {
+                            setActivePreset("");
+                            setSurface(s.value);
+                        }}
                         className={`px-3 py-2 rounded-lg text-xs font-mono font-bold transition text-left ${
                             surface === s.value
                                 ? "bg-[var(--neon-cyan)] text-slate-950 shadow-lg"
@@ -315,10 +273,13 @@ export default function PressureWashingPricingCalculator() {
                     <select
                         id="pwpSurface"
                         value={surface}
-                        onChange={(e) => setSurface(e.target.value)}
+                        onChange={(e) => {
+                            setActivePreset("");
+                            setSurface(e.target.value);
+                        }}
                         className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                     >
-                        {SURFACES.map((s) => (
+                        {PRESSURE_WASHING_SURFACES.map((s) => (
                             <option key={s.value} value={s.value} className="bg-slate-900 text-slate-100">
                                 {s.label} ({rate2(s.low)}–{rate2(s.high)}/sq ft)
                             </option>
@@ -332,7 +293,10 @@ export default function PressureWashingPricingCalculator() {
                     <select
                         id="pwpSoil"
                         value={soil}
-                        onChange={(e) => setSoil(e.target.value)}
+                        onChange={(e) => {
+                            setActivePreset("");
+                            setSoil(e.target.value);
+                        }}
                         className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                     >
                         {SOIL_LEVELS.map((s) => (
@@ -349,10 +313,13 @@ export default function PressureWashingPricingCalculator() {
                     <select
                         id="pwpStories"
                         value={stories}
-                        onChange={(e) => setStories(e.target.value)}
+                        onChange={(e) => {
+                            setActivePreset("");
+                            setStories(e.target.value);
+                        }}
                         className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                     >
-                        {STORIES.map((s) => (
+                        {STORY_LEVELS.map((s) => (
                             <option key={s.value} value={s.value} className="bg-slate-900 text-slate-100">
                                 {s.label} ({s.mult.toFixed(2)}x)
                             </option>
@@ -366,10 +333,13 @@ export default function PressureWashingPricingCalculator() {
                     <select
                         id="pwpRegion"
                         value={region}
-                        onChange={(e) => setRegion(e.target.value)}
+                        onChange={(e) => {
+                            setActivePreset("");
+                            setRegion(e.target.value);
+                        }}
                         className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                     >
-                        {REGIONS.map((r) => (
+                        {REGION_TIERS.map((r) => (
                             <option key={r.value} value={r.value} className="bg-slate-900 text-slate-100">
                                 {r.label}
                             </option>
@@ -379,7 +349,16 @@ export default function PressureWashingPricingCalculator() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <Field id="pwpArea" label="Surface Area (sq ft)" value={area} onChange={setArea} step={50} />
+                <Field
+                    id="pwpArea"
+                    label="Surface Area (sq ft)"
+                    value={area}
+                    onChange={(v) => {
+                        setActivePreset("");
+                        setArea(v);
+                    }}
+                    step={50}
+                />
                 <Field id="pwpMinimum" label="Minimum Service Charge ($)" value={minimum} onChange={setMinimum} step={5} max={2000} />
                 <Field id="pwpCrew" label="Crew Cost per Hour ($)" value={crewRate} onChange={setCrewRate} step={5} max={2000} />
             </div>
@@ -406,13 +385,13 @@ export default function PressureWashingPricingCalculator() {
             </div>
 
             <div className="result-glow rounded-xl border border-[var(--neon-cyan)]/35 bg-slate-950/85 p-5 grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <Stat label="Low Quote" value={money(lowQuote)} note={`${rate2(perSqFtLow)} / sq ft`} tone="white" />
-                <Stat label="Target Quote" value={money(targetQuote)} note={`${rate2(perSqFtTarget)} / sq ft`} tone="cyan" />
-                <Stat label="High Quote" value={money(highQuote)} note={`${rate2(perSqFtHigh)} / sq ft`} tone="pink" />
+                <Stat label="Low Quote" value={money(q.lowQuote)} note={`${rate2(q.perSqFtLow)} / sq ft`} tone="white" />
+                <Stat label="Target Quote" value={money(q.targetQuote)} note={`${rate2(q.perSqFtTarget)} / sq ft`} tone="cyan" />
+                <Stat label="High Quote" value={money(q.highQuote)} note={`${rate2(q.perSqFtHigh)} / sq ft`} tone="pink" />
                 <Stat
                     label="Estimated Time"
-                    value={`${num(estimatedHours)} hrs`}
-                    note={`${money(effectiveHourly)} effective / hr`}
+                    value={`${num(q.estimatedHours)} hrs`}
+                    note={`${money(q.effectiveHourly)} effective / hr`}
                     tone="green"
                 />
             </div>
@@ -420,38 +399,38 @@ export default function PressureWashingPricingCalculator() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
                 <div className="rounded-xl border border-white/10 bg-slate-900/70 p-4 space-y-1">
                     <div className="font-mono uppercase text-[var(--neon-cyan)]">Method</div>
-                    <div className="font-mono text-sm font-bold text-white">{preset.method}</div>
+                    <div className="font-mono text-sm font-bold text-white">{q.preset.method}</div>
                 </div>
                 <div className="rounded-xl border border-white/10 bg-slate-900/70 p-4 space-y-1">
                     <div className="font-mono uppercase text-[var(--neon-cyan)]">Production Rate</div>
-                    <div className="font-mono text-lg font-bold text-white">{preset.sqftPerHour} sq ft / hr</div>
+                    <div className="font-mono text-lg font-bold text-white">{q.preset.sqftPerHour} sq ft / hr</div>
                 </div>
                 <div className="rounded-xl border border-white/10 bg-slate-900/70 p-4 space-y-1">
                     <div className="font-mono uppercase text-[var(--neon-pink)]">Add-On Total</div>
-                    <div className="font-mono text-lg font-bold text-white">{money(addOnTotal)}</div>
+                    <div className="font-mono text-lg font-bold text-white">{money(q.addOnTotal)}</div>
                 </div>
                 <div className="rounded-xl border border-white/10 bg-slate-900/70 p-4 space-y-1">
                     <div className="font-mono uppercase text-[var(--neon-pink)]">Gross Margin</div>
                     <div className="font-mono text-lg font-bold text-white">
-                        {money(grossMargin)} ({num(marginPct, 1)}%)
+                        {money(q.grossMargin)} ({num(q.marginPct, 1)}%)
                     </div>
                 </div>
             </div>
 
             <div
                 className={`rounded-xl border p-4 space-y-2 text-xs ${
-                    minimumTriggered
+                    q.minimumTriggered
                         ? "border-amber-400/50 bg-amber-950/30 text-amber-200"
                         : "border-[var(--neon-pink)]/30 bg-slate-950/70 text-slate-300"
                 }`}
             >
                 <div className="font-mono uppercase tracking-wider text-[var(--neon-pink)]">
-                    {minimumTriggered ? "Minimum Service Charge Triggered" : "Pricing Guard"}
+                    {q.minimumTriggered ? "Minimum Service Charge Triggered" : "Pricing Guard"}
                 </div>
                 <p>
-                    {minimumTriggered
-                        ? `The computed target of ${money(rawTarget)} is below your ${money(minCharge)} minimum, so the quote is floored at the minimum. Raise the area, add a chemical or sealer pass, or keep the minimum as a travel and setup fee.`
-                        : `Area is clamped at zero, so a blank or negative input returns $0.00 instead of a negative quote. Soil (${soilMult.toFixed(2)}x), access (${storyMult.toFixed(2)}x), and region (${regionMult.toFixed(2)}x) multiply the base surface rate of ${rate2(preset.target)}/sq ft.`}
+                    {q.minimumTriggered
+                        ? `The computed target of ${money(q.rawTarget)} is below your ${money(q.minCharge)} minimum, so the quote is floored at the minimum. Raise the area, add a chemical or sealer pass, or keep the minimum as a travel and setup fee.`
+                        : `Area is clamped at zero, so a blank or negative input returns $0.00 instead of a negative quote. Soil (${q.soilMult.toFixed(2)}x), access (${q.storyMult.toFixed(2)}x), and region (${q.regionMult.toFixed(2)}x) multiply the base surface rate of ${rate2(q.preset.target)}/sq ft.`}
                 </p>
             </div>
 

@@ -7,46 +7,24 @@
 import React from "react";
 import Link from "next/link";
 import { pressureWashingPricingFaqs } from "@/lib/schemas/faqs/pressureWashingPricing";
+import { PRESSURE_WASHING_SURFACES } from "@/lib/pressureWashingPricing";
 
-const SURFACE_ROWS = [
-    {
-        surface: "Driveway / Concrete",
-        range: "$0.20 – $0.40 / sq ft",
-        typical: "$0.28",
-        method: "Surface cleaner, 3,000–4,000 PSI",
-        note: "Flat, open, and fast. Oil stains and rust add a degreaser pass.",
-    },
-    {
-        surface: "House Siding (Soft Wash)",
-        range: "$0.30 – $0.60 / sq ft",
-        typical: "$0.42",
-        method: "Soft wash under 500 PSI + biocide",
-        note: "Vinyl, stucco, and brick need low pressure and chemical dwell time.",
-    },
-    {
-        surface: "Wood / Composite Deck & Fence",
-        range: "$0.35 – $0.70 / sq ft",
-        typical: "$0.50",
-        method: "Low pressure, wood-safe nozzle",
-        note: "Furring risk; slower pace and careful board-by-board technique.",
-    },
-    {
-        surface: "Roof Soft Wash",
-        range: "$0.35 – $0.75 / sq ft",
-        typical: "$0.52",
-        method: "Soft wash only, never a surface cleaner",
-        note: "Steep pitch, harness time, and chemical cost drive the premium.",
-    },
-];
+const SURFACE_MATERIAL_ROWS = PRESSURE_WASHING_SURFACES.map((s) => ({
+    surface: s.label,
+    range: `$${s.low.toFixed(2)} – $${s.high.toFixed(2)} / sq ft`,
+    typical: `$${s.target.toFixed(2)}`,
+    method: s.method,
+    note: s.note,
+}));
 
 const REGION_ROWS = [
-    { tier: "Low-cost metro (0.88x)", driveway: "$0.18 – $0.35", siding: "$0.26 – $0.53", note: "Lower wage floors and less travel time between jobs." },
-    { tier: "US average (1.00x)", driveway: "$0.20 – $0.40", siding: "$0.30 – $0.60", note: "The national baseline used by most published rate tables." },
-    { tier: "High-cost metro (1.25x)", driveway: "$0.25 – $0.50", siding: "$0.38 – $0.75", note: "Higher wages, parking costs, and stricter water-runoff rules." },
+    { tier: "Low-cost metro (0.88x)", driveway: "$0.09 – $0.22", siding: "$0.18 – $0.26", note: "Lower wage floors and less travel time between jobs." },
+    { tier: "US average (1.00x)", driveway: "$0.10 – $0.25", siding: "$0.20 – $0.30", note: "The national baseline used by most published 2026–2027 rate tables." },
+    { tier: "High-cost metro (1.25x)", driveway: "$0.13 – $0.31", siding: "$0.25 – $0.38", note: "Higher wages, parking costs, and stricter water-runoff rules." },
 ];
 
 const STEP_ROWS = [
-    { step: "1. Base surface rate", formula: "Area x $/sq ft for the surface", note: "Driveway $0.28, siding $0.42, deck $0.50, roof $0.52 as targets." },
+    { step: "1. Base surface rate", formula: "Area x $/sq ft for the surface", note: "Driveway $0.15, siding $0.25, commercial $0.32, deck $0.38, roof $0.45 as targets." },
     { step: "2. Soil multiplier", formula: "x 1.00 / 1.20 / 1.45", note: "Light dust, moderate mildew, heavy algae or oil." },
     { step: "3. Access multiplier", formula: "x 1.00 / 1.18 / 1.35", note: "One story, two stories, three stories or higher." },
     { step: "4. Regional tier", formula: "x 0.88 / 1.00 / 1.25", note: "Low-cost metro, US average, high-cost metro." },
@@ -106,14 +84,13 @@ export default function PressureWashingPricingSeoContent() {
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-                    Pressure Washing Cost per Square Foot by Surface Type
+                    2026–2027 Surface Material Pricing Table
                 </h2>
                 <p>
                     The biggest mistake in a pressure washing bid is treating every square foot the same. Concrete is
-                    forgiving: a surface cleaner covers 350 square feet an hour and the only real variables are oil
-                    stains and rust. Siding is the opposite: the pressure has to stay low, the chemical has to dwell, and
-                    the operator has to work around windows, trim, and landscaping, so production drops to roughly 250
-                    square feet an hour and the rate per square foot rises accordingly.
+                    forgiving: a surface cleaner covers 350 square feet an hour and starts at $0.10–$0.25/sq ft on open
+                    residential flatwork. Siding is slower ($0.20–$0.30/sq ft base): pressure stays low, chemicals dwell,
+                    and the crew works around windows, trim, and landscaping.
                 </p>
                 <div className="overflow-x-auto rounded-xl border border-white/10">
                     <table className="w-full text-left text-sm">
@@ -127,7 +104,7 @@ export default function PressureWashingPricingSeoContent() {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-white/10 text-xs md:text-sm">
-                            {SURFACE_ROWS.map((r) => (
+                            {SURFACE_MATERIAL_ROWS.map((r) => (
                                 <tr key={r.surface} className="hover:bg-white/5">
                                     <td className="px-4 py-3 font-medium text-white">{r.surface}</td>
                                     <td className="px-4 py-3 font-mono text-[var(--neon-cyan)]">{r.range}</td>
@@ -148,6 +125,21 @@ export default function PressureWashingPricingSeoContent() {
                 </p>
             </div>
 
+            <div className="card-neon rounded-2xl p-6 md:p-8 space-y-4">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+                    Pressure Washing Cost vs Pricing Formula
+                </h2>
+                <p>
+                    Contractors often confuse <strong className="text-white">job cost</strong> with{" "}
+                    <strong className="text-white">customer pricing</strong>. Your cost is what leaves your bank account:
+                    <code className="mx-1 font-mono text-white">Cost = (Estimated Hours × Crew Rate) + Chemical &amp; Sealer Add-Ons</code>.
+                    Your quote price is market rate times risk multipliers:
+                    <code className="mx-1 font-mono text-white">Price = max(Minimum Charge, Area × Surface Rate × Soil × Access × Region + Add-Ons)</code>.
+                    Gross margin equals <code className="font-mono text-[var(--neon-cyan)]">(Price − Cost) ÷ Price × 100%</code>.
+                    Check both numbers on every bid so a discounted square-foot rate never erodes crew profit below your target floor.
+                </p>
+            </div>
+
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
                     Minimum Service Charges and the Two-Story Premium
@@ -156,13 +148,13 @@ export default function PressureWashingPricingSeoContent() {
                     Every pressure washing business has a floor below which a job is not worth taking. The truck has to
                     be loaded, the water source has to be located, the hoses have to be run, and the crew has to be paid
                     for the round trip. Most operators set that minimum between $150 and $200, and the calculator applies
-                    it automatically: a 300 square foot patio at $0.28 per square foot computes to $84.00, so the $175.00
+                    it automatically: a 300 square foot patio at $0.15 per square foot computes to $45.00, so the $175.00
                     minimum becomes the quote and the tool tells you the minimum was triggered.
                 </p>
                 <p>
                     The second-story premium works the same way. A two-story home adds roughly 18% to the surface price
                     and a three-story or taller home about 35%, driven by ladder and lift setup, hose management, and
-                    safety time. A 2,000 square foot one-story soft wash priced at $840.00 becomes $991.20 on a
+                    safety time. A 2,500 square foot one-story soft wash priced at $625.00 becomes $737.50 on a
                     two-story home of the same size.
                 </p>
                 <p>
@@ -221,26 +213,24 @@ export default function PressureWashingPricingSeoContent() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-5 rounded-xl bg-slate-900/70 border border-white/10 space-y-2">
                         <div className="font-display text-base font-bold text-[var(--neon-cyan)]">
-                            Example 1: 600 sq ft Concrete Driveway, Moderate Soil
+                            Example 1: 2,000 sq ft Concrete Driveway, Light Soil
                         </div>
                         <p className="text-xs md:text-sm">
-                            Base rate $0.28 per square foot, moderate soil 1.20x, one story 1.00x, US average 1.00x,
-                            biocide add-on at $0.05 per square foot. Surface price is 600 x $0.28 x 1.20 = $201.60,
-                            plus $30.00 of chemical, for a target quote of $231.60 at $0.39 per square foot. At 350
-                            square feet per hour slowed by the soil factor, the job takes about 2.06 hours and yields an
-                            effective rate near $112 per hour — comfortably above a $175 minimum service charge.
+                            Base target rate $0.15 per square foot, light soil 1.00x, one story 1.00x, US average 1.00x,
+                            no add-ons. Surface price is 2,000 x $0.15 = $300.00 (range $200.00 low at $0.10/sq ft to
+                            $500.00 high at $0.25/sq ft). At 350 square feet per hour, the job takes about 5.71 hours and
+                            exceeds a $175 minimum service charge comfortably.
                         </p>
                     </div>
                     <div className="p-5 rounded-xl bg-slate-900/70 border border-white/10 space-y-2">
                         <div className="font-display text-base font-bold text-[var(--neon-pink)]">
-                            Example 2: 2,000 sq ft Two-Story Siding Soft Wash
+                            Example 2: 2,500 sq ft Two-Story Siding Soft Wash
                         </div>
                         <p className="text-xs md:text-sm">
-                            Base rate $0.42 per square foot, moderate soil 1.20x, two stories 1.18x, high-cost metro
-                            1.25x, no add-ons. Effective rate is $0.42 x 1.20 x 1.18 x 1.25 = $0.743 per square foot,
-                            giving a target of $1,486.80 for a full two-story soft wash. Production at 250 square feet
-                            per hour slowed by soil and access puts the job near 11.3 hours, which is why two-story
-                            soft washes are usually quoted as a two-person half-day rather than a single-operator job.
+                            Base target rate $0.25 per square foot, moderate soil 1.20x, two stories 1.18x, US average
+                            1.00x, no add-ons. Effective rate is $0.25 x 1.20 x 1.18 = $0.354 per square foot, giving a
+                            target quote of $885.00 (versus $625.00 for a clean one-story siding wash). Production at 250
+                            square feet per hour slowed by soil and access puts the job near 14.16 hours.
                         </p>
                     </div>
                 </div>

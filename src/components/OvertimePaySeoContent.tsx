@@ -335,7 +335,11 @@ export default function OvertimePaySeoContent() {
                     <Link href="/calculator/severance-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         severance pay calculator
                     </Link>
-                    . Run the weekly hours through an{" "}
+                    . Working evenings, overnights, or weekends? Factor in{" "}
+                    <Link href="/calculator/shift-differential" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        night &amp; weekend shift differential pay
+                    </Link>{" "}
+                    before computing the FLSA weighted regular rate. Run the weekly hours through an{" "}
                     <strong className="text-white">overtime pay calculator</strong> before you approve the schedule.
                 </p>
             </div>

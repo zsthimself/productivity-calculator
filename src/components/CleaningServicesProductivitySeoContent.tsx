@@ -396,7 +396,11 @@ export default function CleaningServicesProductivitySeoContent() {
           <Link href="/calculator/house-cleaning-price" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             House Cleaning Price Calculator for Move-Out &amp; Airbnb
           </Link>{" "}
-          for residential jobs and short-term rental turnovers.
+          for residential jobs and short-term rental turnovers. When the scope adds concrete or siding washing, pair it with an{" "}
+          <Link href="/calculator/pressure-washing-pricing" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            exterior pressure washing estimate
+          </Link>
+          .
         </p>
       </section>
     </article>

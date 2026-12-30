@@ -394,7 +394,12 @@ export default function CommercialCleaningPricingSeoContent() {
                     <Link href="/calculator/employee-burden-rate" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         burdened labor rate calculator
                     </Link>{" "}
-                    converts base pay into a fully loaded hourly cost before overhead and profit.
+                    converts base pay into a fully loaded hourly cost before overhead and profit. For outdoor flatwork
+                    and facade soft washes, check{" "}
+                    <Link href="/calculator/pressure-washing-pricing" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        pressure washing pricing &amp; sq ft rates
+                    </Link>
+                    .
                 </p>
             </div>
         </section>

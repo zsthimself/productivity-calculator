@@ -9,6 +9,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 
+export { runBl327Tests } from "./guard-bl327-tests.mjs";
+
 export function runBl212Tests(targetRoot) {
   let n = 0;
   const ok = (label, cond) => { assert.ok(cond, `BL212 [${label}]`); n += 1; };

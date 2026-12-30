@@ -306,6 +306,10 @@ export default function HolidayPaySeoContent() {
                     <Link href="/calculator/time-card-with-lunch" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Time Card Calculator with Lunch
                     </Link>
+                    . Comparing evening, overnight, or weekend premiums against named holiday rates? Review{" "}
+                    <Link href="/calculator/shift-differential" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        shift differential vs holiday pay
+                    </Link>
                     .
                 </p>
             </div>

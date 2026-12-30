@@ -1,6 +1,6 @@
 /**
  * [INPUT]: FAQItem 类型
- * [OUTPUT]: 导出 shiftDifferentialFaqs 问答数组
+ * [OUTPUT]: 导出 shiftDifferentialFaqs 问答数组（9 条，与页面可见 FAQ 严格 1:1 一致，覆盖 night differential / night time differential pay / shift differential pay chart）
  * [POS]: src/lib/schemas/faqs/shiftDifferential.ts 为 /calculator/shift-differential 提供 FAQPage 结构化数据
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -41,5 +41,15 @@ export const shiftDifferentialFaqs: FAQItem[] = [
         question: "Are shift differentials taxable and reported separately?",
         answer:
             "Yes, shift differentials are taxable wages and are subject to federal, state, and local income tax plus FICA. Many payroll systems report them on a separate earnings code so the premium can be tracked for costing and for the regular rate calculation. Keep the differential on a distinct code so the overtime regular rate can be rebuilt during an audit.",
+    },
+    {
+        question: "How does night differential or night time differential pay work?",
+        answer:
+            "Night differential (also called night time differential pay) adds a percentage or flat dollar premium to hours worked during late-evening or overnight windows, commonly 11 PM to 7 AM. Employers set the rate by policy or union contract—federal FLSA law does not require night differential, but once offered, it must be included in the weighted regular rate whenever total hours exceed 40 in a workweek.",
+    },
+    {
+        question: "What does a typical 2026 shift differential pay chart look like?",
+        answer:
+            "On a typical 2026 shift differential pay chart, 2nd shift (evening) averages $1.50 to $3.00/hr (8%–12%), 3rd shift (night) runs $2.50 to $4.50/hr (12%–18%), weekend shifts run $2.00 to $5.00/hr (10%–20%), and hospital RN night shifts average $3.50 to $6.00/hr (15%–20%). These figures are industry reference ranges only, not legally mandated pay standards.",
     },
 ];

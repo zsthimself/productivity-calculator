@@ -310,7 +310,7 @@ export default function NoTaxOnOvertimeSeoContent() {
                 <p>
                     Tipped workers face a parallel deduction with a higher cap, so pair this page with the{" "}
                     <Link href="/calculator/no-tax-on-tips" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                        No Tax on Tips Calculator
+                        no tax on tips deduction calculator
                     </Link>
                     . To confirm the gross overtime numbers that feed the premium math, use the{" "}
                     <Link href="/calculator/overtime-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">

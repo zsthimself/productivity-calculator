@@ -89,7 +89,11 @@ export default function TakeHomePaySeoContent() {
                     <Link href="/calculator/mileage-reimbursement" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         mileage reimbursement calculator
                     </Link>
-                    . When the question is output per paid hour rather than take-home pay, start from the{" "}
+                    . Working in hospitality or service? Estimate{" "}
+                    <Link href="/calculator/no-tax-on-tips" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        tipped wage &amp; no tax on tips
+                    </Link>{" "}
+                    deductions under IRS Schedule 1-A. When the question is output per paid hour rather than take-home pay, start from the{" "}
                     <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         productivity calculator
                     </Link>

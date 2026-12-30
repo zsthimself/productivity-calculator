@@ -7,6 +7,7 @@
 import React from "react";
 import Link from "next/link";
 import { shiftDifferentialFaqs } from "@/lib/schemas/faqs/shiftDifferential";
+import { SHIFT_PAY_CHART_DISCLAIMER, TYPICAL_SHIFT_PAY_CHART } from "@/lib/shiftDifferential";
 import PayrollClusterLinks from "@/components/PayrollClusterLinks";
 
 const COMPARE_ROWS = [
@@ -183,6 +184,41 @@ export default function ShiftDifferentialSeoContent() {
                     A related trap is the flat sum for a shift. If an employer pays a single lump premium for a whole
                     night shift rather than a per-hour premium, that sum still belongs in the regular rate and must be
                     allocated across the hours of that shift before overtime is computed.
+                </p>
+            </div>
+
+            <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+                    2026 Typical Shift Differential Pay Chart
+                </h2>
+                <p>
+                    Use this <strong className="text-white">shift differential pay chart</strong> to sanity-check an
+                    evening, night differential, weekend, or hospital RN job offer before negotiating.
+                </p>
+                <div className="overflow-x-auto rounded-xl border border-white/10">
+                    <table className="w-full text-left text-sm">
+                        <thead className="bg-slate-900/90 text-xs uppercase tracking-wider text-white">
+                            <tr>
+                                <th className="px-4 py-3">Shift Tier</th>
+                                <th className="px-4 py-3">Typical Flat Rate</th>
+                                <th className="px-4 py-3">Typical % Rate</th>
+                                <th className="px-4 py-3">Context</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/10 text-xs md:text-sm">
+                            {TYPICAL_SHIFT_PAY_CHART.map((row) => (
+                                <tr key={row.shift} className="hover:bg-white/5">
+                                    <td className="px-4 py-3 font-medium text-white">{row.shift}</td>
+                                    <td className="px-4 py-3 font-mono text-[var(--neon-cyan)]">{row.typicalFlat}</td>
+                                    <td className="px-4 py-3 font-mono text-[var(--neon-pink)]">{row.typicalPercent}</td>
+                                    <td className="px-4 py-3 text-slate-400">{row.note}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                <p className="text-xs text-amber-200 rounded-xl border border-amber-400/30 bg-amber-500/10 p-3">
+                    {SHIFT_PAY_CHART_DISCLAIMER}
                 </p>
             </div>
 

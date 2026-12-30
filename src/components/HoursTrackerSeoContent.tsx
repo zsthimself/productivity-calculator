@@ -213,7 +213,11 @@ export default function HoursTrackerSeoContent() {
                     <Link href="/calculator/time-efficiency" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         shift time efficiency calculator
                     </Link>
-                    .
+                    . Logging overnight hours? Use our tool to{" "}
+                    <Link href="/calculator/shift-differential" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        calculate night shift differential
+                    </Link>{" "}
+                    pay and check FLSA overtime impact.
                 </p>
             </div>
 

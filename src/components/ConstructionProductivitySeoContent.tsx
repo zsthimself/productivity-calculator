@@ -395,7 +395,11 @@ export default function ConstructionProductivitySeoContent() {
           <Link href="/calculator/employee" className="text-amber-400 hover:underline font-semibold">
             Employee Productivity Calculator
           </Link>{" "}
-          converts the same crew cost into revenue per FTE.
+          converts the same crew cost into revenue per FTE. For post-pour concrete cleanup or exterior turnover washing, run a{" "}
+          <Link href="/calculator/pressure-washing-pricing" className="text-amber-400 hover:underline font-semibold">
+            jobsite washdown cost estimator
+          </Link>
+          .
         </p>
       </section>
 
