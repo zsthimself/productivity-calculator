@@ -810,3 +810,13 @@
 - **决策依据**: 承接母舰 12-30 11:45 动态操盘班 `surgery_20261230.md` §一（零重叠 `BL-317/319/322/324/325`，3 页均 `recent_title_edit_5d=false`，晚班补单消化因 `autopilot_precheck.py` 严匹配 `READY` 被午班跳过的合法绿灯高 ROI 单）：`/calculator/pressure-washing-pricing` 15d 0 展（KD 1.7）；`/calculator/shift-differential` 18d 0 展（KD 19.8）；`/calculator/no-tax-on-tips` 17d 0 展且距 1 月报税峰 `4,400/月` 仅 2 天（KD 11.5）。严守 0 新页、0 `/es` 触碰、0 `body_gap` 漏词夹带、0 动 `AdSenseLoader` / `LIVE_CALCULATOR_COUNT=69`。
 - **核心落地**: 派 `antigravity (gemini-helium-xhigh)` 在隔离分支 `feat/bl327-site04-surgery` 交付 `d6de4c2`（29 文件均 `<=800` 行，抽离 3 份纯计算模块 `src/lib/{pressureWashingPricing,shiftDifferential,noTaxOnTips}.ts`）→ 总管 Neon 独立盲审与 2 项对抗变异（AM1 破 `$25K` 封顶、AM2 破首页精确锚链）全杀后 `--no-ff` 合入 `master`（`7eb1445`，回滚基线 `4b5434c`）并推送 `origin/master` 自动部署 Cloudflare Pages：① 3 页新 Title/H1、场景一键预设、2026–2027 速查表与 1:1 `FAQPage` Schema；② 15 条精确锚文本站内强页入链全接入；③ 新增 `scripts/guard-bl327-tests.mjs` 179 条运行时与构建 HTML 永久断言。
 - **验证凭证**: `next build 363/363`、`npm run check` / `guard:all` 0 findings、`test:guard` 含 `179 BL-327` 全绿、SOP-13 变异 **`12/12 KILLED`**（Worker 10/10 + CTO 2/2，0 残留）、最大 chunk `219.26 KB`、`rel="sponsored"=0`、`/es noindex` 与 `A09` 完好。
+
+
+## DEC-078 (2026-12-30): `Item 115 · Y2+Y4+Y5` 04 号站 4 页自然正文漏词补齐 (`TASK-109`, Code Commit `56edf4e`)
+- **决策依据**: 依据老板拍板（「补齐这 5 组正文漏词，不动 Title」）与母舰只读账本 `research/gefei_ops/free500_20261230.md` §1。严格不动 4 页 Title、H1、Meta Description、URL、计算公式、JSON-LD 结构、`LIVE_CALCULATOR_COUNT=69`、`AdSenseLoader.tsx`（3 门禁）及既有 BL-324 / GEO Wave 1A 文案；0 新建页、0 删页、0 命中拦截词（`snf-productivity`/`ppd`/荷语词等）。
+- **核心落地**:
+  1. Y2 `/calculator/logistics`（`LogisticsProductivitySeoContent.tsx`）：公式导语融入 `how to calculate UPH`、`UPH calculation`、`units per hour calculator`（各 1 次）。
+  2. Y4 `/calculator/time-efficiency`（`TimeEfficiencySeoContent.tsx`）：定义段与班次利用率卡分别融入 `time efficiency online`、`efficiency calculator hours`（各 1 次）。
+  3. Y5 按语义零互抢分配：`/calculator/productivity-percentage`（`ProductivityPercentageSeoContent.tsx`）公式卡融入 `calculate productivity rate`（1 次）；`/calculator/productivity-with-lunch-break`（`ProductivityLunchBreakSeoContent.tsx`）导语融入 `non productive time calculation`（1 次）。
+  4. 守卫同步：`scripts/guard-html-assertions.mjs` 将 `runBl322Tests` 中 `time efficiency online` / `calculate productivity rate` 改为精确单页豁免（其余页继续拦截），新增 `runItem115Y245Tests`（+105 条构建产物 SSR 断言，挂入 `scripts/test-arch-guard.mjs` 唯一入口）。
+- **验证凭证**: `next build 363/363`、`npm run check` / `guard:all` 0 findings、SOP-13 变异 **`8/8 KILLED`**（SHA-256 0 残留）、最大 chunk `219.26 KB`、推送 `origin/master`（`56edf4e`，回滚基线 `4023dba`）触发 Cloudflare Pages 上线、4/4 线上无 JS HTTP 200 生效且 0 静态 `adsbygoogle.js`、IndexNow 4 URL `HTTP 200`、`site_release_gate.py --sites 04` PASS、`ego-browser` Profile 1 双视口 8/8 0 横向溢出 0 console error。
