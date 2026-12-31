@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 export { runBl327Tests } from "./guard-bl327-tests.mjs";
+export { runBl336Tests } from "./guard-bl336-tests.mjs";
 
 export function runBl212Tests(targetRoot) {
   let n = 0;

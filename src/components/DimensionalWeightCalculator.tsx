@@ -1,9 +1,8 @@
 /**
- * @INPUT: src/lib/dimensionalWeight 纯计算模块（单位换算 / 除数预设 / 体积重 / 计费重 / 多包裹汇总 / CSV）
- * @OUTPUT: DimensionalWeightCalculator —— 首屏输入区 + 除数切换 + 多包裹批量列表 + 计费重结果 + 常用箱型速查 + CSV 导出
- * @POS: src/components 的 /calculator/dimensional-weight 客户端套件，按 slug 懒加载，SSR 直出首屏表单
- *
- * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新所属文件夹的 _META.md。
+ * [INPUT]: src/lib/dimensionalWeight 纯计算模块（单位换算 / 除数预设 / 电商箱规预设 / 4 大承运商对比 / 体积重 / 计费重 / CSV）
+ * [OUTPUT]: DimensionalWeightCalculator —— 首屏输入区 + 3 个电商箱规一键预设 + 多包裹批量列表 + 计费重结果 + 4 大承运商 DIM 系数对比表 + 常用箱型速查 + CSV 导出
+ * [POS]: src/components 的 /calculator/dimensional-weight 客户端套件，按 slug 懒加载，SSR 直出首屏表单
+ * [PROTOCOL]: 变更时更新此头部，并确保保留 A01 冻结基线（3 个 input type=number）
  */
 "use client";
 
@@ -13,10 +12,13 @@ import {
     BOX_PRESETS,
     DIMENSIONAL_WEIGHT_CSV_FILENAME,
     DIM_DIVISOR_PRESETS,
+    ECOMMERCE_BOX_PRESETS,
     buildShipmentCsv,
+    computeCarrierComparison,
     computeShipment,
     createEmptyPackage,
     resolveDivisor,
+    type EcommerceBoxPreset,
     type LengthUnit,
     type PackageInput,
     type WeightUnit,
@@ -39,6 +41,24 @@ export default function DimensionalWeightCalculator() {
     }, [divisorId, customDivisor]);
 
     const shipment = useMemo(() => computeShipment(packages, spec), [packages, spec]);
+    const carrierComparison = useMemo(() => computeCarrierComparison(packages), [packages]);
+
+    const applyBoxPreset = useCallback((preset: EcommerceBoxPreset) => {
+        setPackages((current) => {
+            const firstId = current[0]?.id ?? "row-1";
+            const updated: PackageInput = {
+                id: firstId,
+                label: preset.label,
+                length: preset.lengthIn,
+                width: preset.widthIn,
+                height: preset.heightIn,
+                lengthUnit: "in",
+                actualWeight: preset.sampleActualLb,
+                weightUnit: "lb",
+            };
+            return current.length <= 1 ? [updated] : [updated, ...current.slice(1)];
+        });
+    }, []);
 
     const updatePackage = useCallback((id: string, patch: Partial<PackageInput>) => {
         setPackages((current) => current.map((item) => (item.id === id ? { ...item, ...patch } : item)));
@@ -83,6 +103,24 @@ export default function DimensionalWeightCalculator() {
                         <Plus className="w-3.5 h-3.5" />
                         Add package
                     </button>
+                </div>
+
+                {/* 3 Common E-Commerce Box One-Click Presets */}
+                <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                        E-commerce presets:
+                    </span>
+                    {ECOMMERCE_BOX_PRESETS.map((preset) => (
+                        <button
+                            key={preset.key}
+                            type="button"
+                            data-dim-preset={preset.key}
+                            onClick={() => applyBoxPreset(preset)}
+                            className="px-3 py-1.5 rounded-lg text-xs font-mono border border-white/15 bg-white/5 text-slate-200 hover:border-[var(--neon-cyan)] hover:text-[var(--neon-cyan)] transition"
+                        >
+                            {preset.label}
+                        </button>
+                    ))}
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
@@ -295,6 +333,56 @@ export default function DimensionalWeightCalculator() {
                     <Download className="w-4 h-4" />
                     Export shipment ({DIMENSIONAL_WEIGHT_CSV_FILENAME})
                 </button>
+            </div>
+
+            {/* 4-Carrier DIM Divisor Comparison Table directly below first-screen results */}
+            <div data-dim-carrier-table="true" className="card-neon rounded-2xl p-5 md:p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="font-display text-xl md:text-2xl font-bold text-white">
+                        4-Carrier DIM Divisor Comparison (UPS, FedEx, USPS &amp; DHL)
+                    </h2>
+                    <span className="text-[11px] font-mono text-slate-400">Live estimate for current shipment</span>
+                </div>
+                <div className="overflow-x-auto rounded-xl border border-white/10">
+                    <table className="w-full text-left text-xs md:text-sm font-mono tabular-nums">
+                        <caption className="sr-only">
+                            Side-by-side comparison of UPS, FedEx, USPS, and DHL dimensional weight divisors in cubic inches per pound and cubic centimeters per kilogram.
+                        </caption>
+                        <thead className="bg-slate-900/90 text-[10px] uppercase tracking-wider text-slate-300">
+                            <tr>
+                                <th className="px-3 py-2.5">Carrier</th>
+                                <th className="px-3 py-2.5">Divisor (in³/lb)</th>
+                                <th className="px-3 py-2.5">Divisor (cm³/kg)</th>
+                                <th className="px-3 py-2.5">Billable Rule</th>
+                                <th className="px-3 py-2.5">Rounding</th>
+                                <th className="px-3 py-2.5">Your Billable</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/10">
+                            {carrierComparison.map((row) => (
+                                <tr key={row.id} className="hover:bg-white/5">
+                                    <td className="px-3 py-2.5 font-sans font-semibold text-white">
+                                        {row.carrier}
+                                        <span className="block text-[10px] font-normal text-slate-400">{row.serviceScope}</span>
+                                    </td>
+                                    <td className="px-3 py-2.5 text-[var(--neon-cyan)]">{row.imperialDivisor}</td>
+                                    <td className="px-3 py-2.5 text-emerald-300">{row.metricDivisor}</td>
+                                    <td className="px-3 py-2.5 text-slate-300 font-sans text-xs">{row.billableRule}</td>
+                                    <td className="px-3 py-2.5 text-slate-300 font-sans text-xs">{row.roundingLabel}</td>
+                                    <td className="px-3 py-2.5 text-white font-bold">
+                                        {row.spec.divisorUnit === "cm3-kg"
+                                            ? `${row.totalBillableKg} kg (${row.totalBillableLb} lb)`
+                                            : `${row.totalBillableLb} lb (${row.totalBillableKg} kg)`}
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                <p className="text-[11px] text-slate-400">
+                    *DHL bills metric services at 5,000 cm³/kg (roughly equivalent to 139 in³/lb). Negotiated carrier
+                    contracts may assign higher divisors (such as 166 or 194 in³/lb).
+                </p>
             </div>
 
             <div className="card-neon rounded-2xl p-5 md:p-6 space-y-4">

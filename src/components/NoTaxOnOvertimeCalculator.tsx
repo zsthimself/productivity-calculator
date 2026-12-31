@@ -1,38 +1,29 @@
 /**
- * [INPUT]: React useState/useEffect, lucide-react 图标, src/lib/numericInput (parseQueryNumber)
- * [OUTPUT]: NoTaxOnOvertimeCalculator 双标签计算器（工资单与年度节税 / Schedule 1-A 上限与 MAGI 递减表）
- * [POS]: src/components/NoTaxOnOvertimeCalculator.tsx 为 /calculator/no-tax-on-overtime 提供 OBBBA IRC §225 加班税前扣除估算
- * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ * [INPUT]: React useState, lucide-react 图标, src/components/NumericInput, src/lib/noTaxOnOvertime, src/lib/numericInput (parseQueryNumber)
+ * [OUTPUT]: NoTaxOnOvertimeCalculator 双标签计算器（工资单与年度节税 + 经典预设 + 封顶进度条 + CSV/打印 / Schedule 1-A 上限与 MAGI 递减表）
+ * [POS]: src/components/NoTaxOnOvertimeCalculator.tsx 为 /calculator/no-tax-on-overtime 提供 OBBBA IRC §225 加班税前扣除估算与报税留底导出
+ * [PROTOCOL]: 变更时更新此头部，并确保保留 A01 冻结基线（1 个复用 Field 的 input type=number）
  */
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Calculator as CalcIcon, Link2, Check } from "lucide-react";
+import { Calculator as CalcIcon, Link2, Check, Download, Printer } from "lucide-react";
 import { parseQueryNumber } from "@/lib/numericInput";
+import {
+    DEFAULT_OVERTIME_TAX_INPUT,
+    NO_TAX_ON_OVERTIME_CSV_FILENAME,
+    OVERTIME_BRACKETS,
+    OVERTIME_FREQUENCIES,
+    OVERTIME_MULTIPLIERS,
+    OVERTIME_STATUSES,
+    OVERTIME_TAX_PRESETS,
+    buildOvertimeTaxCsv,
+    computeOvertimeTaxDeduction,
+    type FilingStatus,
+    type OvertimeTaxInput,
+} from "@/lib/noTaxOnOvertime";
 
 type Tab = "savings" | "cap";
-type FilingStatus = "single" | "hoh" | "mfj" | "mfs";
-
-const FREQUENCIES = [
-    { label: "Weekly (52)", value: 52 },
-    { label: "Biweekly (26)", value: 26 },
-    { label: "Semi-Monthly (24)", value: 24 },
-    { label: "Monthly (12)", value: 12 },
-];
-
-const MULTIPLIERS = [
-    { label: "1.5x FLSA Time-and-a-Half", value: 1.5 },
-    { label: "2.0x Double Time", value: 2.0 },
-];
-
-const STATUSES: { label: string; value: FilingStatus }[] = [
-    { label: "Single", value: "single" },
-    { label: "Head of Household", value: "hoh" },
-    { label: "Married Filing Jointly", value: "mfj" },
-    { label: "Married Filing Separately", value: "mfs" },
-];
-
-const BRACKETS = [10, 12, 22, 24, 32, 35, 37];
 
 function money(n: number): string {
     return `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -44,16 +35,6 @@ function round2(n: number): number {
 
 function safe(n: number): number {
     return Number.isFinite(n) ? Math.max(0, n) : 0;
-}
-
-function baseCapFor(status: FilingStatus): number {
-    if (status === "mfj") return 25000;
-    if (status === "mfs") return 0;
-    return 12500;
-}
-
-function thresholdFor(status: FilingStatus): number {
-    return status === "mfj" ? 300000 : 150000;
 }
 
 interface FieldProps {
@@ -112,20 +93,20 @@ function Stat({ label, value, note, tone = "white" }: StatProps) {
 
 export default function NoTaxOnOvertimeCalculator() {
     const [tab, setTab] = useState<Tab>("savings");
-    const [rate, setRate] = useState<number>(28);
-    const [otHours, setOtHours] = useState<number>(8);
-    const [periods, setPeriods] = useState<number>(26);
-    const [multiplier, setMultiplier] = useState<number>(1.5);
-    const [status, setStatus] = useState<FilingStatus>("single");
-    const [magi, setMagi] = useState<number>(85000);
-    const [bracket, setBracket] = useState<number>(22);
+    const [rate, setRate] = useState<number>(DEFAULT_OVERTIME_TAX_INPUT.rate);
+    const [otHours, setOtHours] = useState<number>(DEFAULT_OVERTIME_TAX_INPUT.otHours);
+    const [periods, setPeriods] = useState<number>(DEFAULT_OVERTIME_TAX_INPUT.periods);
+    const [multiplier, setMultiplier] = useState<number>(DEFAULT_OVERTIME_TAX_INPUT.multiplier);
+    const [status, setStatus] = useState<FilingStatus>(DEFAULT_OVERTIME_TAX_INPUT.status);
+    const [magi, setMagi] = useState<number>(DEFAULT_OVERTIME_TAX_INPUT.magi);
+    const [bracket, setBracket] = useState<number>(DEFAULT_OVERTIME_TAX_INPUT.bracket);
     const [copied, setCopied] = useState<boolean>(false);
 
     useEffect(() => {
         if (typeof window === "undefined" || !window.location.search) return;
         const id = window.setTimeout(() => {
             const p = new URLSearchParams(window.location.search);
-            const num = (key: string, setter: (v: number) => void, allowed?: number[]) => {
+            const num = (key: string, setter: (v: number) => void, allowed?: readonly number[]) => {
                 const v = parseQueryNumber(p, key);
                 if (v === null) return;
                 if (allowed && !allowed.includes(v)) return;
@@ -133,39 +114,70 @@ export default function NoTaxOnOvertimeCalculator() {
             };
             num("rate", setRate);
             num("ot", setOtHours);
-            num("freq", setPeriods, FREQUENCIES.map((f) => f.value));
+            num("freq", setPeriods, OVERTIME_FREQUENCIES.map((f) => f.value));
             num("magi", setMagi);
-            num("bracket", setBracket, BRACKETS);
+            num("bracket", setBracket, OVERTIME_BRACKETS);
             const st = p.get("status");
-            if (st && STATUSES.some((s) => s.value === st)) setStatus(st as FilingStatus);
+            if (st && OVERTIME_STATUSES.some((s) => s.value === st)) setStatus(st as FilingStatus);
             const mt = parseQueryNumber(p, "mult");
-            if (mt !== null && MULTIPLIERS.some((m) => m.value === mt)) setMultiplier(mt);
+            if (mt !== null && OVERTIME_MULTIPLIERS.some((m) => m.value === mt)) setMultiplier(mt);
         }, 0);
         return () => window.clearTimeout(id);
     }, []);
 
-    const hourly = safe(rate);
-    const hours = safe(otHours);
-    const periodsPerYear = Math.max(1, periods || 1);
-    const mult = Math.max(1, multiplier || 1);
-    const magiValue = safe(magi);
-    const bracketRate = Math.min(0.37, Math.max(0, (bracket || 0) / 100));
+    const currentInput: OvertimeTaxInput = { rate, otHours, periods, multiplier, status, magi, bracket };
+    const result = computeOvertimeTaxDeduction(currentInput);
+    const {
+        hourly,
+        hours,
+        periodsPerYear,
+        mult,
+        magiValue,
+        grossOvertimePerPeriod,
+        annualGrossOvertime,
+        qualifyingPremiumPerPeriod,
+        annualQualifyingPremium,
+        baseCap,
+        threshold,
+        reduction,
+        phasedCap,
+        allowableDeduction,
+        annualSavings,
+        perPaycheckSavings,
+        ineligible,
+        capUtilizationPct,
+        remainingCapRoom,
+        capReached,
+    } = result;
 
-    // Gross overtime pay at the employer multiplier (1.5x or 2.0x)
-    const grossOvertimePerPeriod = hours * hourly * mult;
-    // IRS Schedule 1-A / IRC § 225: only the FLSA-required half-time (0.5x) premium qualifies
-    const qualifyingPremiumPerPeriod = hours * hourly * 0.5;
-    const annualQualifyingPremium = qualifyingPremiumPerPeriod * periodsPerYear;
-    const annualGrossOvertime = grossOvertimePerPeriod * periodsPerYear;
+    function applyPreset(input: OvertimeTaxInput) {
+        setRate(input.rate);
+        setOtHours(input.otHours);
+        setPeriods(input.periods);
+        setMultiplier(input.multiplier);
+        setStatus(input.status);
+        setMagi(input.magi);
+        setBracket(input.bracket);
+    }
 
-    const baseCap = baseCapFor(status);
-    const threshold = thresholdFor(status);
-    const reduction = magiValue > threshold ? Math.floor((magiValue - threshold) / 1000) * 100 : 0;
-    const phasedCap = Math.max(0, baseCap - reduction);
-    const allowableDeduction = Math.min(annualQualifyingPremium, phasedCap);
-    const annualSavings = allowableDeduction * bracketRate;
-    const perPaycheckSavings = annualSavings / periodsPerYear;
-    const ineligible = status === "mfs";
+    function downloadCsv() {
+        if (typeof window === "undefined") return;
+        const blob = new Blob([buildOvertimeTaxCsv(currentInput, result)], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = NO_TAX_ON_OVERTIME_CSV_FILENAME;
+        document.body.appendChild(anchor);
+        anchor.click();
+        document.body.removeChild(anchor);
+        URL.revokeObjectURL(url);
+    }
+
+    function printEstimate() {
+        if (typeof window !== "undefined" && typeof window.print === "function") {
+            window.print();
+        }
+    }
 
     function copyShareLink() {
         if (typeof window === "undefined") return;
@@ -215,6 +227,21 @@ export default function NoTaxOnOvertimeCalculator() {
                 </button>
             </div>
 
+            <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Worked preset:</span>
+                {OVERTIME_TAX_PRESETS.map((preset) => (
+                    <button
+                        key={preset.key}
+                        type="button"
+                        data-nto-preset={preset.key}
+                        onClick={() => applyPreset(preset.input)}
+                        className="px-3 py-1.5 rounded-lg text-xs font-mono border border-[var(--neon-cyan)]/40 bg-[var(--neon-cyan)]/10 text-[var(--neon-cyan)] hover:bg-[var(--neon-cyan)]/20 transition font-bold"
+                    >
+                        {preset.label}
+                    </button>
+                ))}
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <Field id="ntoRate" label="Regular Hourly Wage ($)" value={rate} onChange={setRate} step={0.25} />
                 <Field id="ntoOt" label="Overtime Hours per Pay Period" value={otHours} onChange={setOtHours} step={0.5} max={120} />
@@ -232,7 +259,7 @@ export default function NoTaxOnOvertimeCalculator() {
                         onChange={(e) => setPeriods(Number(e.target.value) || 26)}
                         className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                     >
-                        {FREQUENCIES.map((f) => (
+                        {OVERTIME_FREQUENCIES.map((f) => (
                             <option key={f.value} value={f.value} className="bg-slate-950 text-white">
                                 {f.label}
                             </option>
@@ -249,7 +276,7 @@ export default function NoTaxOnOvertimeCalculator() {
                         onChange={(e) => setMultiplier(Number(e.target.value) || 1.5)}
                         className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                     >
-                        {MULTIPLIERS.map((m) => (
+                        {OVERTIME_MULTIPLIERS.map((m) => (
                             <option key={m.value} value={m.value} className="bg-slate-950 text-white">
                                 {m.label}
                             </option>
@@ -266,7 +293,7 @@ export default function NoTaxOnOvertimeCalculator() {
                         onChange={(e) => setStatus(e.target.value as FilingStatus)}
                         className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                     >
-                        {STATUSES.map((s) => (
+                        {OVERTIME_STATUSES.map((s) => (
                             <option key={s.value} value={s.value} className="bg-slate-950 text-white">
                                 {s.label}
                             </option>
@@ -283,7 +310,7 @@ export default function NoTaxOnOvertimeCalculator() {
                         onChange={(e) => setBracket(Number(e.target.value) || 22)}
                         className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-sm font-bold"
                     >
-                        {BRACKETS.map((b) => (
+                        {OVERTIME_BRACKETS.map((b) => (
                             <option key={b} value={b} className="bg-slate-950 text-white">
                                 {b}%
                             </option>
@@ -334,14 +361,74 @@ export default function NoTaxOnOvertimeCalculator() {
                         </p>
                     </div>
 
-                    <button
-                        type="button"
-                        onClick={copyShareLink}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--neon-cyan)] text-slate-950 font-mono text-xs font-bold hover:opacity-90 transition"
+                    {/* Annual Cap Progress Bar: Single $12,500 / MFJ $25,000 */}
+                    <div
+                        data-nto-cap-progress="true"
+                        className="rounded-xl border border-white/10 bg-slate-900/70 p-4 space-y-2.5"
                     >
-                        {copied ? <Check className="w-4 h-4" /> : <Link2 className="w-4 h-4" />}
-                        {copied ? "Link Copied" : "Copy Shareable Result Link"}
-                    </button>
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                            <span className="uppercase tracking-wider text-slate-300">
+                                Annual Cap Progress ({status === "mfj" ? "MFJ $25,000 Cap" : status === "mfs" ? "MFS Ineligible ($0)" : "Single / HoH $12,500 Cap"})
+                            </span>
+                            <span className="text-[var(--neon-cyan)] font-bold">
+                                {ineligible
+                                    ? "Not eligible"
+                                    : `${money(annualQualifyingPremium)} / ${money(phasedCap)} (${capUtilizationPct.toFixed(1)}%)`}
+                            </span>
+                        </div>
+                        <div
+                            role="progressbar"
+                            aria-label="Annual overtime deduction cap utilization"
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                            aria-valuenow={Math.round(capUtilizationPct)}
+                            className="h-3 w-full rounded-full bg-slate-800 overflow-hidden"
+                        >
+                            <div
+                                className={`h-full rounded-full transition-all ${capReached ? "bg-[var(--neon-pink)]" : "bg-[var(--neon-cyan)]"}`}
+                                style={{ width: `${capUtilizationPct}%` }}
+                            />
+                        </div>
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+                            <span>Single $12,500 / MFJ $25,000 statutory limits (MAGI-adjusted)</span>
+                            <span>
+                                {ineligible
+                                    ? "Married Filing Separately cannot claim Schedule 1-A"
+                                    : capReached
+                                      ? "Annual deduction cap reached"
+                                      : `${money(remainingCapRoom)} room remaining`}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div className="flex flex-wrap gap-3">
+                        <button
+                            type="button"
+                            onClick={downloadCsv}
+                            data-nto-export-csv="true"
+                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--neon-cyan)] text-slate-950 font-mono text-xs font-bold hover:opacity-90 transition"
+                        >
+                            <Download className="w-4 h-4" />
+                            Export CSV
+                        </button>
+                        <button
+                            type="button"
+                            onClick={printEstimate}
+                            data-nto-print="true"
+                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/15 bg-white/5 text-white font-mono text-xs font-bold hover:border-[var(--neon-cyan)] hover:text-[var(--neon-cyan)] transition"
+                        >
+                            <Printer className="w-4 h-4" />
+                            Print Estimate
+                        </button>
+                        <button
+                            type="button"
+                            onClick={copyShareLink}
+                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/15 bg-white/5 text-slate-200 font-mono text-xs font-bold hover:border-[var(--neon-cyan)] hover:text-[var(--neon-cyan)] transition"
+                        >
+                            {copied ? <Check className="w-4 h-4" /> : <Link2 className="w-4 h-4" />}
+                            {copied ? "Link Copied" : "Copy Shareable Result Link"}
+                        </button>
+                    </div>
                 </div>
             )}
 

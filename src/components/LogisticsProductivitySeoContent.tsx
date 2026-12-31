@@ -415,7 +415,7 @@ export default function LogisticsProductivitySeoContent() {
           </Link>.{" "}
           If the question is how a carton is billed rather than how fast it is picked, the{" "}
           <Link href="/calculator/dimensional-weight" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-            Dimensional Weight Calculator
+            dimensional weight calculator (DIM weight)
           </Link>{" "}
           turns package dimensions and scale weight into the billable weight carriers charge for.
         </p>

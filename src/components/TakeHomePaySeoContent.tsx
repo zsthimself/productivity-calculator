@@ -93,7 +93,12 @@ export default function TakeHomePaySeoContent() {
                     <Link href="/calculator/no-tax-on-tips" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         tipped wage &amp; no tax on tips
                     </Link>{" "}
-                    deductions under IRS Schedule 1-A. When the question is output per paid hour rather than take-home pay, start from the{" "}
+                    deductions under IRS Schedule 1-A. If you work eligible FLSA overtime, model your federal half-time
+                    premium savings with the{" "}
+                    <Link href="/calculator/no-tax-on-overtime" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        2026 &amp; 2027 overtime tax exemption calculator
+                    </Link>
+                    . When the question is output per paid hour rather than take-home pay, start from the{" "}
                     <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         productivity calculator
                     </Link>

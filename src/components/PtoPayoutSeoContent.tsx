@@ -209,7 +209,7 @@ export default function PtoPayoutSeoContent() {
                 <p>
                     Not sure how many unused hours you have earned so far? Run your pay schedule through our{" "}
                     <Link href="/calculator/pto-accrual" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                        PTO Accrual Calculator
+                        PTO accrual calculator for pay-period balance
                     </Link>{" "}
                     first. To check how final-week regular and overtime hours affect your last check, use the{" "}
                     <Link href="/calculator/overtime-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">
@@ -239,7 +239,11 @@ export default function PtoPayoutSeoContent() {
                     <Link href="/calculator/bonus-tax" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         bonus tax calculator
                     </Link>
-                    .
+                    . Working overtime this year? Check your federal half-time premium deduction with our{" "}
+                    <Link href="/calculator/no-tax-on-overtime" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        estimate overtime tax deduction
+                    </Link>{" "}
+                    tool.
                 </p>
             </div>
 

@@ -25,6 +25,30 @@ const STEP_ROWS = [
     { step: "7. Federal income tax savings", formula: "Allowable Deduction x Marginal Bracket", note: "Divide by pay periods for the paycheck equivalent." },
 ];
 
+const YEAR_W2_ROWS = [
+    {
+        status: "Single / Head of Household",
+        cap2026: "$12,500",
+        cap2027: "$12,500",
+        magi: "$150,000 threshold (0 at $275,000)",
+        w2Ref: "Form W-2, Box 12, Code TT → Schedule 1-A",
+    },
+    {
+        status: "Married Filing Jointly (MFJ)",
+        cap2026: "$25,000",
+        cap2027: "$25,000",
+        magi: "$300,000 threshold (0 at $550,000)",
+        w2Ref: "Form W-2, Box 12, Code TT → Schedule 1-A",
+    },
+    {
+        status: "Married Filing Separately (MFS)",
+        cap2026: "$0 (Ineligible)",
+        cap2027: "$0 (Ineligible)",
+        magi: "No deduction allowed at any MAGI",
+        w2Ref: "Ineligible under Schedule 1-A",
+    },
+];
+
 export default function NoTaxOnOvertimeSeoContent() {
     return (
         <section className="mt-14 space-y-12 text-[var(--text-secondary)] font-body leading-relaxed">
@@ -206,6 +230,48 @@ export default function NoTaxOnOvertimeSeoContent() {
                 </p>
             </div>
 
+            <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+                    2026 vs 2027 Filing Status &amp; W-2 Box Reference
+                </h2>
+                <p>
+                    The OBBBA IRC § 225 deduction applies across tax years 2025 through 2028. For 2026 and 2027 returns,
+                    employers report qualified FLSA 0.5x overtime compensation on{" "}
+                    <strong className="text-white">Form W-2, Box 12, Code TT</strong>, which feeds directly into{" "}
+                    <strong className="text-white">Schedule 1-A (Form 1040)</strong>. Estimate only — not tax advice;
+                    always confirm against the official IRS instructions for your filing year.
+                </p>
+                <div className="overflow-x-auto rounded-xl border border-white/10">
+                    <table className="w-full text-left text-sm">
+                        <thead className="bg-slate-900/90 text-xs uppercase tracking-wider text-white">
+                            <tr>
+                                <th className="px-4 py-3">Filing Status</th>
+                                <th className="px-4 py-3">2026 Cap</th>
+                                <th className="px-4 py-3">2027 Cap</th>
+                                <th className="px-4 py-3">MAGI Phaseout</th>
+                                <th className="px-4 py-3">W-2 Box Reference</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/10 text-xs md:text-sm">
+                            {YEAR_W2_ROWS.map((r) => (
+                                <tr key={r.status} className="hover:bg-white/5">
+                                    <td className="px-4 py-3 font-medium text-white">{r.status}</td>
+                                    <td className="px-4 py-3 font-mono text-[var(--neon-cyan)]">{r.cap2026}</td>
+                                    <td className="px-4 py-3 font-mono text-emerald-400">{r.cap2027}</td>
+                                    <td className="px-4 py-3 text-slate-300">{r.magi}</td>
+                                    <td className="px-4 py-3 font-mono text-slate-200">{r.w2Ref}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                <p className="text-xs text-slate-400">
+                    Not tax advice — verify final reporting rules, inflation adjustments (if any), and Form W-2 Box 12
+                    Code TT instructions on IRS.gov before filing your 2026 or 2027 return. For 2025 transition records
+                    where Box 12 Code TT was not separately populated, reconcile from year-end pay stubs or Box 14.
+                </p>
+            </div>
+
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-4">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
                     Pay Frequency, Second Jobs, and Reading Your W-2
@@ -223,11 +289,10 @@ export default function NoTaxOnOvertimeSeoContent() {
                     higher-paying job may see the cap reduced even though the overtime itself is small.
                 </p>
                 <p>
-                    On the W-2, overtime is not a separate box. It is folded into Box 1 wages, which means the deduction
-                    is reconstructed from pay stubs or a payroll year-end summary rather than read directly off the form.
-                    Keep the pay-period detail: hours, base rate, multiplier, and premium per period. Without those
-                    numbers, the 0.5x split cannot be reproduced accurately, and an estimate built from gross wages alone
-                    will be wrong.
+                    For 2026 and 2027 Form W-2s, check Box 12 Code TT for qualified overtime compensation alongside
+                    Box 1 wages. Keep pay-period detail — hours, base rate, multiplier, and 0.5x premium per period — so
+                    you can cross-check your employer&apos;s figure (and reconstruct 2025 transition-year records where
+                    overtime was folded into Box 1 without a separate box).
                 </p>
                 <p>
                     One more practical point. Overtime earned in December of one tax year and paid in January of the next
@@ -285,6 +350,51 @@ export default function NoTaxOnOvertimeSeoContent() {
                     Informational estimate only, not legal or tax advice. Rules are effective for tax years 2025–2028.
                     Verify against the IRS Schedule 1-A instructions, your W-2 and pay stubs, or a CPA before filing.
                 </div>
+            </div>
+
+            <div className="card-neon rounded-2xl p-6 md:p-8 space-y-4">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+                    Tax Season Legal Authority &amp; Caveats
+                </h2>
+                <ul className="space-y-2 text-xs md:text-sm list-disc pl-5 text-slate-300">
+                    <li>
+                        <strong className="text-white">Federal statute:</strong> Internal Revenue Code{" "}
+                        <strong className="text-white">§ 225</strong> (enacted by the One Big Beautiful Bill Act),
+                        claimed via <strong className="text-white">IRS Schedule 1-A (Form 1040)</strong> for tax years
+                        2025 through 2028.
+                    </li>
+                    <li>
+                        <strong className="text-white">Qualifying overtime definition:</strong> Only the half-time
+                        premium (0.5x) required under Section 7 of the{" "}
+                        <a
+                            href="https://www.dol.gov/agencies/whd/overtime"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[var(--neon-cyan)] hover:underline font-semibold"
+                        >
+                            Fair Labor Standards Act (FLSA)
+                        </a>{" "}
+                        qualifies; voluntary double-time extras do not expand the deduction.
+                    </li>
+                    <li>
+                        <strong className="text-white">State taxes &amp; payroll taxes still apply:</strong> FICA
+                        (7.65%) applies to all overtime pay, and <strong className="text-white">state income taxes may
+                        still tax overtime wages</strong> if your state decouples from federal Schedule 1-A conformity.
+                    </li>
+                    <li>
+                        <strong className="text-white">Official verification:</strong> Always check current{" "}
+                        <a
+                            href="https://www.irs.gov/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[var(--neon-cyan)] hover:underline font-semibold"
+                        >
+                            IRS Schedule 1-A and Form W-2 instructions
+                        </a>{" "}
+                        or consult a qualified tax professional. This calculator is an educational estimate only, not
+                        tax or legal advice.
+                    </li>
+                </ul>
             </div>
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-6">

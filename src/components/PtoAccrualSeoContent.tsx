@@ -1,12 +1,14 @@
 /**
- * [INPUT]: Next/Link, ptoAccrualFaqs from @/lib/schemas/faqs/ptoAccrual, PayrollClusterLinks
+ * [INPUT]: Next/Link, ptoAccrualFaqs from @/lib/schemas/faqs/ptoAccrual, PTO_ROLLOVER_REFERENCE/PTO_EXCEL_FORMULAS from @/lib/ptoAccrual, CopyFormulaButton, PayrollClusterLinks
  * [OUTPUT]: PtoAccrualSeoContent component for /calculator/pto-accrual
- * [POS]: 带薪休假累积深度语义攻略：Quick Answer 直答公式摘要、公式拆解、累积速率对照表、BLS 任期基准、Excel 公式、FAQ 与 Payroll & Labor Cost Cluster 互链闭环（BL-155）
- * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ * [POS]: 带薪休假累积深度语义攻略：Quick Answer、公式拆解、累积速率对照表、Rollover Cap 速查表、BLS 任期基准、带一键复制的 Excel 公式、FAQ 与集群互链（BL-336）
+ * [PROTOCOL]: 变更时更新此头部，并确保与 src/lib/ptoAccrual.ts 保持同源同步
  */
 import React from "react";
 import Link from "next/link";
 import { ptoAccrualFaqs } from "@/lib/schemas/faqs/ptoAccrual";
+import { PTO_EXCEL_FORMULAS, PTO_ROLLOVER_REFERENCE } from "@/lib/ptoAccrual";
+import CopyFormulaButton from "@/components/CopyFormulaButton";
 import PayrollClusterLinks from "@/components/PayrollClusterLinks";
 
 const RATE_ROWS = [
@@ -21,16 +23,6 @@ const BLS_ROWS = [
     { tenure: "5 years of service", days: "about 15 days", note: "Mid-tenure benchmark across private industry." },
     { tenure: "10 years of service", days: "17 – 18 days", note: "Long-tenure employees often add sick leave and holidays." },
     { tenure: "20+ years of service", days: "20 – 25 days", note: "Common ceiling in corporate and public-sector plans." },
-];
-
-const EXCEL_ROWS = [
-    { label: "Annual PTO hours from days", formula: "=DAYS2*HOURS_PER_DAY", note: "Convert a day-based allowance into hours" },
-    { label: "Accrual per pay period", formula: "=ANNUAL_HOURS/PERIODS", note: "PERIODS = 52, 26, 24, or 12" },
-    { label: "Earned year to date", formula: "=PER_PERIOD*COMPLETED_PERIODS", note: "Completed pay periods so far" },
-    { label: "Available balance", formula: "=EARNED_YTD + CARRYOVER - USED", note: "Apply the rollover cap with MIN() if one exists" },
-    { label: "Rollover cap applied", formula: "=MIN(RAW_BALANCE, CAP)", note: "CAP = 0 means no cap" },
-    { label: "Hours-worked accrual", formula: "=HOURS_WORKED/RATIO_WORKED*RATIO_EARNED", note: "1 hour per 30 hours worked = 1/30 ratio" },
-    { label: "Unused PTO cash-out", formula: "=UNUSED_HOURS*RATE", note: "RATE = salary / 2080 for salaried staff" },
 ];
 
 export default function PtoAccrualSeoContent() {
@@ -256,6 +248,41 @@ export default function PtoAccrualSeoContent() {
                 </div>
             </div>
 
+            {/* Section 4b: Accrual vs Vacation Rollover Cap Quick-Reference Table */}
+            <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+                    Accrual vs Vacation Rollover Cap Quick-Reference Table
+                </h2>
+                <p>
+                    Annual accrual decides how fast hours arrive; the rollover cap decides how much liability stays on
+                    your books on January 1. Compare common caps across accrual, lump-sum, and hybrid vacation plans:
+                </p>
+                <div className="overflow-x-auto rounded-xl border border-white/10">
+                    <table className="w-full text-left text-sm">
+                        <thead className="bg-slate-900/90 text-xs uppercase tracking-wider text-white">
+                            <tr>
+                                <th className="px-4 py-3">Policy Structure</th>
+                                <th className="px-4 py-3">Typical Cap</th>
+                                <th className="px-4 py-3">Rollover Rule</th>
+                                <th className="px-4 py-3">Best For</th>
+                                <th className="px-4 py-3">State Compliance Note</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/10 text-xs md:text-sm">
+                            {PTO_ROLLOVER_REFERENCE.map((row) => (
+                                <tr key={row.policy} className="hover:bg-white/5">
+                                    <td className="px-4 py-3 font-semibold text-white">{row.policy}</td>
+                                    <td className="px-4 py-3 font-mono text-[var(--neon-cyan)]">{row.typicalCap}</td>
+                                    <td className="px-4 py-3 text-slate-300">{row.rolloverRule}</td>
+                                    <td className="px-4 py-3 text-slate-300">{row.bestFor}</td>
+                                    <td className="px-4 py-3 text-slate-400">{row.stateNote}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
             {/* Section 5: Excel */}
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-4">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
@@ -264,13 +291,16 @@ export default function PtoAccrualSeoContent() {
                 <p>
                     Build a balance tracker with these formulas. They reproduce the same logic as the{" "}
                     <strong className="text-white">pto accrual calculator</strong> so a spreadsheet audit and the web
-                    tool always agree. When a policy changes, update one cell and every balance in the{" "}
-                    <strong className="text-white">pto accrual calculator</strong> sheet follows.
+                    tool always agree. Click any button below to copy the ready-to-paste Excel formula directly into
+                    your sheet.
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
-                    {EXCEL_ROWS.map((r) => (
-                        <div key={r.label} className="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
-                            <div className="text-[var(--neon-cyan)] font-bold">{r.label}</div>
+                    {PTO_EXCEL_FORMULAS.map((r) => (
+                        <div key={r.label} className="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-2">
+                            <div className="flex items-start justify-between gap-2">
+                                <div className="text-[var(--neon-cyan)] font-bold">{r.label}</div>
+                                <CopyFormulaButton formula={r.formula} label="Copy" />
+                            </div>
                             <div className="text-white break-all">{r.formula}</div>
                             <div className="text-[var(--text-muted)] font-body">{r.note}</div>
                         </div>

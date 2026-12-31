@@ -1,6 +1,6 @@
 /**
  * @INPUT: 无外部依赖；接收包裹长宽高（in / cm）、实际重量（lb / kg）、承运商体积重除数与取整规则
- * @OUTPUT: 导出单位换算、DIM 体积重、计费重（max(实际重, 体积重)）、多包裹汇总、常用箱型速查与 CSV 的纯函数
+ * @OUTPUT: 导出单位换算、DIM 体积重、计费重、多包裹汇总、4 大承运商除数速查、3 个电商一键箱规预设、常用箱型与 CSV 的纯函数
  * @POS: src/lib 的纯计算层，供 DimensionalWeightCalculator 客户端组件与 scripts 回归测试共用，零 React 依赖
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新所属文件夹的 CLAUDE.md。
@@ -248,6 +248,99 @@ export function buildShipmentCsv(shipment: ShipmentResult, spec: DivisorSpec): s
             .join(",")
     );
     return lines.join("\r\n");
+}
+
+export interface EcommerceBoxPreset {
+    key: "cube_12" | "standard_18_12_10" | "shoebox_14_10_4";
+    label: string;
+    lengthIn: number;
+    widthIn: number;
+    heightIn: number;
+    sampleActualLb: number;
+    cubicInches: number;
+}
+
+/** 3 个常见电商箱规一键预设（填入后立即刷新当前与四承运商计费重）。 */
+export const ECOMMERCE_BOX_PRESETS: EcommerceBoxPreset[] = [
+    { key: "cube_12", label: "12×12×12 Cube", lengthIn: 12, widthIn: 12, heightIn: 12, sampleActualLb: 4, cubicInches: 1728 },
+    { key: "standard_18_12_10", label: "18×12×10 Standard", lengthIn: 18, widthIn: 12, heightIn: 10, sampleActualLb: 6, cubicInches: 2160 },
+    { key: "shoebox_14_10_4", label: "14×10×4 Shoebox", lengthIn: 14, widthIn: 10, heightIn: 4, sampleActualLb: 2, cubicInches: 560 },
+];
+
+export interface CarrierComparisonSpec {
+    id: string;
+    carrier: "UPS" | "FedEx" | "USPS" | "DHL";
+    serviceScope: string;
+    imperialDivisor: string;
+    metricDivisor: string;
+    roundingLabel: string;
+    billableRule: string;
+    spec: DivisorSpec;
+}
+
+/** 4 大承运商 DIM 系数对比真源（复用 DIM_DIVISOR_PRESETS 单一真源，杜绝除数双写漂移）。 */
+export const CARRIER_DIM_COMPARISON: CarrierComparisonSpec[] = [
+    {
+        id: "ups-domestic",
+        carrier: "UPS",
+        serviceScope: "Domestic Daily / Retail",
+        imperialDivisor: "139 in³/lb",
+        metricDivisor: "5,000 cm³/kg",
+        roundingLabel: "Next whole lb",
+        billableRule: "max(Actual lb, DIM lb)",
+        spec: resolveDivisor("ups-domestic"),
+    },
+    {
+        id: "fedex-domestic",
+        carrier: "FedEx",
+        serviceScope: "Ground / Express",
+        imperialDivisor: "139 in³/lb",
+        metricDivisor: "5,000 cm³/kg",
+        roundingLabel: "Next whole lb",
+        billableRule: "max(Actual lb, DIM lb)",
+        spec: resolveDivisor("fedex-domestic"),
+    },
+    {
+        id: "usps",
+        carrier: "USPS",
+        serviceScope: "Priority (>1 cu ft)",
+        imperialDivisor: "166 in³/lb",
+        metricDivisor: "6,000 cm³/kg",
+        roundingLabel: "Next whole lb",
+        billableRule: "max(Actual lb, DIM lb)",
+        spec: resolveDivisor("usps"),
+    },
+    {
+        id: "dhl-international",
+        carrier: "DHL",
+        serviceScope: "Express Worldwide",
+        imperialDivisor: "139 in³/lb*",
+        metricDivisor: "5,000 cm³/kg",
+        roundingLabel: "Next 0.5 kg",
+        billableRule: "max(Actual kg, DIM kg)",
+        spec: resolveDivisor("dhl-international"),
+    },
+];
+
+export interface CarrierComparisonResultRow extends CarrierComparisonSpec {
+    totalDimLb: number;
+    totalBillableLb: number;
+    totalBillableKg: number;
+    dimTriggeredCount: number;
+}
+
+/** 用当前包裹列表一次性横向计算 UPS / FedEx / USPS / DHL 四家计费重。 */
+export function computeCarrierComparison(packages: PackageInput[]): CarrierComparisonResultRow[] {
+    return CARRIER_DIM_COMPARISON.map((entry) => {
+        const result = computeShipment(packages, entry.spec);
+        return {
+            ...entry,
+            totalDimLb: result.totalDimLb,
+            totalBillableLb: result.totalBillableLb,
+            totalBillableKg: result.totalBillableKg,
+            dimTriggeredCount: result.dimTriggeredCount,
+        };
+    });
 }
 
 export function createEmptyPackage(id: string): PackageInput {

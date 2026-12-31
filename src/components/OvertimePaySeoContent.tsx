@@ -308,7 +308,7 @@ export default function OvertimePaySeoContent() {
                     </Link>
                     . For leave balances and vacation accrual, open the{" "}
                     <Link href="/calculator/pto-accrual" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                        PTO Accrual Calculator
+                        calculate accrued paid time off
                     </Link>
                     , or estimate final-check unused vacation cash-out after taxes with the{" "}
                     <Link href="/calculator/pto-payout" className="text-[var(--neon-cyan)] hover:underline font-semibold">
@@ -352,7 +352,7 @@ export default function OvertimePaySeoContent() {
                     Overtime premium pay now carries a federal above-the-line deduction for tax years 2025–2028. Size it
                     with the{" "}
                     <Link href="/calculator/no-tax-on-overtime" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                        No Tax on Overtime Calculator
+                        no tax on overtime deduction calculator
                     </Link>
                     , check the parallel tipped-worker deduction in the{" "}
                     <Link href="/calculator/no-tax-on-tips" className="text-[var(--neon-cyan)] hover:underline font-semibold">

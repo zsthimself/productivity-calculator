@@ -80,7 +80,12 @@ export default function RevenuePerEmployeeSeoContent() {
                     <Link href="/calculator/sales" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         sales team productivity calculator
                     </Link>{" "}
-                    splits revenue per rep-hour from company-wide revenue per FTE.
+                    splits revenue per rep-hour from company-wide revenue per FTE. Operations teams controlling
+                    outbound parcel spend can also check the{" "}
+                    <Link href="/calculator/dimensional-weight" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        warehouse parcel DIM weight calculator
+                    </Link>
+                    .
                 </p>
             </div>
 

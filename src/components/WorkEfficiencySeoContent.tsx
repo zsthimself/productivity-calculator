@@ -126,6 +126,10 @@ export default function WorkEfficiencySeoContent() {
                     <Link href="/calculator/productivity-percentage" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         productivity percentage benchmarks
                     </Link>
+                    . Packing outbound orders? Audit billable carton weight with the{" "}
+                    <Link href="/calculator/dimensional-weight" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        shipping DIM weight calculator
+                    </Link>
                     .
                 </p>
             </div>
