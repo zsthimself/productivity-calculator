@@ -78,6 +78,11 @@ export default function ProductivityPercentageSeoContent() {
                         </p>
                     </div>
                 </div>
+                <p className="text-sm">
+                    Whether you are reviewing how to calculate productivity percentage for a clinical shift or auditing
+                    a team-wide productivity calculation against weekly output quotas, keep the numerator and
+                    denominator in the same unit (minutes-to-minutes or units-to-units) before multiplying by 100.
+                </p>
             </div>
 
             {/* Section 2: Lunch Break Deduction */}

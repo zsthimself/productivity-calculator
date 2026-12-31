@@ -607,12 +607,11 @@ export function runBl322Tests(targetRoot, loadTsLibModule) {
     ok(`inbound ${target} from ${src} "${anchor}"`, hasAnchor(rd(`out/${src}.html`), `/calculator/${target}`, anchor));
   }
 
-  // ---------- Zero unapproved body_gap_checks strings on the 3 pages (BL-324 & Item 115 Y4/Y5 approved scoped exemptions) ----------
+  // ---------- Zero unapproved body_gap_checks strings on the 3 pages (BL-324, Item 115 Y4/Y5 & Item 120 Y3 approved scoped exemptions) ----------
   const forbiddenBase = [
     "efficiency time",
     "productivity rate formula",
     "warehouse units per hour benchmark",
-    "productivity calculation",
   ];
   for (const [label, html] of [["time-efficiency", teHtml], ["employee-burden-rate", ebrHtml], ["productivity-percentage", ppHtml]]) {
     const lower = dec(html).toLowerCase();
@@ -624,6 +623,7 @@ export function runBl322Tests(targetRoot, loadTsLibModule) {
     if (label !== "productivity-percentage") {
       ok(`${label} zero body_gap "therapist productivity calculator with lunch"`, !lower.includes("therapist productivity calculator with lunch"));
       ok(`${label} zero body_gap "calculate productivity rate"`, !lower.includes("calculate productivity rate"));
+      ok(`${label} zero body_gap "productivity calculation"`, !lower.includes("productivity calculation"));
     }
   }
 

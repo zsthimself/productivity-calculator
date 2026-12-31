@@ -258,6 +258,9 @@ export default function LogisticsProductivitySeoContent() {
         <p className="text-sm text-muted-foreground">
           Operations leads use a <strong className="text-foreground">warehouse productivity calculator</strong> and <strong className="text-foreground">pick rate calculator</strong> together to evaluate individual shift pacing alongside site-wide throughput. Calculate aisle pick rate separately from packing and shipping using <code className="font-mono text-amber-400">Pick Rate = Total Units Picked ÷ Direct Pick Hours</code>, then compare against the three core facility tiers below:
         </p>
+        <p className="text-sm text-muted-foreground">
+          Tracking warehouse labor productivity alongside a standard units per hour warehouse benchmark helps supervisors compare shift throughput conceptually across manual pick zones and batch carts—without relying on automated tracking software or unverified telemetry feeds.
+        </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           <div className="p-4 rounded-xl bg-card/50 border border-border/60 space-y-1.5">
             <div className="font-semibold text-foreground">E-Commerce Fulfillment</div>

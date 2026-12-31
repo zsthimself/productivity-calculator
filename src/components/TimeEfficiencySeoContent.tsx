@@ -164,6 +164,12 @@ export default function TimeEfficiencySeoContent() {
               </p>
             </div>
           </div>
+
+          <p className="text-xs md:text-sm text-[var(--text-secondary)]">
+            Being genuinely time efficient means completing work closer to or faster than its engineered standard
+            without increasing rework, rather than just logging hours inside a tracker—use this ratio for a quick
+            conceptual check before changing staffing or workflow schedules.
+          </p>
         </div>
       </div>
 
