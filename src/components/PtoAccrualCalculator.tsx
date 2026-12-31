@@ -1,29 +1,25 @@
 /**
- * [INPUT]: React useState, lucide-react 图标, src/components/NumericInput
- * [OUTPUT]: PtoAccrualCalculator 带薪休假三模式计算器（按薪资周期累积与余额 / 按工时累积 / 未休假折现）
- * [POS]: src/components/PtoAccrualCalculator.tsx 为 /calculator/pto-accrual 提供 SSR 可交互的 PTO 累积与兑现计算
- * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ * [INPUT]: React useState, lucide-react 图标, src/components/NumericInput, src/lib/ptoAccrual
+ * [OUTPUT]: PtoAccrualCalculator 带薪休假三模式计算器（按薪资周期累积与 Accrual/Lump-Sum/Hybrid 对比预设 / 按工时累积 / 未休假折现）
+ * [POS]: src/components/PtoAccrualCalculator.tsx 为 /calculator/pto-accrual 提供 SSR 可交互的 PTO 累积、等待期、年中折算与兑现计算
+ * [PROTOCOL]: 变更时更新此头部，并确保与 src/lib/ptoAccrual.ts 及 scripts/guard-bl336-tests.mjs 同步
  */
 "use client";
 
 import React, { useState } from "react";
 import { CalendarCheck, Coins } from "lucide-react";
 import { NumericInput } from "@/components/NumericInput";
+import {
+    DEFAULT_PTO_POLICY_INPUT,
+    PAY_FREQUENCIES,
+    PTO_ACCRUAL_PRESETS,
+    RATIO_PRESETS,
+    computePtoPolicyComparison,
+    type PtoPolicyInput,
+    type PtoPolicyMode,
+} from "@/lib/ptoAccrual";
 
 type Mode = "period" | "hours" | "payout";
-
-const PAY_FREQUENCIES = [
-    { label: "Weekly (52)", periods: 52 },
-    { label: "Biweekly (26)", periods: 26 },
-    { label: "Semi-Monthly (24)", periods: 24 },
-    { label: "Monthly (12)", periods: 12 },
-];
-
-const RATIO_PRESETS = [
-    { label: "1:20", earned: 1, worked: 20 },
-    { label: "1:30", earned: 1, worked: 30 },
-    { label: "1:40", earned: 1, worked: 40 },
-];
 
 function round2(n: number): number {
     return Math.round(n * 100) / 100;
@@ -35,17 +31,21 @@ function money(n: number): string {
 
 export default function PtoAccrualCalculator() {
     const [mode, setMode] = useState<Mode>("period");
+    const [policyMode, setPolicyMode] = useState<PtoPolicyMode>("accrual");
+    const [activePreset, setActivePreset] = useState<string>("");
 
     // Mode 1
-    const [unit, setUnit] = useState<"days" | "hours">("days");
-    const [annualDays, setAnnualDays] = useState<number>(15);
-    const [annualHoursInput, setAnnualHoursInput] = useState<number>(120);
-    const [hoursPerDay, setHoursPerDay] = useState<number>(8);
-    const [periods, setPeriods] = useState<number>(26);
-    const [completedPeriods, setCompletedPeriods] = useState<number>(10);
-    const [carryover, setCarryover] = useState<number>(0);
-    const [used, setUsed] = useState<number>(16);
-    const [rolloverCap, setRolloverCap] = useState<number>(0);
+    const [unit, setUnit] = useState<"days" | "hours">(DEFAULT_PTO_POLICY_INPUT.unit);
+    const [annualDays, setAnnualDays] = useState<number>(DEFAULT_PTO_POLICY_INPUT.annualDays);
+    const [annualHoursInput, setAnnualHoursInput] = useState<number>(DEFAULT_PTO_POLICY_INPUT.annualHoursInput);
+    const [hoursPerDay, setHoursPerDay] = useState<number>(DEFAULT_PTO_POLICY_INPUT.hoursPerDay);
+    const [periods, setPeriods] = useState<number>(DEFAULT_PTO_POLICY_INPUT.periods);
+    const [completedPeriods, setCompletedPeriods] = useState<number>(DEFAULT_PTO_POLICY_INPUT.completedPeriods);
+    const [waitingPeriodDays, setWaitingPeriodDays] = useState<number>(DEFAULT_PTO_POLICY_INPUT.waitingPeriodDays);
+    const [activePeriodsInYear, setActivePeriodsInYear] = useState<number>(DEFAULT_PTO_POLICY_INPUT.activePeriodsInYear);
+    const [carryover, setCarryover] = useState<number>(DEFAULT_PTO_POLICY_INPUT.carryover);
+    const [used, setUsed] = useState<number>(DEFAULT_PTO_POLICY_INPUT.used);
+    const [rolloverCap, setRolloverCap] = useState<number>(DEFAULT_PTO_POLICY_INPUT.rolloverCap);
 
     // Mode 2
     const [earnedPerRatio, setEarnedPerRatio] = useState<number>(1);
@@ -57,15 +57,41 @@ export default function PtoAccrualCalculator() {
     const [payoutRate, setPayoutRate] = useState<number>(31.25);
     const [annualSalary, setAnnualSalary] = useState<number>(65000);
 
-    const hpd = Math.max(1, hoursPerDay || 8);
-    const annualHours = unit === "days" ? Math.max(0, annualDays || 0) * hpd : Math.max(0, annualHoursInput || 0);
-    const perPeriod = annualHours / Math.max(1, periods);
-    const earnedYtd = perPeriod * Math.max(0, completedPeriods || 0);
-    const rawBalance = Math.max(0, earnedYtd + Math.max(0, carryover || 0) - Math.max(0, used || 0));
-    const cap = Math.max(0, rolloverCap || 0);
-    const balance = cap > 0 ? Math.min(rawBalance, cap) : rawBalance;
-    const projectedRaw = Math.max(0, annualHours + Math.max(0, carryover || 0) - Math.max(0, used || 0));
-    const projected = cap > 0 ? Math.min(projectedRaw, cap) : projectedRaw;
+    function applyScenarioPreset(key: string, input: PtoPolicyInput) {
+        setActivePreset(key);
+        setMode("period");
+        setUnit(input.unit);
+        setAnnualDays(input.annualDays);
+        setAnnualHoursInput(input.annualHoursInput);
+        setHoursPerDay(input.hoursPerDay);
+        setPeriods(input.periods);
+        setCompletedPeriods(input.completedPeriods);
+        setWaitingPeriodDays(input.waitingPeriodDays);
+        setActivePeriodsInYear(input.activePeriodsInYear);
+        setCarryover(input.carryover);
+        setUsed(input.used);
+        setRolloverCap(input.rolloverCap);
+    }
+
+    const comparison = computePtoPolicyComparison({
+        unit,
+        annualDays,
+        annualHoursInput,
+        hoursPerDay,
+        periods,
+        completedPeriods,
+        waitingPeriodDays,
+        activePeriodsInYear,
+        carryover,
+        used,
+        rolloverCap,
+    });
+    const hpd = comparison.hoursPerDay;
+    const selectedPolicy = comparison.policies[policyMode];
+    const perPeriod = selectedPolicy.perPeriodHours;
+    const earnedYtd = selectedPolicy.earnedYtdHours;
+    const balance = selectedPolicy.availableBalanceHours;
+    const projected = selectedPolicy.yearEndProjectedHours;
 
     // Mode 2
     const ratio = Math.max(0, earnedPerRatio || 0) / Math.max(1, workedPerRatio || 1);
@@ -119,6 +145,31 @@ export default function PtoAccrualCalculator() {
 
             {mode === "period" && (
                 <div className="space-y-6">
+                    {/* 3 One-Click Scenario Presets */}
+                    <div className="space-y-2">
+                        <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                            Quick Scenario Presets
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                            {PTO_ACCRUAL_PRESETS.map((preset) => (
+                                <button
+                                    key={preset.key}
+                                    type="button"
+                                    data-pto-preset={preset.key}
+                                    onClick={() => applyScenarioPreset(preset.key, preset.input)}
+                                    title={preset.summary}
+                                    className={`px-3 py-1.5 rounded-lg text-xs font-mono border transition ${
+                                        activePreset === preset.key
+                                            ? "border-[var(--neon-cyan)] bg-[var(--neon-cyan)]/20 text-[var(--neon-cyan)] font-bold"
+                                            : "border-white/15 bg-white/5 text-slate-200 hover:border-[var(--neon-cyan)] hover:text-[var(--neon-cyan)]"
+                                    }`}
+                                >
+                                    {preset.label}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <div>
                             <span className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
@@ -187,7 +238,11 @@ export default function PtoAccrualCalculator() {
                             <select
                                 id="ptoFreq"
                                 value={periods}
-                                onChange={(e) => setPeriods(Number(e.target.value))}
+                                onChange={(e) => {
+                                    const next = Number(e.target.value);
+                                    setPeriods(next);
+                                    setActivePeriodsInYear(next);
+                                }}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             >
                                 {PAY_FREQUENCIES.map((f) => (
@@ -199,7 +254,7 @@ export default function PtoAccrualCalculator() {
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         <div>
                             <label htmlFor="ptoCompleted" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
                                 Completed Pay Periods
@@ -210,6 +265,33 @@ export default function PtoAccrualCalculator() {
                                 max={periods}
                                 value={completedPeriods}
                                 onValueChange={setCompletedPeriods}
+                                className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="ptoWaitDays" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
+                                Waiting Period (days)
+                            </label>
+                            <NumericInput
+                                id="ptoWaitDays"
+                                min={0}
+                                max={365}
+                                value={waitingPeriodDays}
+                                onValueChange={setWaitingPeriodDays}
+                                className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="ptoActivePeriods" className="block text-xs uppercase font-mono tracking-wider text-slate-300 mb-2">
+                                Active Periods in Year
+                            </label>
+                            <NumericInput
+                                id="ptoActivePeriods"
+                                min={1}
+                                max={periods}
+                                emptyFallback={periods}
+                                value={activePeriodsInYear}
+                                onValueChange={setActivePeriodsInYear}
                                 className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                             />
                         </div>
@@ -254,14 +336,75 @@ export default function PtoAccrualCalculator() {
                         </div>
                     </div>
 
+                    {/* 3-Policy Comparison Switcher Card (Accrual / Lump-Sum / Hybrid) */}
+                    <div
+                        data-pto-policy-compare="true"
+                        className="rounded-xl border border-white/10 bg-slate-900/65 p-4 space-y-3"
+                    >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="text-xs font-mono uppercase tracking-wider text-[var(--neon-cyan)] font-bold">
+                                Compare Policy Model (Accrual / Lump-Sum / Hybrid)
+                            </div>
+                            <div className="text-[11px] font-mono text-slate-400">
+                                Prorated allowance: {comparison.proratedAnnualHours} h ({comparison.activePeriodsInYear}/{comparison.periods} periods) · Wait: {comparison.waitingPeriods} periods
+                            </div>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            {(["accrual", "lump_sum", "hybrid"] as const).map((key) => {
+                                const item = comparison.policies[key];
+                                const active = policyMode === key;
+                                return (
+                                    <button
+                                        key={key}
+                                        type="button"
+                                        data-pto-policy-card={key}
+                                        onClick={() => setPolicyMode(key)}
+                                        aria-pressed={active}
+                                        className={`text-left rounded-xl p-4 border transition space-y-1.5 ${
+                                            active
+                                                ? "border-[var(--neon-cyan)] bg-[var(--neon-cyan)]/10 shadow-lg"
+                                                : "border-white/10 bg-slate-950/60 hover:border-white/30"
+                                        }`}
+                                    >
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className="font-display text-sm font-bold text-white">{item.label}</span>
+                                            <span className="text-[10px] font-mono uppercase text-[var(--neon-cyan)]">
+                                                {item.shortTag}
+                                            </span>
+                                        </div>
+                                        <div className="font-mono text-xl font-black text-emerald-400">
+                                            {item.availableBalanceHours} h
+                                        </div>
+                                        <div className="text-[11px] font-mono text-slate-400">
+                                            Earned YTD: {item.earnedYtdHours} h · Year-End: {item.yearEndProjectedHours} h
+                                        </div>
+                                        {item.forfeitedAtYearEndHours > 0 ? (
+                                            <div className="text-[10px] font-mono text-amber-300">
+                                                {item.forfeitedAtYearEndHours} h above rollover cap
+                                            </div>
+                                        ) : null}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
+
                     <div className="result-glow rounded-xl border border-[var(--neon-cyan)]/35 bg-slate-950/85 p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <div>
-                            <div className="text-[11px] font-mono uppercase text-slate-400">Accrued Per Pay Period</div>
-                            <div className="text-2xl font-black font-mono text-[var(--neon-cyan)]">{round2(perPeriod)} h</div>
-                            <div className="text-xs font-mono text-slate-400">{round2(perPeriod / hpd)} days</div>
+                            <div className="text-[11px] font-mono uppercase text-slate-400">
+                                {policyMode === "lump_sum" ? "Front-Loaded Grant" : "Accrued Per Pay Period"}
+                            </div>
+                            <div className="text-2xl font-black font-mono text-[var(--neon-cyan)]">
+                                {policyMode === "lump_sum" ? `${selectedPolicy.frontLoadHours} h` : `${round2(perPeriod)} h`}
+                            </div>
+                            <div className="text-xs font-mono text-slate-400">
+                                {policyMode === "lump_sum"
+                                    ? `${round2(selectedPolicy.frontLoadHours / hpd)} days upfront`
+                                    : `${round2(perPeriod / hpd)} days`}
+                            </div>
                         </div>
                         <div>
-                            <div className="text-[11px] font-mono uppercase text-slate-400">Earned YTD</div>
+                            <div className="text-[11px] font-mono uppercase text-slate-400">Earned YTD ({selectedPolicy.label})</div>
                             <div className="text-2xl font-black font-mono text-white">{round2(earnedYtd)} h</div>
                             <div className="text-xs font-mono text-slate-400">{round2(earnedYtd / hpd)} days</div>
                         </div>
@@ -273,7 +416,11 @@ export default function PtoAccrualCalculator() {
                         <div>
                             <div className="text-[11px] font-mono uppercase text-slate-400">Year-End Projected</div>
                             <div className="text-2xl font-black font-mono text-[var(--neon-pink)]">{round2(projected)} h</div>
-                            <div className="text-xs font-mono text-slate-400">{round2(projected / hpd)} days</div>
+                            <div className="text-xs font-mono text-slate-400">
+                                {selectedPolicy.forfeitedAtYearEndHours > 0
+                                    ? `${selectedPolicy.forfeitedAtYearEndHours} h capped out`
+                                    : `${round2(projected / hpd)} days`}
+                            </div>
                         </div>
                     </div>
                 </div>

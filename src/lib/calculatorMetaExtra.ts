@@ -76,7 +76,7 @@ export const DIMENSIONAL_WEIGHT_META: IndustrySuiteMeta = {
     titleSuffix: "(DIM Weight) – in, cm, kg, lb",
     subtitle:
         "Calculate DIM weight from package dimensions, compare UPS, FedEx, USPS and DHL divisors, and get the billable weight for a single box or a multi-package shipment.",
-    metaTitle: "Dimensional Weight Calculator (DIM Weight) – in, cm, kg, lb",
+    metaTitle: "Dimensional Weight Calculator: UPS, FedEx, USPS & DHL DIM",
     metaDescription:
         "Free dimensional weight calculator (DIM weight) in inches, centimeters, kilograms and pounds. Compare UPS, FedEx, USPS and DHL divisors and billable weight.",
     keywords: [

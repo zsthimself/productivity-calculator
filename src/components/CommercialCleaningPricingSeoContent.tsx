@@ -399,6 +399,10 @@ export default function CommercialCleaningPricingSeoContent() {
                     <Link href="/calculator/pressure-washing-pricing" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         pressure washing pricing &amp; sq ft rates
                     </Link>
+                    . Shipping janitorial supplies or equipment cases? Use our tool to{" "}
+                    <Link href="/calculator/dimensional-weight" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        compare UPS FedEx USPS DIM weight
+                    </Link>
                     .
                 </p>
             </div>

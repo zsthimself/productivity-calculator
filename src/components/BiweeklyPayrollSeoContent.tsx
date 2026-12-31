@@ -93,7 +93,15 @@ export default function BiweeklyPayrollSeoContent() {
                     <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         productivity calculator
                     </Link>{" "}
-                    covers labor and shift efficiency.
+                    covers labor and shift efficiency. Plan leave balances on a two-week schedule with the{" "}
+                    <Link href="/calculator/pto-accrual" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        biweekly PTO accrual calculator
+                    </Link>
+                    , and size eligible half-time deductions using{" "}
+                    <Link href="/calculator/no-tax-on-overtime" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        IRS Schedule 1-A overtime tax savings
+                    </Link>
+                    .
                 </p>
             </div>
 

@@ -110,6 +110,69 @@ export default function DimensionalWeightSeoContent() {
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+                    Cubic-Inch Conversion Pitfalls &amp; Downsizing Savings
+                </h2>
+                <p>
+                    Volume grows cubically, so small measurement errors — or one extra inch of corrugated air —
+                    multiply quickly when you convert between cubic inches, cubic centimeters, pounds, and kilograms.
+                    Watch these three traps before printing labels:
+                </p>
+                <ul className="space-y-2 text-xs md:text-sm list-disc pl-5 text-slate-300">
+                    <li>
+                        <strong className="text-white">Cubic unit conversion is cubed (2.54³ = 16.387):</strong>{" "}
+                        One cubic inch equals <code className="font-mono text-[var(--neon-cyan)]">16.387 cm³</code>,
+                        not 2.54 cm³. Converting length once instead of cubing it understates metric volume by more
+                        than 6×.
+                    </li>
+                    <li>
+                        <strong className="text-white">Matching divisor systems:</strong> Never divide cubic
+                        centimeters by 139 or cubic inches by 5,000. Use 139 / 166 with <strong className="text-white">in³/lb</strong>{" "}
+                        and 5,000 / 6,000 with <strong className="text-white">cm³/kg</strong>.
+                    </li>
+                    <li>
+                        <strong className="text-white">Outer bulge vs inner carton size:</strong> Automated carrier
+                        dimensioners laser-scan the widest outer bulge of a taped box, so even 0.2 in of rounding can
+                        bump billable weight up an entire pound.
+                    </li>
+                </ul>
+                <div className="overflow-x-auto rounded-xl border border-white/10">
+                    <table className="w-full text-left text-xs md:text-sm font-mono tabular-nums">
+                        <thead className="bg-slate-900/90 text-[10px] uppercase tracking-wider text-slate-300">
+                            <tr>
+                                <th className="px-4 py-3 font-sans">Box Change (-1 in per side)</th>
+                                <th className="px-4 py-3">Before (in³)</th>
+                                <th className="px-4 py-3">After (in³)</th>
+                                <th className="px-4 py-3">DIM @139 Before → After</th>
+                                <th className="px-4 py-3">Billable Weight Saved</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/10">
+                            <tr className="hover:bg-white/5">
+                                <td className="px-4 py-3 font-sans text-white">12×12×12 → 11×11×11</td>
+                                <td className="px-4 py-3 text-slate-300">1,728 in³</td>
+                                <td className="px-4 py-3 text-slate-300">1,331 in³</td>
+                                <td className="px-4 py-3 text-[var(--neon-cyan)]">13 lb → 10 lb</td>
+                                <td className="px-4 py-3 text-emerald-400 font-bold">−23.1% (−3 lb)</td>
+                            </tr>
+                            <tr className="hover:bg-white/5">
+                                <td className="px-4 py-3 font-sans text-white">18×12×10 → 17×11×9</td>
+                                <td className="px-4 py-3 text-slate-300">2,160 in³</td>
+                                <td className="px-4 py-3 text-slate-300">1,683 in³</td>
+                                <td className="px-4 py-3 text-[var(--neon-cyan)]">16 lb → 13 lb</td>
+                                <td className="px-4 py-3 text-emerald-400 font-bold">−18.8% (−3 lb)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p className="text-xs text-slate-400">
+                    Shrinking a common e-commerce carton by just 1 inch on each side typically cuts cubic volume and
+                    billable DIM weight by <strong className="text-white">15%–25%</strong>, saving real shipping
+                    spend across every high-volume parcel tier.
+                </p>
+            </div>
+
+            <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
                     Cutting Dimensional Weight Charges
                 </h2>
                 <p>

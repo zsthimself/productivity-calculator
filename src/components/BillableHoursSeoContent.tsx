@@ -108,7 +108,12 @@ export default function BillableHoursSeoContent() {
                     <Link href="/calculator/time-efficiency" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         time efficiency % calculator
                     </Link>
-                    . Export the CSV to share the full breakdown with a partner or client.
+                    . Export the CSV to share the full breakdown with a partner or client. For product or print
+                    deliverables shipped internationally, check carton billing using the{" "}
+                    <Link href="/calculator/dimensional-weight" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        dimensional weight calculator in cm and kg
+                    </Link>
+                    .
                 </p>
             </div>
 

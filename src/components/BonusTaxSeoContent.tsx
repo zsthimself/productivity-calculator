@@ -168,6 +168,10 @@ export default function BonusTaxSeoContent() {
                     <Link href="/calculator/no-tax-on-tips" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         2026–2027 tip tax savings estimator
                     </Link>
+                    , and calculate federal half-time overtime deductions in the{" "}
+                    <Link href="/calculator/no-tax-on-overtime" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        no tax on overtime calculator
+                    </Link>
                     .
                 </p>
             </div>

@@ -75,6 +75,10 @@ export default function BiweeklyTimeCardSeoContent() {
                     <Link href="/calculator/exempt-vs-non-exempt" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Exempt vs Non-Exempt Calculator
                     </Link>
+                    . Track vacation earned per hour worked with the{" "}
+                    <Link href="/calculator/pto-accrual" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        hourly PTO and vacation accrual calculator
+                    </Link>
                     .
                 </p>
             </div>

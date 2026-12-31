@@ -291,7 +291,7 @@ export default function CostOfAnEmployeeSeoContent() {
                     , which models 1.5x and 2.0x hours that raise the loaded cost of a shift. Paid leave is another
                     non-cash cost, so the{" "}
                     <Link href="/calculator/pto-accrual" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                        PTO Accrual Calculator
+                        employee PTO accrual rate calculator
                     </Link>{" "}
                     shows the balance and cash-out value of unused time. For output per hour rather than dollars per
                     hour, use the{" "}
