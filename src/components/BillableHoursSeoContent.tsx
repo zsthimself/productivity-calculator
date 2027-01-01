@@ -113,6 +113,10 @@ export default function BillableHoursSeoContent() {
                     <Link href="/calculator/dimensional-weight" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         dimensional weight calculator in cm and kg
                     </Link>
+                    . Agencies scoping shoots and editing retainers can also use the{" "}
+                    <Link href="/calculator/video-production" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        video production cost &amp; crew rate calculator
+                    </Link>
                     .
                 </p>
             </div>

@@ -281,7 +281,11 @@ export default function PressureWashingPricingSeoContent() {
                     <Link href="/calculator/commercial-cleaning-pricing" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         commercial cleaning bid calculator
                     </Link>{" "}
-                    to build per-square-foot janitorial bids. For residential interiors and short-term rental turnovers,
+                    to build per-square-foot janitorial bids. To estimate crew hours per square foot or metric square meters, pair it with the{" "}
+                    <Link href="/calculator/cleaning-services" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        commercial cleaning productivity &amp; time calculator
+                    </Link>
+                    . For residential interiors and short-term rental turnovers,
                     the{" "}
                     <Link href="/calculator/house-cleaning-price" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         House Cleaning Price Calculator

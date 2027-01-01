@@ -80,11 +80,11 @@ export const INDUSTRY_SUITE_META_CORE: Record<string, IndustrySuiteMeta> = {
     },
     "video-production": {
         badgeText: "Broadcast & Studio Production Suite",
-        titlePrefix: "Video Production",
-        titleSuffix: "Cost Calculator",
-        subtitle: "Use this video production cost calculator to estimate delivered video minutes per editing hour, post-production turnaround, and shoot cost efficiency.",
-        metaTitle: "Video Production Cost Calculator: Budget & Crew Rates",
-        metaDescription: "Free video production cost calculator to estimate budget per finished minute, crew day rates, shooting ratios, and post-production editing turnaround time.",
+        titlePrefix: "Video Production Cost Calculator",
+        titleSuffix: "& Script-to-Budget Estimator",
+        subtitle: "Estimate script-page runtime, itemized crew day rates, gear, post-editing, and contingency reserves with instant CSV export and printable client budgets.",
+        metaTitle: "Video Production Cost Calculator: Free Budget & Crew Rates",
+        metaDescription: "Free video production cost calculator to estimate budget from script length, crew day rates, gear, post-editing, contingency, and turnaround time.",
         keywords: [
             "video production calculator",
             "video production cost estimator",
@@ -141,10 +141,10 @@ export const INDUSTRY_SUITE_META_CORE: Record<string, IndustrySuiteMeta> = {
     "cleaning-services": {
         badgeText: "Commercial Janitorial & ISSA 612 Suite",
         titlePrefix: "Cleaning Services Productivity Calculator",
-        titleSuffix: "(Sq Ft Per Hour)",
-        subtitle: "This cleaning services productivity calculator turns ISSA 612 rates into square feet per hour, labor hours per 1,000 sq ft, and profitable janitorial bids.",
-        metaTitle: "Cleaning Services Productivity Calculator (ISSA Rates)",
-        metaDescription: "Free cleaning services productivity calculator for janitorial crews. Estimate square feet per hour, labor hours per 1,000 sq ft, and bid margins with ISSA 612.",
+        titleSuffix: "(ISSA 612 & Sq Ft/Hr)",
+        subtitle: "Convert ISSA 612 rates between sq ft/hr and m²/hr, load commercial bid presets, and export CSV or printable janitorial labor estimates in seconds.",
+        metaTitle: "Cleaning Services Productivity Calculator & Bid Estimator",
+        metaDescription: "Free cleaning services productivity calculator & bid estimator. Toggle sq ft/hr and m²/hr, apply ISSA 612 presets, and export CSV or printable quotes.",
         keywords: [
             "cleaning services productivity calculator",
             "commercial cleaning time calculator",

@@ -319,6 +319,13 @@ export default function TimeEfficiencySeoContent() {
             For the core output ÷ input baseline, start from the{" "}
             <Link href="/" className="text-[var(--neon-cyan)] hover:underline">
               productivity calculator
+            </Link>. Facility ops teams can also compare a{" "}
+            <Link href="/calculator/cleaning-services" className="text-[var(--neon-cyan)] hover:underline">
+              cleaning crew productivity benchmark
+            </Link>{" "}
+            or scope shoot timelines with the{" "}
+            <Link href="/calculator/video-production" className="text-[var(--neon-cyan)] hover:underline">
+              video production budget estimator
             </Link>.
           </p>
         </div>
