@@ -87,6 +87,8 @@
 | `GraphicDesignRateAnswerCard.tsx` | /calculator/graphic-design 首屏实际时薪公式直答卡（SSR 直出） |
 | `CleaningIssaAnswerCard.tsx` | /calculator/cleaning-services 首屏 ISSA 612 直答卡 + 每任务耗时参考表（SSR 直出） |
 | `TimeEfficiencyAnswerCard.tsx` | /calculator/time-efficiency 首屏直答卡 + 标准/实际工时三公式表（SSR 直出，BL-135 Phase 2） |
+| `TimeEfficiencySeoContent.tsx` | `/calculator/time-efficiency` 深度语义内容：公式体系、Excel 模板、行业标杆表、多场景算例、概念定义句（Item 129）、词群互链与 1:1 FAQ |
+| `ProductivityLunchBreakSeoContent.tsx` | `/calculator/productivity-with-lunch-break` 深度语义内容：午休规则、30/45/60 分钟矩阵、45 分钟班次折算小表（Item 129）、对比表与 1:1 FAQ |
 | `ProductivityPercentageAnswerCard.tsx` | /calculator/productivity-percentage 首屏直答卡 + 午休/配额/反推三公式表（SSR 直出，BL-135 Phase 2） |
 | `EmployeeProductivityAnswerCard.tsx` | /calculator/employee 首屏直答卡 + Revenue/FTE、Profit/FTE、ROI Multiplier 三公式表（SSR 直出，BL-212） |
 | `ProductivityClusterLinks.tsx` | 跨页词群互链 SSR 组件，按业务页定制锚文本并过滤自链（BL-135 Phase 2） |

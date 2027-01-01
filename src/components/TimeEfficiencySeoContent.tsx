@@ -1,6 +1,6 @@
 /**
  * [INPUT]: Next/Image, Next/Link, timeEfficiencyFaqs from @/lib/schemas/faqs/timeEfficiency, ProductivityClusterLinks
- * [OUTPUT]: TimeEfficiencySeoContent component for /calculator/time-efficiency
+ * [OUTPUT]: TimeEfficiencySeoContent component for /calculator/time-efficiency (Item 129: conceptual time efficiency definition sentence)
  * [POS]: 时间效率计算器权威语义内容、公式体系、Excel模板、行业标杆表、多场景算例、词群互链与 1:1 FAQ 展示区
  * [PROTOCOL]: 变更时更新此头部，并同步更新 src/components/_META.md
  */
@@ -169,6 +169,11 @@ export default function TimeEfficiencySeoContent() {
             Being genuinely time efficient means completing work closer to or faster than its engineered standard
             without increasing rework, rather than just logging hours inside a tracker—use this ratio for a quick
             conceptual check before changing staffing or workflow schedules.
+          </p>
+          <p data-te-definition="true" className="text-xs md:text-sm text-[var(--text-secondary)]">
+            In simple terms, the time efficiency definition is the percentage ratio of expected (standard) time to
+            actual time spent finishing a task without sacrificing quality, or the share of scheduled paid hours
+            devoted to productive output rather than idle overhead.
           </p>
         </div>
       </div>

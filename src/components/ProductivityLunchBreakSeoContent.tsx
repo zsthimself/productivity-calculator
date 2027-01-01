@@ -1,6 +1,6 @@
 /**
  * [INPUT]: productivityLunchBreakFaqs from @/lib/schemas/faqs/productivityLunchBreak, Next/Link, ProductivityClusterLinks
- * [OUTPUT]: 导出 ProductivityLunchBreakSeoContent 组件（涵盖公式、0-CLS 图解、午休矩阵、班次扣减章节、1:1 可见 FAQ 与词群内链；BL-317：Therapist Productivity Calculator With Lunch H2、不扣/30/45 分钟对比表、/ 首页锚链）
+ * [OUTPUT]: 导出 ProductivityLunchBreakSeoContent 组件（涵盖公式、0-CLS 图解、午休矩阵、班次扣减章节、45 分钟班次折算小表、1:1 可见 FAQ 与词群内链；BL-317：Therapist Productivity Calculator With Lunch H2、不扣/30/45 分钟对比表、/ 首页锚链；Item 129：45 minute lunch break chart 精确折算表）
  * [POS]: src/components/ProductivityLunchBreakSeoContent.tsx 为 /calculator/productivity-with-lunch-break 提供深度 SEO 内容
  * [PROTOCOL]: 变更时更新此头部，并同步更新 src/components/_META.md
  */
@@ -9,6 +9,26 @@ import React from "react";
 import Link from "next/link";
 import { productivityLunchBreakFaqs } from "@/lib/schemas/faqs/productivityLunchBreak";
 import ProductivityClusterLinks from "@/components/ProductivityClusterLinks";
+
+/* ==================== Item 129: 45-Minute Unpaid Lunch Shift Chart ==================== */
+const LUNCH_45_MINUTES = 45;
+const LUNCH_45_GROSS_HOURS = [6, 7.5, 8, 8.5, 9, 10] as const;
+
+const fmtMin = (v: number): string => `${Number(v.toFixed(2))}`;
+
+const LUNCH_45_SHIFT_ROWS = LUNCH_45_GROSS_HOURS.map((grossHours) => {
+    const grossMins = grossHours * 60;
+    const netMins = grossMins - LUNCH_45_MINUTES;
+    return {
+        grossHoursLabel: `${grossHours.toFixed(1)} h`,
+        grossMins,
+        netMins,
+        netHoursLabel: `${(netMins / 60).toFixed(2)} h`,
+        target80: fmtMin(netMins * 0.8),
+        target85: fmtMin(netMins * 0.85),
+        target90: fmtMin(netMins * 0.9),
+    };
+});
 
 export default function ProductivityLunchBreakSeoContent() {
     return (
@@ -265,6 +285,49 @@ export default function ProductivityLunchBreakSeoContent() {
                     Two rules keep the deduction defensible: only meal periods of 30 minutes or more are removed, and
                     the deduction is applied before the target percentage.
                 </p>
+
+                <h3 className="text-lg font-bold text-white mt-6 mb-2">
+                    45-Minute Unpaid Lunch Shift Conversion Reference
+                </h3>
+                <p className="text-sm mb-3">
+                    When a workday includes one 45-minute unpaid meal period, use this 45 minute lunch break chart to
+                    convert gross clock span (6.0 to 10.0 hours) into net paid minutes, net paid hours, and exact 80%,
+                    85%, and 90% productive minute targets:
+                </p>
+                <div className="overflow-x-auto">
+                    <table
+                        data-lunch-45-chart="true"
+                        className="w-full text-left border-collapse text-xs sm:text-sm bg-slate-900/50 rounded-xl overflow-hidden"
+                    >
+                        <caption className="sr-only">
+                            Net paid minutes and 80%, 85%, and 90% productive minute targets after deducting a 45-minute unpaid lunch
+                        </caption>
+                        <thead>
+                            <tr className="border-b border-slate-700 text-slate-200 bg-slate-800/80 whitespace-nowrap">
+                                <th className="py-2.5 px-2.5 sm:px-4">Gross Shift</th>
+                                <th className="py-2.5 px-2.5 sm:px-4">Net Paid</th>
+                                <th className="py-2.5 px-2.5 sm:px-4">Net Hrs</th>
+                                <th className="py-2.5 px-2.5 sm:px-4 text-right">80% Target</th>
+                                <th className="py-2.5 px-2.5 sm:px-4 text-right">85% Target</th>
+                                <th className="py-2.5 px-2.5 sm:px-4 text-right">90% Target</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-800 font-mono text-xs sm:text-sm whitespace-nowrap">
+                            {LUNCH_45_SHIFT_ROWS.map((row) => (
+                                <tr key={row.grossMins}>
+                                    <td className="py-2 px-2.5 sm:px-4 text-amber-300 font-semibold">
+                                        {row.grossHoursLabel} ({row.grossMins} min)
+                                    </td>
+                                    <td className="py-2 px-2.5 sm:px-4 text-white">{row.netMins} min</td>
+                                    <td className="py-2 px-2.5 sm:px-4">{row.netHoursLabel}</td>
+                                    <td className="py-2 px-2.5 sm:px-4 text-right">{row.target80} min</td>
+                                    <td className="py-2 px-2.5 sm:px-4 text-right text-emerald-400">{row.target85} min</td>
+                                    <td className="py-2 px-2.5 sm:px-4 text-right">{row.target90} min</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
             </section>
 
             <section className="bg-slate-900/40 border border-slate-800 rounded-2xl p-5">
