@@ -119,7 +119,11 @@ export default function ProductivityPercentageSeoContent() {
                     <Link href="/calculator/productivity-with-lunch-break" className="text-[var(--neon-cyan)] hover:underline">
                         productivity calculator with lunch break
                     </Link>{" "}
-                    when the meal deduction and target clock-out time are the only variables.
+                    when the meal deduction and target clock-out time are the only variables. Clinicians turning direct session minutes into timed CPT claims can also open our{" "}
+                    <Link href="/calculator/billing-units" className="text-[var(--neon-cyan)] hover:underline">
+                        billable minutes to CPT units calculator
+                    </Link>
+                    .
                 </p>
             </div>
 

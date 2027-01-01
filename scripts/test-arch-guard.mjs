@@ -14,7 +14,7 @@ import os from "node:os";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import { runBl212Tests, runBl293Tests, runBl317Tests, runBl319Tests, runBl322Tests, runBl327Tests, runBl336Tests, runItem115Y245Tests } from "./guard-html-assertions.mjs";
+import { runBl212Tests, runBl293Tests, runBl317Tests, runBl319Tests, runBl322Tests, runBl327Tests, runBl336Tests, runBl341Tests, runItem115Y245Tests } from "./guard-html-assertions.mjs";
 import { runItem120Tests } from "./guard-item120-tests.mjs";
 import { runPtoPayoutTests } from "./guard-pto-payout-tests.mjs";
 import { runBl324AndBl325Tests } from "./guard-bl324-bl325-tests.mjs";
@@ -625,9 +625,10 @@ const geoWave1Count = runGeoWave1Tests(TARGET_ROOT, loadTsLibModule);
 const adSenseGateCount = runAdSenseGateTests(TARGET_ROOT, loadTsLibModule, { withFixture, runCli, writeRel });
 const bl327Count = runBl327Tests(TARGET_ROOT, loadTsLibModule);
 const bl336Count = runBl336Tests(TARGET_ROOT, loadTsLibModule);
+const bl341Count = runBl341Tests(TARGET_ROOT, loadTsLibModule);
 const item115Count = runItem115Y245Tests(TARGET_ROOT);
 const item120Count = runItem120Tests(TARGET_ROOT);
-console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee + ${bl203Count} BL-203/189 + ${bl212Count} BL-212 + ${bl293Count} BL-293 + ${bl317Count} BL-317 + ${bl319Count} BL-319 + ${bl322Count} BL-322 + ${ptoPayoutCount} PTO-Payout + ${bl324325Count} BL-324/325 + ${geoWave1Count} GEO-Wave1 + ${adSenseGateCount} AdSense-Gate + ${bl327Count} BL-327 + ${bl336Count} BL-336 + ${item115Count} Item115-Y245 + ${item120Count} Item120-Y35 assertions green.`);
+console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee + ${bl203Count} BL-203/189 + ${bl212Count} BL-212 + ${bl293Count} BL-293 + ${bl317Count} BL-317 + ${bl319Count} BL-319 + ${bl322Count} BL-322 + ${ptoPayoutCount} PTO-Payout + ${bl324325Count} BL-324/325 + ${geoWave1Count} GEO-Wave1 + ${adSenseGateCount} AdSense-Gate + ${bl327Count} BL-327 + ${bl336Count} BL-336 + ${bl341Count} BL-341 + ${item115Count} Item115-Y245 + ${item120Count} Item120-Y35 assertions green.`);
 
 function runBl203AndBl189Tests() {
   const btc = loadTsLibModule("biweeklyTimeCard.ts");

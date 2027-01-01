@@ -181,7 +181,11 @@ export default function EmployeeProductivitySeoContent() {
           <Link href="/calculator/labor" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             labor productivity ratio
           </Link>{" "}
-          to find where margin leaks inside a single department before restating the company-wide picture.
+          to find where margin leaks inside a single department before restating the company-wide picture, or plan agency shoot budgets with the{" "}
+          <Link href="/calculator/video-production" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            media &amp; video production cost calculator
+          </Link>
+          .
         </p>
       </div>
 

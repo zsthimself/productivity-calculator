@@ -1,140 +1,69 @@
 /**
- * [INPUT]: 依赖 react 的 useState, useMemo；依赖 lucide-react 图标；依赖 Tailwind CSS；依赖 src/components/NumericInput
- * [OUTPUT]: 导出 CleaningServicesProductivityCalculator 组件
+ * [INPUT]: React (useState, useMemo), lucide-react, NumericInput, src/lib/cleaningServices
+ * [OUTPUT]: 导出 CleaningServicesProductivityCalculator 组件（支持 sq ft/hr ↔ m²/hr 零漂移切换、3 个商用报价预设 + 4 个既有设施预设、CSV/打印导出）
  * [POS]: src/components 的商业保洁与物业人效专属计算器，承接 /calculator/cleaning-services 路由
- * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ * [PROTOCOL]: 变更时更新此头部，并同步更新 scripts/guard-bl341-tests.mjs
  */
 
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { NumericInput } from "@/components/NumericInput";
 import {
-  Sparkles,
-  Clock,
-  Users,
-  DollarSign,
-  Copy,
-  Check,
-  ShieldCheck,
-  Sliders,
-  TrendingUp,
-  AlertTriangle,
   Building,
-  CheckCircle2,
+  Check,
+  Clock,
+  Copy,
+  DollarSign,
+  Download,
+  Printer,
+  ShieldCheck,
+  Sparkles,
+  Users,
 } from "lucide-react";
-
-interface PresetConfig {
-  name: string;
-  desc: string;
-  // Mode 1: Cleaning Time
-  facilitySqFt: number;
-  productionRate: number;
-  cleaningsPerWeek: number;
-  hourlyLaborWage: number;
-  // Mode 2: Crew Output
-  cleanedSqFt: number;
-  crewSize: number;
-  shiftDurationHours: number;
-  facilityTargetRate: number;
-  // Mode 3: Contract Bidding
-  contractSqFt: number;
-  monthlyLabor: number;
-  suppliesPct: number;
-  targetProfitMargin: number;
-}
-
-const PRESETS: PresetConfig[] = [
-  {
-    name: "Class-A Corporate Office",
-    desc: "Multi-tenant commercial office tower with carpet, cubicles & executive suites",
-    facilitySqFt: 30000,
-    productionRate: 3000,
-    cleaningsPerWeek: 5,
-    hourlyLaborWage: 20.0,
-    cleanedSqFt: 30000,
-    crewSize: 3,
-    shiftDurationHours: 3.5,
-    facilityTargetRate: 3000,
-    contractSqFt: 30000,
-    monthlyLabor: 3900,
-    suppliesPct: 8,
-    targetProfitMargin: 25,
-  },
-  {
-    name: "Medical Healthcare Clinic",
-    desc: "Outpatient clinical rooms requiring terminal cleaning, biohazard & sanitization",
-    facilitySqFt: 12000,
-    productionRate: 1500,
-    cleaningsPerWeek: 6,
-    hourlyLaborWage: 23.0,
-    cleanedSqFt: 12000,
-    crewSize: 2,
-    shiftDurationHours: 4.0,
-    facilityTargetRate: 1500,
-    contractSqFt: 12000,
-    monthlyLabor: 3980,
-    suppliesPct: 12,
-    targetProfitMargin: 28,
-  },
-  {
-    name: "K-12 School Campus",
-    desc: "Classrooms, cafeterias, hallways & high-traffic student restrooms",
-    facilitySqFt: 65000,
-    productionRate: 2600,
-    cleaningsPerWeek: 5,
-    hourlyLaborWage: 18.5,
-    cleanedSqFt: 65000,
-    crewSize: 6,
-    shiftDurationHours: 4.2,
-    facilityTargetRate: 2600,
-    contractSqFt: 65000,
-    monthlyLabor: 9800,
-    suppliesPct: 9,
-    targetProfitMargin: 20,
-  },
-  {
-    name: "Industrial Warehouse Floor",
-    desc: "Open distribution center concrete floors, dock offices & break areas",
-    facilitySqFt: 100000,
-    productionRate: 6000,
-    cleaningsPerWeek: 3,
-    hourlyLaborWage: 19.0,
-    cleanedSqFt: 100000,
-    crewSize: 4,
-    shiftDurationHours: 4.2,
-    facilityTargetRate: 6000,
-    contractSqFt: 100000,
-    monthlyLabor: 4100,
-    suppliesPct: 6,
-    targetProfitMargin: 22,
-  },
-];
+import {
+  CLEANING_SERVICES_CSV_FILENAME,
+  COMMERCIAL_BID_PRESETS,
+  FACILITY_TYPE_PRESETS,
+  areaUnitLabel,
+  buildCleaningBidCsv,
+  computeCleaningBid,
+  computeCleaningCrew,
+  computeCleaningDuration,
+  displayAreaFromSqFt,
+  rateUnitLabel,
+  toCanonicalSqFt,
+  type AreaUnit,
+  type CleaningPresetConfig,
+} from "@/lib/cleaningServices";
 
 export function CleaningServicesProductivityCalculator() {
   const [activeTab, setActiveTab] = useState<"duration" | "crew" | "bidding">("duration");
+  const [areaUnit, setAreaUnit] = useState<AreaUnit>("sqft");
+  const [activePresetKey, setActivePresetKey] = useState<string>("office_10k_nightly");
   const [copied, setCopied] = useState(false);
 
-  // Mode 1: Commercial Cleaning Time Estimator
-  const [facilitySqFt, setFacilitySqFt] = useState<number>(25000);
-  const [productionRate, setProductionRate] = useState<number>(2800);
+  // 内部规范态统一以 sq ft / sq ft/hr 存储，切换公英制零浮点漂移
+  const [facilitySqFt, setFacilitySqFt] = useState<number>(10000);
+  const [productionRate, setProductionRate] = useState<number>(3000);
   const [cleaningsPerWeek, setCleaningsPerWeek] = useState<number>(5);
-  const [hourlyLaborWage, setHourlyLaborWage] = useState<number>(19.5);
+  const [hourlyLaborWage, setHourlyLaborWage] = useState<number>(20.0);
 
-  // Mode 2: Crew Output & Production Velocity
-  const [cleanedSqFt, setCleanedSqFt] = useState<number>(25000);
-  const [crewSize, setCrewSize] = useState<number>(3);
-  const [shiftDurationHours, setShiftDurationHours] = useState<number>(3.0);
-  const [facilityTargetRate, setFacilityTargetRate] = useState<number>(2800);
+  const [cleanedSqFt, setCleanedSqFt] = useState<number>(10000);
+  const [crewSize, setCrewSize] = useState<number>(2);
+  const [shiftDurationHours, setShiftDurationHours] = useState<number>(2.0);
+  const [facilityTargetRate, setFacilityTargetRate] = useState<number>(3000);
 
-  // Mode 3: Janitorial Contract Bidding
-  const [contractSqFt, setContractSqFt] = useState<number>(25000);
-  const [monthlyLabor, setMonthlyLabor] = useState<number>(3500);
+  const [contractSqFt, setContractSqFt] = useState<number>(10000);
+  const [monthlyLabor, setMonthlyLabor] = useState<number>(1444);
   const [suppliesPct, setSuppliesPct] = useState<number>(8);
-  const [targetProfitMargin, setTargetProfitMargin] = useState<number>(22);
+  const [targetProfitMargin, setTargetProfitMargin] = useState<number>(25);
 
-  // Apply Preset
-  const applyPreset = (preset: PresetConfig) => {
+  const uLabel = areaUnitLabel(areaUnit);
+  const rLabel = rateUnitLabel(areaUnit);
+
+  const applyPreset = (preset: CleaningPresetConfig) => {
+    setActivePresetKey(preset.key);
     setFacilitySqFt(preset.facilitySqFt);
     setProductionRate(preset.productionRate);
     setCleaningsPerWeek(preset.cleaningsPerWeek);
@@ -149,124 +78,93 @@ export function CleaningServicesProductivityCalculator() {
     setTargetProfitMargin(preset.targetProfitMargin);
   };
 
-  // Mode 1 Calculations
-  const m1 = useMemo(() => {
-    const safeRate = productionRate > 0 ? productionRate : 1;
-    const safeSqFt = facilitySqFt > 0 ? facilitySqFt : 1;
-    const hoursPerClean = safeSqFt / safeRate;
-    const cleanersFor4HrShift = Math.ceil(hoursPerClean / 4.0);
-    const weeklyHours = hoursPerClean * cleaningsPerWeek;
-    const monthlyLaborCost = weeklyHours * 4.333 * hourlyLaborWage;
-    const monthlyCostPerSqFt = monthlyLaborCost / safeSqFt;
-    const minutesPer1kSqFt = (safeRate > 0 ? (1000 / safeRate) * 60 : 0);
+  const m1 = useMemo(
+    () =>
+      computeCleaningDuration({
+        facilitySqFt,
+        productionRate,
+        cleaningsPerWeek,
+        hourlyLaborWage,
+      }),
+    [facilitySqFt, productionRate, cleaningsPerWeek, hourlyLaborWage]
+  );
 
-    let paceRating: { label: string; color: string; desc: string };
-    if (productionRate >= 3500) {
-      paceRating = {
-        label: "High Velocity (Open Plan)",
-        color: "text-emerald-400 bg-emerald-950/40 border-emerald-800",
-        desc: "Ideal for wide corridors, conference halls & open layouts with backpack vacuums.",
-      };
-    } else if (productionRate >= 2400) {
-      paceRating = {
-        label: "Standard Commercial (ISSA 612)",
-        color: "text-blue-400 bg-blue-950/40 border-blue-800",
-        desc: "Standard corporate office pace covering daily trash, dusting, restrooms & vacuuming.",
-      };
-    } else if (productionRate >= 1500) {
-      paceRating = {
-        label: "Detailed / Medical Sanitization",
-        color: "text-amber-400 bg-amber-950/40 border-amber-800",
-        desc: "High touchpoint sanitization required for healthcare, lab rooms & dense cubicles.",
-      };
-    } else {
-      paceRating = {
-        label: "Heavy Disinfection / Biohazard",
-        color: "text-rose-400 bg-rose-950/40 border-rose-800",
-        desc: "Terminal healthcare or cleanroom cleaning with strict multi-step dwell times.",
-      };
+  const m2 = useMemo(
+    () =>
+      computeCleaningCrew({
+        cleanedSqFt,
+        crewSize,
+        shiftDurationHours,
+        facilityTargetRate,
+      }),
+    [cleanedSqFt, crewSize, shiftDurationHours, facilityTargetRate]
+  );
+
+  const m3 = useMemo(
+    () =>
+      computeCleaningBid({
+        contractSqFt,
+        monthlyLabor,
+        suppliesPct,
+        targetProfitMargin,
+      }),
+    [contractSqFt, monthlyLabor, suppliesPct, targetProfitMargin]
+  );
+
+  const handleDownloadCsv = () => {
+    if (typeof window === "undefined") return;
+    const csv = buildCleaningBidCsv({
+      unit: areaUnit,
+      durationInput: { facilitySqFt, productionRate, cleaningsPerWeek, hourlyLaborWage },
+      crewInput: { cleanedSqFt, crewSize, shiftDurationHours, facilityTargetRate },
+      bidInput: { contractSqFt, monthlyLabor, suppliesPct, targetProfitMargin },
+      duration: m1,
+      crew: m2,
+      bid: m3,
+    });
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = CLEANING_SERVICES_CSV_FILENAME;
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
+    URL.revokeObjectURL(url);
+  };
+
+  const handlePrint = () => {
+    if (typeof window !== "undefined" && typeof window.print === "function") {
+      window.print();
     }
+  };
 
-    return {
-      hoursPerClean,
-      cleanersFor4HrShift,
-      weeklyHours,
-      monthlyLaborCost,
-      monthlyCostPerSqFt,
-      minutesPer1kSqFt,
-      paceRating,
-    };
-  }, [facilitySqFt, productionRate, cleaningsPerWeek, hourlyLaborWage]);
-
-  // Mode 2 Calculations
-  const m2 = useMemo(() => {
-    const totalCrewHours = crewSize * shiftDurationHours;
-    const safeCrewHours = totalCrewHours > 0 ? totalCrewHours : 1;
-    const actualProductionRate = cleanedSqFt / safeCrewHours;
-    const variancePct = facilityTargetRate > 0
-      ? ((actualProductionRate - facilityTargetRate) / facilityTargetRate) * 100
-      : 0;
-
-    let varianceRating: { label: string; color: string };
-    if (variancePct >= 10) {
-      varianceRating = { label: "Above Target (+10%+)", color: "text-emerald-400" };
-    } else if (variancePct >= -10) {
-      varianceRating = { label: "On Target (±10%)", color: "text-blue-400" };
-    } else {
-      varianceRating = { label: "Lagging Pace (-10%-)", color: "text-rose-400" };
-    }
-
-    return {
-      totalCrewHours,
-      actualProductionRate,
-      variancePct,
-      varianceRating,
-    };
-  }, [cleanedSqFt, crewSize, shiftDurationHours, facilityTargetRate]);
-
-  // Mode 3 Calculations
-  const m3 = useMemo(() => {
-    const supplyCostMonthly = monthlyLabor * (suppliesPct / 100);
-    const totalOperatingCost = monthlyLabor + supplyCostMonthly;
-    const safeMargin = targetProfitMargin < 100 ? (100 - targetProfitMargin) / 100 : 0.75;
-    const recommendedMonthlyBid = safeMargin > 0 ? totalOperatingCost / safeMargin : totalOperatingCost * 1.25;
-    const annualContractValue = recommendedMonthlyBid * 12;
-    const ratePerSqFtMonthly = contractSqFt > 0 ? recommendedMonthlyBid / contractSqFt : 0;
-    const monthlyProfitMarginDollars = recommendedMonthlyBid - totalOperatingCost;
-
-    return {
-      supplyCostMonthly,
-      totalOperatingCost,
-      recommendedMonthlyBid,
-      annualContractValue,
-      ratePerSqFtMonthly,
-      monthlyProfitMarginDollars,
-    };
-  }, [contractSqFt, monthlyLabor, suppliesPct, targetProfitMargin]);
-
-  // Copy Markdown Report
   const copyScorecard = () => {
+    const shownArea = displayAreaFromSqFt(facilitySqFt, areaUnit);
+    const shownRate = displayAreaFromSqFt(productionRate, areaUnit);
+    const shownActualRate = areaUnit === "sqm" ? m2.actualProductionRateSqM.toFixed(1) : m2.actualProductionRateSqFt.toFixed(0);
+    const costPerArea = areaUnit === "sqm" ? m1.monthlyCostPerSqM : m1.monthlyCostPerSqFt;
+    const bidPerArea = areaUnit === "sqm" ? m3.ratePerSqMMonthly : m3.ratePerSqFtMonthly;
     const report = `### Commercial Cleaning Time & Janitorial Productivity Report
-- **Facility Area**: ${facilitySqFt.toLocaleString()} sq ft (${cleaningsPerWeek}x per week)
+- **Facility Area**: ${shownArea.toLocaleString()} ${uLabel} (${cleaningsPerWeek}x per week)
 - **Mode 1 - Cleaning Time Estimator (ISSA 612)**:
   - Estimated Cleaning Time: ${m1.hoursPerClean.toFixed(2)} hours per clean
   - Recommended Crew Size: ${m1.cleanersFor4HrShift} cleaners (for 4.0 hr shift window)
-  - Weekly Labor Hours: ${m1.weeklyHours.toFixed(1)} hrs/week (${m1.minutesPer1kSqFt.toFixed(1)} min / 1,000 sq ft)
-  - Monthly Direct Labor: $${m1.monthlyLaborCost.toFixed(2)} ($${m1.monthlyCostPerSqFt.toFixed(3)}/sq ft/mo)
-  - Pace Rating: ${m1.paceRating.label} (${productionRate.toLocaleString()} sq ft/hr)
+  - Weekly Labor Hours: ${m1.weeklyHours.toFixed(1)} hrs/week
+  - Monthly Direct Labor: $${m1.monthlyLaborCost.toFixed(2)} ($${costPerArea.toFixed(3)}/${uLabel}/mo)
+  - Pace Rating: ${m1.paceRating.label} (${shownRate.toLocaleString()} ${rLabel})
 - **Mode 2 - Crew Output & Velocity**:
-  - Crew Output: ${m2.actualProductionRate.toFixed(0)} sq ft / man-hour (${m2.totalCrewHours.toFixed(1)} total crew hrs)
-  - Target Variance: ${m2.variancePct >= 0 ? "+" : ""}${m2.variancePct.toFixed(1)}% vs ${facilityTargetRate.toLocaleString()} sq ft/hr target (${m2.varianceRating.label})
+  - Crew Output: ${shownActualRate} ${rLabel} (${m2.totalCrewHours.toFixed(1)} total crew hrs)
+  - Target Variance: ${m2.variancePct >= 0 ? "+" : ""}${m2.variancePct.toFixed(1)}% (${m2.varianceRating.label})
 - **Mode 3 - Janitorial Contract Bidding**:
-  - Direct Labor: $${monthlyLabor.toLocaleString()} + Chemical Supplies: $${m3.supplyCostMonthly.toFixed(2)} (${suppliesPct}%)
-  - Recommended Monthly Bid: $${m3.recommendedMonthlyBid.toFixed(2)} ($${m3.ratePerSqFtMonthly.toFixed(3)}/sq ft/mo)
-  - Annual Contract Value: $${m3.annualContractValue.toFixed(2)} (Target Profit Margin: ${targetProfitMargin}%, $${m3.monthlyProfitMarginDollars.toFixed(2)}/mo net)
+  - Recommended Monthly Bid: $${m3.recommendedMonthlyBid.toFixed(2)} ($${bidPerArea.toFixed(3)}/${uLabel}/mo)
+  - Annual Contract Value: $${m3.annualContractValue.toFixed(2)} (${targetProfitMargin}% margin, $${m3.monthlyProfitMarginDollars.toFixed(2)}/mo net)`;
 
-*Generated via ProductivityCalculator.work/calculator/cleaning-services*`;
-
-    navigator.clipboard.writeText(report);
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(report).catch(() => {});
+    }
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    window.setTimeout(() => setCopied(false), 2000);
   };
 
   return (
@@ -279,74 +177,115 @@ export function CleaningServicesProductivityCalculator() {
             <span>Commercial Janitorial &amp; ISSA 612 Tool</span>
           </div>
           <h2 className="text-2xl font-bold tracking-tight text-white">
-            Commercial Cleaning Time Calculator
+            Commercial Cleaning Time &amp; Bid Calculator
           </h2>
           <p className="text-sm text-slate-400 mt-1">
-            Calculate cleaning hours per square foot, janitorial crew production rates, and monthly contract bids.
+            Switch between sq ft/hr and m²/hr, estimate crew hours, and export janitorial bid quotes.
           </p>
         </div>
 
-        <button
-          onClick={copyScorecard}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors shadow-sm self-start md:self-center"
-        >
-          {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-slate-400" />}
-          <span>{copied ? "Copied Bidding Report" : "Copy Janitorial Report"}</span>
-        </button>
+        {/* Unit Switch + Export Buttons */}
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-lg p-1 bg-slate-950 border border-slate-800">
+            <button
+              type="button"
+              data-cs-unit="sqft"
+              aria-pressed={areaUnit === "sqft"}
+              onClick={() => setAreaUnit("sqft")}
+              className={`px-3 py-1.5 rounded-md text-xs font-mono font-bold transition cursor-pointer ${
+                areaUnit === "sqft" ? "bg-teal-600 text-white" : "text-slate-400 hover:text-white"
+              }`}
+            >
+              sq ft/hr
+            </button>
+            <button
+              type="button"
+              data-cs-unit="sqm"
+              aria-pressed={areaUnit === "sqm"}
+              onClick={() => setAreaUnit("sqm")}
+              className={`px-3 py-1.5 rounded-md text-xs font-mono font-bold transition cursor-pointer ${
+                areaUnit === "sqm" ? "bg-teal-600 text-white" : "text-slate-400 hover:text-white"
+              }`}
+            >
+              m²/hr
+            </button>
+          </div>
+        </div>
       </div>
 
-      {/* Presets */}
-      <div className="pt-4 pb-6 border-b border-slate-800/80">
-        <div className="flex items-center gap-2 mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
-          <Building className="w-3.5 h-3.5 text-teal-400" />
-          <span>Facility Type Presets (ISSA Standards)</span>
+      {/* Commercial Bid Presets (3 primary) + Facility Reference Presets */}
+      <div className="pt-4 pb-6 border-b border-slate-800/80 space-y-4">
+        <div>
+          <div className="flex items-center gap-2 mb-2.5 text-xs font-semibold uppercase tracking-wider text-teal-400">
+            <Building className="w-3.5 h-3.5" />
+            <span>Quick Commercial Bid Presets</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            {COMMERCIAL_BID_PRESETS.map((p) => (
+              <button
+                key={p.key}
+                type="button"
+                data-cs-preset={p.key}
+                onClick={() => applyPreset(p)}
+                className={`text-left p-3 rounded-lg border transition-all cursor-pointer ${
+                  activePresetKey === p.key
+                    ? "bg-teal-950/50 border-teal-500/70"
+                    : "bg-slate-800/60 hover:bg-slate-800 border-slate-700/60"
+                }`}
+              >
+                <div className="text-xs font-semibold text-white">{p.name}</div>
+                <div className="text-[11px] text-slate-400 mt-0.5">{p.desc}</div>
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-          {PRESETS.map((p) => (
+
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-mono uppercase text-slate-500">More facilities:</span>
+          {FACILITY_TYPE_PRESETS.map((p) => (
             <button
-              key={p.name}
+              key={p.key}
+              type="button"
               onClick={() => applyPreset(p)}
-              className="text-left p-3 rounded-lg bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 transition-all group"
+              className={`px-2.5 py-1 rounded-md text-[11px] font-mono border transition cursor-pointer ${
+                activePresetKey === p.key
+                  ? "border-teal-500 text-teal-300 bg-teal-950/40"
+                  : "border-slate-700 text-slate-400 hover:text-white bg-slate-950/60"
+              }`}
             >
-              <div className="text-xs font-semibold text-slate-200 group-hover:text-teal-400 transition-colors truncate">
-                {p.name}
-              </div>
-              <div className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">{p.desc}</div>
+              {p.name}
             </button>
           ))}
         </div>
       </div>
 
       {/* Mode Navigation */}
-      <div className="flex gap-2 my-6 p-1 bg-slate-950 rounded-xl border border-slate-800">
+      <div className="flex flex-wrap gap-2 my-6 p-1 bg-slate-950 rounded-xl border border-slate-800">
         <button
+          type="button"
           onClick={() => setActiveTab("duration")}
-          className={`flex-1 py-2.5 px-3 rounded-lg text-xs md:text-sm font-medium transition-all flex items-center justify-center gap-2 ${
-            activeTab === "duration"
-              ? "bg-teal-600 text-white shadow-lg"
-              : "text-slate-400 hover:text-slate-200 hover:bg-slate-900"
+          className={`flex-1 min-w-[160px] py-2.5 px-3 rounded-lg text-xs md:text-sm font-medium transition-all flex items-center justify-center gap-2 cursor-pointer ${
+            activeTab === "duration" ? "bg-teal-600 text-white shadow-lg" : "text-slate-400 hover:text-slate-200 hover:bg-slate-900"
           }`}
         >
           <Clock className="w-4 h-4" />
           <span>1. Cleaning Time (ISSA 612)</span>
         </button>
         <button
+          type="button"
           onClick={() => setActiveTab("crew")}
-          className={`flex-1 py-2.5 px-3 rounded-lg text-xs md:text-sm font-medium transition-all flex items-center justify-center gap-2 ${
-            activeTab === "crew"
-              ? "bg-teal-600 text-white shadow-lg"
-              : "text-slate-400 hover:text-slate-200 hover:bg-slate-900"
+          className={`flex-1 min-w-[160px] py-2.5 px-3 rounded-lg text-xs md:text-sm font-medium transition-all flex items-center justify-center gap-2 cursor-pointer ${
+            activeTab === "crew" ? "bg-teal-600 text-white shadow-lg" : "text-slate-400 hover:text-slate-200 hover:bg-slate-900"
           }`}
         >
           <Users className="w-4 h-4" />
           <span>2. Crew Output &amp; Velocity</span>
         </button>
         <button
+          type="button"
           onClick={() => setActiveTab("bidding")}
-          className={`flex-1 py-2.5 px-3 rounded-lg text-xs md:text-sm font-medium transition-all flex items-center justify-center gap-2 ${
-            activeTab === "bidding"
-              ? "bg-teal-600 text-white shadow-lg"
-              : "text-slate-400 hover:text-slate-200 hover:bg-slate-900"
+          className={`flex-1 min-w-[160px] py-2.5 px-3 rounded-lg text-xs md:text-sm font-medium transition-all flex items-center justify-center gap-2 cursor-pointer ${
+            activeTab === "bidding" ? "bg-teal-600 text-white shadow-lg" : "text-slate-400 hover:text-slate-200 hover:bg-slate-900"
           }`}
         >
           <DollarSign className="w-4 h-4" />
@@ -360,32 +299,36 @@ export function CleaningServicesProductivityCalculator() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
-                <span>Facility Cleanable Area (Sq Ft)</span>
-                <span className="font-mono text-teal-400">{facilitySqFt.toLocaleString()} sq ft</span>
+                <span>Facility Cleanable Area ({uLabel})</span>
+                <span className="font-mono text-teal-400">
+                  {displayAreaFromSqFt(facilitySqFt, areaUnit).toLocaleString()} {uLabel}
+                </span>
               </label>
               <NumericInput
-                min={500}
-                step={500}
-                value={facilitySqFt}
-                onValueChange={setFacilitySqFt}
+                min={0}
+                value={displayAreaFromSqFt(facilitySqFt, areaUnit)}
+                onValueChange={(v) => setFacilitySqFt(toCanonicalSqFt(v, areaUnit))}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
-              <span className="text-[11px] text-slate-500">Gross cleanable square footage</span>
+              <span className="text-[11px] text-slate-500">1 m² = 10.7639104 sq ft (exact conversion)</span>
             </div>
 
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
-                <span>Production Rate (Sq Ft / Hour)</span>
-                <span className="font-mono text-teal-400">{productionRate.toLocaleString()} sq ft/hr</span>
+                <span>Production Rate ({rLabel})</span>
+                <span className="font-mono text-teal-400">
+                  {displayAreaFromSqFt(productionRate, areaUnit).toLocaleString()} {rLabel}
+                </span>
               </label>
               <NumericInput
-                min={500}
-                step={100}
-                value={productionRate}
-                onValueChange={setProductionRate}
+                min={0}
+                value={displayAreaFromSqFt(productionRate, areaUnit)}
+                onValueChange={(v) => setProductionRate(toCanonicalSqFt(v, areaUnit))}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
-              <span className="text-[11px] text-slate-500">ISSA standard: 2,500 - 3,500 sq ft/hr</span>
+              <span className="text-[11px] text-slate-500">
+                {areaUnit === "sqm" ? "ISSA standard: 232 – 325 m²/hr" : "ISSA standard: 2,500 – 3,500 sq ft/hr"}
+              </span>
             </div>
 
             <div className="space-y-2">
@@ -396,7 +339,6 @@ export function CleaningServicesProductivityCalculator() {
               <NumericInput
                 min={1}
                 max={7}
-                step={1}
                 value={cleaningsPerWeek}
                 onValueChange={setCleaningsPerWeek}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
@@ -410,8 +352,7 @@ export function CleaningServicesProductivityCalculator() {
                 <span className="font-mono text-teal-400">${hourlyLaborWage.toFixed(2)}/hr</span>
               </label>
               <NumericInput
-                min={10}
-                step={0.5}
+                min={0}
                 value={hourlyLaborWage}
                 onValueChange={setHourlyLaborWage}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
@@ -420,42 +361,35 @@ export function CleaningServicesProductivityCalculator() {
             </div>
           </div>
 
-          {/* Mode 1 Output Cards */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2">
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
               <div className="text-xs font-medium text-slate-400">Time per Clean</div>
-              <div className="text-2xl font-bold font-mono text-teal-400 mt-1">
-                {m1.hoursPerClean.toFixed(2)}h
-              </div>
+              <div className="text-2xl font-bold font-mono text-teal-400 mt-1">{m1.hoursPerClean.toFixed(2)}h</div>
               <div className="text-[11px] text-slate-500 mt-0.5">{(m1.hoursPerClean * 60).toFixed(0)} total minutes</div>
             </div>
-
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
               <div className="text-xs font-medium text-slate-400">Recommended Crew</div>
-              <div className="text-2xl font-bold font-mono text-blue-400 mt-1">
-                {m1.cleanersFor4HrShift} Cleaners
-              </div>
+              <div className="text-2xl font-bold font-mono text-blue-400 mt-1">{m1.cleanersFor4HrShift} Cleaners</div>
               <div className="text-[11px] text-slate-500 mt-0.5">Based on 4.0h evening shift</div>
             </div>
-
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
               <div className="text-xs font-medium text-slate-400">Monthly Direct Labor</div>
-              <div className="text-2xl font-bold font-mono text-emerald-400 mt-1">
-                ${m1.monthlyLaborCost.toFixed(0)}
+              <div className="text-2xl font-bold font-mono text-emerald-400 mt-1">${m1.monthlyLaborCost.toFixed(0)}</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">
+                ${(areaUnit === "sqm" ? m1.monthlyCostPerSqM : m1.monthlyCostPerSqFt).toFixed(3)}/{uLabel}/mo
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">${m1.monthlyCostPerSqFt.toFixed(3)}/sq ft/mo</div>
             </div>
-
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
               <div className="text-xs font-medium text-slate-400">Cleaning Interval</div>
               <div className="text-2xl font-bold font-mono text-purple-400 mt-1">
-                {m1.minutesPer1kSqFt.toFixed(1)}m
+                {(areaUnit === "sqm" ? m1.minutesPer100SqM : m1.minutesPer1kSqFt).toFixed(1)}m
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">Minutes per 1,000 sq ft</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">
+                {areaUnit === "sqm" ? "Minutes per 100 m²" : "Minutes per 1,000 sq ft"}
+              </div>
             </div>
           </div>
 
-          {/* Rating Callout */}
           <div className={`p-4 rounded-xl border ${m1.paceRating.color} flex items-start gap-3`}>
             <ShieldCheck className="w-5 h-5 flex-shrink-0 mt-0.5" />
             <div>
@@ -472,96 +406,83 @@ export function CleaningServicesProductivityCalculator() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
-                <span>Total Cleaned Area (Sq Ft)</span>
-                <span className="font-mono text-teal-400">{cleanedSqFt.toLocaleString()} sq ft</span>
+                <span>Total Cleaned Area ({uLabel})</span>
+                <span className="font-mono text-teal-400">
+                  {displayAreaFromSqFt(cleanedSqFt, areaUnit).toLocaleString()} {uLabel}
+                </span>
               </label>
               <NumericInput
-                min={500}
-                step={500}
-                value={cleanedSqFt}
-                onValueChange={setCleanedSqFt}
+                min={0}
+                value={displayAreaFromSqFt(cleanedSqFt, areaUnit)}
+                onValueChange={(v) => setCleanedSqFt(toCanonicalSqFt(v, areaUnit))}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
-              <span className="text-[11px] text-slate-500">Square footage serviced during shift</span>
             </div>
-
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
                 <span>Active Cleaners on Duty</span>
                 <span className="font-mono text-teal-400">{crewSize} cleaners</span>
               </label>
               <NumericInput
-                min={1}
-                step={1}
+                min={0}
                 value={crewSize}
                 onValueChange={setCrewSize}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
-              <span className="text-[11px] text-slate-500">Janitorial crew staff count</span>
             </div>
-
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
                 <span>Shift Working Hours</span>
                 <span className="font-mono text-teal-400">{shiftDurationHours} hrs</span>
               </label>
               <NumericInput
-                min={0.5}
-                step={0.5}
+                min={0}
                 value={shiftDurationHours}
                 onValueChange={setShiftDurationHours}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
-              <span className="text-[11px] text-slate-500">Working duration per associate</span>
             </div>
-
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
-                <span>Facility Target Rate Benchmark</span>
-                <span className="font-mono text-teal-400">{facilityTargetRate.toLocaleString()} sq ft/hr</span>
+                <span>Target Rate Benchmark ({rLabel})</span>
+                <span className="font-mono text-teal-400">
+                  {displayAreaFromSqFt(facilityTargetRate, areaUnit).toLocaleString()} {rLabel}
+                </span>
               </label>
               <NumericInput
-                min={500}
-                step={100}
-                value={facilityTargetRate}
-                onValueChange={setFacilityTargetRate}
+                min={0}
+                value={displayAreaFromSqFt(facilityTargetRate, areaUnit)}
+                onValueChange={(v) => setFacilityTargetRate(toCanonicalSqFt(v, areaUnit))}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
-              <span className="text-[11px] text-slate-500">Expected production rate standard</span>
             </div>
           </div>
 
-          {/* Mode 2 Output Cards */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2">
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
               <div className="text-xs font-medium text-slate-400">Actual Velocity</div>
               <div className="text-2xl font-bold font-mono text-teal-400 mt-1">
-                {m2.actualProductionRate.toFixed(0)}
+                {areaUnit === "sqm" ? m2.actualProductionRateSqM.toFixed(1) : m2.actualProductionRateSqFt.toFixed(0)}
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">Sq Ft / Man-Hour</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">{rLabel}</div>
             </div>
-
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
               <div className="text-xs font-medium text-slate-400">Cumulative Crew Hours</div>
-              <div className="text-2xl font-bold font-mono text-blue-400 mt-1">
-                {m2.totalCrewHours.toFixed(1)}h
-              </div>
+              <div className="text-2xl font-bold font-mono text-blue-400 mt-1">{m2.totalCrewHours.toFixed(1)}h</div>
               <div className="text-[11px] text-slate-500 mt-0.5">{crewSize} cleaners × {shiftDurationHours}h</div>
             </div>
-
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
               <div className="text-xs font-medium text-slate-400">Target Variance</div>
               <div className={`text-2xl font-bold font-mono mt-1 ${m2.variancePct >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
                 {m2.variancePct >= 0 ? "+" : ""}{m2.variancePct.toFixed(1)}%
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">vs {facilityTargetRate.toLocaleString()} benchmark</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">
+                vs {displayAreaFromSqFt(facilityTargetRate, areaUnit).toLocaleString()} {rLabel}
+              </div>
             </div>
-
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
               <div className="text-xs font-medium text-slate-400">Pace Rating</div>
-              <div className={`text-base font-bold mt-2 truncate ${m2.varianceRating.color}`}>
-                {m2.varianceRating.label}
-              </div>
+              <div className={`text-base font-bold mt-2 truncate ${m2.varianceRating.color}`}>{m2.varianceRating.label}</div>
               <div className="text-[11px] text-slate-500 mt-0.5">Crew velocity audit</div>
             </div>
           </div>
@@ -574,103 +495,119 @@ export function CleaningServicesProductivityCalculator() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
-                <span>Billable Area (Sq Ft)</span>
-                <span className="font-mono text-teal-400">{contractSqFt.toLocaleString()} sq ft</span>
+                <span>Billable Area ({uLabel})</span>
+                <span className="font-mono text-teal-400">
+                  {displayAreaFromSqFt(contractSqFt, areaUnit).toLocaleString()} {uLabel}
+                </span>
               </label>
               <NumericInput
-                min={500}
-                step={500}
-                value={contractSqFt}
-                onValueChange={setContractSqFt}
+                min={0}
+                value={displayAreaFromSqFt(contractSqFt, areaUnit)}
+                onValueChange={(v) => setContractSqFt(toCanonicalSqFt(v, areaUnit))}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
-              <span className="text-[11px] text-slate-500">Contract scope square footage</span>
             </div>
-
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
                 <span>Monthly Direct Labor Cost ($)</span>
                 <span className="font-mono text-teal-400">${monthlyLabor.toLocaleString()}</span>
               </label>
               <NumericInput
-                min={100}
-                step={100}
+                min={0}
                 value={monthlyLabor}
                 onValueChange={setMonthlyLabor}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
-              <span className="text-[11px] text-slate-500">Monthly cleaner payroll expense</span>
             </div>
-
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
                 <span>Supplies &amp; Chemicals Overhead (%)</span>
                 <span className="font-mono text-teal-400">{suppliesPct}%</span>
               </label>
               <NumericInput
-                min={1}
-                max={25}
-                step={1}
+                min={0}
+                max={50}
                 value={suppliesPct}
                 onValueChange={setSuppliesPct}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
-              <span className="text-[11px] text-slate-500">Liners, chemicals, towels (typically 6-10%)</span>
             </div>
-
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
                 <span>Target Operating Profit Margin (%)</span>
                 <span className="font-mono text-teal-400">{targetProfitMargin}%</span>
               </label>
               <NumericInput
-                min={5}
-                max={50}
-                step={1}
+                min={0}
+                max={80}
                 value={targetProfitMargin}
                 onValueChange={setTargetProfitMargin}
                 className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-teal-500"
               />
-              <span className="text-[11px] text-slate-500">Commercial standard: 20% to 30%</span>
             </div>
           </div>
 
-          {/* Mode 3 Output Cards */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2">
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
               <div className="text-xs font-medium text-slate-400">Monthly Bid Quote</div>
-              <div className="text-2xl font-bold font-mono text-teal-400 mt-1">
-                ${m3.recommendedMonthlyBid.toFixed(0)}
+              <div className="text-2xl font-bold font-mono text-teal-400 mt-1">${m3.recommendedMonthlyBid.toFixed(0)}</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">
+                ${(areaUnit === "sqm" ? m3.ratePerSqMMonthly : m3.ratePerSqFtMonthly).toFixed(3)} / {uLabel} / mo
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">${m3.ratePerSqFtMonthly.toFixed(3)} / sq ft / mo</div>
             </div>
-
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
               <div className="text-xs font-medium text-slate-400">Annual Contract Value</div>
-              <div className="text-2xl font-bold font-mono text-blue-400 mt-1">
-                ${m3.annualContractValue.toFixed(0)}
-              </div>
+              <div className="text-2xl font-bold font-mono text-blue-400 mt-1">${m3.annualContractValue.toFixed(0)}</div>
               <div className="text-[11px] text-slate-500 mt-0.5">12-month billing value</div>
             </div>
-
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
               <div className="text-xs font-medium text-slate-400">Monthly Gross Profit</div>
-              <div className="text-2xl font-bold font-mono text-emerald-400 mt-1">
-                ${m3.monthlyProfitMarginDollars.toFixed(0)}
-              </div>
+              <div className="text-2xl font-bold font-mono text-emerald-400 mt-1">${m3.monthlyProfitMarginDollars.toFixed(0)}</div>
               <div className="text-[11px] text-slate-500 mt-0.5">{targetProfitMargin}% target margin</div>
             </div>
-
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
               <div className="text-xs font-medium text-slate-400">Monthly Supplies Cost</div>
-              <div className="text-2xl font-bold font-mono text-purple-400 mt-1">
-                ${m3.supplyCostMonthly.toFixed(0)}
-              </div>
+              <div className="text-2xl font-bold font-mono text-purple-400 mt-1">${m3.supplyCostMonthly.toFixed(0)}</div>
               <div className="text-[11px] text-slate-500 mt-0.5">{suppliesPct}% chemical consumable load</div>
             </div>
           </div>
         </div>
       )}
+
+      {/* Export Bar */}
+      <div className="mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <span className="text-[11px] font-mono text-slate-400">
+          Planning estimate only · Exact metric factor: 1 m² = 10.7639104 sq ft
+        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-cs-export-csv="true"
+            onClick={handleDownloadCsv}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-bold bg-teal-600 hover:bg-teal-500 text-white transition cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Export CSV</span>
+          </button>
+          <button
+            type="button"
+            data-cs-print="true"
+            onClick={handlePrint}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
+          >
+            <Printer className="w-3.5 h-3.5 text-teal-400" />
+            <span>Print Estimate</span>
+          </button>
+          <button
+            type="button"
+            onClick={copyScorecard}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
+          >
+            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-slate-400" />}
+            <span>{copied ? "Copied Report" : "Copy Report"}</span>
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

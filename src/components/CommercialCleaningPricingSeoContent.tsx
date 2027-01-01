@@ -380,7 +380,7 @@ export default function CommercialCleaningPricingSeoContent() {
                 <p>
                     To turn a square-foot bid into the labor hours behind it, use the{" "}
                     <Link href="/calculator/cleaning-services" className="text-[var(--neon-cyan)] hover:underline font-semibold">
-                        Commercial Cleaning Time &amp; Productivity Calculator
+                        cleaning services productivity calculator (ISSA 612)
                     </Link>
                     . For residential and turnover work, switch to the{" "}
                     <Link href="/calculator/house-cleaning-price" className="text-[var(--neon-cyan)] hover:underline font-semibold">

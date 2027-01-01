@@ -178,7 +178,11 @@ export default function ProductivityLunchBreakSeoContent() {
                     <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         productivity calculator
                     </Link>{" "}
-                    when the question is units per hour rather than billable utilization.
+                    when the question is units per hour rather than billable utilization. Need to convert timed outpatient minutes into Medicare or AMA units? Open the{" "}
+                    <Link href="/calculator/billing-units" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        therapy billing unit calculator
+                    </Link>
+                    .
                 </p>
             </section>
 

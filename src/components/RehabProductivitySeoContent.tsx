@@ -149,7 +149,7 @@ export default function RehabProductivitySeoContent() {
                         SNF Productivity Calculator →
                     </Link>
                     <Link href="/calculator/billing-units" className="p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-400 text-slate-200 transition">
-                        8-Minute Billing Units →
+                        PT/OT billing units calculator
                     </Link>
                     <Link href="/calculator/productivity-with-lunch-break" className="p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-400 text-slate-200 transition">
                         Lunch Break Calculator →

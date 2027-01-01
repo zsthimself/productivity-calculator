@@ -283,6 +283,10 @@ export default function SalesProductivitySeoContent() {
           <Link href="/calculator/biweekly-payroll" className="text-indigo-400 hover:underline font-semibold">
             biweekly payroll calculator
           </Link>
+          . Planning product demo or brand launch videos for your sales team?{" "}
+          <Link href="/calculator/video-production" className="text-indigo-400 hover:underline font-semibold">
+            calculate video production budget by script length
+          </Link>
           .
         </p>
 

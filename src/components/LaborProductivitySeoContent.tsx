@@ -270,6 +270,10 @@ export default function LaborProductivitySeoContent() {
           <Link href="/calculator/logistics" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             pick rate &amp; UPH calculator
           </Link>
+          , while facility and janitorial teams can benchmark shift coverage with the{" "}
+          <Link href="/calculator/cleaning-services" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            cleaning team sq ft per hour calculator
+          </Link>
           .
         </p>
       </div>

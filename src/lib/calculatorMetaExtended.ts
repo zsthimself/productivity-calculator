@@ -11,11 +11,11 @@ import type { IndustrySuiteMeta } from "./calculatorMeta";
 export const INDUSTRY_SUITE_META_EXTENDED: Record<string, IndustrySuiteMeta> = {
     "billing-units": {
         badgeText: "CMS 8-Minute & CPT Billing Suite",
-        titlePrefix: "8 Minute Rule Billing Units Calculator",
-        titleSuffix: "",
-        subtitle: "This 8 minute rule billing units calculator converts direct therapy minutes to Medicare billing units, compares CMS vs. AMA payer rules, and splits mixed CPT claims.",
-        metaTitle: "8 Minute Rule Billing Units Calculator & Chart (Free)",
-        metaDescription: "8 minute rule billing units calculator: 55 minutes equals 4 billing units under Medicare. See the full minutes-to-units chart, rounding table and FAQ.",
+        titlePrefix: "8-Minute Rule Billing Units Calculator",
+        titleSuffix: "& Medicare Chart",
+        subtitle: "This 8-minute rule billing units calculator converts direct therapy minutes to Medicare billing units, compares CMS vs. AMA payer rules, splits mixed CPT claims, and exports CSV or printable billing sheets.",
+        metaTitle: "8 Minute Rule Billing Units Calculator & Chart (Free PDF)",
+        metaDescription: "8 minute rule billing units calculator: 55 minutes equals 4 billing units under Medicare. Compare CMS vs AMA rules with CSV export, printable chart and FAQ.",
         keywords: [
             "8 minute rule billing units",
             "8 minute rule billing units calculator",

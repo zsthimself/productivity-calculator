@@ -32,4 +32,8 @@ export const videoProductionFaqs: FAQItem[] = [
         question: "Why do TikTok, Reels, and Shorts require a different productivity model?",
         answer: "Short-form vertical video relies on batch production: measuring cost per asset and daily throughput. A solo creator or two-person team can batch-shoot 15 to 20 videos in half a day, using standardized caption templates to achieve turnaround times under 48 hours.",
     },
+    {
+        question: "How does a video production cost estimator turn script pages into a budget?",
+        answer: "A video production cost estimator uses the standard rule of thumb that 1 script page equals roughly 1 minute of finished video. Multiply script length by your tier's cost per minute, then break the total into Pre-Production, Crew Day Rates, Gear, Post & Editing, and a 10%–15% Contingency reserve for a client-ready quote.",
+    },
 ];

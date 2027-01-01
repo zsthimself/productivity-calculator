@@ -174,6 +174,14 @@ export default function EmployeeBurdenRateSeoContent() {
                     <Link href="/calculator/mileage-reimbursement" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         mileage reimbursement calculator
                     </Link>
+                    . For hourly custodial staffing estimates, check the{" "}
+                    <Link href="/calculator/cleaning-services" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        janitorial cleaning labor rate calculator
+                    </Link>
+                    , and when budgeting camera shoots or editors, open the{" "}
+                    <Link href="/calculator/video-production" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        freelance &amp; video crew day-rate calculator
+                    </Link>
                     .
                 </p>
                 <p>
