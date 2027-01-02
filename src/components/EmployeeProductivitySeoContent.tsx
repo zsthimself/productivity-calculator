@@ -381,6 +381,17 @@ export default function EmployeeProductivitySeoContent() {
           },
         ]}
       />
+      <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
+        Start with our{" "}
+        <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+          free productivity calculator
+        </Link>{" "}
+        for a quick general output ÷ input check, or benchmark typing speed and error adjustments with the{" "}
+        <Link href="/calculator/data-entry" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+          data entry productivity calculator (KPH &amp; WPM)
+        </Link>
+        .
+      </p>
     </section>
   );
 }

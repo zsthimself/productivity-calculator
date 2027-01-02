@@ -12,6 +12,7 @@ import path from "node:path";
 export { runBl327Tests } from "./guard-bl327-tests.mjs";
 export { runBl336Tests } from "./guard-bl336-tests.mjs";
 export { runBl341Tests } from "./guard-bl341-tests.mjs";
+export { runBl346Tests } from "./guard-bl346-tests.mjs";
 
 export function runBl212Tests(targetRoot) {
   let n = 0;
@@ -20,7 +21,7 @@ export function runBl212Tests(targetRoot) {
   const dec = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'");
   const mainOnly = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "").replace(/<footer[\s\S]*?<\/footer>/gi, "").split('id="industries"')[0];
   const empAnchor = /<a\b[^>]*\bhref="\/calculator\/employee"[^>]*>Employee Productivity Calculator<\/a>/;
-  ok("home Title src dynamic", rd("src/app/page.tsx").includes("const HOME_TITLE = `Productivity Calculator: ${LIVE_CALCULATOR_COUNT} Free Tools, No Signup`;"));
+  ok("home Title src dynamic", rd("src/app/page.tsx").includes('const HOME_TITLE = "Free Productivity Calculator (PT, Staff & Hours — No Login)";'));
   ok("pct metaTitle src", rd("src/lib/calculatorMetaExtended.ts").includes('metaTitle: "Productivity Percentage Calculator — Formula & Shift Score"'));
   ok("emp metaTitle src", rd("src/lib/calculatorMetaCore.ts").includes('metaTitle: "Employee Productivity Calculator | Revenue per FTE"'));
   ok("emp FAQ maps schema", rd("src/components/EmployeeProductivitySeoContent.tsx").includes("employeeFaqs.map("));
@@ -30,7 +31,7 @@ export function runBl212Tests(targetRoot) {
   const titleOf = (h) => dec((/<title>([^<]*)<\/title>/.exec(h) || [])[1] || "");
   const h1Of = (h) => dec(((/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(h) || [])[1] || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
   const homeHtml = rd("out/index.html"), pctHtml = rd("out/calculator/productivity-percentage.html"), empHtml = rd("out/calculator/employee.html"), laborHtml = rd("out/calculator/labor.html"), esHtml = rd("out/es.html");
-  ok("out home Title", titleOf(homeHtml) === "Productivity Calculator: 69 Free Tools, No Signup");
+  ok("out home Title", titleOf(homeHtml) === "Free Productivity Calculator (PT, Staff & Hours — No Login)");
   ok("out home H1", h1Of(homeHtml) === "Productivity Calculator");
   ok("out home emp anchor", empAnchor.test(mainOnly(homeHtml)));
   ok("out pct Title", titleOf(pctHtml) === "Productivity Percentage Calculator — Formula & Shift Score");
@@ -164,8 +165,8 @@ export function runBl317Tests(targetRoot) {
 
   // Source wiring (keeps mutations in src caught without waiting for a rebuild)
   const homeSrc = rd("src/app/page.tsx");
-  ok("src HOME_TITLE dynamic", homeSrc.includes("const HOME_TITLE = `Productivity Calculator: ${LIVE_CALCULATOR_COUNT} Free Tools, No Signup`;"));
-  ok("src HOME_DESCRIPTION dynamic", homeSrc.includes("${LIVE_CALCULATOR_COUNT} free tools, no signup."));
+  ok("src HOME_TITLE dynamic", homeSrc.includes('const HOME_TITLE = "Free Productivity Calculator (PT, Staff & Hours — No Login)";'));
+  ok("src HOME_DESCRIPTION dynamic", homeSrc.includes("Free productivity calculator with no login: compute output per hour, PT therapy utilization, staff ratios, CSV export & printable results right away."));
   ok("src HomeSeoContent dynamic specialized", rd("src/components/HomeSeoContent.tsx").includes("{LIVE_CALCULATOR_COUNT} specialized tools"));
   ok("src sales metaTitle", rd("src/lib/calculatorMetaCore.ts").includes('metaTitle: "Best Productivity Calculator for Sales Teams — Free & Fast"'));
   ok("src sales H1 parts", rd("src/lib/calculatorMetaCore.ts").includes('titlePrefix: "What Is the Best"')
@@ -181,8 +182,8 @@ export function runBl317Tests(targetRoot) {
   const esHtml = rd("out/es.html");
 
   // ---------- Page 1: / ----------
-  ok("home title", titleOf(homeHtml) === "Productivity Calculator: 69 Free Tools, No Signup");
-  ok("home description", descOf(homeHtml) === "Pick a productivity calculator and get your answer on one screen: work hours, output, labor, cleaning and billing units. 69 free tools, no signup.");
+  ok("home title", titleOf(homeHtml) === "Free Productivity Calculator (PT, Staff & Hours — No Login)");
+  ok("home description", descOf(homeHtml) === "Free productivity calculator with no login: compute output per hour, PT therapy utilization, staff ratios, CSV export & printable results right away.");
   ok("home h1", h1Of(homeHtml) === "Productivity Calculator");
   for (const stale of ["48 Free Tools", "48 free tools", "48 free calculators", "48 industries", "48 specialized tools", "48 Free Online Tools"]) {
     ok(`home zero stale "${stale}"`, !homeHtml.includes(stale));

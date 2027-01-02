@@ -85,7 +85,14 @@ export default function HomeSeoContent() {
             >
               physical therapy productivity calculator
             </Link>{" "}
-            for clinical utilization targets, or the{" "}
+            for clinical utilization targets (or open the{" "}
+            <Link
+              href="/calculator/physical-therapy"
+              className="text-[var(--neon-cyan)] hover:underline font-semibold"
+            >
+              PT / OT / SLP therapy productivity calculator
+            </Link>{" "}
+            with SNF, Outpatient, and concurrent/group presets), or the{" "}
             <Link
               href="/calculator/productivity-with-lunch-break"
               className="text-[var(--neon-cyan)] hover:underline font-semibold"

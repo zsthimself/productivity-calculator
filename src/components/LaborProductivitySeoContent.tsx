@@ -458,6 +458,14 @@ export default function LaborProductivitySeoContent() {
           <Link href="/calculator/employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             Employee Productivity Calculator
           </Link>
+          . For a fast general-purpose baseline with CSV export, try our{" "}
+          <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            free productivity calculator
+          </Link>
+          , or benchmark back-office keying output with the{" "}
+          <Link href="/calculator/data-entry" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            data entry team throughput calculator
+          </Link>
           .
         </p>
       </div>

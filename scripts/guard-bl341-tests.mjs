@@ -357,9 +357,9 @@ export function runBl341Tests(targetRoot, loadTsLibModule) {
     ok(`inbound ${target} from ${src} "${anchor}"`, hasAnchor(rd(`out/calculator/${src}.html`), `/calculator/${target}`, anchor));
   }
 
-  // --- Redlines: home locked, count 69, /es noindex, rel=sponsored=0, A09 ---
+  // --- Redlines: home BL-346 title, count 69, /es noindex, rel=sponsored=0, A09 ---
   const homeHtml = rd("out/index.html");
-  eq("home title locked (untouched)", titleOf(homeHtml), "Productivity Calculator: 69 Free Tools, No Signup");
+  eq("home title (BL-346)", titleOf(homeHtml), "Free Productivity Calculator (PT, Staff & Hours — No Login)");
   const industries = JSON.parse(rd("src/data/industries.json"));
   eq("LIVE_CALCULATOR_COUNT stays 69", industries.filter((x) => x.slug !== "therapy").length, 69);
   ok("/es noindex preserved", noindexOf(esHtml));

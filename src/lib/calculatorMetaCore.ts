@@ -11,10 +11,10 @@ import type { IndustrySuiteMeta } from "./calculatorMeta";
 export const INDUSTRY_SUITE_META_CORE: Record<string, IndustrySuiteMeta> = {
     "physical-therapy": {
         badgeText: "Physical Therapy Clinical Suite",
-        titlePrefix: "Physical Therapy (PT)",
+        titlePrefix: "Physical Therapy (PT/OT/SLP)",
         subtitle: "Calculate PT, OT & SLP billable utilization, plan shift clock-out targets, and apply the Medicare 8-minute rule.",
-        metaTitle: "Physical Therapy Productivity Calculator | PT & OT",
-        metaDescription: "Free physical therapy productivity calculator for PT and OT. Calculate clinical productivity %, treatment minutes, lunch break, and target hours.",
+        metaTitle: "Therapy Productivity Calculator (PT, OT & SLP) — Free PDF",
+        metaDescription: "Free PT, OT & SLP therapy productivity calculator with SNF, Outpatient & Group presets, lunch break deduction, Copy Result, CSV export & printable PDF sheet.",
         keywords: [
             "physical therapy productivity calculator",
             "pt productivity calculator",
@@ -282,8 +282,8 @@ export const INDUSTRY_SUITE_META_CORE: Record<string, IndustrySuiteMeta> = {
         badgeText: "Back-Office Operations & BPO Data Entry Suite",
         titlePrefix: "Data Entry Speed & Accuracy",
         subtitle: "Calculate gross and net keystrokes per hour (KPH), error-adjusted speed, and BPO record processing costs.",
-        metaTitle: "Data Entry Productivity Calculator: KPH, WPM & Error Rate",
-        metaDescription: "Data entry productivity calculator: convert KPH and WPM into accuracy-adjusted net speed and estimate batch completion time for any queue.",
+        metaTitle: "Data Entry Productivity Calculator: KPH, WPM & Accuracy",
+        metaDescription: "Free data entry productivity calculator: live WPM to KPH converter with accuracy adjustment, 10-key/invoice presets, CSV shift sheets & printable scorecard.",
         keywords: [
             "data entry productivity calculator",
             "data entry speed calculator",

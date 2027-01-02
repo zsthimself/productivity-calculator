@@ -396,6 +396,17 @@ export default function TimeEfficiencySeoContent() {
           },
         ]}
       />
+      <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
+        Need a quick general ratio? Use the{" "}
+        <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+          workplace productivity calculator
+        </Link>{" "}
+        with CSV export, or convert typing speeds with our{" "}
+        <Link href="/calculator/data-entry" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+          WPM to KPH productivity calculator
+        </Link>
+        .
+      </p>
     </section>
   );
 }

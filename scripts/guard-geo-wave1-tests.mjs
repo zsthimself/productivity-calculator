@@ -132,8 +132,8 @@ export function runGeoWave1Tests(targetRoot, loadTsLibModule) {
     eq(`${label} rel=sponsored 0`, sponsoredCount(html), 0);
   }
 
-  // 3B. Locked Home / Title & H1 preserved + dynamic count 69 + SoftwareApplication publisher
-  eq("home Title unchanged (69)", titleOf(homeHtml), "Productivity Calculator: 69 Free Tools, No Signup");
+  // 3B. Home / Title (BL-346) & H1 preserved + dynamic count 69 + SoftwareApplication publisher
+  eq("home Title (BL-346)", titleOf(homeHtml), "Free Productivity Calculator (PT, Staff & Hours — No Login)");
   eq("home H1 unchanged", h1Of(homeHtml), "Productivity Calculator");
   const homeApp = jsonLdOf(homeHtml).find((x) => x["@type"] === "SoftwareApplication");
   ok("home SoftwareApplication present", Boolean(homeApp));

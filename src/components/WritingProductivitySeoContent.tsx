@@ -366,7 +366,12 @@ export default function WritingProductivitySeoContent() {
           records per hour, and error-adjusted net entry rate, use our dedicated{" "}
           <Link href="/calculator/data-entry" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             Data Entry KPH, Records Per Hour &amp; Net Entry Rate Calculator
-          </Link>.
+          </Link>{" "}
+          (or open the{" "}
+          <Link href="/calculator/data-entry" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            data entry KPH/WPM benchmark calculator
+          </Link>
+          ).
         </p>
       </section>
 

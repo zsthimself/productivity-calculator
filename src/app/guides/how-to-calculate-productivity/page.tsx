@@ -173,7 +173,11 @@ export default function HowToCalculateProductivityGuide() {
             <strong className="text-white">480 finished units</strong> across{" "}
             <strong className="text-white">40 combined labor hours</strong>, so productivity is{" "}
             <code className="text-white font-mono">480 ÷ 40 = 12.0 units per hour</code>. At a $24 hourly wage that is{" "}
-            <code className="text-white font-mono">$24 ÷ 12 = $2.00 of labor cost per unit</code>.
+            <code className="text-white font-mono">$24 ÷ 12 = $2.00 of labor cost per unit</code>. Run your own shift figures in our{" "}
+            <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+              online productivity calculator
+            </Link>
+            .
           </p>
         </section>
 

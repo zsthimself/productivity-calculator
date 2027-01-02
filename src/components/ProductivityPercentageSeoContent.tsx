@@ -361,6 +361,17 @@ export default function ProductivityPercentageSeoContent() {
                     },
                 ]}
             />
+            <p className="text-xs md:text-sm text-[var(--text-secondary)] font-body leading-relaxed">
+                Looking for the hub? Open the{" "}
+                <Link href="/" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                    main productivity calculator
+                </Link>{" "}
+                (no login, CSV export and print), or launch the{" "}
+                <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                    PT/OT/SLP billable productivity calculator
+                </Link>{" "}
+                with SNF, Outpatient, and concurrent/group clinic presets.
+            </p>
         </section>
     );
 }

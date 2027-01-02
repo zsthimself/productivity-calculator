@@ -6,7 +6,7 @@ Next.js App Router 目录，包含所有页面路由、全局配置及 Google Ad
 
 | 文件/目录 | 地位/作用 |
 |-----------|----------|
-| `page.tsx` | 首页（通用生产力计算器），路由入口 |
+| `page.tsx` | 首页（BL-346 去目录化 Title、首屏 3 场景切换卡 + 核心计算器置顶于 16 卡目录前，保留副区动态 69 计数） |
 | `layout.tsx` | 根布局组件，包裹所有页面（挂载 `pvuv.ai / bi4TZ67e`、`AnalyticsBootstrap` Clarity `zsuzhl5vjf` 与 `AdSenseLoader` 三门禁加载器） |
 | `globals.css` | 全局样式，包含 Tailwind 导入和自定义动画 |
 | `calculator/` | pSEO 动态路由子目录 |

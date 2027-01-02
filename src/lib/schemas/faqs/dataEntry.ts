@@ -40,4 +40,8 @@ export const dataEntryFaqs: FAQItem[] = [
         question: "What is an error-adjusted net entry rate and why does it matter in BPO?",
         answer: "An error-adjusted net entry rate deducts rework penalties from raw throughput: Net KPH = Gross KPH − (Errors × Penalty Multiplier), and Net Records Per Hour = Net KPH ÷ Keystrokes Per Record. Because auditing and correcting a bad record takes 5x to 10x longer than keying it once, a 99.6% accurate clerk at 11,000 KPH beats a 96% clerk at 14,000 KPH.",
     },
+    {
+        question: "How do you calculate data entry productivity?",
+        answer: "To see how to calculate data entry productivity, convert speed to a common hourly baseline (1 WPM = 5 keystrokes/min × 60 = 300 KPH), adjust for errors using Net KPH = Gross KPH − (Errors × Penalty Multiplier) or Net Effective KPH = Gross KPH × (Accuracy % ÷ 100), and divide by keystrokes per record to estimate net records per hour. All KPH and WPM benchmarks shown are for informational reference only and are not HR compliance, legal, or employment evaluation standards.",
+    },
 ];

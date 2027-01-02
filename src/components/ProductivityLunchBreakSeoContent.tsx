@@ -411,6 +411,13 @@ export default function ProductivityLunchBreakSeoContent() {
                     },
                 ]}
             />
+            <p className="text-xs md:text-sm text-slate-300 leading-relaxed">
+                Rehab clinicians comparing SNF, Outpatient, and concurrent/group targets can also use the{" "}
+                <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                    therapy productivity clock-out calculator
+                </Link>{" "}
+                with instant Copy Result, CSV export, and printable PDF sheets.
+            </p>
         </article>
     );
 }
