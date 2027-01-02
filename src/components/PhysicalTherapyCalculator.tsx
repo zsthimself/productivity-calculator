@@ -747,7 +747,7 @@ export default function PhysicalTherapyCalculator() {
 
       {/* 0-CLS High-eCPM AdSense Reserved Placement Banner (fixed height per breakpoint, zero <ins>) */}
       <div
-        data-ad-placeholder="pt-reserved"
+        data-reserved-slot="pt-tools"
         className="w-full my-6 p-4 rounded-xl border border-dashed border-white/10 bg-black/20 flex flex-col items-center justify-center h-[180px] sm:h-[250px] text-center"
       >
         <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--text-muted)] mb-1">

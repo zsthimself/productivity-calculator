@@ -271,7 +271,7 @@ export function runWave1Site04Tests(targetRoot, loadTsLibModule) {
   // 3E. Physical Therapy Fixed-Height Ad Placeholder (no min-h-[100px], 0 <ins>)
   const ptHtml = rd("out/calculator/physical-therapy.html");
   ok("pt no min-h-[100px] placeholder", !ptHtml.includes("min-h-[100px]"));
-  ok("pt fixed reserved placeholder present", ptHtml.includes('data-ad-placeholder="pt-reserved"') && ptHtml.includes("h-[180px]") && ptHtml.includes("sm:h-[250px]"));
+  ok("pt fixed reserved placeholder present", ptHtml.includes('data-reserved-slot="pt-tools"') && ptHtml.includes("h-[180px]") && ptHtml.includes("sm:h-[250px]"));
   ok("pt zero <ins> tags", !/<ins\b/i.test(ptHtml));
   eq("pt staticAdSense 0", staticAdSenseCount(ptHtml), 0);
 
