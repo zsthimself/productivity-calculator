@@ -3,7 +3,7 @@
  *          支持 CLI 参数 --root <dir>、--check-html、--json
  * [OUTPUT]: 导出 ALLOW_SPONSORED_AFFILIATE 常量与 runArchGuard()；CLI 退出码 0 = 0 违规，1 = 存在违规或缺失产物；
  *          --json 输出 { root, errors, findings: [{ rule, file, message }] }
- * [POS]: scripts/ 的确定性静态架构与构建门禁（A01-A09；A02/A08 全仓 0 豁免、A01 存量 42 文件/315 标签只减不增、A07 校验 10 条迁移路由 SSR inputMode、A09 守护 AdSense 三门禁与 0 静态标签及 ads.txt），将历史故障固化为 <1s 机械护栏，接替散文约束
+ * [POS]: scripts/ 的确定性静态架构与构建门禁（A01-A09；A02/A08 全仓 0 豁免、A01 存量 40 文件/307 标签只减不增、A07 校验 10 条迁移路由 SSR inputMode、A09 守护 AdSense 三门禁与 0 静态标签及 ads.txt），将历史故障固化为 <1s 机械护栏，接替散文约束
  * [PROTOCOL]: 新增或清理存量棘轮条目、修改规则阈值 A01-A09 时同步更新本文件头部与 scripts/test-arch-guard.mjs
  */
 
@@ -26,13 +26,13 @@ const FROZEN_VERIFY_SCRIPTS = new Set([
 
 const compMap = (entries) => Object.fromEntries(entries.map(([name, limit]) => [`src/components/${name}`, limit]));
 
-// A01 存量冻结基线：DEC-060 迁移 13 套 + BL-141 迁移 8 套，其余 42 文件严禁新增（只减不增）
+// A01 存量冻结基线：DEC-060 迁移 13 套 + BL-141 迁移 8 套 + BL-346 迁移 2 套（PT/DataEntry），其余 40 文件严禁新增（只减不增）
 const LEGACY_A01_INPUT_NUMBER = compMap([
   ["AgricultureProductivityCalculator.tsx", 10],
   ["BillingUnitsCalculator.tsx", 5], ["Calculator.tsx", 5],
   ["CallCenterProductivityCalculator.tsx", 12], ["CommercialCleaningPricingCalculator.tsx", 2],
   ["ConstructionProductivityCalculator.tsx", 12],
-  ["CustomerSupportProductivityCalculator.tsx", 3], ["DataEntryProductivityCalculator.tsx", 3],
+  ["CustomerSupportProductivityCalculator.tsx", 3],
   ["DimensionalWeightCalculator.tsx", 3], ["EducationProductivityCalculator.tsx", 6],
   ["EmployeeProductivityCalculator.tsx", 10],
   ["EmployeeUtilizationCalculator.tsx", 7],
@@ -44,7 +44,7 @@ const LEGACY_A01_INPUT_NUMBER = compMap([
   ["NetPrimaryProductivityCalculator.tsx", 6],
   ["NoTaxOnOvertimeCalculator.tsx", 1], ["NoTaxOnTipsCalculator.tsx", 1],
   ["PaidSickLeaveCalculator.tsx", 2],
-  ["PhysicalTherapyCalculator.tsx", 5], ["PressureWashingPricingCalculator.tsx", 1],
+  ["PressureWashingPricingCalculator.tsx", 1],
   ["ProductivityIndexCalculator.tsx", 10], ["ProductivityLunchBreakCalculator.tsx", 9],
   ["ProductivityPercentageCalculator.tsx", 9], ["RealEstateProductivityCalculator.tsx", 6],
   ["RehabProductivityCalculator.tsx", 6], ["RestaurantProductivityCalculator.tsx", 12],

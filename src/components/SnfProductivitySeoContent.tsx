@@ -216,6 +216,8 @@ export default function SnfProductivitySeoContent() {
             <p className="text-xs text-muted-foreground flex flex-wrap gap-3 mt-1">
               <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] hover:underline">PT Productivity Calculator</Link>
               <span>&bull;</span>
+              <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] hover:underline">physical therapy productivity calculator</Link>
+              <span>&bull;</span>
               <Link href="/calculator/billing-units" className="text-[var(--neon-cyan)] hover:underline">Medicare 8-minute rule billing units calculator</Link>
               <span>&bull;</span>
               <Link href="/calculator/healthcare" className="text-[var(--neon-cyan)] hover:underline">Healthcare wRVU &amp; Clinical Staffing</Link>

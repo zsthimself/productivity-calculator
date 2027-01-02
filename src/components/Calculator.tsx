@@ -1,12 +1,13 @@
 /**
- * @INPUT: IndustryData (from types/industry.ts) - 行业配置对象
- * @OUTPUT: Calculator React 组件 - 可交互的生产力计算器 UI
+ * @INPUT: IndustryData (from types/industry.ts) - 行业配置对象；src/lib/calculatorExport - 纯计算与 CSV 导出 helper
+ * @OUTPUT: Calculator React 组件 - 可交互的生产力计算器 UI（含 Export CSV 与 Print Results）
  * @POS: 核心业务组件 - 被首页和所有 pSEO 行业页面复用
  *
  * 功能特性:
  * 1. 双向计算模式 - 支持正向/反向计算
  * 2. 工作时间细化 - 可选扣除休息时间
  * 3. 行业基准对比 - 显示与行业平均水平对比
+ * 4. 结果导出 - 纯函数驱动 CSV 导出与一键打印（window.print）
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新 components/_META.md。
  */
@@ -24,6 +25,13 @@ import HistoryPanel from "@/components/HistoryPanel";
 import { Locale, DEFAULT_LOCALE } from "@/lib/i18n";
 import { getTranslations, getIndustryTranslation } from "@/lib/translations";
 import { trackCalcComplete, trackToolUse } from "@/lib/analytics";
+import { Download, Printer } from "lucide-react";
+import {
+    GENERAL_CALCULATOR_CSV_FILENAME,
+    buildGeneralCalculatorCsv,
+    computeGeneralCalculation,
+} from "@/lib/calculatorExport";
+import { downloadCsvFile, printCurrentPage } from "@/lib/clientExport";
 
 interface CalculatorProps {
     industry: IndustryData;
@@ -108,51 +116,19 @@ export default function Calculator({ industry, locale = DEFAULT_LOCALE }: Calcul
     const stats = getStats(industry.slug);
 
 
-    // 计算有效工作时间（扣除休息时间）
-    const getEffectiveInput = (rawInput: number): number => {
-        const breakMinutes = parseFloat(breakTime) || 0;
-        // 假设 input 单位是小时，休息时间是分钟
-        const breakHours = breakMinutes / 60;
-        return Math.max(0, rawInput - breakHours);
-    };
-
     const calculate = () => {
         setIsCalculating(true);
 
         setTimeout(() => {
-            let calculatedResult: number | null = null;
-
-            switch (mode) {
-                case "productivity": {
-                    const output = parseFloat(outputValue);
-                    const rawInput = parseFloat(inputValue);
-                    const effectiveInput = getEffectiveInput(rawInput);
-
-                    if (!isNaN(output) && !isNaN(effectiveInput) && effectiveInput > 0) {
-                        calculatedResult = output / effectiveInput;
-                    }
-                    break;
-                }
-                case "output": {
-                    const productivity = parseFloat(productivityValue);
-                    const rawInput = parseFloat(inputValue);
-                    const effectiveInput = getEffectiveInput(rawInput);
-
-                    if (!isNaN(productivity) && !isNaN(effectiveInput)) {
-                        calculatedResult = productivity * effectiveInput;
-                    }
-                    break;
-                }
-                case "input": {
-                    const output = parseFloat(outputValue);
-                    const productivity = parseFloat(productivityValue);
-
-                    if (!isNaN(output) && !isNaN(productivity) && productivity > 0) {
-                        calculatedResult = output / productivity;
-                    }
-                    break;
-                }
-            }
+            const computed = computeGeneralCalculation({
+                mode,
+                outputValue,
+                inputValue,
+                productivityValue,
+                breakMinutes: breakTime,
+                hourlyRate,
+            });
+            const calculatedResult = computed.result;
 
             setResult(calculatedResult);
             setIsCalculating(false);
@@ -167,8 +143,8 @@ export default function Calculator({ industry, locale = DEFAULT_LOCALE }: Calcul
                 });
 
                 const rate = parseFloat(hourlyRate) || undefined;
-                const earnings = rate && mode === "productivity" ? calculatedResult * rate : undefined;
-                const costPerUnit = rate && mode === "productivity" && calculatedResult > 0 ? rate / calculatedResult : undefined;
+                const earnings = computed.hourlyEarnings ?? undefined;
+                const costPerUnit = computed.costPerUnit ?? undefined;
 
                 addRecord({
                     industrySlug: industry.slug,
@@ -186,6 +162,28 @@ export default function Calculator({ industry, locale = DEFAULT_LOCALE }: Calcul
             }
         }, 300);
     };
+
+    const handleExportCsv = () => {
+        const inputSnapshot = {
+            mode, outputValue, inputValue, productivityValue, breakMinutes: breakTime, hourlyRate,
+        };
+        const csv = buildGeneralCalculatorCsv({
+            industryName: industry.name,
+            industrySlug: industry.slug,
+            outputLabel: outputLabel || "Output",
+            outputUnit: outputUnit || "units",
+            inputLabel: inputLabel || "Input",
+            inputUnit: inputUnit || "hours",
+            resultLabel,
+            resultUnit,
+            input: inputSnapshot,
+            computed: computeGeneralCalculation(inputSnapshot),
+            benchmark: industry.benchmark,
+        });
+        downloadCsvFile(csv, GENERAL_CALCULATOR_CSV_FILENAME);
+    };
+
+    const handlePrintResults = () => printCurrentPage();
 
     const reset = () => {
         setOutputValue("");
@@ -476,6 +474,28 @@ export default function Calculator({ industry, locale = DEFAULT_LOCALE }: Calcul
                         >
                             {t.calculator.reset}
                         </Button>
+                    </div>
+
+                    {/* Export CSV & Print Action Bar (always mounted for SSR discoverability) */}
+                    <div className="flex flex-wrap items-center justify-end gap-2 pt-1 border-t border-border/40">
+                        <button
+                            type="button"
+                            data-calc-export-csv="true"
+                            onClick={handleExportCsv}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--neon-cyan)] text-black text-xs font-mono font-bold hover:opacity-90 transition cursor-pointer"
+                        >
+                            <Download className="w-3.5 h-3.5" />
+                            <span>Export CSV</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-calc-print="true"
+                            onClick={handlePrintResults}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-muted/40 border border-border hover:border-primary text-xs font-mono text-foreground transition cursor-pointer"
+                        >
+                            <Printer className="w-3.5 h-3.5 text-primary" />
+                            <span>Print Results</span>
+                        </button>
                     </div>
 
                     {/* Result Display */}

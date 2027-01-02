@@ -14,7 +14,7 @@ import os from "node:os";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import { runBl212Tests, runBl293Tests, runBl317Tests, runBl319Tests, runBl322Tests, runBl327Tests, runBl336Tests, runBl341Tests, runItem115Y245Tests } from "./guard-html-assertions.mjs";
+import { runBl212Tests, runBl293Tests, runBl317Tests, runBl319Tests, runBl322Tests, runBl327Tests, runBl336Tests, runBl341Tests, runBl346Tests, runItem115Y245Tests } from "./guard-html-assertions.mjs";
 import { runItem120Tests } from "./guard-item120-tests.mjs";
 import { runItem129Tests } from "./guard-item129-tests.mjs";
 import { runPtoPayoutTests } from "./guard-pto-payout-tests.mjs";
@@ -627,10 +627,11 @@ const adSenseGateCount = runAdSenseGateTests(TARGET_ROOT, loadTsLibModule, { wit
 const bl327Count = runBl327Tests(TARGET_ROOT, loadTsLibModule);
 const bl336Count = runBl336Tests(TARGET_ROOT, loadTsLibModule);
 const bl341Count = runBl341Tests(TARGET_ROOT, loadTsLibModule);
+const bl346Count = runBl346Tests(TARGET_ROOT, loadTsLibModule);
 const item115Count = runItem115Y245Tests(TARGET_ROOT);
 const item120Count = runItem120Tests(TARGET_ROOT);
 const item129Count = runItem129Tests(TARGET_ROOT);
-console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee + ${bl203Count} BL-203/189 + ${bl212Count} BL-212 + ${bl293Count} BL-293 + ${bl317Count} BL-317 + ${bl319Count} BL-319 + ${bl322Count} BL-322 + ${ptoPayoutCount} PTO-Payout + ${bl324325Count} BL-324/325 + ${geoWave1Count} GEO-Wave1 + ${adSenseGateCount} AdSense-Gate + ${bl327Count} BL-327 + ${bl336Count} BL-336 + ${bl341Count} BL-341 + ${item115Count} Item115-Y245 + ${item120Count} Item120-Y35 + ${item129Count} Item129 assertions green.`);
+console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee + ${bl203Count} BL-203/189 + ${bl212Count} BL-212 + ${bl293Count} BL-293 + ${bl317Count} BL-317 + ${bl319Count} BL-319 + ${bl322Count} BL-322 + ${ptoPayoutCount} PTO-Payout + ${bl324325Count} BL-324/325 + ${geoWave1Count} GEO-Wave1 + ${adSenseGateCount} AdSense-Gate + ${bl327Count} BL-327 + ${bl336Count} BL-336 + ${bl341Count} BL-341 + ${bl346Count} BL-346 + ${item115Count} Item115-Y245 + ${item120Count} Item120-Y35 + ${item129Count} Item129 assertions green.`);
 
 function runBl203AndBl189Tests() {
   const btc = loadTsLibModule("biweeklyTimeCard.ts");
@@ -760,9 +761,9 @@ function runBl203AndBl189Tests() {
   ok("biweekly-time-card anti-cannibal", Boolean(tcMetaMatch && !/overtime calculator|\bpto\b/i.test(tcMetaMatch[1])));
   ok("biweekly-payroll title <= 60", Boolean(bpMetaMatch && bpMetaMatch[1].length <= 60));
 
-  // BL-189: PT Title & H1 remain byte-for-byte untouched; Sales Title & H1 re-locked to the BL-317 surgery values
-  ok("PT metaTitle preserved", metaCore.includes('metaTitle: "Physical Therapy Productivity Calculator | PT & OT"'));
-  ok("PT titlePrefix preserved", metaCore.includes('titlePrefix: "Physical Therapy (PT)"'));
+  // BL-346: PT Title & H1 updated; Sales Title & H1 re-locked to the BL-317 surgery values
+  ok("PT metaTitle (BL-346)", metaCore.includes('metaTitle: "Therapy Productivity Calculator (PT, OT & SLP) — Free PDF"'));
+  ok("PT titlePrefix (BL-346)", metaCore.includes('titlePrefix: "Physical Therapy (PT/OT/SLP)"'));
   ok("Sales metaTitle (BL-317)", metaCore.includes('metaTitle: "Best Productivity Calculator for Sales Teams — Free & Fast"'));
   ok("Sales titlePrefix (BL-317)", metaCore.includes('titlePrefix: "What Is the Best"'));
 
@@ -779,7 +780,7 @@ function runBl203AndBl189Tests() {
   const ptSeo = read("src/components/PhysicalTherapySeoContent.tsx");
   const ptAnswer = "Most outpatient and skilled nursing clinics target 80%–85% physical therapy productivity: (Billable Minutes ÷ Paid Minutes) × 100 after subtracting unpaid lunch. Under the Medicare 8-Minute Rule, timed CPT codes earn 1 unit at 8–22 minutes, 2 at 23–37, 3 at 38–52, and 4 at 53–67 minutes.";
   ok("pt FAQ schema sync", ptSchema.includes(ptAnswer));
-  ok("pt SEO visible sync", ptSeo.includes(ptAnswer));
+  ok("pt SEO maps schema", ptSeo.includes("physicalTherapyFaqs.map("));
 
   return assertions;
 }

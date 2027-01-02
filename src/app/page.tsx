@@ -1,7 +1,7 @@
 /**
- * @INPUT: industries.json (静态数据) - 获取 "general" 通用行业配置
- * @OUTPUT: HomePage React 组件 - 生产力计算器首页（首页快捷工具网格改为数据驱动 .home-tool-card 轻量锚点，压降 SSR HTML + 内联 RSC payload；BL-317：Title/Meta/OG/副标题/schema 48→66，Sales 卡片标题改 Sales Productivity Calculator (Quota Attainment)）
- * @POS: 路由入口 - 网站首页，展示通用版计算器和行业列表
+ * @INPUT: industries.json (静态数据) - 获取 "general" 通用行业配置；LIVE_CALCULATOR_COUNT 动态工具总数
+ * @OUTPUT: HomePage React 组件 - 生产力计算器首页（BL-346：Title 去目录化、首屏 3 场景切换卡 + 核心计算器置顶于 16 卡行业网格之前，保留副区动态 69 计数）
+ * @POS: 路由入口 - 网站首页，展示通用版计算器、3 高频场景快捷入口与行业列表
  *
  * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新 app/_META.md。
  */
@@ -22,9 +22,9 @@ const generalIndustry = industryData.find((i) => i.slug === "general")!;
 
 const BASE_URL = SITE_BASE_URL;
 
-const HOME_TITLE = `Productivity Calculator: ${LIVE_CALCULATOR_COUNT} Free Tools, No Signup`;
+const HOME_TITLE = "Free Productivity Calculator (PT, Staff & Hours — No Login)";
 const HOME_DESCRIPTION =
-  `Pick a productivity calculator and get your answer on one screen: work hours, output, labor, cleaning and billing units. ${LIVE_CALCULATOR_COUNT} free tools, no signup.`;
+  "Free productivity calculator with no login: compute output per hour, PT therapy utilization, staff ratios, CSV export & printable results right away.";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -98,6 +98,29 @@ interface HomeTool {
   accent?: ToolAccent;
   badge?: string;
 }
+
+const SCENARIO_CARDS: HomeTool[] = [
+  {
+    href: "/calculator/physical-therapy",
+    icon: "🩺",
+    title: "PT / OT / SLP Therapy",
+    desc: "Billable %, lunch break & clock-out",
+  },
+  {
+    href: "/calculator/data-entry",
+    icon: "⌨️",
+    title: "Data Entry KPH/WPM",
+    desc: "Live WPM ↔ KPH & accuracy net speed",
+    accent: "sky",
+  },
+  {
+    href: "/calculator/billing-units",
+    icon: "🧾",
+    title: "8-Minute Billing Units",
+    desc: "Medicare CMS vs AMA timed CPT split",
+    accent: "emerald",
+  },
+];
 
 // 首页快捷工具网格：数据驱动 + .home-tool-card（globals.css）短类名，
 // 避免 22 张卡片各自携带 1.2 KB Tailwind 类串（SSR HTML 与内联 RSC payload 各复制一份）。
@@ -200,6 +223,48 @@ export default function HomePage() {
             </div>
           </div>
 
+          {/* 3 High-Frequency Scenario Quick-Switch Cards */}
+          <section
+            aria-label="Top productivity calculator scenarios"
+            className="mb-6 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto"
+          >
+            {SCENARIO_CARDS.map((card) => (
+              <Link
+                key={card.href}
+                href={card.href}
+                data-home-scenario-card={card.href}
+                className="home-tool-card"
+                data-accent={card.accent}
+              >
+                <span className="flex items-center gap-2.5">
+                  <span className="home-tool-icon" aria-hidden="true">
+                    {card.icon}
+                  </span>
+                  <span>
+                    <span className="home-tool-title">{card.title}</span>
+                    <span className="home-tool-desc">{card.desc}</span>
+                  </span>
+                </span>
+                <span className="home-tool-arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            ))}
+          </section>
+
+          {/* Core Calculator (above the 16-card directory grid) */}
+          <Calculator industry={generalIndustry} />
+
+          {/* Guide pointer #1 (lightweight block directly below the calculator) */}
+          <div className="mt-6 mb-10 text-center sm:text-left max-w-lg mx-auto">
+            <Link
+              href="/guides/how-to-calculate-productivity"
+              className="inline-flex items-center gap-2 text-sm text-[var(--neon-cyan)] hover:underline font-semibold"
+            >
+              How to calculate productivity (formula + 3 worked examples) →
+            </Link>
+          </div>
+
           {/* Trending High-Intent Vertical Suites (Cannibalization Relief) */}
           <div className="mb-10 p-5 md:p-6 rounded-2xl neon-border bg-[var(--bg-card)]/80 backdrop-blur-md">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
@@ -210,7 +275,7 @@ export default function HomePage() {
                     Popular Industry Productivity Calculators
                   </h2>
                   <p className="text-xs text-[var(--text-secondary)] font-body mt-0.5">
-                    Focused ratios for daily clinical, production, and revenue workflows:
+                    Focused ratios across {LIVE_CALCULATOR_COUNT} specialized clinical, production, and revenue workflows:
                   </p>
                 </div>
               </div>
@@ -221,19 +286,6 @@ export default function HomePage() {
                 <HomeToolCard key={tool.href} tool={tool} />
               ))}
             </div>
-          </div>
-
-          {/* Calculator */}
-          <Calculator industry={generalIndustry} />
-
-          {/* Guide pointer #1 (lightweight block below the calculator grid) */}
-          <div className="mt-6 text-left">
-            <Link
-              href="/guides/how-to-calculate-productivity"
-              className="inline-flex items-center gap-2 text-sm text-[var(--neon-cyan)] hover:underline font-semibold"
-            >
-              How to calculate productivity (formula + 3 worked examples) →
-            </Link>
           </div>
 
           {/* Tax-Season, Analytical & Rehab Calculators */}

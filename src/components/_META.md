@@ -8,9 +8,11 @@
 |-----------|----------|
 | `AdSenseLoader.tsx` | 客户端轻量 AdSense 3 门禁加载器：仅生产环境 + 正式域名白名单 + 跳过 noindex/404/协议页/webdriver/prerender 且防重复注入 `adsbygoogle.js` |
 | `AnalyticsBootstrap.tsx` | 客户端空闲挂载器：异步加载 Microsoft Clarity (`zsuzhl5vjf`) 与声明式 `aff_click` 代理监听 |
-| `Calculator.tsx` | 核心计算器组件，使用 shadcn/ui Card/Button/Input/Label（含 `tool_use`/`calc_complete` 埋点） |
+| `Calculator.tsx` | 核心计算器组件，使用 shadcn/ui Card/Button/Input/Label + `src/lib/calculatorExport.ts`（含 `tool_use`/`calc_complete` 埋点、Export CSV 与 Print Results） |
 | `CalculatorTelemetryBoundary.tsx` | 行业套件计算器统一遥测包装边界，捕获 46 套计算器 `tool_use`/`calc_complete` |
-| `PhysicalTherapyCalculator.tsx` | 物理治疗师专用临床绩效与倒推打卡计算器（支持 85% 绩效达标、Clock-Out Planner 与 Medicare 8-Minute Rule） |
+| `PhysicalTherapyCalculator.tsx` | PT/OT/SLP 临床绩效与倒推打卡计算器（BL-346 全迁 `NumericInput` + 抽离 `src/lib/physicalTherapy.ts` / `clientExport.ts` / `PtDisciplineTable.tsx`，含 3 门诊预设、Copy Result、Export CSV、Print/PDF 与午休重算直链） |
+| `PtDisciplineTable.tsx` | PT / OT / PTA / COTA / SLP 跨科室生产力目标对照表组件（`overflow-x-auto` 防手机溢出） |
+| `DataEntryProductivityCalculator.tsx` | 数据录入效率计算器（BL-346 全迁 `NumericInput` + 抽离 `src/lib/dataEntry.ts`，含首屏 WPM↔KPH 实时互算与准确率折算、3 真实岗位预设、Export CSV 班次考核单与一键打印） |
 | `BillingUnitsCalculator.tsx` | 医疗与物理治疗 8 分钟计费单元计算器（分钟转单元、多 CPT 余数分拆、单元转工时折算） |
 | `BillingUnitsAnswerCard.tsx` | /calculator/billing-units 首屏直答卡：55 分钟 = 4 个计费单位 + 8 Minute Rule Billing Units 取整表（SSR 直出，BL-135） |
 | `BillingUnitsSeoContent.tsx` | 8 分钟规则计费单元深度指南：8 Minute Rule Billing Units Chart H2、CMS vs AMA 规则表、Excel 公式与 13 条 FAQ（与 FAQPage 1:1，BL-131） |

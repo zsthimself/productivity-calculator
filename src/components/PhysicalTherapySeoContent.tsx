@@ -1,11 +1,12 @@
 /**
- * [INPUT]: None (Static semantic clinical content, images, and benchmark tables)
- * [OUTPUT]: PhysicalTherapySeoContent component for /calculator/physical-therapy
+ * [INPUT]: next/image, next/link, physicalTherapyFaqs (from @/lib/schemas/faqs/physicalTherapy)
+ * [OUTPUT]: PhysicalTherapySeoContent component for /calculator/physical-therapy (FAQ 1:1 synced with FAQPage JSON-LD)
  * [POS]: High-density clinical reference, Medicare 8-minute rule tables, and FAQ section
- * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ * [PROTOCOL]: 变更时更新此头部，并同步检查 src/lib/schemas/faqs/physicalTherapy.ts
  */
 import Image from "next/image";
 import Link from "next/link";
+import { physicalTherapyFaqs } from "@/lib/schemas/faqs/physicalTherapy";
 
 export default function PhysicalTherapySeoContent() {
   return (
@@ -266,76 +267,23 @@ export default function PhysicalTherapySeoContent() {
         </div>
 
         <div className="space-y-6 text-sm font-body">
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white mb-2 text-base">
-              How is physical therapy productivity calculated?
-            </h3>
-            <p className="text-[var(--text-secondary)] leading-relaxed">
-              Physical therapy productivity is calculated by dividing total billable treatment minutes by paid working minutes: Productivity (%) = (Billable Treatment Minutes ÷ (Total Scheduled Shift Minutes − Unpaid Lunch Minutes)) × 100. For example, 360 treatment minutes during an 8-hour shift with a 30-minute unpaid lunch equals 80.0% productivity (360 ÷ 450 × 100).
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white mb-2 text-base">
-              What is a normal physical therapy productivity standard?
-            </h3>
-            <p className="text-[var(--text-secondary)] leading-relaxed">
-              Standard productivity expectations vary by healthcare setting: Acute Care Hospitals typically expect 70% to 75%; Inpatient Rehabilitation Facilities (IRF) expect 75% to 80%; Skilled Nursing Facilities (SNF) expect 80% to 85%; and Outpatient Orthopedic clinics commonly mandate 85% to 90%.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white mb-2 text-base">
-              How does lunch break impact physical therapy productivity?
-            </h3>
-            <p className="text-[var(--text-secondary)] leading-relaxed">
-              Unpaid meal periods (such as standard 30-minute or 60-minute lunches) must be subtracted from the total scheduled shift time. Doing so reduces the denominator (paid clinical minutes), allowing clinicians to meet their target percentage without needing to treat patients during their personal unpaid break.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white mb-2 text-base">
-              How does the Medicare 8-minute rule affect billable therapy units?
-            </h3>
-            <p className="text-[var(--text-secondary)] leading-relaxed">
-              The Medicare 8-Minute Rule governs billing for timed CPT codes (e.g., 97110, 97140). A clinician must treat a patient for at least 8 minutes to bill 1 unit. Units accumulate as follows: 1 unit: 8-22 mins; 2 units: 23-37 mins; 3 units: 38-52 mins; 4 units: 53-67 mins; 5 units: 68-82 mins; 6 units: 83-97 mins. Accurately counting every timed minute maximizes billable clinical output.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white mb-2 text-base">
-              Does documentation time count towards physical therapy productivity?
-            </h3>
-            <p className="text-[var(--text-secondary)] leading-relaxed">
-              Generally, documentation time is non-billable unless performed concurrently with direct skilled patient care (point-of-service documentation) and justifiable as part of clinical instruction and feedback. Dedicated administrative charting after patient departure counts against your productivity percentage.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white mb-2 text-base">
-              Can occupational therapists (OT) and speech therapists (SLP) use this productivity calculator?
-            </h3>
-              <p className="text-[var(--text-secondary)] leading-relaxed">
-              Yes. Physical Therapy (PT), Occupational Therapy (OT), and Speech-Language Pathology (SLP) operate under identical CMS 8-minute billing thresholds and timecard formulas. For skilled nursing rehabilitation and PDPM 25% group limits, use our{" "}
-              <Link href="/calculator/snf-productivity" className="text-[var(--neon-cyan)] hover:underline">
-                SNF productivity calculator
-              </Link>
-              {" "}or{" "}
-              <Link href="/calculator/billing-units" className="text-[var(--neon-cyan)] hover:underline">
-                Medicare Billing Units Calculator
-              </Link>
-              .
-            </p>
-          </div>
-
-          <div className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
-            <h3 className="font-bold text-white mb-2 text-base">
-              What is the physical therapy productivity benchmark and how does it relate to the 8-Minute Rule?
-            </h3>
-            <p className="text-[var(--text-secondary)] leading-relaxed">
-              Most outpatient and skilled nursing clinics target 80%–85% physical therapy productivity: (Billable Minutes ÷ Paid Minutes) × 100 after subtracting unpaid lunch. Under the Medicare 8-Minute Rule, timed CPT codes earn 1 unit at 8–22 minutes, 2 at 23–37, 3 at 38–52, and 4 at 53–67 minutes.
-            </p>
-          </div>
+          {physicalTherapyFaqs.map((faq) => (
+            <div key={faq.question} className="p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
+              <h3 className="font-bold text-white mb-2 text-base">{faq.question}</h3>
+              <p className="text-[var(--text-secondary)] leading-relaxed">{faq.answer}</p>
+            </div>
+          ))}
+          <p className="text-xs text-[var(--text-muted)]">
+            OT and SLP clinicians use identical CMS 8-minute thresholds. For skilled nursing rehabilitation and PDPM 25% group limits, open our{" "}
+            <Link href="/calculator/snf-productivity" className="text-[var(--neon-cyan)] hover:underline">
+              SNF productivity calculator
+            </Link>{" "}
+            or{" "}
+            <Link href="/calculator/billing-units" className="text-[var(--neon-cyan)] hover:underline">
+              Medicare Billing Units Calculator
+            </Link>
+            .
+          </p>
         </div>
       </div>
 

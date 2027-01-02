@@ -18,9 +18,9 @@ export function getIndustryMeta(
     switch (slug) {
         case "physical-therapy":
             return {
-                name: "Physical Therapy Productivity Calculator",
+                name: "Physical Therapy (PT/OT/SLP) Productivity Calculator",
                 description:
-                    "Free clinical physical therapy productivity calculator for PT, OT, and SLP therapists. Calculate daily productivity percentage, reverse clock-out time with lunch break, and Medicare 8-minute rule billing units.",
+                    "Free PT, OT & SLP therapy productivity calculator with SNF, Outpatient & Group presets, lunch break deduction, Copy Result, CSV export & printable PDF sheet.",
             };
         case "manufacturing":
             return {
@@ -102,9 +102,9 @@ export function getIndustryMeta(
             };
         case "data-entry":
             return {
-                name: "Data Entry Productivity Calculator",
+                name: "Data Entry Speed & Accuracy Productivity Calculator",
                 description:
-                    "Data entry productivity calculator: convert KPH and WPM into accuracy-adjusted net speed and estimate batch completion time for any queue.",
+                    "Free data entry productivity calculator: live WPM to KPH converter with accuracy adjustment, 10-key/invoice presets, CSV shift sheets & printable scorecard.",
             };
         case "marketing":
             return {

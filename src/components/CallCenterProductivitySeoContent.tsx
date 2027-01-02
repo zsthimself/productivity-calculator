@@ -6,6 +6,7 @@
  */
 
 import React from "react";
+import Link from "next/link";
 import {
   Headphones,
   Clock,
@@ -334,6 +335,13 @@ export default function CallCenterProductivitySeoContent() {
           <span>Updated for 2026 Customer Support Operations</span>
         </div>
       </footer>
+      <p className="text-xs text-muted-foreground pt-2">
+        Back-office team tracking typing accuracy alongside phone queues? Open the{" "}
+        <Link href="/calculator/data-entry" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+          data entry speed &amp; accuracy calculator
+        </Link>
+        .
+      </p>
     </article>
   );
 }

@@ -260,7 +260,7 @@ export function runBl324AndBl325Tests(targetRoot, loadTsLibModule) {
   if (!fs.existsSync(path.join(targetRoot, "out/calculator/bonus-tax.html"))) return n;
 
   const bl324Checks = [
-    ["out/index.html", "Productivity Calculator: 69 Free Tools, No Signup", "productivity calculation"],
+    ["out/index.html", "Free Productivity Calculator (PT, Staff & Hours — No Login)", "productivity calculation"],
     ["out/calculator/logistics.html", "UPH Calculator: Warehouse Units Per Hour & Pick Rate (Free)", "warehouse units per hour benchmark"],
     ["out/calculator/productivity-with-lunch-break.html", "Productivity Calculator With Lunch Break — Free & Instant", "therapy productivity calculator with lunch"],
     ["out/calculator/productivity-percentage.html", "Productivity Percentage Calculator — Formula & Shift Score", "therapist productivity calculator with lunch"],

@@ -189,8 +189,12 @@ export default function BillingUnitsSeoContent() {
           , or convert units to productivity % with the{" "}
           <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] underline hover:text-white">
             PT Productivity Suite
+          </Link>{" "}
+          (also see the{" "}
+          <Link href="/calculator/physical-therapy" className="text-[var(--neon-cyan)] underline hover:text-white">
+            therapy productivity calculator (PT/OT/SLP)
           </Link>
-          . For the core output ÷ input equation behind timed clinical work, read{" "}
+          ). For the core output ÷ input equation behind timed clinical work, read{" "}
           <Link href="/guides/how-to-calculate-productivity" className="text-[var(--neon-cyan)] underline hover:text-white">
             how to calculate productivity (formula &amp; worked examples)
           </Link>
