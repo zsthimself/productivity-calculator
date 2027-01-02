@@ -10,6 +10,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Download, Plus, Target, Trash2 } from "lucide-react";
 import { NumericInput } from "@/components/NumericInput";
+import PercentToGoalComparisonReport from "@/components/PercentToGoalComparisonReport";
 import { parseQueryNumber } from "@/lib/numericInput";
 import {
     PERCENT_TO_GOAL_CSV_FILENAME,
@@ -379,6 +380,8 @@ export default function PercentToGoalCalculator() {
                     share link to reopen this exact target, completed value and timeline.
                 </p>
             </div>
+
+            <PercentToGoalComparisonReport activeInput={input} activeResult={result} />
         </div>
     );
 }

@@ -15,10 +15,10 @@ export const MILITARY_PAY_2027_META: IndustrySuiteMeta = {
     titlePrefix: "Military Pay Chart 2027",
     titleSuffix: "Raise Calculator & Pay Table",
     subtitle:
-        "Project 2027 monthly basic pay for every grade and longevity step from the 2026 DFAS baseline, then add BAH and BAS for a gross and after-tax estimate.",
+        "Verified Jan 2, 2027 status: compare the 3.6% statutory ECI baseline, H.R. 11244 (6%/5%), and Alt. Pay Plan (7%/6%/5%) from DFAS 2026 rates plus official 2027 BAS.",
     metaTitle: "Military Pay Chart 2027: Raise Calculator & Pay Table",
     metaDescription:
-        "Military pay chart 2027 projected from the 2026 DFAS table. Switch the raise assumption, compare 2026 vs 2027 by grade and years of service, and export CSV.",
+        "Military pay chart 2027: compare 3.6% ECI default, 6%/5% NDAA bill, and 7%/6%/5% alt plan from DFAS 2026 rates with official 2027 BAS & CSV export.",
     keywords: [
         "military pay chart 2027",
         "2027 military pay raise",

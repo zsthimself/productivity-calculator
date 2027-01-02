@@ -21,6 +21,7 @@ import { runPtoPayoutTests } from "./guard-pto-payout-tests.mjs";
 import { runBl324AndBl325Tests } from "./guard-bl324-bl325-tests.mjs";
 import { runGeoWave1Tests } from "./guard-geo-wave1-tests.mjs";
 import { runAdSenseGateTests } from "./guard-adsense-gate-tests.mjs";
+import { runWave1Site04Tests } from "./guard-wave1-04-tests.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rootFlagIdx = process.argv.indexOf("--root");
@@ -631,7 +632,8 @@ const bl346Count = runBl346Tests(TARGET_ROOT, loadTsLibModule);
 const item115Count = runItem115Y245Tests(TARGET_ROOT);
 const item120Count = runItem120Tests(TARGET_ROOT);
 const item129Count = runItem129Tests(TARGET_ROOT);
-console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee + ${bl203Count} BL-203/189 + ${bl212Count} BL-212 + ${bl293Count} BL-293 + ${bl317Count} BL-317 + ${bl319Count} BL-319 + ${bl322Count} BL-322 + ${ptoPayoutCount} PTO-Payout + ${bl324325Count} BL-324/325 + ${geoWave1Count} GEO-Wave1 + ${adSenseGateCount} AdSense-Gate + ${bl327Count} BL-327 + ${bl336Count} BL-336 + ${bl341Count} BL-341 + ${bl346Count} BL-346 + ${item115Count} Item115-Y245 + ${item120Count} Item120-Y35 + ${item129Count} Item129 assertions green.`);
+const wave104Count = runWave1Site04Tests(TARGET_ROOT, loadTsLibModule);
+console.log(`[test-arch-guard] PASS: ${CASES.length}/${CASES.length} fixture suites + ${unitCount} parseQueryNumber + ${rpeCount} revenuePerEmployee + ${bl203Count} BL-203/189 + ${bl212Count} BL-212 + ${bl293Count} BL-293 + ${bl317Count} BL-317 + ${bl319Count} BL-319 + ${bl322Count} BL-322 + ${ptoPayoutCount} PTO-Payout + ${bl324325Count} BL-324/325 + ${geoWave1Count} GEO-Wave1 + ${adSenseGateCount} AdSense-Gate + ${bl327Count} BL-327 + ${bl336Count} BL-336 + ${bl341Count} BL-341 + ${bl346Count} BL-346 + ${item115Count} Item115-Y245 + ${item120Count} Item120-Y35 + ${item129Count} Item129 + ${wave104Count} Wave1-04 assertions green.`);
 
 function runBl203AndBl189Tests() {
   const btc = loadTsLibModule("biweeklyTimeCard.ts");

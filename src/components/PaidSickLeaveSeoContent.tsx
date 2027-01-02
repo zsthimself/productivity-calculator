@@ -297,6 +297,10 @@ export default function PaidSickLeaveSeoContent() {
                     <Link href="/calculator/severance-pay" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         severance pay calculator
                     </Link>
+                    . Dual-status technicians and Guard or Reserve members comparing civilian leave pay to active-duty rates can reference the{" "}
+                    <Link href="/calculator/military-pay-2027" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        FY2027 military basic pay chart
+                    </Link>
                     .
                 </p>
             </div>

@@ -1,120 +1,198 @@
 /**
  * @INPUT: Next/Link, percentToGoalFaqs from @/lib/schemas/faqs/percentToGoal
  * @OUTPUT: PercentToGoalSeoContent component for /calculator/percent-to-goal
- * @POS: 目标达成进度深度指南：达成率与期望进度口径、期末预测外推、追平节奏数学、多目标批量追踪与 8 条可见 FAQ
- * @PROTOCOL: 变更时更新此头部，然后检查 CLAUDE.md
+ * @POS: 目标达成进度深度指南：直线进度公式、3 组实测案例（常规/落后/边界）、追平 vs 延期决策、多目标 CSV 与 8 条可见 FAQ 1:1
+ * @PROTOCOL: 变更时更新此头部，并确保与 src/lib/schemas/faqs/percentToGoal.ts 保持 1:1 一致
  */
 import React from "react";
 import Link from "next/link";
 import { percentToGoalFaqs } from "@/lib/schemas/faqs/percentToGoal";
+
+const WORKED_CASES = [
+    {
+        scenario: "Routine: Monthly sales quota",
+        inputs: "Target 100,000 · Completed 42,000 · Day 12 of 30",
+        attainment: "42.0% vs 40.0% expected (+2.0 pts)",
+        dailyRates: "Current 3,500.00/d · Required 3,222.22/d (-7.9%)",
+        projection: "105,000 (105.0%)",
+        status: "Ahead of Pace",
+    },
+    {
+        scenario: "Tricky: Behind-pace quarterly sprint",
+        inputs: "Target 250,000 · Completed 62,500 · Day 45 of 90",
+        attainment: "25.0% vs 50.0% expected (-25.0 pts)",
+        dailyRates: "Current 1,388.89/d · Required 4,166.67/d (+200.0%)",
+        projection: "125,000 (50.0%)",
+        status: "Behind Pace",
+    },
+    {
+        scenario: "Boundary: Final-day overachievement",
+        inputs: "Target 1,000 · Completed 1,250 · Day 30 of 30",
+        attainment: "125.0% vs 100.0% expected (+25.0 pts)",
+        dailyRates: "Current 41.67/d · Required 0.00/d (-100.0%)",
+        projection: "1,250 (125.0%)",
+        status: "Goal Reached",
+    },
+    {
+        scenario: "Boundary: Zero-target safety guard",
+        inputs: "Target 0 · Completed 50 · Day 10 of 30",
+        attainment: "0.0% (no division-by-zero / Infinity)",
+        dailyRates: "Current 5.00/d · Required 0.00/d · Gap 0",
+        projection: "150 (0.0%)",
+        status: "Set a Target",
+    },
+];
 
 export default function PercentToGoalSeoContent() {
     return (
         <section className="mt-14 space-y-12 text-[var(--text-secondary)] font-body leading-relaxed">
             <p className="text-xs md:text-sm text-slate-400">
                 Planning estimate only. Percent to goal uses straight-line pacing (completed ÷ days elapsed), so it
-                assumes the rest of the period behaves like the days already worked. Re-run the calculator whenever the
-                pace changes.
+                assumes remaining days perform like the days already elapsed. Re-run the Scenario A vs B brief whenever
+                capacity, scope, or seasonality shifts.
             </p>
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-                    Percent to Goal Formula: Attainment, Gap and Expected Pace
+                    Straight-Line Goal Pacing Equation: Attainment, Expected Progress &amp; Gap
                 </h2>
                 <p>
-                    Percent to goal is the simplest way to answer a single question: how much of the target have you
-                    actually completed? Divide the completed value by the target value and multiply by 100. With a
-                    1,000-unit target and 400 units completed, the attainment is 40%. The remaining gap is the target
-                    minus what is done — 600 units — floored at zero so an overachieved goal never reports a negative
-                    gap.
-                </p>
-                <p>
-                    A raw attainment number hides whether 40% is good or bad. That is why the calculator also prints
-                    expected progress: days elapsed divided by total days in the period, multiplied by 100. On day 10 of
-                    a 30-day period you should be at 33.33%. Being at 40% means a +6.67 point pace delta — ahead of
-                    pace — while 20% on the same day is 13.33 points behind.
+                    A raw attainment ratio hides whether you are actually on schedule. Dividing completed output by the
+                    target gives current attainment (42,000 ÷ 100,000 = 42.0%), while dividing elapsed days by total
+                    period days gives expected progress (12 ÷ 30 = 40.0%). Subtracting the two produces your pace
+                    delta (+2.0 points ahead of pace), and flooring the remaining gap at zero guarantees overachieved
+                    targets never print a confusing negative shortfall.
                 </p>
                 <div className="neon-border rounded-xl p-4 text-center">
                     <code className="font-mono text-sm md:text-base text-[var(--neon-cyan)]">
-                        Percent to Goal = (Completed ÷ Target) × 100 · Expected Progress = (Days Elapsed ÷ Total Days) × 100
+                        Attainment = (Completed ÷ Target) × 100 · Expected Pace = (Days Elapsed ÷ Total Days) × 100
                     </code>
                 </div>
+                <p>
+                    End-of-period projection extrapolates your current daily average across the full window:{" "}
+                    <span className="font-mono text-white">(Completed ÷ Days Elapsed) × Total Days</span>. Compare that
+                    projection against the required daily rate{" "}
+                    <span className="font-mono text-white">(Remaining Gap ÷ Remaining Days)</span> to turn a status
+                    check into an immediate staffing or deadline decision.
+                </p>
             </div>
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-                    How to Project End-of-Period Attainment from Your Daily Rate
+                    Three Worked Pacing Examples: Routine, Behind-Pace &amp; Boundary Cases
                 </h2>
                 <p>
-                    The projected attainment answers whether the current pace is enough to finish the job. Divide the
-                    completed value by days elapsed to get the current daily rate, multiply that rate by the total days
-                    in the period to get the projected end value, then divide by the target. With 400 units in 10 days,
-                    the daily rate is 40; over 30 days that projects 1,200 units, or 120% of a 1,000-unit target.
+                    Every number below comes directly from this calculator&apos;s live formula engine — illustrating a
+                    healthy monthly quota, a severe mid-quarter deficit that demands a deadline or scope reset, and two
+                    edge cases where remaining days or target equals zero.
                 </p>
+                <div className="overflow-x-auto rounded-xl border border-white/10">
+                    <table className="w-full text-xs md:text-sm text-left tabular-nums">
+                        <caption className="px-4 py-3 text-left text-xs text-slate-400">
+                            Verified output from computePercentToGoal across routine, tricky behind-pace, and boundary inputs.
+                        </caption>
+                        <thead className="bg-slate-900/90 text-xs uppercase tracking-wider text-white">
+                            <tr>
+                                <th className="px-4 py-3">Case</th>
+                                <th className="px-4 py-3">Inputs</th>
+                                <th className="px-4 py-3">Attainment vs Pace</th>
+                                <th className="px-4 py-3">Daily Rates &amp; Lift</th>
+                                <th className="px-4 py-3">Projected End</th>
+                                <th className="px-4 py-3">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/10 text-xs">
+                            {WORKED_CASES.map((row) => (
+                                <tr key={row.scenario} className="hover:bg-white/5">
+                                    <td className="px-4 py-3 font-semibold text-white">{row.scenario}</td>
+                                    <td className="px-4 py-3 text-slate-300">{row.inputs}</td>
+                                    <td className="px-4 py-3 font-mono text-slate-200">{row.attainment}</td>
+                                    <td className="px-4 py-3 font-mono text-[var(--neon-cyan)]">{row.dailyRates}</td>
+                                    <td className="px-4 py-3 font-mono text-slate-200">{row.projection}</td>
+                                    <td className="px-4 py-3 font-semibold text-emerald-300 whitespace-nowrap">{row.status}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
                 <p>
-                    Projections are most useful early, when there is still time to act. A projection of 60% on day 10
-                    tells you the current pace misses the target by 400 units; a projection of 120% tells you the target
-                    is reachable without changing anything. Compare the projection with current attainment — the gap
-                    between the two is the effect of extrapolating the pace across the whole period.
+                    Notice why the tricky quarterly sprint (250,000 target, 62,500 completed halfway through) is so
+                    revealing: being 25 points behind expected pace at day 45 does not mean working &ldquo;25%
+                    harder.&rdquo; Because 187,500 remains across only 45 days, the required rate jumps from{" "}
+                    <span className="font-mono text-white">1,388.89/day</span> to{" "}
+                    <span className="font-mono text-white">4,166.67/day</span> — a{" "}
+                    <strong className="text-white">+200.0% daily acceleration</strong>.
                 </p>
+            </div>
+
+            <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+                    When to Push Daily Output vs Extend Days or Trim Scope (Plan A vs B)
+                </h2>
                 <p>
-                    If you want to track output per worked hour rather than progress against a target, the{" "}
+                    Use the Scenario A vs Scenario B comparison card above to test realistic levers before committing a
+                    team to unachievable sprint targets:
+                </p>
+                <ul className="list-disc pl-6 space-y-2 text-sm">
+                    <li>
+                        <strong className="text-white">Acceleration under 15%:</strong> Usually solvable with workflow
+                        hygiene — clearing approval queues, protecting deep-work blocks, or rebalancing ticket queues.
+                    </li>
+                    <li>
+                        <strong className="text-white">Acceleration between 15% and 49%:</strong> Requires reallocating
+                        capacity from lower-priority initiatives and reviewing weekly milestones instead of waiting for
+                        month-end.
+                    </li>
+                    <li>
+                        <strong className="text-white">Acceleration of 50% or more:</strong> Effort alone rarely closes
+                        the gap (as in the +200% sprint example above). Model a +10 day deadline extension or a -15%
+                        scope reduction in Plan B, then print the 1-page Goal Brief for stakeholder sign-off.
+                    </li>
+                </ul>
+                <p>
+                    To connect goal pacing with hourly execution metrics, use the{" "}
                     <Link href="/calculator/productivity-index" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Productivity Index Calculator
                     </Link>{" "}
-                    measures output-to-input changes against a base period, while the{" "}
+                    for base-period efficiency shifts, the{" "}
                     <Link href="/calculator/employee" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Employee Productivity Calculator
                     </Link>{" "}
-                    converts the same progress into revenue per FTE. For output-vs-target percentage scores and 2026
-                    industry percentile ranges instead of goal pacing, use the{" "}
+                    for revenue per FTE, the{" "}
                     <Link href="/calculator/productivity-percentage" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         productivity percentage calculator
-                    </Link>
-                    .
-                </p>
-            </div>
-
-            <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
-                <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-                    Catching Up When You Are Behind Pace: Daily Acceleration Math
-                </h2>
-                <p>
-                    Required daily rate is remaining gap divided by remaining days. With 600 units left and 20 days
-                    remaining, you need 30 units per day. Subtract your current daily average to get the daily
-                    acceleration: 30 minus 20 is +10 units, a 50% lift. That single number turns a vague &quot;we are
-                    behind&quot; into a concrete staffing or workflow decision.
-                </p>
-                <p>
-                    Small accelerations — under 10% — are usually scheduling fixes: clearing approval queues, protecting
-                    focus blocks, or reassigning low-value tasks. Large accelerations — 50% or more — rarely come from
-                    effort alone; they usually require cutting scope, extending the timeline, or adding capacity. The
-                    calculator shows both the daily units and the percent lift so the trade-off is visible.
-                </p>
-                <p>
-                    If the goal is revenue, the{" "}
+                    </Link>{" "}
+                    for output-vs-target scores and industry percentile ranges, and the{" "}
                     <Link href="/calculator/billable-hours" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         Billable Hours Calculator
                     </Link>{" "}
-                    shows how utilization and realization turn daily hours into invoiced revenue, which is often the
-                    fastest lever behind a revenue goal.
+                    to link daily billable utilization directly to revenue targets.
                 </p>
             </div>
 
             <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
-                    Tracking Multiple Goals in One Table
+                    Multi-Goal Portfolio Reviews &amp; CSV Export Workflow
                 </h2>
                 <p>
-                    Most teams chase several goals at once — revenue, signups, tickets closed, sessions, units shipped.
-                    The multi-goal table applies the same math to every row, with its own target, completed value,
-                    total days and elapsed days. Each row shows attainment, remaining gap, projected attainment and a
-                    status label, and the whole table exports to CSV for a weekly review or a board update.
+                    Real operating plans track competing targets simultaneously — revenue, signups, closed support
+                    tickets, and shipped units. Each row in the multi-goal table stores its own target, completed total,
+                    and timeline, recalculating attainment, gap, projected end value, and status on every edit. Click{" "}
+                    <em>Export multi-goal CSV</em> for weekly leadership check-ins, or use <em>Copy share link</em> to
+                    send the exact primary goal URL parameters to a teammate with zero login required.
                 </p>
+            </div>
+
+            <div className="card-neon rounded-2xl p-6 md:p-8 space-y-5">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+                    Straight-Line Pacing Limitations: When Linear Forecasts Mislead
+                </h2>
                 <p>
-                    Keep each goal on the same timeline if you want to compare them directly, and re-check the table at
-                    the end of every week so the daily rate reflects recent performance rather than a stale average.
-                    The share link preserves the main goal inputs so a colleague opens the exact same numbers.
+                    Linear pacing assumes every calendar day contributes equally. It will temporarily under-predict
+                    attainment for enterprise sales teams that close heavily in the last week of a quarter, and
+                    over-predict attainment right before holiday shutdowns or planned PTO weeks. For back-loaded or
+                    weekend-heavy goals, track working days instead of calendar days in the <em>Days in period</em>{" "}
+                    field and re-baseline the calculation every Monday.
                 </p>
             </div>
 

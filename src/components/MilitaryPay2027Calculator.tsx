@@ -1,9 +1,9 @@
 /**
- * @INPUT: src/lib/militaryPay2027 纯计算模块（2026 DFAS 基准表 / 涨幅换算 / 税费粗估 / CSV）；src/components/NumericInput 受控数字输入组件
- * @OUTPUT: MilitaryPay2027Calculator —— 顶部口径条 + 首屏完整基准表 + 2026 vs 2027 对照表 + 互动计算器 + CSV 导出
+ * @INPUT: src/lib/militaryPay2027 纯计算模块（2026 DFAS 基准表 / 2027 情景涨幅 / 官方 2027 BAS / 税费粗估 / CSV）；src/components/NumericInput 受控数字输入组件
+ * @OUTPUT: MilitaryPay2027Calculator —— 2027-01-02 核实状态口径条 + 4 情景切换器（默认 3.6% ECI） + 首屏基准表 + 2026 vs 2027 对照表 + 互动计算器 + CSV 导出
  * @POS: src/components 的 /calculator/military-pay-2027 客户端套件，按 slug 懒加载，SSR 直出首屏表格
  *
- * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新所属文件夹的 _META.md。
+ * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新 scripts/guard-wave1-04-tests.mjs。
  */
 "use client";
 
@@ -11,18 +11,27 @@ import React, { useMemo, useState } from "react";
 import { Calculator as CalcIcon, Download } from "lucide-react";
 import { NumericInput } from "@/components/NumericInput";
 import {
+    BAH_2027_AVG_INCREASE_PCT,
+    BAS_2026,
+    BAS_2027,
     DATA_SOURCE,
+    DATA_STATUS_NOTE,
+    DEFAULT_RAISE_SCENARIO,
+    EFFECTIVE_DATE_2027,
     GRADE_GROUPS,
     GRADE_ROWS,
     LAST_VERIFIED,
     MILITARY_PAY_CSV_FILENAME,
-    RAISE_PRESETS,
+    RAISE_SCENARIOS,
     SERVICE_TIER_LABELS,
     applyRaise,
     buildMilitaryPayCsv,
     computeMilitaryPay,
+    getRaiseScenarioMeta,
+    resolveScenarioRaisePercent,
     type FilingStatus,
     type GradeGroup,
+    type RaiseScenarioId,
 } from "@/lib/militaryPay2027";
 
 const GRADES = GRADE_ROWS.map((row) => row.grade);
@@ -35,9 +44,8 @@ function money(value: number, digits = 0): string {
 }
 
 export default function MilitaryPay2027Calculator() {
-    const [raisePercent, setRaisePercent] = useState<number>(4.0);
-    const [customRaise, setCustomRaise] = useState<number>(4.0);
-    const [useCustomRaise, setUseCustomRaise] = useState<boolean>(false);
+    const [scenario, setScenario] = useState<RaiseScenarioId>(DEFAULT_RAISE_SCENARIO);
+    const [customRaise, setCustomRaise] = useState<number>(3.6);
     const [groupFilter, setGroupFilter] = useState<GradeGroup | "All">("All");
     const [grade, setGrade] = useState<string>("E-5");
     const [years, setYears] = useState<number>(6);
@@ -45,7 +53,11 @@ export default function MilitaryPay2027Calculator() {
     const [bahMonthly, setBahMonthly] = useState<number>(0);
     const [filingStatus, setFilingStatus] = useState<FilingStatus>("single");
 
-    const activeRaise = useCustomRaise ? Math.min(25, Math.max(0, customRaise)) : raisePercent;
+    const scenarioMeta = useMemo(() => getRaiseScenarioMeta(scenario), [scenario]);
+    const activeGradeRaise = useMemo(
+        () => resolveScenarioRaisePercent(grade, scenario, customRaise),
+        [grade, scenario, customRaise]
+    );
 
     const visibleRows = useMemo(
         () => (groupFilter === "All" ? GRADE_ROWS : GRADE_ROWS.filter((row) => row.group === groupFilter)),
@@ -59,17 +71,21 @@ export default function MilitaryPay2027Calculator() {
             computeMilitaryPay({
                 grade,
                 years,
-                raisePercent: activeRaise,
+                raisePercent: customRaise,
                 withDependents,
                 bahMonthly,
                 filingStatus,
+                scenario,
+                basMode: "official-2027",
             }),
-        [grade, years, activeRaise, withDependents, bahMonthly, filingStatus]
+        [grade, years, customRaise, withDependents, bahMonthly, filingStatus, scenario]
     );
 
     function downloadCsv() {
         if (typeof window === "undefined") return;
-        const blob = new Blob([buildMilitaryPayCsv(activeRaise)], { type: "text/csv;charset=utf-8;" });
+        const blob = new Blob([buildMilitaryPayCsv({ scenario, customPercent: customRaise })], {
+            type: "text/csv;charset=utf-8;",
+        });
         const url = URL.createObjectURL(blob);
         const anchor = document.createElement("a");
         anchor.href = url;
@@ -82,58 +98,56 @@ export default function MilitaryPay2027Calculator() {
 
     return (
         <div className="space-y-8">
-            {/* 顶部口径条 */}
-            <div className="rounded-2xl border border-[var(--neon-cyan)]/35 bg-slate-950/85 p-4 md:p-5 text-xs md:text-sm text-slate-300 space-y-2">
-                <div className="font-mono uppercase tracking-wider text-[var(--neon-cyan)]">
-                    Data basis &amp; assumptions
+            {/* 顶部核实状态与口径条 */}
+            <div className="rounded-2xl border border-[var(--neon-cyan)]/35 bg-slate-950/85 p-4 md:p-5 text-xs md:text-sm text-slate-300 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-mono uppercase tracking-wider text-[var(--neon-cyan)]">
+                        Verified status · Effective {EFFECTIVE_DATE_2027}
+                    </div>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full border border-amber-400/40 bg-amber-500/10 font-mono text-[11px] text-amber-200">
+                        DFAS 2027 basic pay table pending
+                    </span>
                 </div>
-                <p>
-                    Baseline: <strong className="text-white">2026 DFAS active-duty monthly basic pay table</strong>{" "}
-                    (FY2026 NDAA 3.8% raise, effective 2026-01-01). 2027 figures below are{" "}
-                    <strong className="text-white">projections</strong> built by applying the raise assumption you
-                    select to that 2026 baseline — no 2027 pay table is final until the FY2027 NDAA is signed.
-                </p>
-                <p className="text-slate-400">
-                    Source: {DATA_SOURCE}. Last verified: {LAST_VERIFIED}. Unofficial planning tool — not a DFAS or
-                    Department of Defense publication, and not financial or tax advice.
+                <p>{DATA_STATUS_NOTE}</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1 text-xs">
+                    <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-3 py-2 text-emerald-100">
+                        <strong className="text-emerald-300">Announced 2027 BAS ({EFFECTIVE_DATE_2027}):</strong>{" "}
+                        Enlisted <span className="font-mono">${BAS_2027.enlisted.toFixed(2)}/mo</span> · Officer{" "}
+                        <span className="font-mono">${BAS_2027.officer.toFixed(2)}/mo</span> (+2.1% vs 2026 ${BAS_2026.enlisted.toFixed(2)} / ${BAS_2026.officer.toFixed(2)}).
+                    </div>
+                    <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-3 py-2 text-emerald-100">
+                        <strong className="text-emerald-300">Announced 2027 BAH ({EFFECTIVE_DATE_2027}):</strong>{" "}
+                        <span className="font-mono">+{BAH_2027_AVG_INCREASE_PCT.toFixed(1)}%</span> national average (DoD Dec 10, 2026 release, rate protection applies).
+                    </div>
+                </div>
+                <p className="text-slate-400 text-xs">
+                    Sources: {DATA_SOURCE} (<span className="font-mono">dfas.mil</span>), DoD 2027 BAS/BAH announcements (<span className="font-mono">defense.gov</span>),{" "}
+                    37 U.S.C. § 1009, H.R. 11244, and House Document 119-189. Last verified: {LAST_VERIFIED}. Unofficial planning tool — not a DFAS or DoD publication.
                 </p>
             </div>
 
-            {/* 涨幅切换器 */}
+            {/* 情景切换器（含自定义情景开关） */}
             <div className="card-neon rounded-2xl p-5 md:p-6 space-y-4">
-                <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-xs uppercase font-mono tracking-wider text-slate-300">
-                        2027 raise assumption
+                <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="text-xs uppercase font-mono tracking-wider text-slate-300 mr-1">
+                        2027 pay scenario
                     </span>
-                    {RAISE_PRESETS.map((preset) => (
+                    {RAISE_SCENARIOS.map((item) => (
                         <button
-                            key={preset}
+                            key={item.id}
                             type="button"
-                            onClick={() => {
-                                setUseCustomRaise(false);
-                                setRaisePercent(preset);
-                            }}
-                            className={`px-3.5 py-2 rounded-xl font-mono text-sm font-bold transition-all ${
-                                !useCustomRaise && raisePercent === preset
+                            onClick={() => setScenario(item.id)}
+                            aria-pressed={scenario === item.id}
+                            className={`px-3.5 py-2 rounded-xl font-mono text-xs md:text-sm font-bold transition-all cursor-pointer ${
+                                scenario === item.id
                                     ? "bg-[var(--neon-cyan)] text-black"
                                     : "border border-white/15 text-white hover:border-[var(--neon-cyan)]"
                             }`}
                         >
-                            {preset.toFixed(1)}%
+                            {item.shortLabel}
                         </button>
                     ))}
-                    <button
-                        type="button"
-                        onClick={() => setUseCustomRaise(true)}
-                        className={`px-3.5 py-2 rounded-xl font-mono text-sm font-bold transition-all ${
-                            useCustomRaise
-                                ? "bg-[var(--neon-cyan)] text-black"
-                                : "border border-white/15 text-white hover:border-[var(--neon-cyan)]"
-                        }`}
-                    >
-                        Custom %
-                    </button>
-                    {useCustomRaise && (
+                    {scenario === "custom" && (
                         <NumericInput
                             id="mpCustomRaise"
                             min={0}
@@ -147,10 +161,14 @@ export default function MilitaryPay2027Calculator() {
                         />
                     )}
                 </div>
+                <p className="text-xs text-slate-300">
+                    <strong className="text-white">{scenarioMeta.label}:</strong> {scenarioMeta.description}{" "}
+                    <span className="text-slate-400">Source: {scenarioMeta.source}.</span>
+                </p>
                 <p className="text-xs text-slate-400">
-                    Every table and calculator output on this page recalculates at{" "}
-                    <span className="font-mono text-white">{activeRaise.toFixed(1)}%</span>. Values are rounded to the
-                    nearest dollar, the way DFAS publishes monthly basic pay.
+                    Currently highlighted for <span className="font-mono text-white">{grade}</span>:{" "}
+                    <span className="font-mono text-[var(--neon-cyan)]">{activeGradeRaise.toFixed(1)}%</span> basic pay
+                    adjustment (rounded to the nearest whole dollar from the 2026 DFAS table).
                 </p>
             </div>
 
@@ -166,7 +184,7 @@ export default function MilitaryPay2027Calculator() {
                                 key={group}
                                 type="button"
                                 onClick={() => setGroupFilter(group)}
-                                className={`px-3 py-1.5 rounded-lg font-mono text-xs transition-all ${
+                                className={`px-3 py-1.5 rounded-lg font-mono text-xs transition-all cursor-pointer ${
                                     groupFilter === group
                                         ? "bg-[var(--neon-cyan)] text-black font-bold"
                                         : "border border-white/15 text-slate-300 hover:border-[var(--neon-cyan)]"
@@ -178,14 +196,14 @@ export default function MilitaryPay2027Calculator() {
                     </div>
                 </div>
                 <p className="text-xs text-slate-400">
-                    Each cell shows the projected 2027 monthly basic pay at {activeRaise.toFixed(1)}% with the 2026
-                    DFAS baseline underneath. Blank cells mean the grade is not payable at that longevity step.
+                    Each cell shows projected January 1, 2027 monthly basic pay under{" "}
+                    <strong className="text-slate-200">{scenarioMeta.label}</strong> with the published 2026 DFAS
+                    baseline underneath. Blank cells mean the grade is not payable at that longevity step.
                 </p>
                 <div className="overflow-x-auto rounded-xl border border-white/10">
                     <table className="w-full text-left text-xs font-mono tabular-nums border-collapse">
                         <caption className="sr-only">
-                            Projected 2027 monthly military basic pay by pay grade and years of service, with the 2026
-                            DFAS baseline.
+                            Projected 2027 monthly military basic pay by pay grade and years of service under {scenarioMeta.label}, with the 2026 DFAS baseline.
                         </caption>
                         <thead>
                             <tr className="border-b border-white/10 text-[var(--text-muted)] uppercase tracking-wider text-[10px]">
@@ -198,27 +216,31 @@ export default function MilitaryPay2027Calculator() {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-white/10">
-                            {visibleRows.map((row) => (
-                                <tr key={row.grade} className="hover:bg-white/5">
-                                    <th scope="row" className="py-2.5 px-3 font-bold text-white sticky left-0 bg-slate-950">
-                                        {row.grade}
-                                    </th>
-                                    {row.pay2026.map((base, index) => (
-                                        <td key={`${row.grade}-${index}`} className="py-2.5 px-3 align-top">
-                                            {typeof base === "number" ? (
-                                                <>
-                                                    <div className="text-[var(--neon-cyan)] font-bold">
-                                                        {money(applyRaise(base, activeRaise))}
-                                                    </div>
-                                                    <div className="text-[10px] text-slate-500">{money(base)}</div>
-                                                </>
-                                            ) : (
-                                                <span className="text-slate-600">—</span>
-                                            )}
-                                        </td>
-                                    ))}
-                                </tr>
-                            ))}
+                            {visibleRows.map((row) => {
+                                const rowRate = resolveScenarioRaisePercent(row.grade, scenario, customRaise);
+                                return (
+                                    <tr key={row.grade} className="hover:bg-white/5">
+                                        <th scope="row" className="py-2.5 px-3 font-bold text-white sticky left-0 bg-slate-950">
+                                            <div>{row.grade}</div>
+                                            <div className="text-[10px] font-normal text-slate-400">+{rowRate.toFixed(1)}%</div>
+                                        </th>
+                                        {row.pay2026.map((base, index) => (
+                                            <td key={`${row.grade}-${index}`} className="py-2.5 px-3 align-top">
+                                                {typeof base === "number" ? (
+                                                    <>
+                                                        <div className="text-[var(--neon-cyan)] font-bold">
+                                                            {money(applyRaise(base, rowRate))}
+                                                        </div>
+                                                        <div className="text-[10px] text-slate-500">{money(base)}</div>
+                                                    </>
+                                                ) : (
+                                                    <span className="text-slate-600">—</span>
+                                                )}
+                                            </td>
+                                        ))}
+                                    </tr>
+                                );
+                            })}
                         </tbody>
                     </table>
                 </div>
@@ -226,13 +248,18 @@ export default function MilitaryPay2027Calculator() {
 
             {/* 2026 vs 2027 对照表（当前军衔） */}
             <div className="card-neon rounded-2xl p-5 md:p-6 space-y-4">
-                <h2 className="font-display text-xl md:text-2xl font-bold text-white">
-                    2026 vs 2027 Basic Pay for {grade}
-                </h2>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="font-display text-xl md:text-2xl font-bold text-white">
+                        2026 vs 2027 Basic Pay for {grade}
+                    </h2>
+                    <span className="text-xs font-mono text-slate-400">
+                        {scenarioMeta.shortLabel} · +{activeGradeRaise.toFixed(1)}% applied
+                    </span>
+                </div>
                 <div className="overflow-x-auto rounded-xl border border-white/10">
                     <table className="w-full text-left text-xs md:text-sm font-mono tabular-nums border-collapse">
                         <caption className="sr-only">
-                            2026 versus projected 2027 monthly basic pay for {grade}, with monthly and annual increase.
+                            2026 DFAS baseline versus projected 2027 monthly basic pay for {grade} under {scenarioMeta.label}.
                         </caption>
                         <thead>
                             <tr className="border-b border-white/10 text-[var(--text-muted)] uppercase tracking-wider text-[11px]">
@@ -241,13 +268,13 @@ export default function MilitaryPay2027Calculator() {
                                 <th className="py-3 px-4">2027 monthly</th>
                                 <th className="py-3 px-4">Monthly raise</th>
                                 <th className="py-3 px-4">Annual raise</th>
-                                <th className="py-3 px-4">Raise %</th>
+                                <th className="py-3 px-4">Effective %</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-white/10">
                             {comparisonRow?.pay2026.map((base, index) => {
                                 if (typeof base !== "number") return null;
-                                const next = applyRaise(base, activeRaise);
+                                const next = applyRaise(base, activeGradeRaise);
                                 const monthly = Math.max(0, next - base);
                                 const percent = base > 0 ? Math.round((monthly / base) * 10000) / 100 : 0;
                                 return (
@@ -354,8 +381,7 @@ export default function MilitaryPay2027Calculator() {
                             className="input-neon w-full px-3 py-3 rounded-xl text-white font-mono text-lg font-bold"
                         />
                         <p className="mt-1 text-[11px] text-slate-500">
-                            BAH is set by ZIP code and dependency status — look yours up in the official DoD BAH rate
-                            lookup, then enter the monthly amount here.
+                            2027 BAH averages +{BAH_2027_AVG_INCREASE_PCT.toFixed(1)}% nationwide — look up your ZIP-specific rate in the official DoD BAH calculator.
                         </p>
                     </div>
                 </div>
@@ -378,7 +404,7 @@ export default function MilitaryPay2027Calculator() {
                         <div className="text-[11px] text-slate-500">{money(result.base2026Monthly * 12)}/yr</div>
                     </div>
                     <div>
-                        <div className="text-[11px] uppercase font-mono text-slate-400">2027 basic pay</div>
+                        <div className="text-[11px] uppercase font-mono text-slate-400">2027 basic pay ({result.appliedRaisePercent.toFixed(1)}%)</div>
                         <div className="font-display text-xl font-bold text-[var(--neon-cyan)]">
                             {money(result.base2027Monthly)}/mo
                         </div>
@@ -397,7 +423,7 @@ export default function MilitaryPay2027Calculator() {
                         <div className="text-[11px] text-slate-500">{result.group ?? "Unknown grade"}</div>
                     </div>
                     <div>
-                        <div className="text-[11px] uppercase font-mono text-slate-400">BAH + BAS (2027)</div>
+                        <div className="text-[11px] uppercase font-mono text-slate-400">BAH + BAS (2027 official)</div>
                         <div className="font-display text-xl font-bold text-white">
                             {money(result.allowancesMonthly, 2)}/mo
                         </div>
@@ -435,10 +461,10 @@ export default function MilitaryPay2027Calculator() {
                 <button
                     type="button"
                     onClick={downloadCsv}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--neon-cyan)] text-black font-display font-semibold text-sm hover:shadow-[0_0_15px_rgba(0,255,242,0.4)] transition-all"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--neon-cyan)] text-black font-display font-semibold text-sm hover:shadow-[0_0_15px_rgba(0,255,242,0.4)] transition-all cursor-pointer"
                 >
                     <Download className="w-4 h-4" />
-                    Download the full {activeRaise.toFixed(1)}% table (CSV)
+                    Download {scenarioMeta.shortLabel} table (CSV)
                 </button>
             </div>
         </div>

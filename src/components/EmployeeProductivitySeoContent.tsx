@@ -185,6 +185,10 @@ export default function EmployeeProductivitySeoContent() {
           <Link href="/calculator/video-production" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             media &amp; video production cost calculator
           </Link>
+          . When benchmarking civilian salaried offers against uniformed federal compensation, consult the{" "}
+          <Link href="/calculator/military-pay-2027" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            2027 military pay table and raise scenarios
+          </Link>
           .
         </p>
       </div>

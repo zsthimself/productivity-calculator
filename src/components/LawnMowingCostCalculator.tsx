@@ -10,6 +10,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Download } from "lucide-react";
+import LawnMowingComparisonReport from "@/components/LawnMowingComparisonReport";
 import { parseQueryNumber } from "@/lib/numericInput";
 import {
     GRASS_HEIGHT_OPTIONS,
@@ -550,6 +551,8 @@ export default function LawnMowingCostCalculator() {
                     contract tier would charge for a full season.
                 </p>
             </div>
+
+            <LawnMowingComparisonReport activeInput={input} activeResult={result} />
         </div>
     );
 }

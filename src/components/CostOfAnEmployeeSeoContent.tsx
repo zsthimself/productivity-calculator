@@ -315,6 +315,10 @@ export default function CostOfAnEmployeeSeoContent() {
                     <Link href="/calculator/mileage-reimbursement" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         mileage reimbursement calculator
                     </Link>
+                    . Hiring veterans or comparing a W-2 package against active-duty basic pay plus untaxed allowances? Open the{" "}
+                    <Link href="/calculator/military-pay-2027" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        military pay chart 2027 with BAS and BAH
+                    </Link>
                     . Together they turn a salary into a complete workforce economics model.
                 </p>
             </div>

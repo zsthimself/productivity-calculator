@@ -2,30 +2,30 @@
  * @INPUT: FAQItem 类型
  * @OUTPUT: 导出 militaryPay2027Faqs 问答数组（6 条，与页面可见 FAQ 严格一致）
  * @POS: src/lib/schemas/faqs/militaryPay2027.ts 为 /calculator/military-pay-2027 提供 FAQPage 结构化数据
- * @PROTOCOL: 变更时更新此头部，然后检查 CLAUDE.md
+ * @PROTOCOL: 变更时更新此头部，并确保与页面可见 FAQ 保持 1:1 一致
  */
 import type { FAQItem } from "./types";
 
 export const militaryPay2027Faqs: FAQItem[] = [
     {
-        question: "What is the 2027 military pay raise?",
+        question: "What is the 2027 military pay raise as of January 2027?",
         answer:
-            "The 2027 raise is set by the FY2027 National Defense Authorization Act and is not final until that bill is signed into law. This page therefore does not hard-code a single number: it starts from the published 2026 DFAS monthly basic pay table and applies the raise assumption you choose (3.8%, 4.0%, 4.5%, or a custom percentage) so you can model the outcome before the official table exists. Because basic pay is a percentage of the 2026 rate, every grade and every longevity step moves by the same percentage.",
+            "As of January 2, 2027, Congress has not passed the FY2027 National Defense Authorization Act (H.R. 11244 failed the House vote on December 16, 2026, 205–216), and DFAS has not yet published finalized 2027 basic pay tables on dfas.mil (which still list January 1, 2026 rates). Under 37 U.S.C. § 1009, the default statutory baseline tied to the Employment Cost Index is 3.6% across the board. This calculator defaults to 3.6% and lets you switch to the unpassed H.R. 11244 compromise (6% for E-1 to O-3/W-1 to W-5, 5% for O-4+), the White House Alternative Pay Plan in H. Doc. 119-189 (7% E-1 to E-5, 6% E-6 to O-3, 5% O-4+), or any custom percentage.",
     },
     {
         question: "How much will an E-5 make in 2027?",
         answer:
-            "An E-5 with more than 6 years of service earns $4,110 per month in basic pay on the 2026 DFAS table. At a 4.0% raise assumption that becomes $4,274 per month, a $164 monthly and $1,968 annual increase. An E-5 under 2 years starts at $3,343 per month in 2026, or about $3,477 per month at 4.0%. Basic pay is only part of the paycheck — BAH and BAS are separate, untaxed allowances.",
+            "An E-5 with more than 6 years of service earns $4,110 per month in basic pay on the 2026 DFAS table. At the 3.6% statutory ECI baseline, projected 2027 basic pay is $4,258 per month (+$148/mo, +$1,776/yr). Under the unpassed 6.0% H.R. 11244 compromise it would be $4,357 per month, and under the 7.0% H. Doc. 119-189 tier it would be $4,398 per month (rounded to whole dollars from the 2026 table). An E-5 with 2 or fewer years starts at $3,343 in 2026, or $3,463 at 3.6%. BAH and BAS are paid separately and are untaxed.",
     },
     {
         question: "When does the 2027 military pay raise take effect?",
         answer:
-            "Military pay raises take effect on January 1 of the calendar year. The 2027 raise would apply to basic pay earned from January 1, 2027 onward, and it appears on the January 1, 2027 paycheck. Allowances such as BAH are reset on their own schedule — BAH rates are typically updated each January 1 as well, but they are calculated from local housing costs, not from the basic pay raise percentage.",
+            "Military basic pay adjustments and annual allowance resets carry an effective date of January 1, 2027. Because the FY2027 NDAA did not pass before year-end and DFAS had not posted certified 2027 basic pay tables by January 2, 2027, service members may see updates reflected after official guidance or action by the incoming 120th Congress. Separate from basic pay, the DoD announced 2027 BAS and BAH rates effective January 1, 2027.",
     },
     {
-        question: "Does the military pay raise apply to BAH and BAS?",
+        question: "What are the official 2027 BAS and BAH rates?",
         answer:
-            "No. The pay raise percentage applies to basic pay only. Basic Allowance for Housing (BAH) is set by duty-station ZIP code, pay grade, and dependency status, and Basic Allowance for Subsistence (BAS) is set from food prices measured by the Department of Agriculture. For 2026, BAS is $476.95 per month for enlisted members and $328.48 per month for officers. This calculator scales BAS by your chosen raise purely as a planning estimate and leaves BAH as a value you enter from the official DoD BAH lookup.",
+            "The basic pay raise percentage does not apply to allowances. For 2027 (effective January 1, 2027), DoD announced Basic Allowance for Subsistence (BAS) rates of $486.80 per month for enlisted members and $335.38 per month for officers — a 2.1% USDA food-index increase over 2026 ($476.95 and $328.48), with BAS II at $973.60. DoD also announced on December 10, 2026 that 2027 Basic Allowance for Housing (BAH) increases by 2.3% on average nationwide, with individual rate protection preventing cuts for members who remain at the same station, grade, and dependency status. Enter your ZIP-specific BAH from the official DoD lookup.",
     },
     {
         question: "How do I read a military pay chart?",

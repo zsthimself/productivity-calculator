@@ -1,9 +1,9 @@
 /**
- * @INPUT: 无外部依赖；内置 2026 DFAS 基本月薪基准表（军衔 × 服役年限档）与简化联邦税参数
- * @OUTPUT: 导出服役年限档、2026 基准表查询、2027 涨幅换算、军衔薪酬试算与 CSV 导出纯函数
+ * @INPUT: 无外部依赖；内置 2026 DFAS 基本月薪基准表、2027 官方 BAS/BAH 公告数值与 2027 法定/提案涨幅情景
+ * @OUTPUT: 导出服役年限档、2026 基准表查询、2027 情景涨幅解析（ECI 3.6% 默认 / H.R. 11244 6%/5% / H. Doc. 119-189 7%/6%/5% / 自定义）、官方 2027 BAS、军衔薪酬试算与 CSV 导出纯函数
  * @POS: src/lib 的纯计算层，供 MilitaryPay2027Calculator 客户端组件与 scripts 回归测试共用，零 React 依赖
  *
- * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新所属文件夹的 CLAUDE.md。
+ * @SYNC: 一旦本文件逻辑发生变更，必须更新上述注释，并同步更新 scripts/guard-wave1-04-tests.mjs。
  */
 
 export const SERVICE_TIER_THRESHOLDS = [0, 2, 3, 4, 6, 8, 10, 12, 16, 20, 26, 30] as const;
@@ -25,6 +25,17 @@ export const SERVICE_TIER_LABELS = [
 
 export type GradeGroup = "Enlisted" | "Warrant Officer" | "Commissioned Officer" | "Officer (prior enlisted)";
 
+export type RaiseScenarioId = "eci-3.6" | "ndaa-6-5" | "alt-7-6-5" | "custom";
+
+export interface RaiseScenarioMeta {
+    id: RaiseScenarioId;
+    label: string;
+    shortLabel: string;
+    description: string;
+    source: string;
+    officialFinal: boolean;
+}
+
 export interface GradeRow {
     grade: string;
     group: GradeGroup;
@@ -34,7 +45,7 @@ export interface GradeRow {
 
 /**
  * 2026 active-duty monthly basic pay (USD, rounded to the nearest dollar).
- * Baseline: FY2026 NDAA 3.8% raise, effective 2026-01-01.
+ * Baseline: FY2026 NDAA 3.8% raise, effective 2026-01-01 (still listed on dfas.mil as of 2027-01-02).
  */
 export const GRADE_ROWS: GradeRow[] = [
     { grade: "E-1", group: "Enlisted", pay2026: [2407, 2407, 2407, 2407, 2407, 2407, 2407, 2407, 2407, 2407, 2407, 2407] },
@@ -73,12 +84,63 @@ export const GRADE_GROUPS: GradeGroup[] = [
     "Officer (prior enlisted)",
 ];
 
-/** 2026 Basic Allowance for Subsistence (monthly, USD). */
-export const BAS_2026 = { enlisted: 476.95, officer: 328.48 } as const;
+/** 2026 Basic Allowance for Subsistence (monthly, USD, DFAS Jan 1, 2026 table). */
+export const BAS_2026 = { enlisted: 476.95, officer: 328.48, basII: 953.9 } as const;
 
-export const DATA_SOURCE = "DFAS 2026 active-duty basic pay table";
-export const LAST_VERIFIED = "2026-12-16";
-export const RAISE_PRESETS = [3.8, 4.0, 4.5] as const;
+/**
+ * 2027 Basic Allowance for Subsistence (monthly, USD, effective January 1, 2027).
+ * Source: DoD / defense.gov (+2.1% USDA food index adjustment; DFAS BAS page pending sync as of 2027-01-02).
+ */
+export const BAS_2027 = { enlisted: 486.8, officer: 335.38, basII: 973.6 } as const;
+
+/** 2027 BAH average national increase announced by DoD on 2026-12-10, effective 2027-01-01. */
+export const BAH_2027_AVG_INCREASE_PCT = 2.3;
+
+export const EFFECTIVE_DATE_2027 = "January 1, 2027";
+export const DATA_SOURCE = "DFAS 2026 active-duty basic pay table (Posted Jan 2026)";
+export const DATA_STATUS_NOTE =
+    "As of January 2, 2027, DFAS has not yet published finalized 2027 basic pay tables because H.R. 11244 (FY2027 NDAA) failed on December 16, 2026 (205–216). Default shows the 3.6% statutory ECI baseline under 37 U.S.C. § 1009 alongside competing proposals.";
+export const LAST_VERIFIED = "2027-01-02";
+export const DEFAULT_RAISE_SCENARIO: RaiseScenarioId = "eci-3.6";
+export const RAISE_PRESETS = [3.6, 5.0, 6.0, 7.0] as const;
+
+export const RAISE_SCENARIOS: RaiseScenarioMeta[] = [
+    {
+        id: "eci-3.6",
+        label: "3.6% ECI Statutory Default",
+        shortLabel: "3.6% Default",
+        description: "Automatic across-the-board ECI baseline under 37 U.S.C. § 1009 when no overriding bill passes.",
+        source: "37 U.S.C. § 1009 / CRS (cited by Military Times, Dec 23, 2026)",
+        officialFinal: false,
+    },
+    {
+        id: "ndaa-6-5",
+        label: "6% / 5% H.R. 11244 Compromise",
+        shortLabel: "6% / 5% Bill",
+        description: "Dec 8, 2026 House–Senate compromise (unpassed): 6.0% for E-1 to O-3 and W-1 to W-5, 5.0% for O-4+.",
+        source: "H.R. 11244 (failed House vote Dec 16, 2026, 205–216)",
+        officialFinal: false,
+    },
+    {
+        id: "alt-7-6-5",
+        label: "7% / 6% / 5% Alt. Pay Plan",
+        shortLabel: "7% / 6% / 5%",
+        description: "White House Aug 2026 tiered plan: 7.0% E-1 to E-5, 6.0% E-6 to O-3 & W-1 to W-5, 5.0% O-4+.",
+        source: "House Document 119-189 (Aug 26, 2026; pending DFAS tables)",
+        officialFinal: false,
+    },
+    {
+        id: "custom",
+        label: "Custom Scenario (%)",
+        shortLabel: "Custom %",
+        description: "Model any flat percentage from 0.0% to 25.0% across all pay grades.",
+        source: "User-defined planning assumption",
+        officialFinal: false,
+    },
+];
+
+const E1_TO_E5_GRADES = new Set(["E-1", "E-2", "E-3", "E-4", "E-5"]);
+const O4_AND_ABOVE_GRADES = new Set(["O-4", "O-5", "O-6", "O-7", "O-8", "O-9", "O-10"]);
 
 /** Simplified 2026 federal income tax parameters used for the rough after-tax estimate. */
 export const TAX_STANDARD_DEDUCTION = { single: 16100, married: 32200 } as const;
@@ -108,6 +170,7 @@ const SOCIAL_SECURITY_RATE = 0.062;
 const MEDICARE_RATE = 0.0145;
 
 export type FilingStatus = "single" | "married";
+export type BasMode = "official-2027" | "scaled";
 
 export interface MilitaryPayInput {
     grade: string;
@@ -116,6 +179,10 @@ export interface MilitaryPayInput {
     withDependents: boolean;
     bahMonthly: number;
     filingStatus: FilingStatus;
+    /** Optional 2027 scenario override (defaults to flat raisePercent when omitted). */
+    scenario?: RaiseScenarioId;
+    /** Optional BAS calculation mode ("official-2027" uses DoD 2027 BAS; defaults to "scaled" for legacy compatibility). */
+    basMode?: BasMode;
 }
 
 export interface MilitaryPayResult {
@@ -125,6 +192,7 @@ export interface MilitaryPayResult {
     tierLabel: string;
     /** True when the requested tier is not payable for the grade and the next payable tier was used. */
     adjusted: boolean;
+    appliedRaisePercent: number;
     base2026Monthly: number;
     base2027Monthly: number;
     monthlyIncrease: number;
@@ -132,6 +200,7 @@ export interface MilitaryPayResult {
     increasePercent: number;
     bas2026Monthly: number;
     bas2027Monthly: number;
+    basMode: BasMode;
     bahMonthly: number;
     allowancesMonthly: number;
     grossMonthly: number;
@@ -143,11 +212,39 @@ export interface MilitaryPayResult {
     netMonthly: number;
 }
 
+export interface MilitaryPayCsvOptions {
+    scenario: RaiseScenarioId;
+    customPercent?: number;
+}
+
 function clampNumber(value: number, min: number, max: number, fallback: number): number {
     if (!Number.isFinite(value)) return fallback;
     if (value < min) return min;
     if (value > max) return max;
     return value;
+}
+
+/** Resolve the percentage raise applied to a specific grade under the chosen 2027 scenario. */
+export function resolveScenarioRaisePercent(
+    grade: string,
+    scenario: RaiseScenarioId,
+    customPercent = 3.6
+): number {
+    const normalized = String(grade).trim().toUpperCase();
+    if (scenario === "eci-3.6") return 3.6;
+    if (scenario === "ndaa-6-5") {
+        return O4_AND_ABOVE_GRADES.has(normalized) ? 5.0 : 6.0;
+    }
+    if (scenario === "alt-7-6-5") {
+        if (E1_TO_E5_GRADES.has(normalized)) return 7.0;
+        if (O4_AND_ABOVE_GRADES.has(normalized)) return 5.0;
+        return 6.0;
+    }
+    return clampNumber(customPercent, 0, 25, 0);
+}
+
+export function getRaiseScenarioMeta(scenario: RaiseScenarioId): RaiseScenarioMeta {
+    return RAISE_SCENARIOS.find((item) => item.id === scenario) ?? RAISE_SCENARIOS[0];
 }
 
 /** Map years of service to the DFAS longevity column index. */
@@ -233,7 +330,9 @@ export function estimateFica(basicPayAnnual: number): number {
 }
 
 export function computeMilitaryPay(input: MilitaryPayInput): MilitaryPayResult {
-    const raisePercent = clampNumber(input.raisePercent, 0, 25, 0);
+    const raisePercent = input.scenario
+        ? resolveScenarioRaisePercent(input.grade, input.scenario, input.raisePercent)
+        : clampNumber(input.raisePercent, 0, 25, 0);
     const bahMonthly = clampNumber(input.bahMonthly, 0, 20000, 0);
     const resolved = resolveBasePay(input.grade, input.years);
     const base2026Monthly = resolved.base2026Monthly;
@@ -242,8 +341,15 @@ export function computeMilitaryPay(input: MilitaryPayInput): MilitaryPayResult {
     const annualIncrease = monthlyIncrease * 12;
     const increasePercent = base2026Monthly > 0 ? (monthlyIncrease / base2026Monthly) * 100 : 0;
 
-    const bas2026Monthly = isOfficerGrade(input.grade) ? BAS_2026.officer : BAS_2026.enlisted;
-    const bas2027Monthly = Math.round(bas2026Monthly * (1 + raisePercent / 100) * 100) / 100;
+    const officer = isOfficerGrade(input.grade);
+    const bas2026Monthly = officer ? BAS_2026.officer : BAS_2026.enlisted;
+    const basMode: BasMode = input.basMode ?? "scaled";
+    const bas2027Monthly =
+        basMode === "official-2027"
+            ? officer
+                ? BAS_2027.officer
+                : BAS_2027.enlisted
+            : Math.round(bas2026Monthly * (1 + raisePercent / 100) * 100) / 100;
     const effectiveBah = input.withDependents ? bahMonthly : 0;
     const allowancesMonthly = Math.round((effectiveBah + bas2027Monthly) * 100) / 100;
 
@@ -262,6 +368,7 @@ export function computeMilitaryPay(input: MilitaryPayInput): MilitaryPayResult {
         tierIndex: resolved.tierIndex,
         tierLabel: SERVICE_TIER_LABELS[resolved.tierIndex],
         adjusted: resolved.adjusted,
+        appliedRaisePercent: raisePercent,
         base2026Monthly,
         base2027Monthly,
         monthlyIncrease,
@@ -269,6 +376,7 @@ export function computeMilitaryPay(input: MilitaryPayInput): MilitaryPayResult {
         increasePercent,
         bas2026Monthly,
         bas2027Monthly,
+        basMode,
         bahMonthly: effectiveBah,
         allowancesMonthly,
         grossMonthly,
@@ -289,41 +397,81 @@ export function escapeCsvField(value: string | number | null | undefined): strin
     return raw;
 }
 
-/** Full-table CSV export for the currently selected 2027 raise assumption. */
-export function buildMilitaryPayCsv(raisePercent: number): string {
-    const safeRaise = clampNumber(raisePercent, 0, 25, 0);
-    const header = [
-        "Pay Grade",
-        "Group",
-        "Years of Service",
-        "2026 Monthly Basic Pay (USD)",
-        `2027 Monthly Basic Pay at ${safeRaise}% (USD)`,
-        "Monthly Increase (USD)",
-        "Annual Increase (USD)",
-        "Increase (%)",
-    ];
+/**
+ * Full-table CSV export for either a flat percentage (legacy signature)
+ * or a named 2027 scenario (tiered or custom) with official 2027 BAS reference.
+ */
+export function buildMilitaryPayCsv(raiseOrOptions: number | MilitaryPayCsvOptions): string {
+    const isOptions = typeof raiseOrOptions === "object" && raiseOrOptions !== null;
+    const scenario: RaiseScenarioId = isOptions ? raiseOrOptions.scenario : "custom";
+    const safeCustom = clampNumber(isOptions ? (raiseOrOptions.customPercent ?? 3.6) : raiseOrOptions, 0, 25, 0);
+    const colLabel = isOptions
+        ? scenario === "eci-3.6"
+            ? "2027 Monthly Basic Pay — 3.6% ECI Default (USD)"
+            : scenario === "ndaa-6-5"
+              ? "2027 Monthly Basic Pay — H.R. 11244 6%/5% Scenario (USD)"
+              : scenario === "alt-7-6-5"
+                ? "2027 Monthly Basic Pay — H. Doc. 119-189 7%/6%/5% Scenario (USD)"
+                : `2027 Monthly Basic Pay at ${safeCustom}% (USD)`
+        : `2027 Monthly Basic Pay at ${safeCustom}% (USD)`;
+
+    const header = isOptions
+        ? [
+              "Pay Grade",
+              "Group",
+              "Years of Service",
+              "2026 Monthly Basic Pay (USD)",
+              colLabel,
+              "Applied Raise (%)",
+              "Monthly Increase (USD)",
+              "Annual Increase (USD)",
+              "Effective Increase (%)",
+              "2027 Official BAS (USD/mo)",
+          ]
+        : [
+              "Pay Grade",
+              "Group",
+              "Years of Service",
+              "2026 Monthly Basic Pay (USD)",
+              colLabel,
+              "Monthly Increase (USD)",
+              "Annual Increase (USD)",
+              "Increase (%)",
+          ];
     const lines = [header.map(escapeCsvField).join(",")];
     for (const row of GRADE_ROWS) {
+        const appliedRate = isOptions ? resolveScenarioRaisePercent(row.grade, scenario, safeCustom) : safeCustom;
+        const bas2027 = isOfficerGrade(row.grade) ? BAS_2027.officer : BAS_2027.enlisted;
         for (let i = 0; i < SERVICE_TIER_LABELS.length; i += 1) {
             const base = row.pay2026[i];
             if (typeof base !== "number") continue;
-            const next = applyRaise(base, safeRaise);
+            const next = applyRaise(base, appliedRate);
             const monthlyIncrease = Math.max(0, next - base);
             const increasePercent = base > 0 ? Math.round((monthlyIncrease / base) * 10000) / 100 : 0;
-            lines.push(
-                [
-                    row.grade,
-                    row.group,
-                    SERVICE_TIER_LABELS[i],
-                    base,
-                    next,
-                    monthlyIncrease,
-                    monthlyIncrease * 12,
-                    increasePercent,
-                ]
-                    .map(escapeCsvField)
-                    .join(",")
-            );
+            const cells = isOptions
+                ? [
+                      row.grade,
+                      row.group,
+                      SERVICE_TIER_LABELS[i],
+                      base,
+                      next,
+                      appliedRate,
+                      monthlyIncrease,
+                      monthlyIncrease * 12,
+                      increasePercent,
+                      bas2027.toFixed(2),
+                  ]
+                : [
+                      row.grade,
+                      row.group,
+                      SERVICE_TIER_LABELS[i],
+                      base,
+                      next,
+                      monthlyIncrease,
+                      monthlyIncrease * 12,
+                      increasePercent,
+                  ];
+            lines.push(cells.map(escapeCsvField).join(","));
         }
     }
     return lines.join("\r\n");

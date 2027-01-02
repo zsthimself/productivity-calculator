@@ -310,6 +310,10 @@ export default function HolidayPaySeoContent() {
                     <Link href="/calculator/shift-differential" className="text-[var(--neon-cyan)] hover:underline font-semibold">
                         shift differential vs holiday pay
                     </Link>
+                    . Service members and reservists balancing civilian holiday schedules against active-duty base pay can review the{" "}
+                    <Link href="/calculator/military-pay-2027" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+                        2027 military pay raise calculator
+                    </Link>
                     .
                 </p>
             </div>

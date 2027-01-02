@@ -274,6 +274,10 @@ export default function LaborProductivitySeoContent() {
           <Link href="/calculator/cleaning-services" className="text-[var(--neon-cyan)] hover:underline font-semibold">
             cleaning team sq ft per hour calculator
           </Link>
+          . When comparing private-sector hourly labor wages against uniformed federal base pay, check the{" "}
+          <Link href="/calculator/military-pay-2027" className="text-[var(--neon-cyan)] hover:underline font-semibold">
+            military pay chart 2027
+          </Link>
           .
         </p>
       </div>
